@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "id": "gate-soc-gw-20261204",
+  "experimental_gap": null,
+  "dimension": "2d",
+  "material": "GaTe",
+  "formula": "GaTe",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw"
+  },
+  "species": [
+    {
+      "element": "Ga",
+      "set_id": "Ga-GTHSOC-13e-2s2p2d1f-25-abf317",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "Ga-GTH-SOC-PBE-q13-cp2k-default-grid.upf",
+        "nao": "Ga_gga_10au_100Ry_2s2p2d1f.orb",
+        "abf": "Ga_GTH-PBE-DZP_2clri_v2_eps3e-4_317.abfs"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-SOC + 2c-LRI v2 set."
+    },
+    {
+      "element": "Te",
+      "set_id": "Te-GTHSOC-6e-2s2p2d1f-25-abf269",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "Te-GTH-SOC-PBE-q6-cp2k-default-grid.upf",
+        "nao": "Te_gga_10au_100Ry_2s2p2d1f.orb",
+        "abf": "Te_GTH-PBE-DZP_2clri_v2_eps3e-4_269.abfs"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-SOC + 2c-LRI v2 set."
+    }
+  ],
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": null,
+      "executable_sha256": "1a3549a6a26ef3ebad10339b80c09555a4ffbcd601b5a3528307a25380d42405",
+      "evidence": [
+        "logs/gw_stdout.log"
+      ]
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "feeb4ee6e6d3caccb44c8e8030615d6ee043169c70f5f66d9e32a787c0f080ec",
+      "evidence": [
+        "logs/gw_stdout.log"
+      ]
+    }
+  },
+  "computational_scale": {
+    "atom_count": 4,
+    "state_count": 200,
+    "occupied_states": 38,
+    "unoccupied_states": 162
+  },
+  "cluster_label": "M9 AMD EPYC (CPU)",
+  "nodes": 1,
+  "cpus": 112,
+  "elapsed_seconds": 20328,
+  "summary": {
+    "observable": "Sampled path G0W0+SOC band gap",
+    "value": 2.21565,
+    "unit": "eV",
+    "gap_definition": "Sampled k-path CBM minus VBM from full two-component spinor strict-2D G0W0+SOC bands"
+  },
+  "source": {
+    "collection": "2D SOC G0W0 strict-2D benchmark (2026-12-04)"
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "PBE",
+      "value": 1.18272,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (PBE+SOC, full two-component spinor)",
+      "evidence": [
+        "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "EXX",
+      "value": 5.87058,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (EXX+SOC, full two-component spinor)",
+      "evidence": [
+        "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "GW",
+      "value": 2.21565,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (strict-2D G0W0@PBE+SOC, full two-component spinor)",
+      "evidence": [
+        "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/INPUT",
+        "sha256": "b7d32236ec58b0a958f801e0026d81697f832c1612b9fd4a49037bbd9007b687",
+        "size_bytes": 1324,
+        "original_sha256": "b7d32236ec58b0a958f801e0026d81697f832c1612b9fd4a49037bbd9007b687",
+        "label": "INPUT",
+        "original_name": "INPUT",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/KPT",
+        "sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "size_bytes": 31,
+        "original_sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "label": "KPT",
+        "original_name": "KPT",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/STRU",
+        "sha256": "afbadd370171821fc00335149775f45d6578326312e9565538f3707b1878ab2a",
+        "size_bytes": 807,
+        "original_sha256": "afbadd370171821fc00335149775f45d6578326312e9565538f3707b1878ab2a",
+        "label": "STRU",
+        "original_name": "STRU",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/KPT_nscf",
+        "sha256": "ee2d95762aa855c362f3cbb73888a3a835903723454ba596deae859807113355",
+        "size_bytes": 231,
+        "original_sha256": "ee2d95762aa855c362f3cbb73888a3a835903723454ba596deae859807113355",
+        "label": "KPT_nscf",
+        "original_name": "KPT",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/librpa.in",
+        "sha256": "93e55effd8ee2edef652298f5f7dcf85f4975a181673768904ad3d096c9140f0",
+        "size_bytes": 1147,
+        "original_sha256": "d721c6869fcc259450316566f60477447c39b7c3011a9dcb2ad5806f845f0eb4",
+        "label": "librpa.in",
+        "original_name": "librpa.in",
+        "transformation": "private paths and host identifiers redacted; scientific parameters retained"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/KS_band_spin_1.dat",
+        "sha256": "a3228735b6200c5d345a2122b7457799ceb42514795d70dbcb1ca73354eaf40e",
+        "size_bytes": 732171,
+        "original_sha256": "a3228735b6200c5d345a2122b7457799ceb42514795d70dbcb1ca73354eaf40e",
+        "label": "KS_band_spin_1.dat",
+        "original_name": "KS_band_spin_1.dat",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/EXX_band_spin_1.dat",
+        "sha256": "e1acd56c12c7a3a515336046eadc7ca3a854b0cf37dc70faefcd572e073e7d88",
+        "size_bytes": 732171,
+        "original_sha256": "e1acd56c12c7a3a515336046eadc7ca3a854b0cf37dc70faefcd572e073e7d88",
+        "label": "EXX_band_spin_1.dat",
+        "original_name": "EXX_band_spin_1.dat",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/GW_band_spin_1.dat",
+        "sha256": "4134e671fb7258c396ac55dbb1fddbc24eec0d4bcdc66def47ccedf3ea983b70",
+        "size_bytes": 732171,
+        "original_sha256": "4134e671fb7258c396ac55dbb1fddbc24eec0d4bcdc66def47ccedf3ea983b70",
+        "label": "GW_band_spin_1.dat",
+        "original_name": "GW_band_spin_1.dat",
+        "transformation": "none"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/logs/gw_stdout.log",
+        "sha256": "102018c4821d38815a0b444b2c13b61221875a5a63beba134340b7e3eacdeadb",
+        "size_bytes": 4576326,
+        "original_sha256": "d4e7e943bb340c7b2f74da14b7245068d0561ed65e11b1dde5bc184e5feb76ad",
+        "label": "gw_stdout.log",
+        "original_name": "LibRPA.out",
+        "transformation": "private paths and host identifiers redacted; completion markers retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/logs/gw_slurm_stdout.log",
+        "sha256": "7c56f2ec035ff009faf061a5a2c57207d7156d44a873bed71a17b0c16b764f6f",
+        "size_bytes": 114,
+        "original_sha256": "ac12dc60b395e2341bac171bdf6d245ab3c7670780741a1ff28062aa2a5c8983",
+        "label": "gw_slurm_stdout.log",
+        "original_name": "slurm.out",
+        "transformation": "private paths and host identifiers redacted; completion markers retained"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/figures/ks_frontier.svg",
+        "sha256": "64a361a12fb68e63d83b825237a3eaf5d979582d2be77c748301d865f31c9fb8",
+        "size_bytes": 22655,
+        "label": "ks_frontier.svg",
+        "method": "KS",
+        "transformation": "none",
+        "source_paths": [
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/KS_band_spin_1.dat",
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/figures/ks_frontier.json",
+        "sha256": "7c86e55535d2f43885b2458bd4a43edbd32a9e2f5cac79c0b26a8ccac65f5827",
+        "size_bytes": 427464,
+        "label": "ks_frontier.json",
+        "method": "KS",
+        "transformation": "none",
+        "source_paths": [
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/figures/exx_frontier.svg",
+        "sha256": "1723547d941d95296db4227e4da7540e0ac59c32a3ffdaf72722247e6d5e014f",
+        "size_bytes": 23378,
+        "label": "exx_frontier.svg",
+        "method": "EXX",
+        "transformation": "none",
+        "source_paths": [
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/EXX_band_spin_1.dat",
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/figures/exx_frontier.json",
+        "sha256": "81f754976549f6f321eab7089419ac0d00940923bd16bcb8acf3e8f3738f4270",
+        "size_bytes": 426433,
+        "label": "exx_frontier.json",
+        "method": "EXX",
+        "transformation": "none",
+        "source_paths": [
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/EXX_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/figures/gw_frontier.svg",
+        "sha256": "0dd5121f6136a6ac4f32028103f069a1ac117a4821ccf3bd35ef8d7ab90ec0b4",
+        "size_bytes": 22575,
+        "label": "gw_frontier.svg",
+        "method": "GW",
+        "transformation": "none",
+        "source_paths": [
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/GW_band_spin_1.dat",
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/GaTe/gate-soc-gw-20261204/figures/gw_frontier.json",
+        "sha256": "7621e50293b6ec67309137ee49371ab4df608c1347617590bb33811d90046747",
+        "size_bytes": 428002,
+        "label": "gw_frontier.json",
+        "method": "GW",
+        "transformation": "none",
+        "source_paths": [
+          "data/calculations/2d/GaTe/gate-soc-gw-20261204/results/GW_band_spin_1.dat"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "4ccdf2de56f429d5b7feb02fa0405a1a642ab79445e99afe35c37e2b7f4ad4cd",
+    "evidence": "data/calculations/2d/GaTe/gate-soc-gw-20261204/inputs/STRU"
+  }
+}
