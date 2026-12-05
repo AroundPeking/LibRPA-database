@@ -25990,7 +25990,8 @@
           "status": "reported",
           "definition": "Sampled path CBM minus VBM along Gamma-K-M-Gamma (121 points) from the finite original bands; not a full-Brillouin-zone fundamental gap.",
           "evidence": [
-            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1.dat"
+            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1_path121.dat",
+            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
           ]
         },
         {
@@ -26003,7 +26004,8 @@
           "status": "reported",
           "definition": "Same path and definition as the PBE entry.",
           "evidence": [
-            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/EXX_band_spin_1.dat"
+            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/EXX_band_spin_1_path121.dat",
+            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
           ]
         },
         {
@@ -26016,7 +26018,8 @@
           "status": "reported",
           "definition": "Same path and definition as the PBE entry.",
           "evidence": [
-            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/GW_band_spin_1.dat"
+            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/GW_band_spin_1_path121.dat",
+            "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
           ]
         },
         {
@@ -26096,7 +26099,8 @@
           "eps2 is normalised by the primitive-cell volume 1777.44 bohr^3, taken from |a1 x a2| . c with a1 = 3.184 A and c = 30 A. The hexagonal form (sqrt(3)/2) a^2 c gives the same number; multiplying it by 3 is a common slip and would understate eps2 by a factor of three.",
           "The eps2 normalisation was checked against the f-sum rule: integrating omega*eps2 to 30 eV reproduces the analytic 2*pi^2*sum(f_phys)/(N_k*V) to 0.1%.",
           "The exciton density slices were reconstructed with a wrapper around alter_excitons_gw_bse_20261105/scripts/exciton_density_from_amplitudes.py, patched in three documented ways: the l<=3 harmonics (this basis has an f shell), per-species orbital widths (Mo 44, S 22), and the LibBSE band-window offset 9. Without the offset the electron density peaks at S rather than at Mo.",
-          "The 30x30 path band tables carry only the 8 near-gap states requested by i_state_low/high; the 88-band path tables and the frontier figures come from the separate 121-point path run on the same SCF density."
+          "The 30x30x1 grid band tables (KS/EXX/GW_band_spin_1.dat, 900 k points) carry only the 8 near-gap states requested by i_state_low/high. The 88-band tables on the 121-point Gamma-K-M-Gamma path (*_band_spin_1_path121.dat), the band_kpath_info list and the frontier figures rendered from those tables come from the separate 121-point path run on the same SCF density.",
+          "Two GW entries on the 121-point path (bands 62 and 67) are nonfinite where the QPE solver failed. The higher unoccupied bands of the same GW table also hold 949 finite entries below the valence-band maximum, spread over bands 33-74 (the lowest is -359.3 eV in band 55 at K); these unphysical values sit outside the plotted near-gap window (bands 10-17) and are kept in the archived table rather than removed. The G0W0 path gap quoted for this record is the band-13/band-14 separation at K, not the minimum over every unoccupied entry of this table."
         ]
       },
       "files": {
@@ -26333,6 +26337,42 @@
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1.dat",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1.dat"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1_path121.dat",
+            "sha256": "010166cea66a009db5874034ff9ee79ab33490ef599b0ca461520506b75d088f",
+            "size_bytes": 325611,
+            "label": "KS bands on Gamma-K-M-Gamma (121 points, 88 bands)",
+            "transformation": "none",
+            "original_name": "KS_band_spin_1.dat",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_kpath_info"
+            ]
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/EXX_band_spin_1_path121.dat",
+            "sha256": "c68db66882989fa08eeaed0eeb7a6b8db7847586f02ca7da12c79f07211353b2",
+            "size_bytes": 325611,
+            "label": "EXX bands on the same path (121 points, 88 bands)",
+            "transformation": "none",
+            "original_name": "EXX_band_spin_1.dat",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_kpath_info"
+            ]
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/GW_band_spin_1_path121.dat",
+            "sha256": "e87447286bbbc210b4f20c59567df4598080b96bee5727b4ee01fb979079df87",
+            "size_bytes": 325611,
+            "label": "G0W0 bands on the same path (121 points, 88 bands)",
+            "transformation": "none",
+            "original_name": "GW_band_spin_1.dat",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_kpath_info"
+            ]
           },
           {
             "role": "results",
@@ -26632,6 +26672,10 @@
             "label": "mos2_ks_frontier.png",
             "transformation": "none",
             "method": "KS",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1_path121.dat",
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
+            ],
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_ks_frontier.png",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_ks_frontier.png",
@@ -26644,6 +26688,11 @@
             "size_bytes": 58466,
             "label": "mos2_ks_frontier.pdf",
             "transformation": "none",
+            "method": "KS",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/KS_band_spin_1_path121.dat",
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
+            ],
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_ks_frontier.pdf",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_ks_frontier.pdf"
@@ -26656,6 +26705,10 @@
             "label": "mos2_exx_frontier.png",
             "transformation": "none",
             "method": "EXX",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/EXX_band_spin_1_path121.dat",
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
+            ],
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_exx_frontier.png",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_exx_frontier.png",
@@ -26668,6 +26721,11 @@
             "size_bytes": 58996,
             "label": "mos2_exx_frontier.pdf",
             "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/EXX_band_spin_1_path121.dat",
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
+            ],
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_exx_frontier.pdf",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_exx_frontier.pdf"
@@ -26680,6 +26738,10 @@
             "label": "mos2_gw_frontier.png",
             "transformation": "none",
             "method": "GW",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/GW_band_spin_1_path121.dat",
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
+            ],
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_gw_frontier.png",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_gw_frontier.png",
@@ -26692,6 +26754,11 @@
             "size_bytes": 60293,
             "label": "mos2_gw_frontier.pdf",
             "transformation": "none",
+            "method": "GW",
+            "source_paths": [
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/GW_band_spin_1_path121.dat",
+              "data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/results/band_window_and_provenance.json"
+            ],
             "tier": "referenced",
             "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_gw_frontier.pdf",
             "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d8ede10571e8a2acc94e9af6886ce07b28d0b7ce/data/calculations/2d/MoS2/mos2-libbse-exciton-20261126/figures/mos2_gw_frontier.pdf"
@@ -26768,10 +26835,8 @@
       "spin_polarized": false,
       "functional": "PBE",
       "archive_completeness": {
-        "status": "incomplete",
-        "issues": [
-          "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required"
-        ]
+        "status": "complete",
+        "issues": []
       }
     },
     {

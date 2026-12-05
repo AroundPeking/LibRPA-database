@@ -1,23 +1,19 @@
 {
   "schema_version": 2,
   "status": "blocked",
-  "gate_status": "blocked",
+  "gate_status": "complete",
   "integrity_issues": [],
   "software_exception_baseline": "data/historical-software-identity-exceptions.json",
   "program_output_exception_baseline": "data/historical-program-output-exceptions.json",
   "stats": {
     "total": 131,
-    "complete": 72,
-    "incomplete": 59,
-    "issue_count": 75,
+    "complete": 73,
+    "incomplete": 58,
+    "issue_count": 74,
     "accepted_exception_count": 74,
-    "blocking_case_count": 1,
-    "blocking_issue_count": 1,
+    "blocking_case_count": 0,
+    "blocking_issue_count": 0,
     "missing_categories": {
-      "figures": {
-        "cases": 1,
-        "issues": 1
-      },
       "software": {
         "cases": 58,
         "issues": 74
@@ -192,25 +188,13 @@
       "id": "mos2-libbse-exciton-20261126",
       "material": "MoS2",
       "dimension": "2d",
-      "status": "incomplete",
-      "gate_status": "blocked",
-      "issues": [
-        "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required"
-      ],
+      "status": "complete",
+      "gate_status": "accepted",
+      "issues": [],
       "accepted_issues": [],
-      "blocking_issues": [
-        "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required"
-      ],
-      "missing_categories": {
-        "figures": [
-          "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required"
-        ]
-      },
-      "blocking_categories": {
-        "figures": [
-          "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required"
-        ]
-      }
+      "blocking_issues": [],
+      "missing_categories": {},
+      "blocking_categories": {}
     },
     {
       "id": "mos2-table-gw",
