@@ -1,0 +1,39 @@
+INPUT_PARAMETERS
+pseudo_dir                  ../assets/
+orbital_dir                 ../assets/
+calculation                 scf
+ntype                       2
+nbands                      66
+ecutwfc                     120
+basis_type                  lcao
+ks_solver                   genelpa
+dft_functional              pbe
+nspin                       1
+gamma_only                  0
+kpar                        1
+smearing_method             gaussian
+smearing_sigma              1e-4
+scf_thr                     1e-7
+scf_nmax                    150
+mixing_type                 pulay
+mixing_beta                 0.4
+
+symmetry                    1
+exx_symmetry_realspace      1
+out_chg                     1
+out_mat_xc                  1
+out_mat_hs2                 1 16
+out_mat_r                   1 16
+out_level                   ie
+out_librpa_reader_version   1
+
+rpa                         1
+out_ri_cv                   0
+exx_separate_loop           1
+exx_abfs_mode               otf_2c_lri
+exx_ccp_rmesh_times         4
+rpa_ccp_rmesh_times         4
+exx_real_number             1
+shrink_abfs_pca_thr         -1
+exx_cs_inv_thr              1e-5
+exx_singularity_correction  massidda

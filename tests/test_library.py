@@ -777,6 +777,21 @@ libRPA finished successfully
         self.lib.validate(self.root, [self.basis], [self.case])
         self.assertEqual(self.issues(), [])
 
+    def test_band_record_accepts_otf_2c_lri_generated_auxiliary_without_abfs_payload(self):
+        input_item = self.case["files"]["inputs"][0]
+        input_data = b"INPUT_PARAMETERS\ncalculation scf\nntype 1\nexx_abfs_mode otf_2c_lri\nexx_otf_eps_cut 1e-6\n"
+        (self.root / input_item["path"]).write_bytes(input_data)
+        input_item["sha256"] = hashlib.sha256(input_data).hexdigest()
+        stru_item = self.case["files"]["inputs"][2]
+        stru_data = (self.root / stru_item["path"]).read_bytes().replace(b"ABFS_ORBITAL\ntest.abfs\n", b"")
+        (self.root / stru_item["path"]).write_bytes(stru_data)
+        stru_item["sha256"] = hashlib.sha256(stru_data).hexdigest()
+        self.basis["files"] = [item for item in self.basis["files"] if item["role"] != "abf"]
+        self.case["species"][0]["asset_aliases"].pop("abf")
+        self.case["auxiliary_basis"] = {"mode": "otf_2c_lri_generated", "threshold": 1e-6, "evidence": [input_item["path"]]}
+        self.lib.validate(self.root, [self.basis], [self.case])
+        self.assertEqual(self.issues(), [])
+
     def test_reader_conversion_is_complete_only_for_its_conversion_scope(self):
         receipt = {
             "record_id": "si-control", "scope": "Reader-v1 conversion only",
