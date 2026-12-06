@@ -174,8 +174,8 @@ def _validate_workflow_contract(case: dict, label: str, declared_paths: set[str]
 
     auxiliary = case.get("auxiliary_basis")
     if auxiliary is not None:
-        if not isinstance(auxiliary, dict) or auxiliary.get("mode") not in ("pca_generated", "prebuilt_abfs_pca"):
-            _fail(f"{label}.auxiliary_basis: only explicit pca_generated or prebuilt_abfs_pca provenance is supported")
+        if not isinstance(auxiliary, dict) or auxiliary.get("mode") not in ("pca_generated", "prebuilt_abfs_pca", "otf_2c_lri_generated"):
+            _fail(f"{label}.auxiliary_basis: only explicit pca_generated, prebuilt_abfs_pca, or otf_2c_lri_generated provenance is supported")
         threshold = auxiliary.get("threshold")
         if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not math.isfinite(threshold) or threshold <= 0:
             _fail(f"{label}.auxiliary_basis.threshold: a positive finite threshold is required")
@@ -1187,11 +1187,13 @@ def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
     auxiliary = case.get("auxiliary_basis", {})
     generated_auxiliary = (isinstance(auxiliary, dict)
                            and auxiliary.get("mode") == "pca_generated")
+    otf_auxiliary = (isinstance(auxiliary, dict)
+                     and auxiliary.get("mode") == "otf_2c_lri_generated")
     prebuilt_auxiliary = (isinstance(auxiliary, dict)
                           and auxiliary.get("mode") == "prebuilt_abfs_pca")
     if frontend == "fhi_aims":
         required_roles = ("species_defaults",)
-    elif generated_auxiliary or prebuilt_auxiliary:
+    elif generated_auxiliary or otf_auxiliary or prebuilt_auxiliary:
         required_roles = ("pp", "nao")
     else:
         required_roles = ("pp", "nao", "abf")
@@ -1285,6 +1287,26 @@ def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
                     issues.append("auxiliary_basis: exx_pca_threshold must be uniquely recorded in the evidence-targeted production INPUT and match provenance")
                 if "ABFS_ORBITAL" in sections:
                     issues.append(f"STRU {stru_item['path']}: PCA-generated auxiliary provenance cannot also declare ABFS_ORBITAL")
+            if otf_auxiliary:
+                threshold = auxiliary.get("threshold")
+                evidence = set(auxiliary.get("evidence", []))
+                modes = []
+                values = []
+                for input_item, input_text in inputs["INPUT"]:
+                    if input_item["path"] not in evidence:
+                        continue
+                    modes.extend(m.lower() for m in re.findall(r"(?im)^\s*exx_abfs_mode\s+(\S+)", input_text))
+                    values.extend(float(value) for value in re.findall(
+                        r"(?im)^\s*exx_otf_eps_cut\s+(\S+)", input_text
+                    ) if re.fullmatch(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?", value))
+                if "otf_2c_lri" not in modes:
+                    issues.append("auxiliary_basis: exx_abfs_mode otf_2c_lri must be recorded in the evidence-targeted production INPUT")
+                if values and not math.isclose(values[-1], threshold, rel_tol=1e-12, abs_tol=0.0):
+                    issues.append("auxiliary_basis: exx_otf_eps_cut in evidence-targeted production INPUT does not match provenance")
+                if not values and not math.isclose(1e-6, threshold, rel_tol=1e-12, abs_tol=0.0):
+                    issues.append("auxiliary_basis: default exx_otf_eps_cut (1e-6) does not match provenance")
+                if "ABFS_ORBITAL" in sections:
+                    issues.append(f"STRU {stru_item['path']}: OTF 2c-LRI auxiliary provenance cannot also declare ABFS_ORBITAL")
             if prebuilt_auxiliary:
                 if "abf" not in declarations:
                     issues.append(f"STRU {stru_item['path']}: prebuilt ABFS auxiliary provenance requires ABFS_ORBITAL declarations")

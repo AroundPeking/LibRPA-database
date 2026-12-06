@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "id": "sic-otf-2clri-eps1e-6",
+  "record_type": "band",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "SiC",
+  "formula": "SiC",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw"
+  },
+  "species": [
+    {
+      "element": "Si",
+      "set_id": "Si-SG15-4e-3s3p2d-22-abf397",
+      "asset_aliases": {
+        "pp": "Si_ONCV_PBE-1.0.upf",
+        "nao": "Si_gga_8au_100Ry_3s3p2d.orb"
+      },
+      "missing_roles": [],
+      "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+    },
+    {
+      "element": "C",
+      "set_id": "C-SG15-4e-3s3p2d-22-abf568",
+      "asset_aliases": {
+        "pp": "C_ONCV_PBE-1.0.upf",
+        "nao": "C_gga_8au_100Ry_3s3p2d.orb"
+      },
+      "missing_roles": [],
+      "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+    }
+  ],
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-06,
+    "evidence": [
+      "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/INPUT"
+    ],
+    "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, exx_otf_eps_cut=1e-6, exx_otf_eta=3e-3, exx_otf_w0=4.0, exx_otf_nbessel=22, L_cap=auto)."
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "4ec5d6ea31fd80e35d65da7559966e6a17ed43eb4abb729854789dbbb5a2f9a2",
+    "evidence": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/STRU"
+  },
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": "6bca502fb4327025fdc7274ec62ea89bbfa16226",
+      "evidence": [
+        "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/logs/abacus_scf_stdout.log"
+      ],
+      "identity_note": "master_ghj with OTF 2c-LRI ABF generator, double-precision Semi_Fact fix, and Spencer rpa_ccp_rmesh_times auto-floor."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": "368191bebf055986648b12e6983da865af14edaa",
+      "evidence": [
+        "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/logs/librpa_gw_stdout.log"
+      ],
+      "identity_note": "master_ghj LibRPA with symmetry head_star_weight patch (2026-12-02)."
+    }
+  },
+  "summary": {
+    "observable": "G0W0 gap",
+    "value": 2.2284482,
+    "unit": "eV",
+    "gw_gap_ev": 2.2284482,
+    "exx_gap_ev": 8.0744145,
+    "dft_gap_ev": 1.3726741,
+    "gap_definition": "LibRPA final printed G0W0 band-path bandgap (8x8x8 k-grid, nfreq=16, head+wing enabled, OTF 2c-LRI ABFs at eps_cut=1e-6).",
+    "notes": "On-the-fly 2c-LRI ABF validation benchmark on identical structure/PP/NAO as sic-paper-pca1e-6; 100% finite bands with zero RI warnings."
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Band gap",
+      "method": "PBE",
+      "value": 1.3726741,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Selected band-path Kohn-Sham PBE bandgap printed by LibRPA",
+      "evidence": [
+        "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Band gap",
+      "method": "EXX",
+      "value": 8.0744145,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Selected band-path exact-exchange (EXX) bandgap printed by LibRPA",
+      "evidence": [
+        "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Band gap",
+      "method": "G0W0",
+      "value": 2.2284482,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Selected band-path G0W0 quasiparticle bandgap printed by LibRPA",
+      "evidence": [
+        "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/INPUT",
+        "sha256": "7adf56d6ee9a00b7d8619a8675bb78d4876597792de656169e7ae7a174256741",
+        "size_bytes": 1181,
+        "original_sha256": "7adf56d6ee9a00b7d8619a8675bb78d4876597792de656169e7ae7a174256741",
+        "original_name": "INPUT",
+        "label": "INPUT (SCF + OTF 2c-LRI)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/INPUT_nscf",
+        "sha256": "31c6f1c165d84f3bfe21ec5d64811a5f5462413addae7b702d337293e78aaee0",
+        "size_bytes": 719,
+        "original_sha256": "31c6f1c165d84f3bfe21ec5d64811a5f5462413addae7b702d337293e78aaee0",
+        "original_name": "INPUT",
+        "label": "INPUT_nscf (band path)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/KPT",
+        "sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+        "size_bytes": 29,
+        "original_sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+        "original_name": "KPT",
+        "label": "KPT (8x8x8 SCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/KPT_nscf",
+        "sha256": "c8c994473e5a964a67138a9d24177e91d642d1121686b2b53e33d858207fbcf3",
+        "size_bytes": 454,
+        "original_sha256": "c8c994473e5a964a67138a9d24177e91d642d1121686b2b53e33d858207fbcf3",
+        "original_name": "KPT",
+        "label": "KPT_nscf (band path)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/STRU",
+        "sha256": "f8684b6a29ed5308031ce7b8fb96b3ad6a09a57affcabc1d9c69bdcb02e62755",
+        "size_bytes": 347,
+        "original_sha256": "f8684b6a29ed5308031ce7b8fb96b3ad6a09a57affcabc1d9c69bdcb02e62755",
+        "original_name": "STRU",
+        "label": "STRU",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/librpa.in",
+        "sha256": "cd8f17919b07e767790d5cb1605d44b2c8436d3e693850489580ccbaeba51f72",
+        "size_bytes": 1055,
+        "original_sha256": "cd8f17919b07e767790d5cb1605d44b2c8436d3e693850489580ccbaeba51f72",
+        "original_name": "librpa.in",
+        "label": "librpa.in (g0w0_band)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/band_kpath_info",
+        "sha256": "2ea92512a1f92d11ae0c16e49ee5d4e8aef6fd7c95109b0cb733a49889a9b92b",
+        "size_bytes": 10866,
+        "original_sha256": "2ea92512a1f92d11ae0c16e49ee5d4e8aef6fd7c95109b0cb733a49889a9b92b",
+        "original_name": "band_kpath_info",
+        "label": "band_kpath_info",
+        "transformation": "none"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/KS_band_spin_1.dat",
+        "sha256": "e75c48ae7b7c6ba0ff521f4b3b1fe8203327d28d7e045091867ce5b7396d8cda",
+        "size_bytes": 275571,
+        "original_sha256": "e75c48ae7b7c6ba0ff521f4b3b1fe8203327d28d7e045091867ce5b7396d8cda",
+        "original_name": "KS_band_spin_1.dat",
+        "label": "KS_band_spin_1.dat",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/EXX_band_spin_1.dat",
+        "sha256": "dd04fd4d6826e54fa9b8635a567f5c3447a79b0e360063d87502b706c5d2e39c",
+        "size_bytes": 275571,
+        "original_sha256": "dd04fd4d6826e54fa9b8635a567f5c3447a79b0e360063d87502b706c5d2e39c",
+        "original_name": "EXX_band_spin_1.dat",
+        "label": "EXX_band_spin_1.dat",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/GW_band_spin_1.dat",
+        "sha256": "840fcb3670cd755bc143dc34622e5f23a9e8af25127b5078339e2a249e6b885b",
+        "size_bytes": 275571,
+        "original_sha256": "840fcb3670cd755bc143dc34622e5f23a9e8af25127b5078339e2a249e6b885b",
+        "original_name": "GW_band_spin_1.dat",
+        "label": "GW_band_spin_1.dat",
+        "transformation": "none"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/logs/abacus_scf_stdout.log",
+        "sha256": "ca61cad8b5db964735ca0d5def49a763a235435abda3db897455654610b25f03",
+        "size_bytes": 316786,
+        "original_sha256": "d14933309168bbad7ee7ecb11a7021fb8edebbff81400c911d6093beaaf9f8e3",
+        "original_name": "running_scf.log",
+        "label": "ABACUS SCF + OTF 2c-LRI log",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/logs/abacus_nscf_stdout.log",
+        "sha256": "5460c1853a09a6c7b82c36db5896d424488d7356fb68969e27651d24b0b31e1a",
+        "size_bytes": 587350,
+        "original_sha256": "5460c1853a09a6c7b82c36db5896d424488d7356fb68969e27651d24b0b31e1a",
+        "original_name": "running_nscf.log",
+        "label": "ABACUS NSCF band-path log",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/logs/librpa_gw_stdout.log",
+        "sha256": "ffdab6b0cac92d3b3bcfbc82f16cf03a450b68d7a8727787401d3a19df974fbb",
+        "size_bytes": 3767664,
+        "original_sha256": "0e553993b86da6e71c981874735dcf19648189aeedcad8f7e422485394b4dcc5",
+        "original_name": "run.out",
+        "label": "LibRPA g0w0_band stdout",
+        "transformation": "redacted private cluster paths to /HPC/redacted"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/figures/ks_frontier.svg",
+        "sha256": "e0ce9414f741fe2ca205f119c9fb744115f596223a31d053039fd559d9110729",
+        "size_bytes": 33840,
+        "original_sha256": "e0ce9414f741fe2ca205f119c9fb744115f596223a31d053039fd559d9110729",
+        "label": "KS occupation-separated frontier",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/KS_band_spin_1.dat",
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/KPT_nscf"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/figures/exx_frontier.svg",
+        "sha256": "d8b4780d23ff92a233a72eec5613e3253652b99384962c6b83ff7bd085c9d2d3",
+        "size_bytes": 33347,
+        "original_sha256": "d8b4780d23ff92a233a72eec5613e3253652b99384962c6b83ff7bd085c9d2d3",
+        "label": "EXX occupation-separated frontier",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/EXX_band_spin_1.dat",
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/KPT_nscf"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/figures/gw_frontier.svg",
+        "sha256": "47377e9bda69694c71895f9872b00f809748f3e892a2785d634aecae8a2b885e",
+        "size_bytes": 34217,
+        "original_sha256": "47377e9bda69694c71895f9872b00f809748f3e892a2785d634aecae8a2b885e",
+        "label": "GW occupation-separated frontier",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/GW_band_spin_1.dat",
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/KPT_nscf"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/figures/band_frontier_metadata.json",
+        "sha256": "40f7d80358f6b1ceec7099f8dea5ed0223c8ab78ba5751f885b95a9d4e94ff43",
+        "size_bytes": 729159,
+        "original_sha256": "40f7d80358f6b1ceec7099f8dea5ed0223c8ab78ba5751f885b95a9d4e94ff43",
+        "label": "Frontier display mappings, raw audit and provenance",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/KS_band_spin_1.dat",
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/inputs/KPT_nscf",
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/EXX_band_spin_1.dat",
+          "data/calculations/3d/SiC/sic-otf-2clri-eps1e-6/results/GW_band_spin_1.dat"
+        ],
+        "display_priority": "primary"
+      }
+    ]
+  },
+  "missing": [
+    "OTF 2c-LRI auxiliary basis functions were generated in-memory at runtime (exx_otf_out_abfs=0) rather than archived as static .abfs files."
+  ],
+  "source": {
+    "collection": "OTF 2c-LRI 3D semiconductor G0W0 benchmark (2026-12-05)",
+    "repository": "https://github.com/AroundPeking/LibRPA-database"
+  }
+}

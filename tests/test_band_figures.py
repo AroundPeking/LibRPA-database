@@ -382,7 +382,7 @@ class BandFigureTests(unittest.TestCase):
                 self.assertTrue(analysis["viewport"]["selected_raw_window_frozen_before_sorting"])
         if declared:
             # 每条可读 sidecar 的记录贡献 KS/EXX/GW 三张 frontier 图。
-            self.assertEqual(declared, 200)
+            self.assertEqual(declared, 230)
 
     def test_nonpositive_selected_gap_unreferences_previous_svg_without_deleting(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,1805 @@
+ ==> Driver::print_start_info	241.486 GB	0.0298867 s
+                                                                                     
+                              ABACUS v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: a61d907 (Wed Nov 18 17:00:10 2026 +0800)
+
+    Start Time is Fri Dec  4 23:47:09 2026
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.ABACUS/
+                           global_in_card = INPUT
+ ==> ReadInput::write_txt_input	241.486 GB	0.0309685 s
+ ==> Input_Conv::Convert	241.486 GB	0.0379741 s
+                               pseudo_dir = ../assets/
+                              orbital_dir = ../assets/
+ ==> Occupy::decision	241.486 GB	0.0381289 s
+                                    DRANK = 1
+                                    DSIZE = 1
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+ ==> Driver::driver_run	241.486 GB	0.0396043 s
+
+ #ENERGY SOLVER# ksdft_lcao
+ RUNNING WITH DEVICE  : CPU / Intel(R) Xeon(R) Gold 6330 CPU @ 2.00GHz (x2)
+ ==> UnitCell::setup_cell	241.486 GB	0.0457625 s
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elments in this unitcell, then we list the detail        |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+ ==> UnitCell::read_atom_species	241.486 GB	0.0468374 s
+                       Number of elements = 2
+                  Lattice constant (Bohr) = 1.88972
+              Lattice constant (Angstrom) = 0.999994
+ ==> UnitCell::read_atom_positions	241.486 GB	0.0483843 s
+
+ READING ATOM TYPE 1
+                               Atom label = B
+                      L=0, number of zeta = 3
+                      L=1, number of zeta = 3
+                      L=2, number of zeta = 2
+            Number of atoms for this type = 1
+
+ READING ATOM TYPE 2
+                               Atom label = P
+                      L=0, number of zeta = 3
+                      L=1, number of zeta = 3
+                      L=2, number of zeta = 2
+            Number of atoms for this type = 1
+
+                        TOTAL ATOM NUMBER = 2
+
+ ==> UnitCell::check_tau	241.486 GB	0.0558643 s
+ ==> UnitCell::print_tau	241.486 GB	0.0559613 s
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+    B     0.000000000000     0.000000000000     0.000000000000  0.0000
+    P     0.250000000000     0.250000000000     0.250000000000  0.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+    B                  0                  0                  0
+    P                  0                  0                  0
+
+ ==> Sep_Cell::bcast_sep_cell	241.486 GB	0.0570628 s
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+             +2.26915            +2.26915                  +0
+             +2.26915                  +0            +2.26915
+                   +0            +2.26915            +2.26915
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+            +0.220347           +0.220347           -0.220347
+            +0.220347           -0.220347           +0.220347
+            -0.220347           +0.220347           +0.220347
+ ==> ESolver_KS_LCAO::before_all_runners	241.475 GB	0.107541 s
+ ==> ESolver_KS::before_all_runners	241.475 GB	0.107605 s
+ ==> ESolver_FP::before_all_runners	241.475 GB	0.107658 s
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ ==> UnitCell::read_cell_pseudopots	241.475 GB	0.10772 s
+ ==> Pseudopot_upf::init	241.475 GB	0.107775 s
+ ==> Pseudopot_upf::complete_default	241.475 GB	0.114587 s
+ ==> Pseudopot_upf::complete_default_h	241.475 GB	0.114626 s
+ ==> Pseudopot_upf::complete_default_atom	241.475 GB	0.114658 s
+                PAO radial cut off (Bohr) = 15
+ ==> Pseudopot_upf::complete_default_vl	241.475 GB	0.114699 s
+
+                     Pseudopotential file = B_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                 Nonlocal core correction = 0
+                        Valence electrons = 3
+                                     Lmax = 1
+                           Number of zeta = 0
+                     Number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+ ==> Pseudopot_upf::init	241.475 GB	0.114764 s
+ ==> Pseudopot_upf::complete_default	241.475 GB	0.120898 s
+ ==> Pseudopot_upf::complete_default_h	241.475 GB	0.12094 s
+ ==> Pseudopot_upf::complete_default_atom	241.475 GB	0.120972 s
+                PAO radial cut off (Bohr) = 15
+ ==> Pseudopot_upf::complete_default_vl	241.475 GB	0.12101 s
+
+                     Pseudopotential file = P_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                 Nonlocal core correction = 0
+                        Valence electrons = 5
+                                     Lmax = 1
+                           Number of zeta = 0
+                     Number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+ ==> Atom_pseudo::bcast_atom_pseudo	241.475 GB	0.121087 s
+ ==> Atom_pseudo::bcast_atom_pseudo	241.475 GB	0.121127 s
+         Number of pseudo atomic orbitals = 0
+ ==> UnitCell::cal_nelec	241.475 GB	0.121176 s
+             Electron number of element B = 3
+       Total electron number of element B = 3
+             Electron number of element P = 5
+       Total electron number of element P = 5
+          Autoset the number of electrons = 8
+               Occupied electronic states = 4
+                 Number of basis (NLOCAL) = 44
+     Number of electronic states (NBANDS) = 44
+ ==> UnitCell::cal_nwfc	241.475 GB	0.121239 s
+ ==> XC_Functional::set_xc_type	241.475 GB	0.121282 s
+ ==> XC_Functional::output_info	241.475 GB	0.121337 s
+ XC:	gga_x_pbe	gga_c_pbe	
+ ==> pw::setup_pwrho	241.475 GB	0.121421 s
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the charge  |
+ | density or potential. If USPP is used, a double grid technique     |
+ | is applied.                                                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+  Energy cutoff for charge/potential (Ry) = 480
+            FFT grid for charge/potential = [ 45, 45, 45 ]
+           Number of FFT grids this proc. = 91125
+                Division for big FFT grid = [ 3, 3, 3 ]
+      FFT (big) grid for charge/potential = [ 15, 15, 15 ]
+     Number of FFT (big) grids this proc. = 3375
+                    Number of plane waves = 27941
+        Number of sticks on FFT x-y plane = 1213
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1           1213          27941
+ --------------- SUM -------------------
+        1           1213          27941
+
+                            Number of |g| = 300
+                                  Max |g| = 43.2605
+                                  Min |g| = 0
+ ==> Structure_Factor::set	241.473 GB	0.139701 s
+ DONE : SETUP UNITCELL Time : 0.140906 (SEC)
+
+ ==> K_Vectors::set	241.471 GB	0.141001 s
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 1
+ ==> K_Vectors::read_kpoints	241.471 GB	0.141053 s
+                                   nkstot = 21
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+       2  0.00000000  0.02500000  0.02500000  1.0000
+       3  0.00000000  0.05000000  0.05000000  1.0000
+       4  0.00000000  0.07500000  0.07500000  1.0000
+       5  0.00000000  0.10000000  0.10000000  1.0000
+       6  0.00000000  0.12500000  0.12500000  1.0000
+       7  0.00000000  0.15000000  0.15000000  1.0000
+       8  0.00000000  0.17500000  0.17500000  1.0000
+       9  0.00000000  0.20000000  0.20000000  1.0000
+      10  0.00000000  0.22500000  0.22500000  1.0000
+      11  0.00000000  0.25000000  0.25000000  1.0000
+      12  0.00000000  0.27500000  0.27500000  1.0000
+      13  0.00000000  0.30000000  0.30000000  1.0000
+      14  0.00000000  0.32500000  0.32500000  1.0000
+      15  0.00000000  0.35000000  0.35000000  1.0000
+      16  0.00000000  0.37500000  0.37500000  1.0000
+      17  0.00000000  0.40000000  0.40000000  1.0000
+      18  0.00000000  0.42500000  0.42500000  1.0000
+      19  0.00000000  0.45000000  0.45000000  1.0000
+      20  0.00000000  0.47500000  0.47500000  1.0000
+      21  0.00000000  0.50000000  0.50000000  1.0000
+
+ ==> K_Vectors::mpi_k	241.471 GB	0.146898 s
+
+       Number of k-points in this process = 21
+       Minimum distributed k-point number = 21
+ ==> K_Vectors::setup_kup_and_kdw	241.471 GB	0.146968 s
+ ==> ReciprocalGrid::print_klists	241.471 GB	0.147003 s
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0952
+       2  0.00000000  0.00000000  0.01101734  0.0952
+       3  0.00000000  0.00000000  0.02203468  0.0952
+       4  0.00000000  0.00000000  0.03305202  0.0952
+       5  0.00000000  0.00000000  0.04406937  0.0952
+       6  0.00000000  0.00000000  0.05508671  0.0952
+       7  0.00000000  0.00000000  0.06610405  0.0952
+       8  0.00000000  0.00000000  0.07712139  0.0952
+       9  0.00000000  0.00000000  0.08813873  0.0952
+      10  0.00000000  0.00000000  0.09915607  0.0952
+      11  0.00000000  0.00000000  0.11017341  0.0952
+      12  0.00000000  0.00000000  0.12119075  0.0952
+      13  0.00000000  0.00000000  0.13220810  0.0952
+      14  0.00000000  0.00000000  0.14322544  0.0952
+      15  0.00000000  0.00000000  0.15424278  0.0952
+      16  0.00000000  0.00000000  0.16526012  0.0952
+      17  0.00000000  0.00000000  0.17627746  0.0952
+      18  0.00000000  0.00000000  0.18729480  0.0952
+      19  0.00000000  0.00000000  0.19831214  0.0952
+      20  0.00000000  0.00000000  0.20932948  0.0952
+      21  0.00000000  0.00000000  0.22034683  0.0952
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0952
+       2  0.00000000  0.02500000  0.02500000  0.0952
+       3  0.00000000  0.05000000  0.05000000  0.0952
+       4  0.00000000  0.07500000  0.07500000  0.0952
+       5  0.00000000  0.10000000  0.10000000  0.0952
+       6  0.00000000  0.12500000  0.12500000  0.0952
+       7  0.00000000  0.15000000  0.15000000  0.0952
+       8  0.00000000  0.17500000  0.17500000  0.0952
+       9  0.00000000  0.20000000  0.20000000  0.0952
+      10  0.00000000  0.22500000  0.22500000  0.0952
+      11  0.00000000  0.25000000  0.25000000  0.0952
+      12  0.00000000  0.27500000  0.27500000  0.0952
+      13  0.00000000  0.30000000  0.30000000  0.0952
+      14  0.00000000  0.32500000  0.32500000  0.0952
+      15  0.00000000  0.35000000  0.35000000  0.0952
+      16  0.00000000  0.37500000  0.37500000  0.0952
+      17  0.00000000  0.40000000  0.40000000  0.0952
+      18  0.00000000  0.42500000  0.42500000  0.0952
+      19  0.00000000  0.45000000  0.45000000  0.0952
+      20  0.00000000  0.47500000  0.47500000  0.0952
+      21  0.00000000  0.50000000  0.50000000  0.0952
+
+ DONE : INIT K-POINTS Time : 0.147182 (SEC)
+
+ ==> ModuleIO::print_parameters	241.471 GB	0.147238 s
+ ==> Parallel_Grid::init	241.471 GB	0.147363 s
+ ==> Structure_Factor::setup	241.471 GB	0.147405 s
+ ==> Charge::allocate	241.47 GB	0.150216 s
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = broyden
+                              mixing_beta = 0.8
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                              mixing_ndim = 8
+ ==> Charge_Mixing::init_mixing	241.467 GB	0.152688 s
+ ==> pw::pw_setup	241.467 GB	0.152751 s
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 120
+              FFT grid for wave functions = [ 45, 45, 45 ]
+              Number of total plane waves = 4279
+        Number of sticks on FFT x-y plane = 349
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1            349           4279
+ --------------- sum -------------------
+        1            349           4279
+ DONE : INIT PLANEWAVE Time : 0.159649 (SEC)
+
+                                 init_chg = file
+ Read electron density from file
+ Read electron density from file: ../producer/OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+ ==> module_charge::check_rho	241.45 GB	0.169332 s
+ ==> ESolver_KS_LCAO::init_basis_lcao	241.45 GB	0.169688 s
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 20.1484 MB
+ ==> Numerical_Orbital::set_type_info	241.43 GB	0.230194 s
+ ==> Numerical_Orbital::set_type_info	241.429 GB	0.233716 s
+ ==> InfoNonlocal::Set_NonLocal	241.429 GB	0.233764 s
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT B
+ ==> InfoNonlocal::Set_NonLocal	241.43 GB	0.249206 s
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT P
+ Max number of nonlocal projectors (all elements) = 4
+ ==> Parallel_Orbitals::set_nloc_wfc_Eij	241.417 GB	0.387346 s
+ ==> Parallel_2D::set_desc_wfc_Eij	241.417 GB	0.387383 s
+ ==> Parallel_Orbitals::set_atomic_trace	241.417 GB	0.387415 s
+ ==> DensityMatrix::resize_DMK	241.417 GB	0.387461 s
+ DONE : CHARGE Time : 0.38771 (SEC)
+
+ ==> pseudopot_cell_vl::init_vloc	241.416 GB	0.387773 s
+ ==> pseudopot_cell_vl::allocate	241.416 GB	0.387807 s
+ ==> Potential::allocate	241.416 GB	0.388613 s
+ DONE : POTENTIALS Time : 0.389671 (SEC)
+
+ ==> Relax_Driver::relax_driver	241.414 GB	0.389756 s
+ ================================================================
+ NONSELF-CONSISTENT
+ ================================================================
+ ==> ESolver_KS::runner	241.414 GB	0.389805 s
+ ==> ESolver_KS_LCAO::before_scf	241.414 GB	0.389839 s
+ ==> ESolver_KS::before_scf	241.414 GB	0.389872 s
+ ==> ESolver_FP::before_scf	241.414 GB	0.389901 s
+ ==> H_Ewald_pw::compute_ewald	241.414 GB	0.389934 s
+ ==> atom_arrange::set_sr_NL	241.414 GB	0.391461 s
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 8
+  Nonlocal proj. max radius cutoff (Bohr) = 2.54
+                     Search radius (Bohr) = 21.1
+ ==> atom_arrange::search	241 GB	0.392 s
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 21.1
+ ==> Grid::init	241 GB	0.392 s
+          Radius (unit: lattice constant) = 11.2
+                      Max number of cells = [ 6, 6, 6 ]
+                      Min number of cells = [ 5, 5, 5 ]
+ ==> SLTK_Grid::setMemberVariables	241 GB	0.392 s
+                 Min coordinates of atoms = [ -22.7, -22.7, -22.7 ]
+                 Max coordinates of atoms = [ 23.8, 23.8, 23.8 ]
+                   Number of needed cells = [ 11, 11, 11 ]
+ ==> Record_adj::for_2d	241 GB	0.473 s
+                                ParaV.nnr = 392040
+ ==> Potential::pot_register	241 GB	0.479 s
+ ==> Potential::get_pot_type	241 GB	0.479 s
+ ==> Potential::get_pot_type	241 GB	0.479 s
+ ==> Potential::get_pot_type	241 GB	0.479 s
+ ==> Veff::initialize_HR	241 GB	0.479 s
+ ==> OverlapNew::initialize_SR	241 GB	0.48 s
+ ==> EKinetic::initialize_HR	241 GB	0.481 s
+ ==> Nonlocal::initialize_HR	241 GB	0.482 s
+ ==> DensityMatrix::init_dmr	241 GB	0.486 s
+ ==> module_charge::set_rho_core	241 GB	0.487 s
+ ==> Charge::renormalize_rho	241 GB	0.487 s
+ ==> module_charge::sum_rho	241 GB	0.487 s
+ ==> module_charge::sum_rho	241 GB	0.488 s
+ ==> Potential::init_pot	241.399 GB	0.487745 s
+ ==> Potential::update_from_charge	241.399 GB	0.487777 s
+ ==> Potential::cal_fixed_v	241.399 GB	0.487807 s
+ ==> PotLocal::cal_fixed_v	241.399 GB	0.4879 s
+ ==> Potential::cal_veff	241.399 GB	0.489169 s
+ ==> H_Hartree_pw::v_hartree	241.399 GB	0.489393 s
+ ==> PotXC::cal_veff	241.399 GB	0.493311 s
+ ==> XC_Functional::v_xc	241.399 GB	0.493351 s
+ ==> XC_Functional::gradcorr	241.399 GB	0.494608 s
+ ==> Potential::interpolate_vrs	241.396 GB	0.511924 s
+ DONE : INIT SCF Time : 0.512055 (SEC)
+
+ ==> ESolver_KS_LCAO::iter_init	241.396 GB	0.512125 s
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> module_charge::chgmixing_ks_lcao	241.396 GB	0.512287 s
+ ==> HamiltLCAO::refresh	241.396 GB	0.512553 s
+ ==> ESolver_KS_LCAO::hamilt2rho_single	241.396 GB	0.512588 s
+ ==> HSolverLCAO::solve	241.396 GB	0.51262 s
+ ==> HamiltLCAO::updateHk	241.396 GB	0.512654 s
+ ==> OperatorLCAO::init	241.396 GB	0.512686 s
+ ==> Veff::contributeHR	241.396 GB	0.513047 s
+ ==> Gint::cal_gint_vl	241.396 GB	0.513084 s
+ ==> Gint::compose_hr_gint	241.372 GB	0.682269 s
+ ==> Gint::hr_gint_to_hR	241.372 GB	0.682454 s
+ ==> OperatorLCAO::init	241.372 GB	0.682748 s
+ ==> Overlap::calculate_SR	241.372 GB	0.682783 s
+ ==> Overlap::contributeHk	241.372 GB	0.779624 s
+ ==> OperatorLCAO::init	241.372 GB	0.779803 s
+ ==> EKinetic::contributeHR	241.372 GB	0.77985 s
+ ==> EKinetic::calculate_HR	241.372 GB	0.780444 s
+ ==> Nonlocal::contributeHR	241.372 GB	0.899246 s
+ ==> Nonlocal::calculate_HR	241.372 GB	0.89928 s
+ ==> OperatorLCAO::contributeHk	241.372 GB	1.01432 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.372 GB	1.01459 s
+ ==> DiagoElpa::diag	241.372 GB	1.01462 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.02429 s
+ ==> OperatorLCAO::init	241.298 GB	1.02432 s
+ ==> OperatorLCAO::init	241.298 GB	1.02436 s
+ ==> Overlap::contributeHk	241.298 GB	1.02439 s
+ ==> OperatorLCAO::init	241.298 GB	1.02451 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.02454 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.02476 s
+ ==> DiagoElpa::diag	241.298 GB	1.02479 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.02696 s
+ ==> OperatorLCAO::init	241.298 GB	1.027 s
+ ==> OperatorLCAO::init	241.298 GB	1.02704 s
+ ==> Overlap::contributeHk	241.298 GB	1.02707 s
+ ==> OperatorLCAO::init	241.298 GB	1.02718 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.02721 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.02742 s
+ ==> DiagoElpa::diag	241.298 GB	1.02745 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.02963 s
+ ==> OperatorLCAO::init	241.298 GB	1.02966 s
+ ==> OperatorLCAO::init	241.298 GB	1.0297 s
+ ==> Overlap::contributeHk	241.298 GB	1.02973 s
+ ==> OperatorLCAO::init	241.298 GB	1.02983 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.02986 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.03006 s
+ ==> DiagoElpa::diag	241.298 GB	1.03009 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.03219 s
+ ==> OperatorLCAO::init	241.298 GB	1.03222 s
+ ==> OperatorLCAO::init	241.298 GB	1.03227 s
+ ==> Overlap::contributeHk	241.298 GB	1.0323 s
+ ==> OperatorLCAO::init	241.298 GB	1.0324 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.03243 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.03263 s
+ ==> DiagoElpa::diag	241.298 GB	1.03266 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.03473 s
+ ==> OperatorLCAO::init	241.298 GB	1.03477 s
+ ==> OperatorLCAO::init	241.298 GB	1.0348 s
+ ==> Overlap::contributeHk	241.298 GB	1.03484 s
+ ==> OperatorLCAO::init	241.298 GB	1.03494 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.03497 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.03516 s
+ ==> DiagoElpa::diag	241.298 GB	1.0352 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.03723 s
+ ==> OperatorLCAO::init	241.298 GB	1.03727 s
+ ==> OperatorLCAO::init	241.298 GB	1.03731 s
+ ==> Overlap::contributeHk	241.298 GB	1.03734 s
+ ==> OperatorLCAO::init	241.298 GB	1.03745 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.03748 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.03767 s
+ ==> DiagoElpa::diag	241.298 GB	1.0377 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.03975 s
+ ==> OperatorLCAO::init	241.298 GB	1.03979 s
+ ==> OperatorLCAO::init	241.298 GB	1.03983 s
+ ==> Overlap::contributeHk	241.298 GB	1.03986 s
+ ==> OperatorLCAO::init	241.298 GB	1.03996 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.03999 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.04018 s
+ ==> DiagoElpa::diag	241.298 GB	1.04022 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.04226 s
+ ==> OperatorLCAO::init	241.298 GB	1.0423 s
+ ==> OperatorLCAO::init	241.298 GB	1.04238 s
+ ==> Overlap::contributeHk	241.298 GB	1.04241 s
+ ==> OperatorLCAO::init	241.298 GB	1.04252 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.04255 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.04274 s
+ ==> DiagoElpa::diag	241.298 GB	1.04277 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.04482 s
+ ==> OperatorLCAO::init	241.298 GB	1.04486 s
+ ==> OperatorLCAO::init	241.298 GB	1.04489 s
+ ==> Overlap::contributeHk	241.298 GB	1.04492 s
+ ==> OperatorLCAO::init	241.298 GB	1.04503 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.04506 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.04526 s
+ ==> DiagoElpa::diag	241.298 GB	1.04529 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.0473 s
+ ==> OperatorLCAO::init	241.298 GB	1.04734 s
+ ==> OperatorLCAO::init	241.298 GB	1.04737 s
+ ==> Overlap::contributeHk	241.298 GB	1.0474 s
+ ==> OperatorLCAO::init	241.298 GB	1.04751 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.04754 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.04773 s
+ ==> DiagoElpa::diag	241.298 GB	1.04776 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.04979 s
+ ==> OperatorLCAO::init	241.298 GB	1.04983 s
+ ==> OperatorLCAO::init	241.298 GB	1.04986 s
+ ==> Overlap::contributeHk	241.298 GB	1.04989 s
+ ==> OperatorLCAO::init	241.298 GB	1.05 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.05003 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.05023 s
+ ==> DiagoElpa::diag	241.298 GB	1.05026 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.05234 s
+ ==> OperatorLCAO::init	241.298 GB	1.05237 s
+ ==> OperatorLCAO::init	241.298 GB	1.05241 s
+ ==> Overlap::contributeHk	241.298 GB	1.05244 s
+ ==> OperatorLCAO::init	241.298 GB	1.05254 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.05257 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.05276 s
+ ==> DiagoElpa::diag	241.298 GB	1.0528 s
+ ==> HamiltLCAO::updateHk	241.298 GB	1.05483 s
+ ==> OperatorLCAO::init	241.298 GB	1.05487 s
+ ==> OperatorLCAO::init	241.298 GB	1.0549 s
+ ==> Overlap::contributeHk	241.298 GB	1.05493 s
+ ==> OperatorLCAO::init	241.298 GB	1.05504 s
+ ==> OperatorLCAO::contributeHk	241.298 GB	1.05507 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.298 GB	1.05527 s
+ ==> DiagoElpa::diag	241.298 GB	1.0553 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.05761 s
+ ==> OperatorLCAO::init	241.295 GB	1.05765 s
+ ==> OperatorLCAO::init	241.295 GB	1.05768 s
+ ==> Overlap::contributeHk	241.295 GB	1.05771 s
+ ==> OperatorLCAO::init	241.295 GB	1.05782 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.05785 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.05804 s
+ ==> DiagoElpa::diag	241.295 GB	1.05807 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.06012 s
+ ==> OperatorLCAO::init	241.295 GB	1.06017 s
+ ==> OperatorLCAO::init	241.295 GB	1.0602 s
+ ==> Overlap::contributeHk	241.295 GB	1.06023 s
+ ==> OperatorLCAO::init	241.295 GB	1.06034 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.06037 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.06056 s
+ ==> DiagoElpa::diag	241.295 GB	1.06059 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.06263 s
+ ==> OperatorLCAO::init	241.295 GB	1.06266 s
+ ==> OperatorLCAO::init	241.295 GB	1.0627 s
+ ==> Overlap::contributeHk	241.295 GB	1.06273 s
+ ==> OperatorLCAO::init	241.295 GB	1.06283 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.06286 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.06305 s
+ ==> DiagoElpa::diag	241.295 GB	1.06309 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.06511 s
+ ==> OperatorLCAO::init	241.295 GB	1.06516 s
+ ==> OperatorLCAO::init	241.295 GB	1.06519 s
+ ==> Overlap::contributeHk	241.295 GB	1.06523 s
+ ==> OperatorLCAO::init	241.295 GB	1.06533 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.06536 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.06555 s
+ ==> DiagoElpa::diag	241.295 GB	1.06558 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.06764 s
+ ==> OperatorLCAO::init	241.295 GB	1.06767 s
+ ==> OperatorLCAO::init	241.295 GB	1.06771 s
+ ==> Overlap::contributeHk	241.295 GB	1.06774 s
+ ==> OperatorLCAO::init	241.295 GB	1.06784 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.06787 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.06807 s
+ ==> DiagoElpa::diag	241.295 GB	1.0681 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.07015 s
+ ==> OperatorLCAO::init	241.295 GB	1.07023 s
+ ==> OperatorLCAO::init	241.295 GB	1.07026 s
+ ==> Overlap::contributeHk	241.295 GB	1.07029 s
+ ==> OperatorLCAO::init	241.295 GB	1.0704 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.07043 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.07062 s
+ ==> DiagoElpa::diag	241.295 GB	1.07065 s
+ ==> HamiltLCAO::updateHk	241.295 GB	1.07269 s
+ ==> OperatorLCAO::init	241.295 GB	1.07273 s
+ ==> OperatorLCAO::init	241.295 GB	1.07276 s
+ ==> Overlap::contributeHk	241.295 GB	1.07279 s
+ ==> OperatorLCAO::init	241.295 GB	1.0729 s
+ ==> OperatorLCAO::contributeHk	241.295 GB	1.07293 s
+ ==> HSolverLCAO::hamiltSolvePsiK	241.295 GB	1.07312 s
+ ==> DiagoElpa::diag	241.295 GB	1.07316 s
+ ==> ElecState::calculate_weights	241.295 GB	1.07521 s
+ ==> ElecState::calEBand	241.295 GB	1.07542 s
+ ==> elecstate::dm_from_psi	241.295 GB	1.07586 s
+ ==> DensityMatrix::cal_dmr	241.295 GB	1.07663 s
+ ==> module_charge::cal_drho	241.295 GB	1.08004 s
+ ==> ESolver_KS_LCAO::iter_finish	241.295 GB	1.08047 s
+ ==> ModuleIO::write_eig_iter	241.295 GB	1.08051 s
+
+ PRINT #EIGENVALUES# AND #OCCUPATIONS#
+ spin=1 k-point=1
+   Index   Eigenvalues(eV)       Occupations
+       1        -6.2061802       0.095238095
+       2          9.234927       0.095238095
+       3          9.234927       0.095238095
+       4          9.234927       0.095238095
+       5         12.685911                 0
+       6         12.685911                 0
+       7         12.685911                 0
+       8         16.776301                 0
+       9         21.428537                 0
+      10         21.428537                 0
+      11         21.830179                 0
+      12         25.974746                 0
+      13         25.974746                 0
+      14         25.974746                 0
+      15         41.647497                 0
+      16         41.647497                 0
+      17         41.647497                 0
+      18         48.676591                 0
+      19         48.676591                 0
+      20         48.676591                 0
+      21         49.601078                 0
+      22         49.601078                 0
+      23         67.655967                 0
+      24         67.655967                 0
+      25         67.655967                 0
+      26         72.172922                 0
+      27         72.172922                 0
+      28         74.765932                 0
+      29         75.840611                 0
+      30         75.840611                 0
+      31         75.840611                 0
+      32         94.264831                 0
+      33         108.33801                 0
+      34         108.33801                 0
+      35         108.33801                 0
+      36         111.25218                 0
+      37         111.25218                 0
+      38         197.60403                 0
+      39         200.16368                 0
+      40         200.16368                 0
+      41         200.16368                 0
+      42         687.36334                 0
+      43         687.36334                 0
+      44         687.36334                 0
+
+ spin=1 k-point=2
+   Index   Eigenvalues(eV)       Occupations
+       1         -6.191188       0.095238095
+       2         9.1661969       0.095238095
+       3         9.1661969       0.095238095
+       4         9.1813749       0.095238095
+       5         12.655443                 0
+       6         12.771889                 0
+       7         12.771889                 0
+       8         16.822298                 0
+       9         21.277176                 0
+      10         21.445902                 0
+      11         21.875009                 0
+      12          26.01327                 0
+      13          26.01327                 0
+      14         26.143103                 0
+      15          41.58085                 0
+      16          41.58085                 0
+      17         41.654441                 0
+      18         48.458733                 0
+      19         48.729729                 0
+      20         48.729729                 0
+      21         49.536187                 0
+      22         49.817349                 0
+      23          67.29836                 0
+      24         67.608662                 0
+      25         67.608662                 0
+      26         71.945016                 0
+      27          72.18888                 0
+      28         74.858304                 0
+      29          75.81229                 0
+      30          75.81229                 0
+      31         75.813219                 0
+      32         94.295164                 0
+      33         106.63139                 0
+      34         108.09709                 0
+      35         108.09709                 0
+      36         110.59934                 0
+      37         113.45089                 0
+      38         196.45299                 0
+      39         198.93076                 0
+      40         200.05623                 0
+      41         200.05623                 0
+      42          668.2978                 0
+      43         683.26502                 0
+      44         683.26502                 0
+
+ spin=1 k-point=3
+   Index   Eigenvalues(eV)       Occupations
+       1         -6.146234       0.095238095
+       2         8.9785086       0.095238095
+       3         8.9785086       0.095238095
+       4         9.0247374       0.095238095
+       5         12.568408                 0
+       6         13.011184                 0
+       7         13.011184                 0
+       8         16.945053                 0
+       9         20.891516                 0
+      10          21.49789                 0
+      11         22.007156                 0
+      12         26.127451                 0
+      13         26.127451                 0
+      14         26.586858                 0
+      15         41.386661                 0
+      16         41.386661                 0
+      17          41.67728                 0
+      18         48.047869                 0
+      19         48.880078                 0
+      20         48.880078                 0
+      21         49.337049                 0
+      22         50.220119                 0
+      23         66.388235                 0
+      24         67.470541                 0
+      25         67.470541                 0
+      26         71.281611                 0
+      27         72.164404                 0
+      28         75.062713                 0
+      29         75.703768                 0
+      30         75.726988                 0
+      31         75.726988                 0
+      32         94.335657                 0
+      33         104.42227                 0
+      34         107.39591                 0
+      35         107.39591                 0
+      36         108.84488                 0
+      37         117.12742                 0
+      38         190.50594                 0
+      39         198.18234                 0
+      40         199.57528                 0
+      41         199.57528                 0
+      42         620.15214                 0
+      43         671.07842                 0
+      44         671.07842                 0
+
+ spin=1 k-point=4
+   Index   Eigenvalues(eV)       Occupations
+       1        -6.0713868       0.095238095
+       2         8.7109958       0.095238095
+       3         8.7109958       0.095238095
+       4          8.775755       0.095238095
+       5          12.43554                 0
+       6         13.364255                 0
+       7         13.364255                 0
+       8         17.096417                 0
+       9         20.411602                 0
+      10         21.584186                 0
+      11         22.220198                 0
+      12         26.313338                 0
+      13         26.313338                 0
+      14         27.193644                 0
+      15         41.079686                 0
+      16         41.079686                 0
+      17         41.722863                 0
+      18         47.606458                 0
+      19          48.99173                 0
+      20         49.103806                 0
+      21         49.103806                 0
+      22         50.637711                 0
+      23         65.204213                 0
+      24         67.251811                 0
+      25         67.251811                 0
+      26         70.249073                 0
+      27         71.993385                 0
+      28         75.236367                 0
+      29         75.450214                 0
+      30         75.584953                 0
+      31         75.584953                 0
+      32         94.177394                 0
+      33         102.68437                 0
+      34         106.29444                 0
+      35         106.29444                 0
+      36          106.4767                 0
+      37         121.34378                 0
+      38         181.10706                 0
+      39         197.82323                 0
+      40         198.28943                 0
+      41         198.28943                 0
+      42          560.4468                 0
+      43         651.39392                 0
+      44         651.39392                 0
+
+ spin=1 k-point=5
+   Index   Eigenvalues(eV)       Occupations
+       1        -5.9667658       0.095238095
+       2         8.3995963       0.095238095
+       3         8.3995963       0.095238095
+       4          8.448796       0.095238095
+       5         12.269442                 0
+       6         13.794513                 0
+       7         13.794513                 0
+       8          17.18462                 0
+       9         19.989432                 0
+      10         21.704286                 0
+      11          22.50522                 0
+      12         26.564951                 0
+      13         26.564951                 0
+      14         27.878074                 0
+      15         40.678625                 0
+      16         40.678625                 0
+      17         41.804259                 0
+      18         47.170537                 0
+      19         48.485441                 0
+      20         49.369789                 0
+      21         49.369789                 0
+      22         51.020967                 0
+      23         63.935804                 0
+      24         66.966237                 0
+      25         66.966237                 0
+      26         68.965576                 0
+      27         71.564695                 0
+      28         74.909444                 0
+      29         75.387059                 0
+      30         75.389952                 0
+      31         75.389952                 0
+      32         93.424976                 0
+      33         101.81742                 0
+      34         104.00804                 0
+      35         104.87802                 0
+      36         104.87802                 0
+      37         125.83821                 0
+      38         170.27782                 0
+      39         195.63142                 0
+      40         195.63142                 0
+      41         197.51975                 0
+      42         502.09534                 0
+      43         625.71988                 0
+      44         625.71988                 0
+
+ spin=1 k-point=6
+   Index   Eigenvalues(eV)       Occupations
+       1        -5.8325471       0.095238095
+       2         8.0587019       0.095238095
+       3          8.069166       0.095238095
+       4          8.069166       0.095238095
+       5         12.081652                 0
+       6          14.27624                 0
+       7          14.27624                 0
+       8         17.079959                 0
+       9         19.782842                 0
+      10         21.857514                 0
+      11         22.852749                 0
+      12          26.87483                 0
+      13          26.87483                 0
+      14         28.587273                 0
+      15         40.202521                 0
+      16         40.202521                 0
+      17         41.940109                 0
+      18         46.751512                 0
+      19         47.808327                 0
+      20         49.646689                 0
+      21         49.646689                 0
+      22         51.343996                 0
+      23         62.672214                 0
+      24         66.628112                 0
+      25         66.628112                 0
+      26         67.586345                 0
+      27         70.679952                 0
+      28         74.237446                 0
+      29         75.151856                 0
+      30         75.151856                 0
+      31         75.410699                 0
+      32         91.946604                 0
+      33         101.78783                 0
+      34         102.02114                 0
+      35          103.2401                 0
+      36          103.2401                 0
+      37         130.26091                 0
+      38         159.66394                 0
+      39         191.11572                 0
+      40         191.11572                 0
+      41         197.28889                 0
+      42         451.20816                 0
+      43         596.36912                 0
+      44         596.36912                 0
+
+ spin=1 k-point=7
+   Index   Eigenvalues(eV)       Occupations
+       1        -5.6689714       0.095238095
+       2         7.6187406       0.095238095
+       3         7.7353806       0.095238095
+       4         7.7353806       0.095238095
+       5         11.881902                 0
+       6         14.792715                 0
+       7         14.792715                 0
+       8         16.722656                 0
+       9          19.86349                 0
+      10         22.043015                 0
+      11         23.254131                 0
+      12         27.234189                 0
+      13         27.234189                 0
+      14         29.286432                 0
+      15         39.670046                 0
+      16         39.670046                 0
+      17         42.149032                 0
+      18         46.357408                 0
+      19          46.96445                 0
+      20         49.907546                 0
+      21         49.907546                 0
+      22         51.586206                 0
+      23         61.437745                 0
+      24         66.250296                 0
+      25         66.250296                 0
+      26         66.263726                 0
+      27         69.149536                 0
+      28         73.566839                 0
+      29          74.88725                 0
+      30          74.88725                 0
+      31         75.367337                 0
+      32         90.231395                 0
+      33         99.964076                 0
+      34         101.46582                 0
+      35         101.46582                 0
+      36         103.02422                 0
+      37         134.05732                 0
+      38         150.54837                 0
+      39          184.5601                 0
+      40          184.5601                 0
+      41          197.1684                 0
+      42         409.79619                 0
+      43         565.63735                 0
+      44         565.63735                 0
+
+ spin=1 k-point=8
+   Index   Eigenvalues(eV)       Occupations
+       1         -5.476358       0.095238095
+       2         7.1398277       0.095238095
+       3         7.4080604       0.095238095
+       4         7.4080604       0.095238095
+       5         11.678397                 0
+       6         15.332913                 0
+       7         15.332913                 0
+       8         16.193199                 0
+       9         20.155879                 0
+      10         22.259716                 0
+      11         23.701654                 0
+      12         27.632319                 0
+      13         27.632319                 0
+      14         29.950222                 0
+      15         39.100846                 0
+      16         39.100846                 0
+      17         42.435727                 0
+      18         45.977146                 0
+      19         46.003158                 0
+      20         50.132079                 0
+      21         50.132079                 0
+      22         51.728724                 0
+      23         60.231061                 0
+      24         65.105784                 0
+      25         65.843871                 0
+      26         65.843871                 0
+      27         67.126244                 0
+      28         72.978698                 0
+      29         74.617539                 0
+      30         74.617539                 0
+      31         75.248885                 0
+      32         88.875108                 0
+      33         98.545385                 0
+      34         99.619831                 0
+      35         99.619831                 0
+      36         104.50802                 0
+      37          135.9254                 0
+      38         144.28936                 0
+      39         176.17898                 0
+      40         176.17898                 0
+      41         197.17858                 0
+      42         377.50162                 0
+      43         535.09425                 0
+      44         535.09425                 0
+
+ spin=1 k-point=9
+   Index   Eigenvalues(eV)       Occupations
+       1        -5.2551233       0.095238095
+       2          6.630609       0.095238095
+       3         7.0935339       0.095238095
+       4         7.0935339       0.095238095
+       5         11.478162                 0
+       6         15.592425                 0
+       7          15.88915                 0
+       8          15.88915                 0
+       9         20.561055                 0
+      10         22.506247                 0
+      11         24.187382                 0
+      12          28.05503                 0
+      13          28.05503                 0
+      14         30.561941                 0
+      15         38.517924                 0
+      16         38.517924                 0
+      17         42.764851                 0
+      18         44.886336                 0
+      19         45.726282                 0
+      20         50.307398                 0
+      21         50.307398                 0
+      22         51.754702                 0
+      23         59.075612                 0
+      24         64.160024                 0
+      25         65.058507                 0
+      26         65.419202                 0
+      27         65.419202                 0
+      28         72.424169                 0
+      29         74.365129                 0
+      30         74.365129                 0
+      31         75.030417                 0
+      32         88.234108                 0
+      33         97.476249                 0
+      34         97.738332                 0
+      35         97.738332                 0
+      36         106.32574                 0
+      37          133.4973                 0
+      38         142.83246                 0
+      39         166.49034                 0
+      40         166.49034                 0
+      41         197.31177                 0
+      42         352.37269                 0
+      43         505.73655                 0
+      44         505.73655                 0
+
+ spin=1 k-point=10
+   Index   Eigenvalues(eV)       Occupations
+       1        -5.0058055       0.095238095
+       2         6.0979414       0.095238095
+       3         6.7960453       0.095238095
+       4         6.7960453       0.095238095
+       5         11.287186                 0
+       6         14.979521                 0
+       7         16.455661                 0
+       8         16.455661                 0
+       9         21.019757                 0
+      10         22.780822                 0
+      11         24.701424                 0
+      12         28.482082                 0
+      13         28.482082                 0
+      14         31.116872                 0
+      15         37.950693                 0
+      16         37.950693                 0
+      17         43.029106                 0
+      18         43.738953                 0
+      19         45.608434                 0
+      20         50.427566                 0
+      21         50.427566                 0
+      22         51.652211                 0
+      23         58.071697                 0
+      24         63.300694                 0
+      25         63.424556                 0
+      26         64.987668                 0
+      27         64.987668                 0
+      28         71.863658                 0
+      29          74.14902                 0
+      30          74.14902                 0
+      31         74.683329                 0
+      32         88.455592                 0
+      33         95.823956                 0
+      34         95.823956                 0
+      35         96.685764                 0
+      36         108.48121                 0
+      37         129.42211                 0
+      38         143.01358                 0
+      39         156.14468                 0
+      40         156.14468                 0
+      41         197.53154                 0
+      42         331.52006                 0
+      43         478.56598                 0
+      44         478.56598                 0
+
+ spin=1 k-point=11
+   Index   Eigenvalues(eV)       Occupations
+       1        -4.7290981       0.095238095
+       2         5.5474647       0.095238095
+       3         6.5185611       0.095238095
+       4         6.5185611       0.095238095
+       5         11.110455                 0
+       6         14.384568                 0
+       7         17.027731                 0
+       8         17.027731                 0
+       9         21.500062                 0
+      10          23.08107                 0
+      11         25.230567                 0
+      12         28.883841                 0
+      13         28.883841                 0
+      14         31.624721                 0
+      15         37.438504                 0
+      16         37.438504                 0
+      17          42.57878                 0
+      18         43.084823                 0
+      19         45.740457                 0
+      20         50.492213                 0
+      21         50.492213                 0
+      22         51.418267                 0
+      23         57.379211                 0
+      24         61.942829                 0
+      25         62.870427                 0
+      26         64.563033                 0
+      27         64.563033                 0
+      28         71.289223                 0
+      29         73.981297                 0
+      30         73.981297                 0
+      31         74.211353                 0
+      32         89.554018                 0
+      33          93.84293                 0
+      34          93.84293                 0
+      35         96.109232                 0
+      36         111.11731                 0
+      37         125.72399                 0
+      38         142.51254                 0
+      39         145.81353                 0
+      40         145.81353                 0
+      41         197.78163                 0
+      42         311.88254                 0
+      43         454.62637                 0
+      44         454.62637                 0
+
+ spin=1 k-point=12
+   Index   Eigenvalues(eV)       Occupations
+       1        -4.4259019       0.095238095
+       2         4.9841181       0.095238095
+       3         6.2632346       0.095238095
+       4         6.2632346       0.095238095
+       5         10.952013                 0
+       6         13.823095                 0
+       7           17.6011                 0
+       8           17.6011                 0
+       9         21.982855                 0
+      10         23.403796                 0
+      11         25.757797                 0
+      12         29.218657                 0
+      13         29.218657                 0
+      14         32.107507                 0
+      15          37.03319                 0
+      16          37.03319                 0
+      17          41.44083                 0
+      18          42.91138                 0
+      19         46.085034                 0
+      20         50.504365                 0
+      21         50.504365                 0
+      22         51.062267                 0
+      23         57.110025                 0
+      24         60.917842                 0
+      25          62.46043                 0
+      26           64.1616                 0
+      27           64.1616                 0
+      28         70.696408                 0
+      29         73.680327                 0
+      30         73.865586                 0
+      31         73.865586                 0
+      32         91.394286                 0
+      33         91.727499                 0
+      34         91.727499                 0
+      35         95.694192                 0
+      36         114.51694                 0
+      37         122.53919                 0
+      38         136.13679                 0
+      39         136.13679                 0
+      40         141.21973                 0
+      41         198.00027                 0
+      42         291.27484                 0
+      43         434.40548                 0
+      44         434.40548                 0
+
+ spin=1 k-point=13
+   Index   Eigenvalues(eV)       Occupations
+       1        -4.0974113       0.095238095
+       2         4.4125656       0.095238095
+       3         6.0316785       0.095238095
+       4         6.0316785       0.095238095
+       5         10.815074                 0
+       6         13.303322                 0
+       7         18.171433                 0
+       8         18.171433                 0
+       9         22.454778                 0
+      10         23.744672                 0
+      11         26.262896                 0
+      12         29.435724                 0
+      13         29.435724                 0
+      14         32.593232                 0
+      15         36.795677                 0
+      16         36.795677                 0
+      17         40.350774                 0
+      18         42.608842                 0
+      19         46.514176                 0
+      20         50.467731                 0
+      21         50.467731                 0
+      22         50.610876                 0
+      23         57.240916                 0
+      24         60.151004                 0
+      25         62.159687                 0
+      26          63.80101                 0
+      27          63.80101                 0
+      28         70.066216                 0
+      29         73.209409                 0
+      30         73.797417                 0
+      31         73.797417                 0
+      32         89.392213                 0
+      33         89.392213                 0
+      34         93.636035                 0
+      35         95.400005                 0
+      36         118.45163                 0
+      37         120.37214                 0
+      38         127.65455                 0
+      39         127.65455                 0
+      40         139.51861                 0
+      41         198.12894                 0
+      42         269.47567                 0
+      43         417.36314                 0
+      44         417.36314                 0
+
+ spin=1 k-point=14
+   Index   Eigenvalues(eV)       Occupations
+       1        -3.7452639       0.095238095
+       2         3.8375602       0.095238095
+       3         5.8251282       0.095238095
+       4         5.8251282       0.095238095
+       5         10.702187                 0
+       6         12.829638                 0
+       7          18.73371                 0
+       8          18.73371                 0
+       9         22.905158                 0
+      10          24.09781                 0
+      11         26.724269                 0
+      12         29.490811                 0
+      13         29.490811                 0
+      14         33.108293                 0
+      15         36.779122                 0
+      16         36.779122                 0
+      17         39.327293                 0
+      18         42.260171                 0
+      19         46.961862                 0
+      20         50.112249                 0
+      21         50.383993                 0
+      22         50.383993                 0
+      23         57.574472                 0
+      24         59.667749                 0
+      25         61.939703                 0
+      26         63.498351                 0
+      27         63.498351                 0
+      28         69.385548                 0
+      29          72.91605                 0
+      30         73.765217                 0
+      31         73.765217                 0
+      32         86.776557                 0
+      33         86.776557                 0
+      34         95.195605                 0
+      35         95.785493                 0
+      36         116.72196                 0
+      37         120.71389                 0
+      38         120.71389                 0
+      39         125.34446                 0
+      40         138.13196                 0
+      41         198.10569                 0
+      42         248.47042                 0
+      43         402.12069                 0
+      44         402.12069                 0
+
+ spin=1 k-point=15
+   Index   Eigenvalues(eV)       Occupations
+       1        -3.3718176       0.095238095
+       2         3.2643265       0.095238095
+       3         5.6445424       0.095238095
+       4         5.6445424       0.095238095
+       5         10.615387                 0
+       6         12.404327                 0
+       7         19.281401                 0
+       8         19.281401                 0
+       9         23.324662                 0
+      10         24.455213                 0
+      11         27.122167                 0
+      12          29.37169                 0
+      13          29.37169                 0
+      14         33.670976                 0
+      15         37.001721                 0
+      16         37.001721                 0
+      17         38.385269                 0
+      18         41.899915                 0
+      19         47.432743                 0
+      20         49.630538                 0
+      21         50.251052                 0
+      22         50.251052                 0
+      23         57.675272                 0
+      24         59.723996                 0
+      25          61.77886                 0
+      26         63.268457                 0
+      27         63.268457                 0
+      28         68.684849                 0
+      29          72.85551                 0
+      30         73.749492                 0
+      31         73.749492                 0
+      32         83.910952                 0
+      33         83.910952                 0
+      34          95.05722                 0
+      35         97.400077                 0
+      36          114.1653                 0
+      37         115.40296                 0
+      38         115.40296                 0
+      39         130.28875                 0
+      40         139.37816                 0
+      41          197.8465                 0
+      42         231.54714                 0
+      43         387.19263                 0
+      44         387.19263                 0
+
+ spin=1 k-point=16
+   Index   Eigenvalues(eV)       Occupations
+       1        -2.9806962       0.095238095
+       2         2.6991317       0.095238095
+       3         5.4906664       0.095238095
+       4         5.4906664       0.095238095
+       5         10.556276                 0
+       6         12.028458                 0
+       7         19.805296                 0
+       8         19.805296                 0
+       9         23.704566                 0
+      10         24.806102                 0
+      11         27.442739                 0
+      12           29.1094                 0
+      13           29.1094                 0
+      14          34.28688                 0
+      15         37.433114                 0
+      16         37.433114                 0
+      17         37.538728                 0
+      18         41.529034                 0
+      19         47.946777                 0
+      20         49.239562                 0
+      21         50.063781                 0
+      22         50.063781                 0
+      23         57.320183                 0
+      24         60.391638                 0
+      25         61.661499                 0
+      26         63.122635                 0
+      27         63.122635                 0
+      28         68.031725                 0
+      29         73.020186                 0
+      30         73.715108                 0
+      31         73.715108                 0
+      32         80.962577                 0
+      33         80.962577                 0
+      34         94.966576                 0
+      35         98.198936                 0
+      36         111.56661                 0
+      37         111.56661                 0
+      38           111.688                 0
+      39         130.97154                 0
+      40          145.2298                 0
+      41         197.35513                 0
+      42         222.15041                 0
+      43         371.80184                 0
+      44         371.80184                 0
+
+ spin=1 k-point=17
+   Index   Eigenvalues(eV)       Occupations
+       1        -2.5779674       0.095238095
+       2          2.150429       0.095238095
+       3         5.3640752       0.095238095
+       4         5.3640752       0.095238095
+       5         10.525953                 0
+       6         11.702443                 0
+       7         20.291878                 0
+       8         20.291878                 0
+       9         24.036135                 0
+      10          25.13625                 0
+      11         27.681333                 0
+      12         28.762869                 0
+      13         28.762869                 0
+      14         34.946257                 0
+      15         36.803135                 0
+      16         38.006621                 0
+      17         38.006621                 0
+      18         41.133065                 0
+      19         48.411262                 0
+      20         49.102276                 0
+      21         49.819198                 0
+      22         49.819198                 0
+      23         56.741065                 0
+      24         61.308048                 0
+      25         61.576636                 0
+      26         63.067065                 0
+      27         63.067065                 0
+      28         67.496115                 0
+      29         73.376214                 0
+      30         73.578671                 0
+      31         73.578671                 0
+      32         78.231471                 0
+      33         78.231471                 0
+      34         94.909619                 0
+      35         97.984667                 0
+      36         108.91348                 0
+      37         108.91348                 0
+      38         109.58202                 0
+      39         130.39274                 0
+      40         149.98398                 0
+      41         197.12602                 0
+      42         222.42937                 0
+      43         356.29781                 0
+      44         356.29781                 0
+
+ spin=1 k-point=18
+   Index   Eigenvalues(eV)       Occupations
+       1        -2.1749299       0.095238095
+       2         1.6315832       0.095238095
+       3         5.2652037       0.095238095
+       4         5.2652037       0.095238095
+       5          10.52459                 0
+       6         11.426781                 0
+       7         20.721372                 0
+       8         20.721372                 0
+       9         24.310078                 0
+      10          25.42764                 0
+      11          27.84326                 0
+      12         28.397713                 0
+      13         28.397713                 0
+      14          35.62197                 0
+      15         36.196744                 0
+      16         38.635957                 0
+      17         38.635957                 0
+      18         40.702999                 0
+      19         48.466153                 0
+      20         49.527376                 0
+      21         49.527376                 0
+      22         49.595311                 0
+      23         56.059544                 0
+      24         61.516786                 0
+      25         62.218142                 0
+      26         63.098965                 0
+      27         63.098965                 0
+      28         67.131576                 0
+      29         73.102941                 0
+      30         73.102941                 0
+      31          73.87798                 0
+      32         76.181733                 0
+      33         76.181733                 0
+      34         94.875656                 0
+      35         96.745579                 0
+      36         107.14511                 0
+      37         107.14511                 0
+      38         108.19318                 0
+      39         130.00438                 0
+      40         151.14436                 0
+      41          197.3298                 0
+      42         231.12057                 0
+      43         341.95191                 0
+      44         341.95191                 0
+
+ spin=1 k-point=19
+   Index   Eigenvalues(eV)       Occupations
+       1        -1.7952435       0.095238095
+       2         1.1679327       0.095238095
+       3         5.1943685       0.095238095
+       4         5.1943685       0.095238095
+       5         10.549934                 0
+       6         11.203822                 0
+       7         21.066402                 0
+       8         21.066402                 0
+       9         24.516424                 0
+      10         25.659184                 0
+      11         27.941428                 0
+      12         28.076333                 0
+      13         28.076333                 0
+      14         35.740478                 0
+      15         36.263184                 0
+      16         39.219614                 0
+      17         39.219614                 0
+      18         40.257632                 0
+      19           48.3869                 0
+      20         49.225951                 0
+      21         49.225951                 0
+      22         50.386428                 0
+      23         55.327158                 0
+      24         61.477017                 0
+      25         62.946565                 0
+      26         63.197731                 0
+      27         63.197731                 0
+      28         66.960669                 0
+      29         72.064498                 0
+      30         72.064498                 0
+      31         74.447308                 0
+      32         75.231617                 0
+      33         75.231617                 0
+      34         94.856797                 0
+      35          94.97432                 0
+      36         106.02949                 0
+      37         106.02949                 0
+      38         107.51163                 0
+      39         129.95593                 0
+      40         150.30822                 0
+      41         197.51984                 0
+      42         243.24928                 0
+      43          330.3515                 0
+      44          330.3515                 0
+
+ spin=1 k-point=20
+   Index   Eigenvalues(eV)       Occupations
+       1        -1.4922855       0.095238095
+       2         0.8140917       0.095238095
+       3         5.1517846       0.095238095
+       4         5.1517846       0.095238095
+       5          10.59181                 0
+       6         11.043544                 0
+       7         21.293895                 0
+       8         21.293895                 0
+       9         24.645368                 0
+      10         25.809442                 0
+      11         27.854676                 0
+      12         27.854676                 0
+      13         27.991617                 0
+      14          35.45552                 0
+      15         36.773655                 0
+      16         39.642521                 0
+      17         39.642521                 0
+      18         39.872004                 0
+      19         48.337744                 0
+      20         48.986936                 0
+      21         48.986936                 0
+      22         51.149124                 0
+      23         54.645094                 0
+      24         61.454261                 0
+      25         63.311936                 0
+      26         63.311936                 0
+      27         63.384927                 0
+      28         66.938679                 0
+      29         71.053612                 0
+      30         71.053612                 0
+      31          74.93456                 0
+      32         74.955126                 0
+      33         74.955126                 0
+      34         93.470854                 0
+      35         94.847606                 0
+      36         105.41493                 0
+      37         105.41493                 0
+      38         107.24841                 0
+      39         130.08621                 0
+      40         149.25458                 0
+      41         197.60291                 0
+      42         253.14665                 0
+      43         322.83941                 0
+      44         322.83941                 0
+
+ spin=1 k-point=21
+   Index   Eigenvalues(eV)       Occupations
+       1        -1.3673962       0.095238095
+       2         0.6721567       0.095238095
+       3         5.1375764       0.095238095
+       4         5.1375764       0.095238095
+       5         10.617032                 0
+       6          10.97889                 0
+       7         21.373909                 0
+       8         21.373909                 0
+       9          24.68932                 0
+      10         25.861671                 0
+      11         27.775276                 0
+      12         27.775276                 0
+      13         28.006692                 0
+      14         35.358414                 0
+      15         36.983774                 0
+      16         39.704625                 0
+      17         39.798755                 0
+      18         39.798755                 0
+      19         48.322703                 0
+      20         48.894108                 0
+      21         48.894108                 0
+      22         51.513278                 0
+      23         54.315393                 0
+      24         61.446852                 0
+      25         63.364327                 0
+      26         63.364327                 0
+      27         63.524546                 0
+      28           66.9532                 0
+      29         70.662115                 0
+      30         70.662115                 0
+      31         74.897174                 0
+      32         74.897174                 0
+      33         75.133575                 0
+      34         92.885717                 0
+      35         94.844893                 0
+      36         105.21875                 0
+      37         105.21875                 0
+      38         107.18379                 0
+      39         130.16596                 0
+      40         148.82507                 0
+      41          197.6239                 0
+      42         256.90356                 0
+      43         320.24461                 0
+      44         320.24461                 0
+
+ ==> Potential::get_vnew	241.29483 GB	1.0828358 s
+ ==> Potential::update_from_charge	241.29483 GB	1.0829718 s
+ ==> Potential::cal_veff	241.29483 GB	1.0830034 s
+ ==> H_Hartree_pw::v_hartree	241.29483 GB	1.0831704 s
+ ==> PotXC::cal_veff	241.29308 GB	1.0857638 s
+ ==> XC_Functional::v_xc	241.29308 GB	1.0857987 s
+ ==> XC_Functional::gradcorr	241.29308 GB	1.0860694 s
+ ==> Potential::interpolate_vrs	241.29054 GB	1.0957143 s
+ ==> energy::print_etot	241.28983 GB	1.1129863 s
+ Electron density deviation 0
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -18.3855457911       -250.1481835992      
+  E_KS(sigma->0) -18.3855457911       -250.1481835992      
+  E_Harris       -18.3855457911       -250.1481835992      
+  E_band         2.1543681120         29.3116819121        
+  E_one_elec     6.9786530733         94.9494461625        
+  E_Hartree      1.2637637217         17.1943875410        
+  E_xc           -5.6459999267        -76.8177699112       
+  E_Ewald        -20.9819626594       -285.4742473915      
+  E_entropy(-TS) -0.0000000000        -0.0000000000        
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -5.5510445721        -75.5258360328       
+  E_exx          0.0000000000         0.0000000000         
+  E_Fermi        0.7384231188         10.0467619513        
+  E_gap(k)       0.0947884167         1.2896625722         
+ ----------------------------------------------------------
+
+ ==> ModuleIO::ctrl_iter_lcao	241.29 GB	1.11331 s
+ ==> ESolver_KS_LCAO::after_scf	241.29 GB	1.11335 s
+ ==> ESolver_KS::after_scf	241.29 GB	1.11338 s
+ ==> ESolver_FP::after_scf	241.29 GB	1.11341 s
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -250.1481836 eV
+ ==> module_charge::atomic_rho	241.28982925 GB	1.1135739154 s
+ ==> ModuleIO::ctrl_output_fp	241.28781891 GB	1.1267917075 s
+ ==> ModuleIO::write_eig_file	241.28781891 GB	1.1268413694 s
+ Write eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
+ ==> ModuleIO::nscf_bands	241.28616333 GB	1.1382224624 s
+ Write eigenvalues to file: OUT.ABACUS/band.txt
+ ==> ModuleIO::ctrl_scf_lcao	241.28486252 GB	1.1731810115 s
+ ==> ModuleIO::write_wfc_nao	241.28486252 GB	1.1732512634 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28486252 GB	1.1735383054 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2849884 GB	1.1858870084 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28416061 GB	1.1964643664 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28306198 GB	1.2063802974 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28282547 GB	1.2168098324 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2824707 GB	1.2268264514 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28250122 GB	1.2366280983 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28238297 GB	1.2448148694 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28251266 GB	1.2525522354 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2821579 GB	1.2605887253 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2821579 GB	1.2683082023 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2821579 GB	1.2761145773 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2821579 GB	1.3008886733 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.2821579 GB	1.3108310984 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3215882004 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3309908054 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3409648264 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3501260295 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3605808944 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3760339194 s
+ ==> ModuleIO::wfc_nao_write2file_complex	241.28166962 GB	1.3916344395 s
+ ==> ModuleIO::write_dH_components	241.28166962 GB	1.4066709154 s
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Print out dH/dR components#                       |
+ |                                                                    |
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ ==> ESolver_KS_LCAO::after_all_runners	241.28166962 GB	1.4069108155 s
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -250.1481835992304 eV
+ --------------------------------------------
+
+
+ ==> ModuleIO::ctrl_runner_lcao	241.2816696166992 GB	1.40702004043851 s
+ ==> ModuleIO::write_Vxc	241.2816696166992 GB	1.407139221439138 s
+ ==> Potential::allocate	241.2816696166992 GB	1.40721437742468 s
+ ==> Potential::pot_register	241.281551361084 GB	1.409801292466 s
+ ==> Potential::get_pot_type	241.281551361084 GB	1.409882708452642 s
+ ==> Potential::update_from_charge	241.281551361084 GB	1.409959968412295 s
+ ==> Potential::cal_fixed_v	241.281551361084 GB	1.410034693428315 s
+ ==> Potential::cal_veff	241.281551361084 GB	1.410206698463298 s
+ ==> PotXC::cal_veff	241.281551361084 GB	1.410484071471728 s
+ ==> XC_Functional::v_xc	241.281551361084 GB	1.410571149550378 s
+ ==> XC_Functional::gradcorr	241.2814407348633 GB	1.414723807480186 s
+ ==> Potential::interpolate_vrs	241.2785606384277 GB	1.438335012528114 s
+ ==> Veff::initialize_HR	241.2785606384277 GB	1.438563739531673 s
+ ==> Veff::contributeHR	241.2790412902832 GB	1.439685301505961 s
+ ==> Gint::cal_gint_vl	241.2790412902832 GB	1.439757157466374 s
+ ==> Gint::compose_hr_gint	241.2794036865234 GB	1.579095940454863 s
+ ==> Gint::hr_gint_to_hR	241.2794036865234 GB	1.579261270468123 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.579584475490265 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.579998785513453 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.584982734406367 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.585277005331591 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.590429634321481 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.590723405359313 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.595556232379749 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.595849014353007 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.600941179436632 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.601235342444852 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.617123165517114 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.617415483458899 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.622914870502427 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.623234665603377 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.651261756662279 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.651886845706031 s
+ ==> OperatorLCAO::contributeHk	241.2794036865234 GB	1.661520807654597 s
+ ==> ModuleIO::save_mat	241.2794036865234 GB	1.662010513711721 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.670471681747586 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.670966912759468 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.678272102843039 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.678747369907796 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.686013706959784 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.686431668000296 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.693192570935935 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.693552930955775 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.699748956016265 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.700108390999958 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.705883255926892 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.706234949990176 s
+ ==> OperatorLCAO::contributeHk	241.2788276672363 GB	1.712178645888343 s
+ ==> ModuleIO::save_mat	241.2788276672363 GB	1.71252520789858 s
+ ==> OperatorLCAO::contributeHk	241.2793083190918 GB	1.717675802879967 s
+ ==> ModuleIO::save_mat	241.2793083190918 GB	1.717984167858958 s
+ ==> OperatorLCAO::contributeHk	241.2793083190918 GB	1.723643988836557 s
+ ==> ModuleIO::save_mat	241.2790718078613 GB	1.72580098581966 s
+ ==> OperatorLCAO::contributeHk	241.2790718078613 GB	1.731273708865047 s
+ ==> ModuleIO::save_mat	241.2790718078613 GB	1.731599376769736 s
+ ==> OperatorLCAO::contributeHk	241.2790718078613 GB	1.736639606766403 s
+ ==> ModuleIO::save_mat	241.2790718078613 GB	1.736935701686889 s
+ ==> OperatorLCAO::contributeHk	241.2790718078613 GB	1.742000132682733 s
+ ==> ModuleIO::save_mat	241.2790718078613 GB	1.742293805698864 s
+
+ TIME STATISTICS
+--------------------------------------------------------------------------
+   CLASS_NAME               NAME            TIME/s  CALLS   AVG/s  PER/%  
+--------------------------------------------------------------------------
+                 total                      1.76   394      0.00   100.00 
+ Driver          atomic_world               1.76   1        1.76   100.00 
+ Driver          reading                    0.04   1        0.04   2.19   
+ unitcell        check_atomic_stru          0.05   1        0.05   2.84   
+ ESolver_KS_LCAO before_all_runners         0.28   1        0.28   15.99  
+ PW_Basis_Sup    recip2real                 0.02   17       0.00   1.16   
+ Relax_Driver    relax_driver               1.02   1        1.02   57.66  
+ ESolver_KS      runner                     1.02   1        1.02   57.65  
+ ESolver_KS_LCAO before_scf                 0.12   1        0.12   6.93   
+ GintInfo        init_atoms                 0.08   1        0.08   4.58   
+ Potential       init_pot                   0.02   1        0.02   1.38   
+ Potential       cal_veff                   0.06   3        0.02   3.59   
+ PotXC           cal_veff                   0.06   3        0.02   3.18   
+ XC_Functional   v_xc                       0.06   3        0.02   3.15   
+ HSolverLCAO     solve                      0.57   1        0.57   32.15  
+ HamiltLCAO      updateHk                   0.51   21       0.02   28.90  
+ OperatorLCAO    init                       0.51   105      0.00   28.78  
+ Veff            contributeHR               0.31   2        0.15   17.54  
+ Gint            cal_gint_vl                0.31   2        0.15   17.54  
+ Overlap         calculate_SR               0.10   1        0.10   5.49   
+ EKinetic        contributeHR               0.12   1        0.12   6.77   
+ EKinetic        calculate_HR               0.12   1        0.12   6.73   
+ Nonlocal        contributeHR               0.12   1        0.12   6.52   
+ Nonlocal        calculate_HR               0.11   1        0.11   6.49   
+ HSolverLCAO     hamiltSolvePsiK            0.05   21       0.00   2.86   
+ DiagoElpa       elpa_solve                 0.04   21       0.00   2.43   
+ ESolver_KS_LCAO after_scf                  0.29   1        0.29   16.63  
+ ModuleIO        nscf_bands                 0.03   1        0.03   1.98   
+ ModuleIO        ctrl_scf_lcao              0.23   1        0.23   13.24  
+ ModuleIO        write_wfc_nao              0.23   1        0.23   13.22  
+ ModuleIO        wfc_nao_write2file_complex 0.23   21       0.01   12.93  
+ ESolver_KS_LCAO after_all_runners          0.34   1        0.34   19.55  
+ ModuleIO        ctrl_runner_lcao           0.34   1        0.34   19.55  
+ ModuleIO        save_mat                   0.16   21       0.01   8.87   
+--------------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total          47.47
+                    ORB::Jl(x)          20.15
+       TwoCenterTable: Kinetic          4.565
+       TwoCenterTable: Overlap          4.565
+                HamiltLCAO::hR          3.041
+            DensityMatrix::DMR          3.041
+      TwoCenterTable: Nonlocal          2.064
+                  PW_B_K::gcar          1.697
+                HamiltLCAO::sR          1.435
+ -------------   < 1.0 MB has been ignored ----------------
+ ----------------------------------------------------------
+
+ Start  Time  : Fri Dec  4 23:47:09 2026
+ Finish Time  : Fri Dec  4 23:47:10 2026
+ Total  Time  : 0 h 0 mins 1 secs 

@@ -73,7 +73,7 @@ def _stages(case: dict) -> list[dict]:
 
 def _binding_request(root: Path, case: dict) -> dict:
     required = sorted(library._formula_elements(case.get("formula", case.get("material"))))
-    generated_auxiliary = case.get("auxiliary_basis", {}).get("mode") == "pca_generated"
+    generated_auxiliary = case.get("auxiliary_basis", {}).get("mode") in ("pca_generated", "otf_2c_lri_generated")
     required_roles = ["pp", "nao"] if generated_auxiliary else ["pp", "nao", "abf"]
     declarations = []
     for item in case.get("files", {}).get("inputs", []):
