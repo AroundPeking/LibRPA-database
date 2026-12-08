@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "Si-SG15-4e-3s3p2d-22-noabf",
+  "element": "Si",
+  "family": "SG15",
+  "validation_scope": "PP and physical NAO payload shared with Si-SG15-4e-3s3p2d-22-abf397; the OTF 2c-LRI GW records listed in used_by generate the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archive no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "sic-paper-pca1e-6"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/Si/pseudopotentials/481a5fae1167fd712d4e8e2e4df33f8bfc1e7d2abbc0565290d39fbba9dccb41.upf",
+      "sha256": "481a5fae1167fd712d4e8e2e4df33f8bfc1e7d2abbc0565290d39fbba9dccb41",
+      "size_bytes": 90021,
+      "original_sha256": "481a5fae1167fd712d4e8e2e4df33f8bfc1e7d2abbc0565290d39fbba9dccb41",
+      "label": "Si_ONCV_PBE-1.0.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/Si/orbitals/9e991e921b2544e3f57e0c87b8a1ea0525f0b4e9e1940b109b0adc40e6b51548.orb",
+      "sha256": "9e991e921b2544e3f57e0c87b8a1ea0525f0b4e9e1940b109b0adc40e6b51548",
+      "size_bytes": 147311,
+      "original_sha256": "9e991e921b2544e3f57e0c87b8a1ea0525f0b4e9e1940b109b0adc40e6b51548",
+      "label": "Si_gga_8au_100Ry_3s3p2d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2.0,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2
+        },
+        "basis_dimension": 22
+      }
+    }
+  ],
+  "used_by": [],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  }
+}

@@ -27,7 +27,7 @@ PRIVATE_PATH = re.compile(
 )
 PROPERTY_CATEGORY = re.compile(r"^[a-z][a-z0-9_]*$")
 PROPERTY_STATUSES = {"reported", "validated", "provisional", "failed"}
-RECORD_TYPES = {"band", "large_system_gw", "rpa_energy", "reader_conversion"}
+RECORD_TYPES = {"band", "large_system_gw", "rpa_energy", "reader_conversion", "bse"}
 # 外部存储直链必须是 https，主机名含点（排除裸 localhost），且不含空白或控制字符。
 EXTERNAL_URL = re.compile(
     r"^https://[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?"

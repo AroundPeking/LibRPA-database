@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "S-ONCV-6e-3s3p2d-22-noabf",
+  "element": "S",
+  "family": "ONCV-or-other-recorded-PP",
+  "validation_scope": "PP and physical NAO payload shared with S-ONCV-6e-3s3p2d-22-abf268; the OTF 2c-LRI GW records listed in used_by generate the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archive no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "cds-paper-debug"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/S/pseudopotentials/27df09dca075b822b66fb3eae40890b717e7abf4348a47180bcff2378e958286.upf",
+      "sha256": "27df09dca075b822b66fb3eae40890b717e7abf4348a47180bcff2378e958286",
+      "size_bytes": 172839,
+      "original_sha256": "27df09dca075b822b66fb3eae40890b717e7abf4348a47180bcff2378e958286",
+      "label": "S.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/S/orbitals/9bd3c83620c8f8d5e4daed28cea2d9bb68bed1553ebc76cef3b525ae61c3b75b.orb",
+      "sha256": "9bd3c83620c8f8d5e4daed28cea2d9bb68bed1553ebc76cef3b525ae61c3b75b",
+      "size_bytes": 147906,
+      "original_sha256": "9bd3c83620c8f8d5e4daed28cea2d9bb68bed1553ebc76cef3b525ae61c3b75b",
+      "label": "S_gga_8au_100Ry_3s3p2d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2.0,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2
+        },
+        "basis_dimension": 22
+      }
+    }
+  ],
+  "used_by": [],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  }
+}

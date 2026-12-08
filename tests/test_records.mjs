@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bandGap, archivedBandGap, paperGap, boundFiles, publicPath, fileUrl, fileMirrorUrl, filesByPath, fileName, downloadName, setRelation, methodNames, methodTag, socTag, spinPolTag, inputStage, recordType, atomCount, primaryResult, performanceSummary, workflowFrontend, frontendLabel, structureFingerprint, sameStructureRecords, crossFrontendRecords } from "../database/records.mjs";
+import { bandGap, archivedBandGap, paperGap, boundFiles, publicPath, fileUrl, fileMirrorUrl, filesByPath, fileName, downloadName, setRelation, methodNames, methodTag, socTag, spinPolTag, inputStage, recordType, recordTypeLabel, atomCount, primaryResult, performanceSummary, workflowFrontend, frontendLabel, structureFingerprint, sameStructureRecords, crossFrontendRecords } from "../database/records.mjs";
 import { renderFiles } from "../database/files.mjs";
 import { renderPropertyPanel } from "../database/properties.mjs";
 import { renderMaterial } from "../database/details.mjs";
 import { gapOverview, renderGapOverview, renderGapChart } from "../database/gaps.mjs";
-import { recordFacts, filterFacts, sortFacts, readExplorerParams, writeExplorerParams, renderMaterialRow, visibleColumns, COLUMNS } from "../database/explorer.mjs";
+import { recordFacts, filterFacts, sortFacts, readExplorerParams, writeExplorerParams, renderMaterialRow, visibleColumns, COLUMNS, RECORD_TYPES } from "../database/explorer.mjs";
 import { readFileSync } from "node:fs";
 
 test("stage-resolved controls retain redaction provenance while publishing the archive-completeness gap", () => {
@@ -1071,4 +1071,31 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   for (const record of catalog.calculations.slice(0, 12)) assert.ok(matchesSearch(texts.get(record.id), record.id), `${record.id} matches its own id`);
   const gaasBasis = catalog.basis_sets.filter(set => matchesSearch(basisSearchText(set, linked.get(set.id) || []), "GaAs"));
   assert.ok(gaasBasis.length > 0, "basis search reaches linked materials");
+});
+
+test("BSE records are a first-class record type in pages and explorer filters", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const bse = catalog.calculations.filter(record => recordType(record) === "bse");
+  assert.ok(bse.length >= 2, "the archived LibBSE runs are typed bse");
+  for (const record of bse) {
+    assert.equal(recordTypeLabel(record), "BSE");
+    assert.match(renderMaterial(record, catalog.basis_sets), /BSE calculation/);
+  }
+  assert.ok(RECORD_TYPES.some(type => type.value === "bse" && type.label === "BSE"));
+  assert.ok(!RECORD_TYPES.some(type => type.value === "reader_conversion"), "the reader-conversion filter is retired");
+  assert.equal(recordType({ record_type: "unexpected" }), "band", "unknown types still fall back to band");
+});
+
+test("on-the-fly auxiliary-basis records bind only pseudopotential and NAO payloads", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const sets = new Map(catalog.basis_sets.map(set => [set.id, set]));
+  const otf = catalog.calculations.filter(record => record.auxiliary_basis?.mode === "otf_2c_lri_generated");
+  assert.ok(otf.length > 0, "the OTF 2c-LRI records are archived");
+  for (const record of otf) {
+    for (const species of record.species || []) {
+      const set = sets.get(species.set_id);
+      assert.ok(set, `${record.id}: ${species.set_id} is archived`);
+      assert.ok(!(set.files || []).some(file => file.role === "abf"), `${record.id}: ${species.set_id} carries no .abfs payload`);
+    }
+  }
 });

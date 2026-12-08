@@ -175,11 +175,11 @@ export function spinPolTag(record) {
 }
 
 export function recordType(record) {
-  return ["band", "large_system_gw", "rpa_energy", "reader_conversion"].includes(record?.record_type) ? record.record_type : "band";
+  return ["band", "large_system_gw", "rpa_energy", "reader_conversion", "bse"].includes(record?.record_type) ? record.record_type : "band";
 }
 
 export function recordTypeLabel(record) {
-  return ({ band: "Band structure", large_system_gw: "Large-system GW", rpa_energy: "RPA energy", reader_conversion: "Reader conversion" })[recordType(record)];
+  return ({ band: "Band structure", large_system_gw: "Large-system GW", rpa_energy: "RPA energy", reader_conversion: "Reader conversion", bse: "BSE" })[recordType(record)];
 }
 
 export function workflowFrontend(record) {

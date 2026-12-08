@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "As-histbackup-5e-3s3p2d-22-noabf",
+  "element": "As",
+  "family": "historical_backup",
+  "validation_scope": "PP and physical NAO payload shared with As-histbackup-5e-3s3p2d-22-abf411; the OTF 2c-LRI GW records listed in used_by generate the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archive no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Historical 3D original-path compute backup",
+    "receipts": [
+      "data/calculations/3d/AlAs/alas-paper-paper/results/backup_assets_receipt.json",
+      "data/calculations/3d/BAs/bas-paper-k8_shrink_wing/results/backup_assets_receipt.json"
+    ],
+    "license": "unknown",
+    "redistribution": "unknown"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/As/pseudopotentials/540d806fc77b06f2226e40d4349a69f7c789a298ea49cd3a106d0625a6277fbd.upf",
+      "sha256": "540d806fc77b06f2226e40d4349a69f7c789a298ea49cd3a106d0625a6277fbd",
+      "size_bytes": 115356,
+      "original_sha256": "540d806fc77b06f2226e40d4349a69f7c789a298ea49cd3a106d0625a6277fbd",
+      "label": "As_ONCV_PBE-1.0.upf",
+      "original_name": "As_ONCV_PBE-1.0.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/As/orbitals/0094b10c3f6ac4863c035790fc155ad80341f8a0cd1c2dd3cf2bf592c81e6743.orb",
+      "sha256": "0094b10c3f6ac4863c035790fc155ad80341f8a0cd1c2dd3cf2bf592c81e6743",
+      "size_bytes": 147864,
+      "original_sha256": "0094b10c3f6ac4863c035790fc155ad80341f8a0cd1c2dd3cf2bf592c81e6743",
+      "label": "As_gga_8au_100Ry_3s3p2d.orb",
+      "original_name": "As_gga_8au_100Ry_3s3p2d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2
+        },
+        "basis_dimension": 22
+      }
+    }
+  ],
+  "used_by": [],
+  "generation_provenance": {
+    "commit": null,
+    "status": "unknown; not inferred from historical usage"
+  },
+  "publication": {
+    "status": "database_only"
+  }
+}
