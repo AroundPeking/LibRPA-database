@@ -1760,8 +1760,10 @@
         "collection": "Verified large-system carbon GW calculations"
       },
       "used_by": [
+        "c1024-dzp-16f-gamma-g0w0-20261208",
         "c1024-gamma-g0w0-20260521",
         "c2048-rpa-20260614",
+        "c512-dzp-16f-gamma-g0w0-20261208",
         "c512-gamma-g0w0-20260519"
       ],
       "validation_scope": "Exact production PP and physical NAO used by the approved 512- and 1024-atom carbon GW records. The auxiliary basis was generated in-run by PCA and is not represented as an .abfs payload.",
@@ -1782,6 +1784,13 @@
         "auxiliary": null,
         "uses": [
           {
+            "record_id": "c1024-dzp-16f-gamma-g0w0-20261208",
+            "material": "C",
+            "formula": "C1024",
+            "dimension": "3d",
+            "result": null
+          },
+          {
             "record_id": "c1024-gamma-g0w0-20260521",
             "material": "C",
             "formula": "C1024",
@@ -1796,6 +1805,13 @@
             "result": null
           },
           {
+            "record_id": "c512-dzp-16f-gamma-g0w0-20261208",
+            "material": "C",
+            "formula": "C512",
+            "dimension": "3d",
+            "result": null
+          },
+          {
             "record_id": "c512-gamma-g0w0-20260519",
             "material": "C",
             "formula": "C512",
@@ -1805,7 +1821,7 @@
         ],
         "size_basis": "per atom",
         "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
-        "sentence": "C: 4 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 3 calculations: C1024; C2048; C512."
+        "sentence": "C: 4 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 5 calculations: C1024; C1024; C2048."
       }
     },
     {
@@ -50208,6 +50224,819 @@
       }
     },
     {
+      "auxiliary_basis": {
+        "evidence": [
+          "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/INPUT"
+        ],
+        "mode": "pca_generated",
+        "threshold": 0.0001
+      },
+      "computational_scale": {
+        "ao_count": 13312,
+        "ao_per_atom": 13,
+        "atom_count": 1024,
+        "occupied_states": 1565,
+        "state_count": 3613,
+        "unoccupied_states": 2048
+      },
+      "dimension": "3d",
+      "experimental_gap": null,
+      "files": {
+        "figures": [
+          {
+            "label": "Host memory sampled every two seconds",
+            "original_sha256": "6669d41a08afa72dd7c0a02349c21f1b1a2564d6deda713f7ca6739bbaf06ff4",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/figures/c1024-dzp-16f-host-memory.png",
+            "role": "figures",
+            "scientific_role": "performance_memory_trace",
+            "sha256": "6669d41a08afa72dd7c0a02349c21f1b1a2564d6deda713f7ca6739bbaf06ff4",
+            "size_bytes": 167374,
+            "source_paths": [
+              "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+              "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/driver-stage-intervals.csv"
+            ],
+            "transformation": "Rendered from the aligned trace and stage intervals"
+          },
+          {
+            "label": "Device VRAM sampled every two seconds",
+            "original_sha256": "d4f0f9a853761fcee7decefc0f360fc9d1f7f8d762e723e040d95f4ba414f6e2",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/figures/c1024-dzp-16f-device-memory.png",
+            "role": "figures",
+            "scientific_role": "performance_memory_trace",
+            "sha256": "d4f0f9a853761fcee7decefc0f360fc9d1f7f8d762e723e040d95f4ba414f6e2",
+            "size_bytes": 179495,
+            "source_paths": [
+              "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+              "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/driver-stage-intervals.csv"
+            ],
+            "transformation": "Rendered from the aligned trace and stage intervals"
+          }
+        ],
+        "inputs": [
+          {
+            "label": "INPUT",
+            "original_sha256": "8bd1807a8cba2ed25b45faf039b15bb71018737964014e9aaa780596041e023e",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/INPUT",
+            "role": "inputs",
+            "sha256": "8bd1807a8cba2ed25b45faf039b15bb71018737964014e9aaa780596041e023e",
+            "size_bytes": 783,
+            "transformation": "none"
+          },
+          {
+            "label": "KPT",
+            "original_sha256": "91042b39ee493cb5c1bee648adc865a2e5935a29278eb405dc009f994db55ece",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/KPT",
+            "role": "inputs",
+            "sha256": "91042b39ee493cb5c1bee648adc865a2e5935a29278eb405dc009f994db55ece",
+            "size_bytes": 29,
+            "transformation": "none"
+          },
+          {
+            "label": "STRU",
+            "original_sha256": "117bd29202559da871462b1449c0e3fc717c747cd03bf19f6b35ab127d8cd3ff",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/STRU",
+            "role": "inputs",
+            "sha256": "117bd29202559da871462b1449c0e3fc717c747cd03bf19f6b35ab127d8cd3ff",
+            "size_bytes": 68963,
+            "transformation": "none"
+          },
+          {
+            "label": "librpa.in",
+            "original_sha256": "e3d8ac4140ce60d437dd286f3085bd05d9d52c819e592cf801acf7ee91bc42c2",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/librpa.in",
+            "role": "inputs",
+            "sha256": "e3d8ac4140ce60d437dd286f3085bd05d9d52c819e592cf801acf7ee91bc42c2",
+            "size_bytes": 440,
+            "transformation": "none"
+          },
+          {
+            "label": "run-abacus.sh",
+            "original_sha256": "1bb4b719a0aa70457a862ab4bf5ce4cc82aac163622623362e3fc22012c8d3ec",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/run-abacus.sh",
+            "role": "inputs",
+            "sha256": "8da45b9103563adb05cea194e90d7cfa97ebde8d70c852690dc9b78db152b2bf",
+            "size_bytes": 2647,
+            "transformation": "Private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "run-librpa.sbatch",
+            "original_sha256": "a9271d004d958a82cdccb52e45561db5aa0770d55e299c9e6c78f41f3a618d75",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/run-librpa.sbatch",
+            "role": "inputs",
+            "sha256": "2fb49a79f89ff3c52b508e73a6d7be0381cb3231a6fbe271f2b0a1a1720b2849",
+            "size_bytes": 2860,
+            "transformation": "Private absolute paths and compute-node names redacted"
+          }
+        ],
+        "logs": [
+          {
+            "label": "abacus-running-scf.log",
+            "original_sha256": "2ff0a3a6eef52abe14b3b5f15af12873bbb7b616e726a6ce8ffb0eff081e3978",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/abacus-running-scf.log",
+            "role": "logs",
+            "scientific_role": "abacus_scf_log",
+            "sha256": "2ff0a3a6eef52abe14b3b5f15af12873bbb7b616e726a6ce8ffb0eff081e3978",
+            "size_bytes": 3982381,
+            "transformation": "Private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "librpa-launcher.out",
+            "original_sha256": "875688ecf410b3824f231e86fe679de287b7593b991c3fb42ec2cd42accb5531",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/librpa-launcher.out",
+            "role": "logs",
+            "scientific_role": "launch_log",
+            "sha256": "c3dd791d8e9962d8107560b8c42d27fe8e79ad489b71314d29af21465b3bf615",
+            "size_bytes": 2375,
+            "transformation": "Private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "scheduler-accounting.txt",
+            "original_sha256": "a0352d8e43d97dccee9ac44630e64fa6f5cd8fe28a536f2abf193a4ae055c3c7",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt",
+            "role": "logs",
+            "scientific_role": "scheduler_accounting",
+            "sha256": "a0352d8e43d97dccee9ac44630e64fa6f5cd8fe28a536f2abf193a4ae055c3c7",
+            "size_bytes": 269,
+            "transformation": "Public Slurm accounting extract; compute-node names omitted"
+          }
+        ],
+        "results": [
+          {
+            "label": "librpa-driver.out",
+            "original_sha256": "6b611d34c5d3ccd66581282be032dae375403b68e7290665a34c2e0792300032",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "role": "results",
+            "scientific_role": "qp_energy_table",
+            "sha256": "7aa64c1a551dca5123f9a44115850cc42c424b56b27c2f6dbfbc337222c5b441",
+            "size_bytes": 830931,
+            "transformation": "Private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "librpa-rank-0-profiler.out",
+            "original_sha256": "5fa3c99ac19a7ec9c44995ab8af4919898fb11cbc4b4f79028f818d6a04b304a",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "role": "results",
+            "scientific_role": "rank_zero_profiler",
+            "sha256": "af045ac54a1e3370fcea3cb98f8ca4f626822530f3fd62d7e327ddb568aca160",
+            "size_bytes": 241177,
+            "transformation": "Private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "3,613 sampled Γ-point quasiparticle states",
+            "original_sha256": "a7add574ba7e0e0459d63c4bde45a7a141b4e246859fee794523d62d892c5a9d",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/quasiparticle-energies.tsv",
+            "role": "results",
+            "scientific_role": "sampled_qp_energies",
+            "sha256": "a7add574ba7e0e0459d63c4bde45a7a141b4e246859fee794523d62d892c5a9d",
+            "size_bytes": 242537,
+            "transformation": "Table extracted from the validated LibRPA driver output"
+          },
+          {
+            "label": "execution-provenance.json",
+            "original_sha256": "893ebfe8c9dc49f8897ffef61ccf000c5496d085f9836c6020678dc34b9bee41",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/execution-provenance.json",
+            "role": "results",
+            "scientific_role": "execution_provenance",
+            "sha256": "893ebfe8c9dc49f8897ffef61ccf000c5496d085f9836c6020678dc34b9bee41",
+            "size_bytes": 1585,
+            "transformation": "Public receipt derived from the executable checks, historical launcher and inputs"
+          },
+          {
+            "label": "memory-samples.csv.gz",
+            "original_sha256": "3720b051a0146960275387d27e46559498daf7750d55bb84668e6c697344b98a",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+            "role": "results",
+            "scientific_role": "memory_sampling_data",
+            "sha256": "1f3d56e243270fa9de764f587437437f7f7b78223c32b94bd15b8ee08ec6a69f",
+            "size_bytes": 403130,
+            "transformation": "Hostnames replaced by node labels. Missing two-second ticks and recorded values preserved."
+          },
+          {
+            "label": "driver-stage-intervals.csv",
+            "original_sha256": "c7940f688819a8f0349c6a4ff129199eb7cdc22870a8c450a2c264cf551a1398",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/driver-stage-intervals.csv",
+            "role": "results",
+            "scientific_role": "profiler_stage_intervals",
+            "sha256": "c7940f688819a8f0349c6a4ff129199eb7cdc22870a8c450a2c264cf551a1398",
+            "size_bytes": 968,
+            "transformation": "Elapsed-time intervals derived from the rank-zero profiler"
+          },
+          {
+            "label": "performance-summary.json",
+            "original_sha256": "e4b5315917c8d0f29c8486792f8aff90600ef37ee15495dfb8fdb6eef9abff3f",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json",
+            "role": "results",
+            "scientific_role": "performance_summary",
+            "sha256": "e4b5315917c8d0f29c8486792f8aff90600ef37ee15495dfb8fdb6eef9abff3f",
+            "size_bytes": 7080,
+            "transformation": "Public extract of validated timers and node-anonymized memory summaries"
+          },
+          {
+            "label": "FP64 estimates by phase",
+            "original_sha256": "7a6c3fb4d6c1146b089fd2101b097e137ce38608fce6a20aa3f774f224a82485",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "role": "results",
+            "scientific_role": "fp64_phase_estimates",
+            "sha256": "7a6c3fb4d6c1146b089fd2101b097e137ce38608fce6a20aa3f774f224a82485",
+            "size_bytes": 446,
+            "transformation": "none"
+          },
+          {
+            "label": "FP64 workload model and reference denominators",
+            "original_sha256": "2020b2afb207596271792aa1919142c6dac738dc183452babc92169c2603bdd5",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "role": "results",
+            "scientific_role": "fp64_work_model",
+            "sha256": "2020b2afb207596271792aa1919142c6dac738dc183452babc92169c2603bdd5",
+            "size_bytes": 1781,
+            "transformation": "none"
+          },
+          {
+            "label": "dgemm-trial-timings.csv",
+            "original_sha256": "2cbdd1b7d6d14fe1cfb351b24cddb802518f5286cfeedb0f4ebb423dad3c43d4",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-trial-timings.csv",
+            "role": "results",
+            "scientific_role": "dgemm_raw_timings",
+            "sha256": "2cbdd1b7d6d14fe1cfb351b24cddb802518f5286cfeedb0f4ebb423dad3c43d4",
+            "size_bytes": 639,
+            "transformation": "none"
+          },
+          {
+            "label": "dgemm-sweep.csv",
+            "original_sha256": "363f118395620e3a2669c5edfef405486a4c6d5e2ef3d553e482d6141e32f124",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-sweep.csv",
+            "role": "results",
+            "scientific_role": "dgemm_sweep",
+            "sha256": "363f118395620e3a2669c5edfef405486a4c6d5e2ef3d553e482d6141e32f124",
+            "size_bytes": 531,
+            "transformation": "none"
+          },
+          {
+            "label": "dgemm-reference.cpp",
+            "original_sha256": "c5f490fc9e15c0afbdd6a7f471d56e2c98cc42e9aeffad83b5b47f4e8c67f19b",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.cpp",
+            "role": "results",
+            "scientific_role": "dgemm_benchmark_source",
+            "sha256": "c5f490fc9e15c0afbdd6a7f471d56e2c98cc42e9aeffad83b5b47f4e8c67f19b",
+            "size_bytes": 6392,
+            "transformation": "none"
+          },
+          {
+            "label": "Single-DCU hipBLAS/rocBLAS DGEMM method and hardware",
+            "original_sha256": "d56e3ca6b4b296ff68a3980c6635410dde64667017b2eb56d65c9cf2b9144b74",
+            "path": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.md",
+            "role": "results",
+            "scientific_role": "dgemm_reference",
+            "sha256": "d56e3ca6b4b296ff68a3980c6635410dde64667017b2eb56d65c9cf2b9144b74",
+            "size_bytes": 1021,
+            "transformation": "none"
+          }
+        ]
+      },
+      "formula": "C1024",
+      "id": "c1024-dzp-16f-gamma-g0w0-20261208",
+      "material": "C",
+      "performance": {
+        "accelerator_label": "Hygon DCU (gfx906)",
+        "accelerators": 64,
+        "allocated_cpus": 480,
+        "cluster_label": "df_dcu",
+        "evidence": [
+          "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt",
+          "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/run-librpa.sbatch",
+          "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/librpa-launcher.out",
+          "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+        ],
+        "fp64_comparison": {
+          "dgemm_reference": {
+            "label": "hipBLAS/rocBLAS FP64, 6144³, single DCU",
+            "value": 5.119516956476349
+          },
+          "evidence": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+          "nominal_peak": 6.9632,
+          "stages": [
+            {
+              "label": "χ₀",
+              "rate_key": "chi0_estimated_fp64_rate",
+              "work_key": "chi0_modeled_fp64_work"
+            },
+            {
+              "label": "EXX",
+              "rate_key": "exx_estimated_fp64_rate",
+              "work_key": "exx_modeled_fp64_work"
+            },
+            {
+              "label": "Wc",
+              "rate_key": "wc_estimated_fp64_rate",
+              "work_key": "wc_modeled_fp64_work"
+            },
+            {
+              "label": "Σc",
+              "rate_key": "sigc_estimated_fp64_rate",
+              "work_key": "sigc_modeled_fp64_work"
+            }
+          ],
+          "unit": "TFLOP/s/DCU"
+        },
+        "mpi_ranks": 64,
+        "nodes": 16,
+        "omp_threads_per_rank": 7,
+        "sampling_interval_seconds": 2,
+        "wall_time_seconds": 7817
+      },
+      "properties": [
+        {
+          "category": "electronic",
+          "definition": "Occupied-to-unoccupied frontier gap from the printed spin-1 Γ-point states 484–4096 on the regular grid.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out"
+          ],
+          "key": "sampled_grid_gap_ev",
+          "label": "Sampled Γ gap",
+          "method": "PBE",
+          "status": "reported",
+          "unit": "eV",
+          "value": 4.28724
+        },
+        {
+          "category": "electronic",
+          "definition": "Occupied-to-unoccupied frontier gap from the printed spin-1 Γ-point states 484–4096 on the regular grid.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out"
+          ],
+          "key": "sampled_grid_gap_ev",
+          "label": "Sampled Γ gap",
+          "method": "G0W0",
+          "status": "reported",
+          "unit": "eV",
+          "value": 6.18865
+        },
+        {
+          "category": "performance",
+          "definition": "Full rank-zero driver interval.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "driver_wall_time",
+          "label": "LibRPA driver wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 7797.7458
+        },
+        {
+          "category": "performance",
+          "definition": "Rank-zero G0W0 quasi-particle calculation parent timer.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "g0w0_wall_time",
+          "label": "G0W0 QP task wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 7786.496
+        },
+        {
+          "category": "performance",
+          "definition": "Allocation elapsed time including launcher and sampling.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt"
+          ],
+          "key": "scheduler_elapsed",
+          "label": "Slurm elapsed time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 7817
+        },
+        {
+          "category": "performance",
+          "definition": "Largest sampled summed MPI rank RSS on one node.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/figures/c1024-dzp-16f-host-memory.png",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "peak_host_rss",
+          "label": "Peak host rank RSS",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "GiB/node",
+          "value": 53.590294
+        },
+        {
+          "category": "performance",
+          "definition": "Largest sampled device-wide VRAM usage on one DCU from sysfs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/figures/c1024-dzp-16f-device-memory.png",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "peak_device_vram",
+          "label": "Peak device VRAM",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "GiB/DCU",
+          "value": 5.503407
+        },
+        {
+          "category": "performance",
+          "definition": "Largest per-node job cgroup high-water mark.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "peak_job_cgroup_memory",
+          "label": "Peak job cgroup memory",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "GiB/node",
+          "value": 53.644012
+        },
+        {
+          "category": "performance",
+          "definition": "Best median-based single-DCU DGEMM rate in the tested range, measured at 6144³.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-sweep.csv",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-trial-timings.csv",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.cpp",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt"
+          ],
+          "key": "hip_dgemm_reference",
+          "label": "Measured single-DCU HIP DGEMM",
+          "method": "hipBLAS/rocBLAS",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 5.119516956476349
+        },
+        {
+          "category": "performance",
+          "definition": "Full rank-zero profiler phase “Build response function chi0”.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "chi0_wall_time",
+          "label": "χ₀ stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 2161.3359
+        },
+        {
+          "category": "performance",
+          "definition": "Counted FP64 operations across all 64 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "chi0_modeled_fp64_work",
+          "label": "χ₀ total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 26400.744471003138
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled work divided by full stage wall time and 64 DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "chi0_estimated_fp64_rate",
+          "label": "χ₀ estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.19085956623374647
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the nominal 6.9632 TFLOP/s/DCU reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "chi0_estimated_percent_fp64_peak",
+          "label": "χ₀ estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 2.7409749286785745
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the measured single-DCU DGEMM reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-sweep.csv"
+          ],
+          "key": "chi0_estimated_share_dgemm",
+          "label": "χ₀ estimated share of measured DGEMM",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 3.728077626392138
+        },
+        {
+          "category": "performance",
+          "definition": "Full rank-zero profiler phase “Build exchange self-energy”.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "exx_wall_time",
+          "label": "EXX stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 104.2487
+        },
+        {
+          "category": "performance",
+          "definition": "Counted FP64 operations across all 64 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "exx_modeled_fp64_work",
+          "label": "EXX total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 1650.046529437696
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled work divided by full stage wall time and 64 DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "exx_estimated_fp64_rate",
+          "label": "EXX estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.24731221609923196
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the nominal 6.9632 TFLOP/s/DCU reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "exx_estimated_percent_fp64_peak",
+          "label": "EXX estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 3.5517034710942093
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the measured single-DCU DGEMM reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-sweep.csv"
+          ],
+          "key": "exx_estimated_share_dgemm",
+          "label": "EXX estimated share of measured DGEMM",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 4.830772477203621
+        },
+        {
+          "category": "performance",
+          "definition": "Full rank-zero profiler phase “Build screened interaction”.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "wc_wall_time",
+          "label": "Wc stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 2004.1805
+        },
+        {
+          "category": "performance",
+          "definition": "Counted FP64 operations across all 64 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "wc_modeled_fp64_work",
+          "label": "Wc total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 33470.74169892591
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled work divided by full stage wall time and 64 DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "wc_estimated_fp64_rate",
+          "label": "Wc estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.2609447298013913
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the nominal 6.9632 TFLOP/s/DCU reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "wc_estimated_percent_fp64_peak",
+          "label": "Wc estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 3.7474829073039877
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the measured single-DCU DGEMM reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-sweep.csv"
+          ],
+          "key": "wc_estimated_share_dgemm",
+          "label": "Wc estimated share of measured DGEMM",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 5.097057632972346
+        },
+        {
+          "category": "performance",
+          "definition": "Full rank-zero profiler phase “Build real-space correlation self-energy”.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-rank-0-profiler.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "sigc_wall_time",
+          "label": "Σc stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 3433.5471
+        },
+        {
+          "category": "performance",
+          "definition": "Counted FP64 operations across all 64 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "sigc_modeled_fp64_work",
+          "label": "Σc total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 52801.488942006275
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled work divided by full stage wall time and 64 DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "sigc_estimated_fp64_rate",
+          "label": "Σc estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.2402830777299802
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the nominal 6.9632 TFLOP/s/DCU reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv"
+          ],
+          "key": "sigc_estimated_percent_fp64_peak",
+          "label": "Σc estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 3.450756516112997
+        },
+        {
+          "category": "performance",
+          "definition": "Per-DCU rate divided by the measured single-DCU DGEMM reference.",
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-reference.md",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/dgemm-sweep.csv"
+          ],
+          "key": "sigc_estimated_share_dgemm",
+          "label": "Σc estimated share of measured DGEMM",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 4.693471664861166
+        }
+      ],
+      "record_type": "large_system_gw",
+      "schema_version": 1,
+      "software": {
+        "abacus": {
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/abacus-running-scf.log",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/run-abacus.sh",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/execution-provenance.json"
+          ],
+          "executable_sha256": "1419243dbcd60b0dad7ed5a25918020f47a00e3aa9f5b4e2d8c299b5991acb53",
+          "identity_note": "Hash recovered after the run from the retained executable named by the historical launcher.",
+          "source_url": "https://github.com/deepmodeling/abacus-develop"
+        },
+        "librpa": {
+          "evidence": [
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/logs/librpa-launcher.out",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/execution-provenance.json",
+            "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out"
+          ],
+          "executable_sha256": "337b2b21bdf3d4da00207d6bfe7200732bfa39ed6543f0cb5d6891926129bfe1",
+          "identity_note": "The launcher checked the benchmark executable hash and linked libraries before running.",
+          "source_url": "https://github.com/AESM-Group/LibRPA"
+        }
+      },
+      "source": {
+        "collection": "LibRPA performance benchmark",
+        "runtime_date": "2026-12-08"
+      },
+      "species": [
+        {
+          "asset_aliases": {
+            "nao": "C_gga_8au_100Ry_2s2p1d.orb",
+            "pp": "C_ONCV_PBE-1.0.upf"
+          },
+          "element": "C",
+          "linkage": "exact production PP and physical NAO; auxiliary basis generated by PCA",
+          "missing_roles": [],
+          "set_id": "C-ONCVPBE2s2p1dphy-4e-2s2p1d-13-noabf"
+        }
+      ],
+      "structure_identity": {
+        "algorithm": "cell-sites-v1",
+        "evidence": "data/calculations/3d/C/c1024-dzp-16f-gamma-g0w0-20261208/inputs/STRU",
+        "sha256": "09dd6e3c25cab9ac02ebcae73dcce5011024191bc4811c2f521df7c2998fbb14"
+      },
+      "summary": {
+        "dft_gap_ev": 4.28724,
+        "gap_definition": "Occupied-to-unoccupied frontier gap within the retained Γ-point QP table on the recorded regular grid.",
+        "gw_gap_ev": 6.18865,
+        "observable": "Sampled Γ G0W0 gap",
+        "scope": "C1024 DZP on the Γ-only grid with 16 minimax frequencies. The LibRPA table contains 3,613 QP states for 13,312 orbitals.",
+        "unit": "eV",
+        "value": 6.18865
+      },
+      "workflow": {
+        "band_path_available": false,
+        "frequency_count": 16,
+        "frontend": "abacus",
+        "k_point_count": 1,
+        "qp_state_window": {
+          "first": 484,
+          "last": 4096
+        },
+        "sampling": "regular_grid",
+        "sampling_label": "Γ-only regular grid, DZP, 16 minimax frequencies",
+        "task": "G0W0@PBE quasiparticle calculation"
+      },
+      "spin_orbit": false,
+      "spin_polarized": false,
+      "functional": "PBE",
+      "archive_completeness": {
+        "status": "complete",
+        "issues": []
+      }
+    },
+    {
       "audit": {
         "candidate_sha256": "2b07ab270fdd2370a7db4326009e2c41e6a32146d6b0e164bc84de09d5837a30",
         "code_identity_status": "executable_hash_bound",
@@ -51256,6 +52085,651 @@
           "software.abacus.identity: full immutable commit or executable SHA-256 is required",
           "software.librpa.identity: full immutable commit or executable SHA-256 is required"
         ]
+      }
+    },
+    {
+      "auxiliary_basis": {
+        "evidence": [
+          "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/INPUT"
+        ],
+        "mode": "pca_generated",
+        "threshold": 0.0001
+      },
+      "computational_scale": {
+        "ao_count": 6656,
+        "ao_per_atom": 13,
+        "atom_count": 512,
+        "occupied_states": 781,
+        "state_count": 1805,
+        "unoccupied_states": 1024
+      },
+      "dimension": "3d",
+      "experimental_gap": null,
+      "files": {
+        "figures": [
+          {
+            "label": "Host memory sampled every second",
+            "original_sha256": "a9d2e45cc36d81c858496015f1374bbbd24f982b24c057d8dd36260d9ecfdc72",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/figures/c512-dzp-16f-host-memory.png",
+            "role": "figures",
+            "scientific_role": "performance_memory_trace",
+            "sha256": "a9d2e45cc36d81c858496015f1374bbbd24f982b24c057d8dd36260d9ecfdc72",
+            "size_bytes": 139617,
+            "source_paths": [
+              "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+              "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/driver-stage-intervals.csv"
+            ],
+            "transformation": "Matplotlib render of all aligned samples and profiler intervals"
+          },
+          {
+            "label": "Device VRAM sampled every second",
+            "original_sha256": "9a9a1ec6d6594dfca460129a9e0da8eb8ceb04883e88888d2ad4fb3869868e19",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/figures/c512-dzp-16f-device-memory.png",
+            "role": "figures",
+            "scientific_role": "performance_memory_trace",
+            "sha256": "9a9a1ec6d6594dfca460129a9e0da8eb8ceb04883e88888d2ad4fb3869868e19",
+            "size_bytes": 188398,
+            "source_paths": [
+              "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+              "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/driver-stage-intervals.csv"
+            ],
+            "transformation": "Matplotlib render of all aligned samples and profiler intervals"
+          }
+        ],
+        "inputs": [
+          {
+            "label": "INPUT",
+            "original_sha256": "a0def03a832274882cf664a3ab9bcc4d9a0fdfd1b828c3da2dbe6a701a044813",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/INPUT",
+            "role": "inputs",
+            "sha256": "a0def03a832274882cf664a3ab9bcc4d9a0fdfd1b828c3da2dbe6a701a044813",
+            "size_bytes": 742,
+            "transformation": "none"
+          },
+          {
+            "label": "KPT",
+            "original_sha256": "91042b39ee493cb5c1bee648adc865a2e5935a29278eb405dc009f994db55ece",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/KPT",
+            "role": "inputs",
+            "sha256": "91042b39ee493cb5c1bee648adc865a2e5935a29278eb405dc009f994db55ece",
+            "size_bytes": 29,
+            "transformation": "none"
+          },
+          {
+            "label": "STRU",
+            "original_sha256": "04b2997e3b33bd5d183e9946e410ee9e7e1691a2e182e330bcf5e29f14a07376",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/STRU",
+            "role": "inputs",
+            "sha256": "04b2997e3b33bd5d183e9946e410ee9e7e1691a2e182e330bcf5e29f14a07376",
+            "size_bytes": 34658,
+            "transformation": "none"
+          },
+          {
+            "label": "librpa.in",
+            "original_sha256": "e3d8ac4140ce60d437dd286f3085bd05d9d52c819e592cf801acf7ee91bc42c2",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/librpa.in",
+            "role": "inputs",
+            "sha256": "e3d8ac4140ce60d437dd286f3085bd05d9d52c819e592cf801acf7ee91bc42c2",
+            "size_bytes": 440,
+            "transformation": "none"
+          },
+          {
+            "label": "run-librpa.sbatch",
+            "original_sha256": "0762342f0ad974bed9ae751d40494f24826f90ce10bd8a8dcee4c17c7b8694de",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/run-librpa.sbatch",
+            "role": "inputs",
+            "sha256": "fe44a353f131f6acd20f0a50eb20b4d4c32a2f9cd9e82885fa50c4a8354d1f65",
+            "size_bytes": 2456,
+            "transformation": "private absolute paths and compute-node names redacted"
+          }
+        ],
+        "logs": [
+          {
+            "label": "abacus-running-scf.log",
+            "original_sha256": "c8b0d779bab2f4c41902d13b2591611adad8d0cc2c2c9c70fc41da8554b7494b",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/logs/abacus-running-scf.log",
+            "role": "logs",
+            "scientific_role": "abacus_scf_log",
+            "sha256": "c8b0d779bab2f4c41902d13b2591611adad8d0cc2c2c9c70fc41da8554b7494b",
+            "size_bytes": 557097,
+            "transformation": "private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "scheduler-accounting.txt",
+            "original_sha256": "7b019a2a8c4c50ae91e3bca3aee5fa9fe88b2ea84380a38847cb3eb2e5e06918",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt",
+            "role": "logs",
+            "sha256": "7b019a2a8c4c50ae91e3bca3aee5fa9fe88b2ea84380a38847cb3eb2e5e06918",
+            "size_bytes": 170,
+            "transformation": "public extract of scheduler accounting and launch layout"
+          }
+        ],
+        "results": [
+          {
+            "label": "librpa-driver.out",
+            "original_sha256": "010fc9b3a3d943fc1d68f42c54a39fd389a12d3a71ec4854ea65f31e3dd1be1e",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "role": "results",
+            "scientific_role": "qp_energy_table",
+            "sha256": "58c8d3d239ee82cd2bc8cfe5d0e27cbcff7fcc86f999bdfda50b1b4d69dd5d1e",
+            "size_bytes": 375406,
+            "transformation": "private absolute paths and compute-node names redacted"
+          },
+          {
+            "label": "execution-provenance.json",
+            "original_sha256": "6e87b34eb5cc20acd6dc3bebf1ed3c95de13f31cd9fe6d8821167550402921d5",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/execution-provenance.json",
+            "role": "results",
+            "scientific_role": "execution_provenance",
+            "sha256": "6e87b34eb5cc20acd6dc3bebf1ed3c95de13f31cd9fe6d8821167550402921d5",
+            "size_bytes": 1880,
+            "transformation": "public receipt derived from the archived executable checks and input provenance"
+          },
+          {
+            "label": "performance-summary.json",
+            "original_sha256": "1247cd2780af022492fb073aaa674110f574049b9c6f98798a9c4ff163fda029",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json",
+            "role": "results",
+            "scientific_role": "performance_summary",
+            "sha256": "1247cd2780af022492fb073aaa674110f574049b9c6f98798a9c4ff163fda029",
+            "size_bytes": 2110,
+            "transformation": "derived from validated timers and node-anonymized sampling summary"
+          },
+          {
+            "label": "memory-samples.csv.gz",
+            "original_sha256": "173d9037b4b458853dcd476dad517f5a4b90c6448975680aae554d8dfada2740",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+            "role": "results",
+            "scientific_role": "memory_sampling_data",
+            "sha256": "173d9037b4b458853dcd476dad517f5a4b90c6448975680aae554d8dfada2740",
+            "size_bytes": 107908,
+            "transformation": "aligned one-second samples; hostnames replaced by node labels; gzip compressed"
+          },
+          {
+            "label": "driver-stage-intervals.csv",
+            "original_sha256": "ad8d990118afa36c44ea35773f6f13d8acfd95d472f7e6d2757d95456e06afa1",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/driver-stage-intervals.csv",
+            "role": "results",
+            "scientific_role": "profiler_stage_intervals",
+            "sha256": "ad8d990118afa36c44ea35773f6f13d8acfd95d472f7e6d2757d95456e06afa1",
+            "size_bytes": 128,
+            "transformation": "derived elapsed-time intervals from the rank-zero timer trace"
+          },
+          {
+            "label": "FP64 estimates by phase",
+            "original_sha256": "676c9e9a62689b475b54e077c1af96a618daa43c782df908c7f7f5cbb86eb89d",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "role": "results",
+            "scientific_role": "fp64_phase_estimates",
+            "sha256": "676c9e9a62689b475b54e077c1af96a618daa43c782df908c7f7f5cbb86eb89d",
+            "size_bytes": 282,
+            "transformation": "none"
+          },
+          {
+            "label": "FP64 workload model and peak reference",
+            "original_sha256": "b5155585e8d6dcaf6e20fe07598295fc6d23c0095fefa7de54e85c125d0c1107",
+            "path": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+            "role": "results",
+            "scientific_role": "fp64_work_model",
+            "sha256": "b5155585e8d6dcaf6e20fe07598295fc6d23c0095fefa7de54e85c125d0c1107",
+            "size_bytes": 1820,
+            "transformation": "none"
+          }
+        ]
+      },
+      "formula": "C512",
+      "id": "c512-dzp-16f-gamma-g0w0-20261208",
+      "material": "C",
+      "performance": {
+        "accelerator_label": "Hygon DCU (gfx906)",
+        "accelerators": 16,
+        "allocated_cpus": 120,
+        "cluster_label": "df_dcu",
+        "evidence": [
+          "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt",
+          "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/run-librpa.sbatch",
+          "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+        ],
+        "fp64_comparison": {
+          "evidence": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md",
+          "nominal_peak": 6.9632,
+          "stages": [
+            {
+              "label": "χ₀",
+              "rate_key": "chi0_estimated_fp64_rate",
+              "work_key": "chi0_modeled_fp64_work"
+            },
+            {
+              "label": "EXX",
+              "rate_key": "exx_estimated_fp64_rate",
+              "work_key": "exx_modeled_fp64_work"
+            },
+            {
+              "label": "Wc",
+              "rate_key": "wc_estimated_fp64_rate",
+              "work_key": "wc_modeled_fp64_work"
+            },
+            {
+              "label": "Σc",
+              "rate_key": "sigc_estimated_fp64_rate",
+              "work_key": "sigc_modeled_fp64_work"
+            }
+          ],
+          "unit": "TFLOP/s/DCU"
+        },
+        "mpi_ranks": 16,
+        "nodes": 4,
+        "omp_threads_per_rank": 7,
+        "sampling_interval_seconds": 1,
+        "wall_time_seconds": 3509
+      },
+      "properties": [
+        {
+          "category": "electronic",
+          "definition": "Frontier gap from the printed spin-1 Γ-point states 244–2048 on the regular grid.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out"
+          ],
+          "key": "sampled_grid_gap_ev",
+          "label": "Sampled Γ gap",
+          "method": "PBE",
+          "status": "reported",
+          "unit": "eV",
+          "value": 4.28347
+        },
+        {
+          "category": "electronic",
+          "definition": "Frontier gap from the printed spin-1 Γ-point states 244–2048 on the regular grid.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out"
+          ],
+          "key": "sampled_grid_gap_ev",
+          "label": "Sampled Γ gap",
+          "method": "G0W0",
+          "status": "reported",
+          "unit": "eV",
+          "value": 6.50202
+        },
+        {
+          "category": "performance",
+          "definition": "Full LibRPA driver profiler interval.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "driver_wall_time",
+          "label": "LibRPA driver wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 3485.2032
+        },
+        {
+          "category": "performance",
+          "definition": "G0W0 parent timer within the LibRPA driver.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "g0w0_wall_time",
+          "label": "G0W0 wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 3382.5861
+        },
+        {
+          "category": "performance",
+          "definition": "Full χ₀ build stage, including the 16 χ₀ contractions.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "chi0_stage_wall_time",
+          "label": "χ₀ stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 1041.6805
+        },
+        {
+          "category": "performance",
+          "definition": "Exact-exchange stage profiler interval.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "exx_wall_time",
+          "label": "EXX stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 55.2061
+        },
+        {
+          "category": "performance",
+          "definition": "Screened interaction stage profiler interval.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "w_wall_time",
+          "label": "Wc stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 610.107
+        },
+        {
+          "category": "performance",
+          "definition": "Full correlation self-energy stage, including 32 signed CWCG contractions.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "sigc_stage_wall_time",
+          "label": "Σc stage wall time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 1674.401
+        },
+        {
+          "category": "performance",
+          "definition": "Entire allocation as reported by Slurm, including launcher and sampling setup/teardown.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/logs/scheduler-accounting.txt"
+          ],
+          "key": "scheduler_elapsed",
+          "label": "Slurm elapsed time",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "s",
+          "value": 3509
+        },
+        {
+          "category": "performance",
+          "definition": "Largest sampled sum of MPI rank RSS on a single node. One-second aligned samples across the full LibRPA driver window.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/figures/c512-dzp-16f-host-memory.png",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "peak_host_rss",
+          "label": "Peak host rank RSS",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "GiB/node",
+          "value": 54.902126
+        },
+        {
+          "category": "performance",
+          "definition": "Largest sampled device-wide VRAM usage of a single assigned DCU. One-second aligned samples across the full LibRPA driver window.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/figures/c512-dzp-16f-device-memory.png",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/memory-samples.csv.gz",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "peak_device_vram",
+          "label": "Peak device VRAM",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "GiB/DCU",
+          "value": 5.502647
+        },
+        {
+          "category": "performance",
+          "definition": "Largest per-node job-cgroup high-water mark over the allocation. The plot uses sampled MPI rank RSS.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/performance-summary.json"
+          ],
+          "key": "peak_job_cgroup_memory",
+          "label": "Peak job cgroup memory",
+          "method": "HIP / LibGDLA + LibDDLA",
+          "status": "reported",
+          "unit": "GiB/node",
+          "value": 55.021255
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FLOPs divided by full phase wall time and 16 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "chi0_estimated_fp64_rate",
+          "label": "χ₀ estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.326478391
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled phase throughput per DCU divided by the 6.9632 TFLOP/s per DCU nominal reference.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "chi0_estimated_percent_fp64_peak",
+          "label": "χ₀ estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 4.688626
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FLOPs divided by full phase wall time and 16 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "exx_estimated_fp64_rate",
+          "label": "EXX estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.38501879
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled phase throughput per DCU divided by the 6.9632 TFLOP/s per DCU nominal reference.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "exx_estimated_percent_fp64_peak",
+          "label": "EXX estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 5.529337
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FLOPs divided by full phase wall time and 16 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "wc_estimated_fp64_rate",
+          "label": "Wc estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.428597229
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled phase throughput per DCU divided by the 6.9632 TFLOP/s per DCU nominal reference.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "wc_estimated_percent_fp64_peak",
+          "label": "Wc estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 6.155176
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FLOPs divided by full phase wall time and 16 assigned DCUs.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "sigc_estimated_fp64_rate",
+          "label": "Σc estimated FP64 throughput",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP/s/DCU",
+          "value": 0.406218311
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled phase throughput per DCU divided by the 6.9632 TFLOP/s per DCU nominal reference.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "sigc_estimated_percent_fp64_peak",
+          "label": "Σc estimated share of nominal FP64 peak",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "%",
+          "value": 5.833788
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FP64 operations for this phase summed over all 16 assigned DCUs. See the workload model for included and omitted operations.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "chi0_modeled_fp64_work",
+          "label": "χ₀ total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 5441.378775465984
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FP64 operations for this phase summed over all 16 assigned DCUs. See the workload model for included and omitted operations.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "exx_modeled_fp64_work",
+          "label": "EXX total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 340.086173466624
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FP64 operations for this phase summed over all 16 assigned DCUs. See the workload model for included and omitted operations.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "wc_modeled_fp64_work",
+          "label": "Wc total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 4183.842712365738
+        },
+        {
+          "category": "performance",
+          "definition": "Modeled FP64 operations for this phase summed over all 16 assigned DCUs. See the workload model for included and omitted operations.",
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-phase-estimates.csv",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/fp64-work-model.md"
+          ],
+          "key": "sigc_modeled_fp64_work",
+          "label": "Σc total modeled FP64 work",
+          "method": "FP64 operation-count model",
+          "status": "reported",
+          "unit": "TFLOP",
+          "value": 10882.757550931969
+        }
+      ],
+      "record_type": "large_system_gw",
+      "schema_version": 1,
+      "software": {
+        "abacus": {
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/logs/abacus-running-scf.log",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/execution-provenance.json"
+          ],
+          "executable_sha256": "5002ac7fa678c626c9c09244ba7bd9bd844d76fd8cdfcb3c325b45a83116d705",
+          "identity_note": "The archived launcher and original log identify this retained executable. Its hash was recovered after the historical run.",
+          "source_url": "https://github.com/deepmodeling/abacus-develop"
+        },
+        "librpa": {
+          "evidence": [
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/execution-provenance.json",
+            "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/results/librpa-driver.out"
+          ],
+          "executable_sha256": "337b2b21bdf3d4da00207d6bfe7200732bfa39ed6543f0cb5d6891926129bfe1",
+          "identity_note": "Executable SHA-256 identifies the patched benchmark build. See the receipt for the upstream base and adapter digest.",
+          "source_url": "https://github.com/AESM-Group/LibRPA"
+        }
+      },
+      "source": {
+        "collection": "LibRPA performance benchmark",
+        "runtime_date": "2026-12-08"
+      },
+      "species": [
+        {
+          "asset_aliases": {
+            "nao": "C_gga_8au_100Ry_2s2p1d.orb",
+            "pp": "C_ONCV_PBE-1.0.upf"
+          },
+          "element": "C",
+          "linkage": "exact production PP and physical NAO; auxiliary basis generated by PCA",
+          "missing_roles": [],
+          "set_id": "C-ONCVPBE2s2p1dphy-4e-2s2p1d-13-noabf"
+        }
+      ],
+      "structure_identity": {
+        "algorithm": "cell-sites-v1",
+        "evidence": "data/calculations/3d/C/c512-dzp-16f-gamma-g0w0-20261208/inputs/STRU",
+        "sha256": "741a8c3d810fe5c90d583fe8e8d6341269641473255a03f871eecf95db7dd3e9"
+      },
+      "summary": {
+        "dft_gap_ev": 4.28347,
+        "gap_definition": "Occupied-to-unoccupied frontier gap for the retained Γ-point QP table on the recorded regular grid.",
+        "gw_gap_ev": 6.50202,
+        "observable": "Sampled Γ G0W0 gap",
+        "scope": "Immutable benchmark of the LibRPA stage for C512 DZP, Γ only, with 16 minimax frequencies. The table has 1,805 QP states and the orbital basis has 6,656 functions.",
+        "unit": "eV",
+        "value": 6.50202
+      },
+      "workflow": {
+        "band_path_available": false,
+        "frequency_count": 16,
+        "frontend": "abacus",
+        "k_point_count": 1,
+        "qp_state_window": {
+          "first": 244,
+          "last": 2048
+        },
+        "sampling": "regular_grid",
+        "sampling_label": "Γ-only regular grid, DZP, 16 minimax frequencies",
+        "task": "G0W0@PBE quasiparticle calculation"
+      },
+      "spin_orbit": false,
+      "spin_polarized": false,
+      "functional": "PBE",
+      "archive_completeness": {
+        "status": "complete",
+        "issues": []
       }
     },
     {

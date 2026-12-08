@@ -102,7 +102,7 @@ when preparing a contributor PR):
    the descriptive-name and provenance fields. Use `transformation: "none"`
    for byte-preserved files and describe any redaction otherwise.
 4. Regenerate every generated artifact with the scripts (never hand-edit):
-   `library.py --write-catalog`, `build_indexes.py --write`,
+   `library.py --write-catalog`, `build_catalog.py`, `build_indexes.py --write`,
    `export_missing_evidence.py --write`, then copy
    `database/archive-completeness.json` to the repository root.
 5. Run the full local gate chain (see "CI pipeline") — all must pass.
@@ -151,9 +151,12 @@ gh pr create --repo AroundPeking/LibRPA-database --base main   --title "Add <cas
 ## Record types
 
 - `band`: numerical band data, a provenance-linked figure, scoped gap properties.
-- `large_system_gw`: complete finite QP table, sampled-grid observable,
-  completion log, atom/state counts, runtime/resources, explicit
-  auxiliary-basis provenance; no band figure required or invented.
+- `large_system_gw`: complete finite QP table for the reported state range,
+  sampled-grid observable, completion log, atom/state counts, runtime/resources,
+  and explicit auxiliary-basis provenance. For a selected window, use
+  `workflow.qp_state_window: {first, last}` with the original inclusive state
+  indices. Preserve every row in that range and keep the archived state count
+  distinct from the AO count. State the range in the property definition.
 - `rpa_energy`: complete q/frequency aggregation, finite correlation energy,
   completion evidence.
 - `reader_conversion`: separately approved conversion provenance, converter
@@ -179,10 +182,46 @@ gh pr create --repo AroundPeking/LibRPA-database --base main   --title "Add <cas
 - `summary`: `observable`, `value`, `unit`, `gap_definition` as applicable
 - `source`: `collection`, optional `repository`
 
-Performance and cluster fields: `cluster_label`, `accelerators`
-(`{type, per_node, total}`), `nodes`, `cpus`, `elapsed_seconds`,
-`accelerator_label`, and `structure_identity` (SHA-256 fingerprint used for
-same-structure comparison across records).
+The `performance` object uses `wall_time_seconds`, `nodes`, `mpi_ranks`,
+`omp_threads_per_rank`, and same-record `evidence`. Optional `cluster_label`,
+`accelerator_label`, and integer `accelerators` describe the hardware.
+Use `properties` with `category: "performance"` for stage timings and sampled
+peaks. Keep the driver timer distinct from scheduler elapsed time. For memory
+traces, archive the sampled series and declare each image with
+`scientific_role: "performance_memory_trace"` and the source paths. Document
+the actual sample period and whether the metric is per node or per device.
+For clock-aligned multi-node traces, retain missing ticks in the archive and
+state the complete-tick count and whether the plotted maximum requires all
+assigned resources. Distinguish a job cgroup high-water mark from rank RSS.
+For modeled FP64 throughput, archive the operation count, wall-time scope,
+device count, and nominal per-device peak with its hardware assumptions.
+Label the values as estimates and identify assumptions separately from
+measurements made on the assigned devices.
+
+For every calculation, report modeled FP64 throughput, nominal hardware
+peak, measured DGEMM throughput, and both application percentages where the
+supporting evidence is available. Normalize CPU by assigned physical cores
+(`GFLOP/s/core`) and GPU by physical devices (`TFLOP/s/GPU` or
+`TFLOP/s/DCU`). Use OpenBLAS for CPU, cuBLAS for CUDA, and the verified linked
+library for HIP. Match hardware, rank/thread or device layout, and precision.
+For a requested single-core or single-device baseline, run on one pinned
+physical core or one assigned GPU and state that scope alongside the ratio.
+Archive DGEMM dimensions, repeats, timing scope, resource placement, library
+identity, and the raw timings. Record the reason for any unavailable input.
+Keep the application rate as a `performance` property. To display the
+comparison table, declare `performance.fp64_comparison` with `unit`,
+`nominal_peak`, an optional `dgemm_reference` object (`label` and `value`),
+same-record `evidence`, and `stages` entries with `label` and `rate_key`
+pointing to those properties. The three throughput headers display the rate
+unit. The table displays `TFLOP/s/DCU` as `TFLOP/s/GPU` and states that each
+assigned DCU counts as one GPU. The ratios use the recorded application rate.
+Report total modeled FP64 work for each stage across all assigned resources
+as a `performance` property with unit `TFLOP` (10¹² operations) and reference
+it with `stages[].work_key`. Archive the operation count for the algorithm
+actually run, including its coverage and exclusions. When comparing optimized
+variants, recalculate work using each variant's operations under the same
+counting convention. The table sums the listed stages when every stage has a
+valid count.
 
 ## Path sanitization — critical
 
@@ -230,7 +269,7 @@ python3 scripts/library.py --write-catalog          # database/data.json
 python3 scripts/build_indexes.py --write            # data/log-index.json
 python3 scripts/export_missing_evidence.py --write  # database/missing-evidence.html
 cp database/archive-completeness.json archive-completeness.json
-python3 scripts/build_catalog.py                    # optional: database/catalog/ fast-load copy (Publish rebuilds it)
+python3 scripts/build_catalog.py                    # tracked database/catalog/ fast-load copies used by tests
 python3 scripts/library.py --check-catalog
 python3 scripts/build_indexes.py --check
 ```

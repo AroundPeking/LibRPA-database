@@ -1,0 +1,62 @@
+{
+  "aligned_samples": 3485,
+  "chi0_contractions": 16,
+  "device_vram_definition": "Device-wide used VRAM on the assigned physical DCU, measured on an exclusive allocation.",
+  "driver_timers_wall_seconds": {
+    "chi0": 975.9019,
+    "chi0_stage": 1041.6805,
+    "cwcg": 1556.2302,
+    "driver": 3485.2032,
+    "exx": 55.2061,
+    "g0w0": 3382.5861,
+    "sigc_stage": 1674.401,
+    "w": 610.107
+  },
+  "host_rss_definition": "Sum of the MPI ranks' RSS on each node; shared pages can contribute to multiple rank RSS values.",
+  "peak_memory_gib": {
+    "cluster_cgroup_gib": 217.65707778930664,
+    "cluster_rss_gib": 218.63504791259766,
+    "cluster_vram_gib": 87.88151168823242,
+    "highest_device_vram_gib": 5.502647399902344,
+    "highest_node_cgroup_gib": 54.65379333496094,
+    "highest_node_rss_gib": 54.90212631225586,
+    "highest_node_vram_gib": 21.971012115478516,
+    "highest_rank_rss_gib": 13.916614532470703
+  },
+  "per_node_job_cgroup_high_water_gib": {
+    "node-1": 55.009559631347656,
+    "node-2": 55.02125549316406,
+    "node-3": 55.02061462402344,
+    "node-4": 54.9112548828125
+  },
+  "per_node_sampled_peaks_gib": {
+    "node-1": {
+      "max_dcu_gib": 5.502372741699219,
+      "max_rank_gib": 13.916614532470703,
+      "rss_sum_gib": 54.52567672729492,
+      "vram_sum_gib": 21.96990966796875
+    },
+    "node-2": {
+      "max_dcu_gib": 5.502506256103516,
+      "max_rank_gib": 13.90622329711914,
+      "rss_sum_gib": 54.521297454833984,
+      "vram_sum_gib": 21.970531463623047
+    },
+    "node-3": {
+      "max_dcu_gib": 5.502647399902344,
+      "max_rank_gib": 13.859546661376953,
+      "rss_sum_gib": 54.68594741821289,
+      "vram_sum_gib": 21.971012115478516
+    },
+    "node-4": {
+      "max_dcu_gib": 5.502422332763672,
+      "max_rank_gib": 13.909069061279297,
+      "rss_sum_gib": 54.90212631225586,
+      "vram_sum_gib": 21.97005844116211
+    }
+  },
+  "sampling_interval_seconds": 1,
+  "scheduler_elapsed_seconds": 3509,
+  "signed_cwcg_contractions": 32,
+  "window": "Elapsed LibRPA driver time. An aligned sample contains all four nodes and all sixteen assigned DCUs."
+}

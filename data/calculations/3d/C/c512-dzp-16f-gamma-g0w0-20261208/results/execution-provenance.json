@@ -1,0 +1,34 @@
+{
+  "abacus": {
+    "binary_mtime": "2026-05-13T14:47:30+08:00",
+    "evidence": "The retained May 14 ABACUS launcher names abacus_3p. The dated executable at that path reports the version in the original SCF log. Its present SHA-256 was recovered after the run. A launch-time binary hash is unavailable.",
+    "executable_sha256": "5002ac7fa678c626c9c09244ba7bd9bd844d76fd8cdfcb3c325b45a83116d705",
+    "historical_launcher_sha256": "ed5f3ccb2ea18c81c841c95cbcf6bd66e7e9b8113e594982f62c9fbc0dd9b21d",
+    "version": "3.9.0.25"
+  },
+  "basis_payloads_sha256": {
+    "C_ONCV_PBE-1.0.upf": "e95d682a8b918557fb57e2e0ec11b2f48cf693cb72a11d078cf07ec489a8fa99",
+    "C_gga_8au_100Ry_2s2p1d.orb": "e8085a5ff072b38b68d641803b681cd3008b9f82e6cf118aac457fa88e209811"
+  },
+  "input_lineage": "The December LibRPA run reused the frozen C512 DZP ABACUS reader data. The archived ABACUS controls and physical basis hashes were checked against that source directory.",
+  "libddla": {
+    "shared_library_sha256": "c67945d90165de524b42203d9f7fe5ce5a1828248e04ddf9a1dd2b044b143d72"
+  },
+  "libgdla": {
+    "backend": "HIP",
+    "collectives": "RCCL",
+    "commit": "fe59d92947872ddc931173421d835affd45a9ece",
+    "shared_library_sha256": "f630f121de7584aefe0fad54fc99b0c295dfc46c3a69393fc4323104c6f68b3c"
+  },
+  "librpa": {
+    "executable_sha256": "337b2b21bdf3d4da00207d6bfe7200732bfa39ed6543f0cb5d6891926129bfe1",
+    "gamma_adapter_sha256": "504b67a08349736e3beded699e16a755ec13879d99a21b48c47e24d8037a5505",
+    "shared_library_sha256": "bec1189275d3131bdcf51f45e56dbce2dba62b2cc4d5de4f80271f281b722036",
+    "upstream_base_commit": "c5178ec9b1f063346ec32f137568938bc5c7b8c6"
+  },
+  "qp_state_window": {
+    "first": 244,
+    "last": 2048,
+    "selection": "LibRPA automatic state selection (i_state_low = -1, i_state_high = -1). The original contiguous printed indices are preserved."
+  }
+}

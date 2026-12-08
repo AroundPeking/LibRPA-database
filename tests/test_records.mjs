@@ -621,6 +621,56 @@ test("large-system GW renders sampled-grid results and performance without inven
   assert.match(html, /18:42:46/);
   assert.match(html, /PCA with threshold 0\.0001/);
   assert.doesNotMatch(html, /Electronic bands|0 figures|plotting reference/);
+
+  record.workflow.qp_state_window = { first: 244, last: 2048 };
+  record.files.figures = [{ path: "data/calculations/3d/C/c512/figures/memory.png", scientific_role: "performance_memory_trace" }];
+  const benchmark = renderMaterial(record, []);
+  assert.match(benchmark, /Archived QP state range<\/strong> 244–2048/);
+  assert.match(benchmark, /Memory sampling<\/h3><div class="figure-grid">.*<img[^>]+memory\.png/);
+  assert.doesNotMatch(benchmark, /Electronic bands|plotting reference/);
+
+  const receipt = "data/calculations/3d/C/c512/results/dgemm-reference.md";
+  record.files.results.push({ path: receipt });
+  record.performance.fp64_comparison = {
+    unit: "TFLOP/s/DCU", nominal_peak: 6.9632,
+    dgemm_reference: { label: "hipBLAS DGEMM", value: 4.897 },
+    stages: [{ label: "Wc", rate_key: "wc_estimated_fp64_rate" }], evidence: receipt,
+  };
+  record.properties.push({ category: "performance", key: "wc_estimated_fp64_rate", value: 0.428597229, unit: "TFLOP/s/DCU", status: "reported" });
+  const fp64 = renderMaterial(record, []);
+  assert.match(fp64, /FP64 throughput comparison/);
+  assert.match(fp64, /Each assigned DCU counts as one GPU\./);
+  for (const label of ["LibRPA estimate", "Nominal FP64 peak", "Measured DGEMM"]) {
+    assert.ok(fp64.includes(`<th scope="col">${label}<br><span class="table-unit">(TFLOP/s/GPU)</span></th>`));
+  }
+  const cpuRecord = structuredClone(record);
+  cpuRecord.performance.fp64_comparison.unit = "GFLOP/s/core";
+  cpuRecord.properties.find(property => property.key === "wc_estimated_fp64_rate").unit = "GFLOP/s/core";
+  assert.ok(renderMaterial(cpuRecord, []).includes('<th scope="col">LibRPA estimate<br><span class="table-unit">(GFLOP/s/core)</span></th>'));
+  assert.doesNotMatch(fp64, /Modeled work \(TFLOP\)|Total of listed stages/);
+  assert.match(fp64, /<th scope="row">Wc<\/th><td>0\.429<\/td><td>6\.963<\/td><td>4\.897<\/td><td>6\.16%<\/td><td>8\.75%<\/td>/);
+  assert.match(fp64, /href="\.\.\/data\/calculations\/3d\/C\/c512\/results\/dgemm-reference\.md">Benchmark method and evidence/);
+  delete record.performance.fp64_comparison.dgemm_reference;
+  assert.match(renderMaterial(record, []), /<td>6\.963<\/td><td>—<\/td><td>6\.16%<\/td><td>—<\/td>/);
+
+  const stages = record.performance.fp64_comparison.stages;
+  stages[0].work_key = "wc_modeled_fp64_work";
+  stages.push({ label: "EXX", rate_key: "exx_estimated_fp64_rate", work_key: "exx_modeled_fp64_work" });
+  record.properties.push(
+    { category: "performance", key: "wc_modeled_fp64_work", value: 4183.842712365738, unit: "TFLOP", status: "reported" },
+    { category: "performance", key: "exx_modeled_fp64_work", value: 340.086173466624, unit: "TFLOP", status: "reported" },
+  );
+  const withWork = renderMaterial(record, []);
+  assert.match(withWork, /Modeled work \(TFLOP\)/);
+  assert.match(withWork, /<th scope="row">Wc<\/th><td>4,183\.84<\/td><td>0\.429<\/td>/);
+  assert.match(withWork, /<th scope="row">EXX<\/th><td>340\.09<\/td><td>—<\/td>/);
+  assert.match(withWork, /<tfoot><tr><th scope="row">Total of listed stages<\/th><td><strong>4,523\.93<\/strong>/);
+
+  record.properties.at(-1).status = "failed";
+  assert.doesNotMatch(renderMaterial(record, []), /Total of listed stages/);
+  record.properties.at(-1).status = "reported";
+  record.properties.at(-1).unit = "TFLOP/s/DCU";
+  assert.doesNotMatch(renderMaterial(record, []), /Total of listed stages/);
 });
 
 test("reader conversion is clearly separated from RPA and GW results", () => {
@@ -973,8 +1023,8 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 140);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 141);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 142);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 143);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 103);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));

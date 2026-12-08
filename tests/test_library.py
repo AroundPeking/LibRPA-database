@@ -762,6 +762,24 @@ libRPA finished successfully
         self.lib.validate(self.root, [self.basis], [self.case])
         self.assertEqual(self.issues(), [])
 
+    def test_large_system_gw_checks_declared_offset_qp_window(self):
+        self._make_large_system_gw()
+        qp = self.case["files"]["results"][0]
+        path = self.root / qp["path"]
+        data = path.read_bytes().replace(b"\n1 2.", b"\n244 2.").replace(b"\n2 0.", b"\n245 0.")
+        path.write_bytes(data)
+        qp["sha256"] = hashlib.sha256(data).hexdigest()
+        self.assertTrue(any("complete finite QP table" in issue for issue in self.issues()))
+
+        self.case["workflow"]["qp_state_window"] = {"first": 244, "last": 245}
+        self.lib.validate(self.root, [self.basis], [self.case])
+        self.assertEqual(self.issues(), [])
+
+        truncated = data.replace(next(line for line in data.splitlines(keepends=True) if line.startswith(b"245 ")), b"")
+        path.write_bytes(truncated)
+        qp["sha256"] = hashlib.sha256(truncated).hexdigest()
+        self.assertTrue(any("complete finite QP table" in issue for issue in self.issues()))
+
     def test_band_record_accepts_pca_generated_auxiliary_without_abfs_payload(self):
         input_item = self.case["files"]["inputs"][0]
         input_data = b"INPUT_PARAMETERS\ncalculation scf\nntype 1\nexx_pca_threshold 1e-6\n"

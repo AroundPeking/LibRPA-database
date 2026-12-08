@@ -296,6 +296,13 @@ def _validate_workflow_contract(case: dict, label: str, declared_paths: set[str]
         _fail(f"{label}.computational_scale: positive atom/AO/state counts are required")
     if scale["occupied_states"] + scale["unoccupied_states"] != scale["state_count"]:
         _fail(f"{label}.computational_scale: occupied and unoccupied counts must sum to state_count")
+    window = workflow.get("qp_state_window")
+    if window is not None and (
+        not isinstance(window, dict)
+        or not all(_positive_int(window.get(key)) for key in ("first", "last"))
+        or window["last"] - window["first"] + 1 != scale["state_count"]
+    ):
+        _fail(f"{label}.workflow.qp_state_window: positive endpoints must span the archived state count")
     if performance is None:
         _fail(f"{label}.performance: large-system GW requires recorded wall time and resources")
     if not isinstance(auxiliary, dict):
@@ -1000,7 +1007,7 @@ def _band_figure(data: bytes, item: dict, band_paths: set[str], evidence_paths: 
     return False
 
 
-def _qp_table_summary(data: bytes) -> dict | None:
+def _qp_table_summary(data: bytes, window: dict | None = None) -> dict | None:
     text = data.decode("utf-8", errors="replace")
     marker = text.find("Printing quasi-particle energy [unit: eV]")
     finished = text.find("libRPA finished successfully", marker + 1)
@@ -1022,7 +1029,9 @@ def _qp_table_summary(data: bytes) -> dict | None:
         if not all(math.isfinite(value) for value in values):
             return None
         rows.append((state, *values))
-    if not rows or [row[0] for row in rows] != list(range(1, len(rows) + 1)):
+    first, last = (1, len(rows)) if window is None else (window["first"], window["last"])
+    if (not rows or len(rows) != last - first + 1
+            or any(row[0] != index for index, row in enumerate(rows, first))):
         return None
     occupied = [row for row in rows if row[1] > 0]
     unoccupied = [row for row in rows if row[1] <= 0]
@@ -1084,10 +1093,14 @@ def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
                 evidence_paths.add(path)
 
     record_type = case.get("record_type", "band")
+    qp_window = None
     try:
         _validate_workflow_contract(case, "record", evidence_paths)
     except ValueError as exc:
         issues.append(str(exc))
+    else:
+        if record_type == "large_system_gw":
+            qp_window = case["workflow"].get("qp_state_window")
 
     if record_type == "reader_conversion":
         receipts = [item for item in owned["results"] if item.get("scientific_role") == "reader_conversion_receipt"]
@@ -1368,7 +1381,7 @@ def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
     if record_type == "large_system_gw":
         qp_tables = []
         for item in owned["results"] + owned["logs"]:
-            summary = _qp_table_summary(_payload_bytes(root, item))
+            summary = _qp_table_summary(_payload_bytes(root, item), qp_window)
             if summary:
                 qp_tables.append((item, summary))
         if len(qp_tables) != 1:

@@ -1,0 +1,77 @@
+nfreq = 16
+[redacted-path] OK
+[redacted-path] OK
+[redacted-path] OK
+[redacted-path] OK
+gamma-adapter.patch: OK
+	librpa.so.0.9.0 => [redacted-path] (0x00002b6ce5354000)
+	libgdla.so => [redacted-path] (0x00002b6cf2157000)
+	libddla.so.0 => [redacted-path] (0x00002b6ce8323000)
+	librccl.so.1 => /public/software/compiler/dtk/dtk-25.04.3/lib/librccl.so.1 (0x00002b6ce98f2000)
+srun: ROUTE: split_hostlist: hl=i01r2n[08,10],i01r3n[07,19],node-05,i02r1n[04,11],i02r2n[00,02],i02r3n[04,11,15,17],i02r4n[10,19],node-16 tree_width 0
+srun: ROUTE: split_hostlist: hl=i01r2n[08,10],i01r3n[07,19],node-05,i02r1n[04,11],i02r2n[00,02],i02r3n[04,11,15,17],i02r4n[10,19],node-16 tree_width 0
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+/sys/class/infiniband/mlx5_0/ports/1/state:4: ACTIVE
+64-rank placement and MPI collective passed
+Verified 64 distinct DCUs and 28 bound cores per node.
+{
+  "atoms": 1024,
+  "basis": "DZP",
+  "k_mesh": [
+    1,
+    1,
+    1
+  ],
+  "nfreq": 16,
+  "nodes": [
+    "node-01",
+    "node-02",
+    "node-03",
+    "node-04",
+    "node-05",
+    "node-06",
+    "node-07",
+    "node-08",
+    "node-09",
+    "node-10",
+    "node-11",
+    "node-12",
+    "node-13",
+    "node-14",
+    "node-15",
+    "node-16"
+  ],
+  "dcus": 64,
+  "mpi_ranks": 64,
+  "cores_per_rank": 7,
+  "wall_seconds": {
+    "driver": 7797.7458,
+    "g0w0": 7704.8038,
+    "chi0": 2014.9654,
+    "chi0_stage": 2161.3359,
+    "exx": 104.2487,
+    "w": 2004.1805,
+    "sigc_stage": 3433.5471,
+    "cwcg": 3214.4873
+  },
+  "chi0_calls": 16,
+  "signed_cwcg_calls": 32,
+  "qp_rows": 3613,
+  "vbm_ev": 12.18889,
+  "cbm_ev": 18.37754,
+  "gap_ev": 6.1886577
+}
