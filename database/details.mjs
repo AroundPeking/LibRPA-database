@@ -161,12 +161,58 @@ function archiveCompletenessNotice(record) {
   return `<div class="notice"><strong>Archive completeness: incomplete</strong><p>This record is retained with the missing-evidence items below; they are tracked in the <a href="missing-evidence.html">missing-evidence checklist</a> and do not alter the archived numerical results.</p><ul>${items}</ul></div>`;
 }
 
+function renderFp64Comparison(record) {
+  const comparison = record.performance?.fp64_comparison;
+  if (!Array.isArray(comparison?.stages)) return "";
+  const positive = value => Number.isFinite(value) && value > 0;
+  const hasWork = value => Number.isFinite(value) && value >= 0;
+  const rate = value => Number.isFinite(value) ? value.toFixed(3) : "—";
+  const ratio = (value, reference) => Number.isFinite(value) && positive(reference) ? `${(100 * value / reference).toFixed(2)}%` : "—";
+  const nominal = comparison.nominal_peak;
+  const dgemm = comparison.dgemm_reference;
+  const modeled = new Map((record.properties || []).filter(item => item.category === "performance" &&
+    item.status !== "failed").map(item => [item.key, item]));
+  const valueIn = (key, unit) => {
+    const property = modeled.get(key);
+    return property?.unit === unit ? property?.value : undefined;
+  };
+  const rows = comparison.stages.map(stage => ({
+    label: stage.label,
+    value: valueIn(stage.rate_key, comparison.unit),
+    work: valueIn(stage.work_key, "TFLOP"),
+  })).filter(row => Number.isFinite(row.value) || hasWork(row.work));
+  if (!rows.length) return "";
+  const showWork = comparison.stages.some(stage => stage.work_key);
+  const workFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const body = rows.map(({ label, value, work }) => {
+    const workCell = showWork ? `<td>${hasWork(work) ? workFormat.format(work) : "—"}</td>` : "";
+    return `<tr><th scope="row">${esc(label)}</th>${workCell}<td>${rate(value)}</td><td>${rate(nominal)}</td><td>${rate(dgemm?.value)}</td><td>${ratio(value, nominal)}</td><td>${ratio(value, dgemm?.value)}</td></tr>`;
+  }).join("");
+  let footer = "";
+  if (showWork && rows.length === comparison.stages.length && rows.every(row => hasWork(row.work))) {
+    const total = rows.reduce((sum, row) => sum + row.work, 0);
+    footer = `<tfoot><tr><th scope="row">Total of listed stages</th><td><strong>${workFormat.format(total)}</strong></td><td colspan="5"></td></tr></tfoot>`;
+  }
+  const file = filesByPath(record).get(comparison.evidence);
+  const url = file && fileUrl(file);
+  const evidence = url ? ` <a href="${esc(url)}">Benchmark method and evidence</a>` : "";
+  const workNote = showWork ? " Modeled work counts FP64 operations across all assigned resources (1 TFLOP = 10¹² operations)." : "";
+  const workHeader = showWork ? '<th scope="col">Modeled work (TFLOP)</th>' : "";
+  const isDcu = comparison.unit === "TFLOP/s/DCU";
+  const rateUnit = isDcu ? "TFLOP/s/GPU" : comparison.unit;
+  const rateHeader = label => `<th scope="col">${label}${rateUnit ? `<br><span class="table-unit">(${esc(rateUnit)})</span>` : ""}</th>`;
+  const deviceNote = isDcu ? " Each assigned DCU counts as one GPU." : "";
+  return `<h3 class="subheading">FP64 throughput comparison</h3><p class="definition-note">LibRPA rates use full stage wall time.${deviceNote}${workNote}${dgemm?.label ? ` DGEMM reference: ${esc(dgemm.label)}.` : ""}${evidence}</p><div class="property-table-wrap"><table class="property-table"><thead><tr><th scope="col">Stage</th>${workHeader}${rateHeader("LibRPA estimate")}${rateHeader("Nominal FP64 peak")}${rateHeader("Measured DGEMM")}<th scope="col">Share of nominal peak</th><th scope="col">Share of measured DGEMM</th></tr></thead><tbody>${body}</tbody>${footer}</table></div>`;
+}
+
 export function renderMaterial(record, sets, allRecords = [], { cite = false } = {}) {
   const inputs = filesOf(record, "inputs");
   const results = filesOf(record, "results");
   const logs = filesOf(record, "logs");
   const figureFiles = filesOf(record, "figures");
-  const figures = figureFiles.filter(f => /\.(?:svg|png|jpe?g|webp)$/i.test(f.path));
+  const images = figureFiles.filter(f => /\.(?:svg|png|jpe?g|webp)$/i.test(f.path));
+  const memoryFigures = images.filter(file => file.scientific_role === "performance_memory_trace");
+  const figures = images.filter(file => file.scientific_role !== "performance_memory_trace");
   const primaryFigures = figures.filter(file => file.display_priority === "primary");
   const mainFigures = primaryFigures.length ? primaryFigures : figures;
   // One results layer: numerical outputs, every archived figure (primary
@@ -205,7 +251,9 @@ export function renderMaterial(record, sets, allRecords = [], { cite = false } =
   const bandsHtml = `<p class="section-intro">Figure style and data contracts: <a href="../references/plotting.md">plotting reference</a> · <a href="https://github.com/AroundPeking/LibRPA-database/blob/main/scripts/generate_band_figures.py" target="_blank" rel="noopener">reusable band-figure script ↗</a>. Each method uses its own occupied path VBM. The y range shows the full extent of the selected curves without adding bands.</p>${mainFigures.length ? `${figureGrid(mainFigures)}<p class="definition-note">Band figures follow the recorded k-path; refer to the definition and scope in Overview.</p>` : '<p class="empty-panel">No band figures are recorded; the archived result files are listed under Results files.</p>'}`;
   const sampledPbe = sampledGridGap(record, "PBE");
   const sampledGw = sampledGridGap(record, "G0W0");
-  const resultsHtml = `<div class="notice"><strong>Regular-grid quasiparticle result</strong><p>This calculation completed the recorded quasiparticle table without a band-path input. These gaps are sampled Γ-point observables and are not presented as global fundamental gaps.</p></div><div class="metric-grid"><div><span>Sampling</span><strong>${esc(record.workflow?.sampling_label || "Γ point on the regular grid")}</strong></div><div><span>QP states</span><strong>${esc(record.computational_scale?.state_count ?? "—")}</strong></div><div><span>Occupied states</span><strong>${esc(record.computational_scale?.occupied_states ?? "—")}</strong></div><div><span>Unoccupied states</span><strong>${esc(record.computational_scale?.unoccupied_states ?? "—")}</strong></div></div>`;
+  const qpWindow = record.workflow?.qp_state_window;
+  const qpWindowHtml = qpWindow ? `<p class="definition-note"><strong>Archived QP state range</strong> ${esc(qpWindow.first)}–${esc(qpWindow.last)}. The counts above refer to this range.</p>` : "";
+  const resultsHtml = `<div class="notice"><strong>Regular-grid quasiparticle result</strong><p>This calculation completed the recorded quasiparticle table without a band-path input. These gaps are sampled Γ-point observables and are not presented as global fundamental gaps.</p></div><div class="metric-grid"><div><span>Sampling</span><strong>${esc(record.workflow?.sampling_label || "Γ point on the regular grid")}</strong></div><div><span>QP states</span><strong>${esc(record.computational_scale?.state_count ?? "—")}</strong></div><div><span>Occupied states</span><strong>${esc(record.computational_scale?.occupied_states ?? "—")}</strong></div><div><span>Unoccupied states</span><strong>${esc(record.computational_scale?.unoccupied_states ?? "—")}</strong></div></div>${qpWindowHtml}`;
   const primary = primaryResult(record);
   const deltaSternheimer = record?.workflow?.response === "delta_sternheimer";
   const rpaHeadline = primary?.label || "RPA correlation energy";
@@ -223,6 +271,8 @@ export function renderMaterial(record, sets, allRecords = [], { cite = false } =
   const associatedGwHtml = associatedGwCompleted ? `<h3 class="subheading">Associated historical GW run</h3><div class="notice"><strong>Original GW output provenance</strong><p>${gapAvailable ? "The historical run completed and the complete QP output is verified on the production cluster. Frontier states 4096 and 4097 are present, yielding sampled Γ gaps below." : "The historical run completed, but the archived evidence does not verify both sampled Γ frontier gaps."} ${gapAvailable ? "1464 high-energy unoccupied states have nonfinite QP values; the full-spectrum finite-table contract is not satisfied." : "Only independently available KS/GW values are shown; missing values require their corresponding frontier rows."} The skipped k-path is a separate limitation.</p><p><strong>${esc(associatedGw.fermi_energy?.value ?? "—")} ${esc(associatedGw.fermi_energy?.unit || "")}</strong> is the recorded Fermi energy, not a gap.</p></div><div class="metric-grid"><div><span>GW wall time</span><strong>${esc(Number.isInteger(associatedGw.elapsed_seconds) ? `${Math.floor(associatedGw.elapsed_seconds / 3600)}:${String(Math.floor((associatedGw.elapsed_seconds % 3600) / 60)).padStart(2, "0")}:${String(associatedGw.elapsed_seconds % 60).padStart(2, "0")}` : "—")}</strong></div><div><span>Nodes</span><strong>${esc(associatedGw.nodes ?? "—")}</strong></div><div><span>CPUs</span><strong>${esc(associatedGw.cpus ?? "—")}</strong></div><div><span>Band path</span><strong>Not available</strong></div><div><span>Sampled Γ PBE gap</span><strong class="${ksGapAvailable ? "" : "no-result"}">${ksGapAvailable ? `${gapInfo.ks_value.toFixed(5)} <small>eV</small>` : "Unavailable"}</strong></div><div><span>Sampled Γ G0W0 gap</span><strong class="${gwGapAvailable ? "" : "no-result"}">${gwGapAvailable ? `${gapInfo.g0w0_value.toFixed(5)} <small>eV</small>` : "Unavailable"}</strong></div></div>` : "";
   const conversionHtml = `<div class="notice"><strong>${associatedGwCompleted ? "Reader-v1 conversion with linked GW completion audit" : "Reader-v1 conversion only"}</strong><p>${esc(record.scientific_scope?.statement || "This record documents data-format conversion and does not claim a completed RPA or GW calculation.")}</p></div><div class="metric-grid"><div><span>Atoms</span><strong>${esc(atomCount(record) ?? "—")}</strong></div><div><span>Matrix rows</span><strong>${esc(record.computational_scale?.matrix_rows ?? "—")}</strong></div><div><span>Matrix columns</span><strong>${esc(record.computational_scale?.matrix_columns ?? "—")}</strong></div><div><span>Conversion wall time</span><strong>${esc(Number.isInteger(conversion.elapsed_seconds) ? `${Math.floor(conversion.elapsed_seconds / 60)}m ${conversion.elapsed_seconds % 60}s` : "—")}</strong></div></div>${associatedGwHtml}`;
   const performance = performanceSummary(record);
+  const fp64Comparison = renderFp64Comparison(record);
+  const memoryHtml = memoryFigures.length ? `<h3 class="subheading">Memory sampling</h3>${figureGrid(memoryFigures)}` : "";
   const scaleHtml = `<p class="section-intro">Recorded system size and execution resources for this immutable run.</p><div class="metric-grid"><div><span>Atoms</span><strong>${esc(atomCount(record) ?? "—")}</strong></div><div><span>Atomic orbitals</span><strong>${esc(record.computational_scale?.ao_count ?? "—")}</strong></div>${performance.map(item => `<div><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></div>`).join("")}</div>${record.auxiliary_basis?.mode === "pca_generated" ? `<p class="definition-note"><strong>Auxiliary basis</strong> Generated from NAO products by PCA with threshold ${esc(record.auxiliary_basis.threshold)}. No explicit .abfs payload is claimed for this run.</p>` : ""}`;
   const propertyDefault = getPropertyCategories(visibleProperties).find(category => visibleProperties.some(property => property?.category === category.slug))?.slug ?? "electronic";
   const propertyFiles = filesByPath(record);
@@ -282,7 +332,7 @@ export function renderMaterial(record, sets, allRecords = [], { cite = false } =
           { id: "record-bands", nav: "Electronic bands", title: resultTitle, html: bandsHtml, open: true, badge: resultBadge },
           ...(showOptical ? [{ id: "record-optical", nav: "Excitons & optical", title: "Excitons &amp; optical response", html: opticalHtml, open: true, badge: opticalBadge }] : []),
         ]),
-    ...(largeSystem || rpaEnergy ? [{ id: "record-scale", nav: "Computational scale", title: "Computational scale &amp; performance", html: scaleHtml, open: true, badge: `${atomCount(record) ?? "—"} atoms` }] : []),
+    ...(largeSystem || rpaEnergy || fp64Comparison ? [{ id: "record-scale", nav: "Computational scale", title: "Computational scale &amp; performance", html: `${scaleHtml}${fp64Comparison}${memoryHtml}`, open: true, badge: `${atomCount(record) ?? "—"} atoms` }] : []),
     { id: "record-properties", nav: "Properties", title: "Properties", html: propsHtml, badge: `${visibleProperties.length} values` },
     { id: "record-inputs", nav: `Input files · ${inputs.length}`, title: "Input files", html: inputsHtml, open: true, badge: inputs.length ? `${inputs.length} files` : "Results record" },
     { id: "record-basis", nav: "Pseudopotentials & basis", title: "Pseudopotentials &amp; basis", html: basisBindings(record, sets) },
