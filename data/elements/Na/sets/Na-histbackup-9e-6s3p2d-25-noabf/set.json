@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "Na-histbackup-9e-6s3p2d-25-noabf",
+  "element": "Na",
+  "family": "historical_backup",
+  "validation_scope": "PP and physical NAO payload shared with Na-histbackup-9e-6s3p2d-25-abf435; the OTF 2c-LRI GW records listed in used_by generate the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archive no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Historical 3D original-path compute backup",
+    "receipts": [
+      "data/calculations/3d/NaCl/nacl-paper-sg15/results/backup_assets_receipt.json"
+    ],
+    "license": "unknown",
+    "redistribution": "unknown"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/Na/pseudopotentials/036dab3afbc5362a199fdda37b6d5045a198d95489d0a6fc3b198916d40f32c1.upf",
+      "sha256": "036dab3afbc5362a199fdda37b6d5045a198d95489d0a6fc3b198916d40f32c1",
+      "size_bytes": 90002,
+      "original_sha256": "036dab3afbc5362a199fdda37b6d5045a198d95489d0a6fc3b198916d40f32c1",
+      "label": "Na_ONCV_PBE-1.0.upf",
+      "original_name": "Na_ONCV_PBE-1.0.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/Na/orbitals/b6d970b5faa723700546d288e71e24c3e22531a355689cf81243d94cb5d0bc61.orb",
+      "sha256": "b6d970b5faa723700546d288e71e24c3e22531a355689cf81243d94cb5d0bc61",
+      "size_bytes": 257802,
+      "original_sha256": "b6d970b5faa723700546d288e71e24c3e22531a355689cf81243d94cb5d0bc61",
+      "label": "Na_gga_10au_100Ry_6s3p2d.orb",
+      "original_name": "Na_gga_10au_100Ry_6s3p2d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2,
+        "counts": {
+          "S": 6,
+          "P": 3,
+          "D": 2
+        },
+        "basis_dimension": 25
+      }
+    }
+  ],
+  "used_by": [],
+  "generation_provenance": {
+    "commit": null,
+    "status": "unknown; not inferred from historical usage"
+  },
+  "publication": {
+    "status": "database_only"
+  }
+}

@@ -10,7 +10,7 @@ export const RECORD_TYPES = [
   { value: "band", label: "Band structure" },
   { value: "large_system_gw", label: "Large-system GW" },
   { value: "rpa_energy", label: "RPA energy" },
-  { value: "reader_conversion", label: "Reader conversion" },
+  { value: "bse", label: "BSE" },
 ];
 
 // Method facets are the chips a row shows; the mean-field functional is left

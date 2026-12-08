@@ -159,6 +159,9 @@ gh pr create --repo AroundPeking/LibRPA-database --base main   --title "Add <cas
   distinct from the AO count. State the range in the property definition.
 - `rpa_energy`: complete q/frequency aggregation, finite correlation energy,
   completion evidence.
+- `bse`: a BSE run recorded with band data and excitonic/optical properties.
+  Optical properties keep their own `optical` category and are never reported
+  as gaps.
 - `reader_conversion`: separately approved conversion provenance, converter
   identity, runtime receipt, validated reader header/dimensions, and an
   explicit statement that no RPA/GW scientific result is claimed. Keep this

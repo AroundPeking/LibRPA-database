@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "Sb-GTH-5e-3s3p2d2f-36-noabf",
+  "element": "Sb",
+  "family": "GTH",
+  "validation_scope": "PP and physical NAO payload shared with Sb-GTH-5e-3s3p2d2f-36-abf814; the OTF 2c-LRI GW records listed in used_by generate the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archive no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "alsb-paper-gw_gth_modspencer"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/Sb/pseudopotentials/bd55b7524cb72138837cdc2f4e5c2b5af072be77b8a940b8135f8e2debe22843.upf",
+      "sha256": "bd55b7524cb72138837cdc2f4e5c2b5af072be77b8a940b8135f8e2debe22843",
+      "size_bytes": 101653,
+      "original_sha256": "bd55b7524cb72138837cdc2f4e5c2b5af072be77b8a940b8135f8e2debe22843",
+      "label": "Sb-GTH-PBE-q5-cp2k-default-grid.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/Sb/orbitals/1e144798835f37014c66e70fb697e0a36383a9085d6ce8b1ebfe4fcf4a305aad.orb",
+      "sha256": "1e144798835f37014c66e70fb697e0a36383a9085d6ce8b1ebfe4fcf4a305aad",
+      "size_bytes": 234306,
+      "original_sha256": "1e144798835f37014c66e70fb697e0a36383a9085d6ce8b1ebfe4fcf4a305aad",
+      "label": "Sb_gga_10au_150Ry_3s3p2d2f.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 3,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2,
+          "F": 2
+        },
+        "basis_dimension": 36
+      },
+      "dimensions_previous": {
+        "lmax": 4.0,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2,
+          "F": 2,
+          "G": 0
+        },
+        "basis_dimension": 36
+      }
+    }
+  ],
+  "used_by": [],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  }
+}
