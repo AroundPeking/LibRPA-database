@@ -827,22 +827,50 @@ def _basis_label(entry: dict):
             "uses": len(label.get("uses") or [])}
 
 
+LEGACY_ABF_POLICY = (
+    "Standalone .abfs files in this archive are legacy historical assets retained only to reproduce older "
+    "prebuilt_abfs_pca records. For new ABACUS + LibRPA calculations, use ABACUS native on-the-fly "
+    "exx_abfs_mode = otf_2c_lri (default exx_otf_eps_cut = 1e-5, adaptive exx_otf_nbessel = 0) and do NOT "
+    "download legacy .abfs payloads or declare ABFS_ORBITAL in STRU."
+)
+
+
+def _basis_file_entry(file: dict, include_detail: bool = False) -> dict:
+    entry = {
+        "role": file.get("role"),
+        "name": file.get("name"),
+        "tier": file.get("tier", "local"),
+        "size_bytes": file.get("size_bytes"),
+        "url": _file_url(file),
+    }
+    if include_detail:
+        entry["path"] = file.get("path")
+        entry["sha256"] = file.get("sha256")
+    if file.get("role") == "abf":
+        entry["status"] = "legacy_archive"
+        entry["recommended_replacement"] = "exx_abfs_mode = otf_2c_lri (exx_otf_eps_cut = 1e-5, exx_otf_nbessel = 0)"
+    return entry
+
+
 def tool_list_basis_sets(arguments: dict) -> dict:
     element = arguments.get("element")
+    include_legacy_abfs = arguments.get("include_legacy_abfs", True)
     sets = []
     for entry in _basis_sets():
         if element and entry.get("element") != element:
             continue
+        files = [
+            _basis_file_entry(file, include_detail=False)
+            for file in entry.get("files", [])
+            if include_legacy_abfs or file.get("role") != "abf"
+        ]
         sets.append({
             "id": entry.get("id"), "element": entry.get("element"), "family": entry.get("family"),
             "origin": (entry.get("publication") or {}).get("status"),
             "label": _basis_label(entry),
-            "files": [{"role": file.get("role"), "name": file.get("name"),
-                       "tier": file.get("tier", "local"),
-                       "size_bytes": file.get("size_bytes"), "url": _file_url(file)}
-                      for file in entry.get("files", [])],
+            "files": files,
         })
-    return {"count": len(sets), "basis_sets": sets}
+    return {"count": len(sets), "auxiliary_basis_policy": LEGACY_ABF_POLICY, "basis_sets": sets}
 
 
 def tool_get_basis_set(arguments: dict) -> dict:
@@ -860,10 +888,8 @@ def tool_get_basis_set(arguments: dict) -> dict:
             "label": _basis_label(entry), "validation_scope": entry.get("validation_scope"),
             "notes": entry.get("notes"), "source": entry.get("source"),
             "generation_provenance": entry.get("generation_provenance"),
-            "files": [{"role": file.get("role"), "name": file.get("name"), "path": file.get("path"),
-                       "tier": file.get("tier", "local"), "size_bytes": file.get("size_bytes"),
-                       "sha256": file.get("sha256"), "url": _file_url(file)}
-                      for file in entry.get("files", [])],
+            "auxiliary_basis_policy": LEGACY_ABF_POLICY,
+            "files": [_basis_file_entry(file, include_detail=True) for file in entry.get("files", [])],
             "linked_calculations": linked}
 
 
@@ -1014,11 +1040,14 @@ TOOLS = [
     {
         "name": "list_basis_sets",
         "title": "List basis sets",
-        "description": "List basis sets (pseudopotentials, physical NAOs, auxiliary bases), optionally "
-                       "filtered by element, with size labels (valence electrons, orbital and auxiliary "
-                       "shells per atom) and payload URLs.",
+        "description": "List basis sets (pseudopotentials, physical NAOs, and legacy archived auxiliary bases), "
+                       "optionally filtered by element, with size labels and payload URLs. Note: standalone .abfs "
+                       "files are legacy archive-only assets; new ABACUS calculations should use on-the-fly "
+                       "exx_abfs_mode = otf_2c_lri (default exx_otf_eps_cut = 1e-5, exx_otf_nbessel = 0) instead.",
         "inputSchema": {"type": "object", "properties": {
             "element": {"type": "string", "description": "e.g. 'Si'"},
+            "include_legacy_abfs": {"type": "boolean", "default": True,
+                                    "description": "Set false to omit legacy archived .abfs payloads"},
         }},
     },
     {

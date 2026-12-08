@@ -15,6 +15,7 @@
 - Read `summary.observable` and `summary.gap_definition` first. Many gaps are sampled band-path or sampled-Γ observables, not global fundamental gaps.
 - `properties[]` entries carry `method`, `value`, `unit`, `status`, and `evidence` (declared file paths).
 - Verify `sha256` after downloading a payload. `external_url_backup` is a mirror that is reachable from mainland China.
+- Standalone `.abfs` auxiliary-basis files in `basis-sets.json` are legacy historical archives kept only to reproduce older `prebuilt_abfs_pca` records. For new ABACUS + LibRPA runs, use ABACUS native on-the-fly `exx_abfs_mode = otf_2c_lri` (default `exx_otf_eps_cut = 1e-5`, adaptive `exx_otf_nbessel = 0`) and omit `ABFS_ORBITAL`.
 
 ## Agents
 
