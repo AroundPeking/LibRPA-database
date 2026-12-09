@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "F-SG15-7e-3s3p2d-22-noabf",
+  "element": "F",
+  "family": "SG15",
+  "validation_scope": "PP and physical NAO payload shared with F-SG15-7e-3s3p2d-22-abf455; the OTF 2c-LRI GW record lif-otf-2clri-skfilter-tau1e-3 generates the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archives no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "lif-paper-jy"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/F/pseudopotentials/7f48a250e426b09cfb3a360dad77cfb3e575fca898143f4320f277a917138861.upf",
+      "sha256": "7f48a250e426b09cfb3a360dad77cfb3e575fca898143f4320f277a917138861",
+      "size_bytes": 89982,
+      "original_sha256": "7f48a250e426b09cfb3a360dad77cfb3e575fca898143f4320f277a917138861",
+      "label": "F_ONCV_PBE-1.0.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/F/orbitals/b8cebd9a58a0314e7be5de853d7ec19316c3c840df2ed6015f6f25ac4c6a12ea.orb",
+      "sha256": "b8cebd9a58a0314e7be5de853d7ec19316c3c840df2ed6015f6f25ac4c6a12ea",
+      "size_bytes": 147805,
+      "original_sha256": "b8cebd9a58a0314e7be5de853d7ec19316c3c840df2ed6015f6f25ac4c6a12ea",
+      "label": "F_gga_8au_100Ry_3s3p2d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2.0,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2
+        },
+        "basis_dimension": 22
+      }
+    }
+  ],
+  "used_by": [
+    "lif-otf-2clri-skfilter-tau1e-3"
+  ],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  },
+  "publication": {
+    "status": "database_only"
+  }
+}

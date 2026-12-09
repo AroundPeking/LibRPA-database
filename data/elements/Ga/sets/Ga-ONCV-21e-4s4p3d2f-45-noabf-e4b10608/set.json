@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "Ga-ONCV-21e-4s4p3d2f-45-noabf-e4b10608",
+  "element": "Ga",
+  "family": "ONCV-or-other-recorded-PP",
+  "validation_scope": "PP and physical NAO payload shared with Ga-ONCV-21e-4s4p3d2f-45-abf1034; the OTF 2c-LRI GW record gaas-otf-2clri-skfilter-tau1e-3 generates the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archives no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "gaas-paper-gw_xsoc_1e-10"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/Ga/pseudopotentials/9d01c5feeb6bf22222150310ad7bc5235c40d25df6a9ca33756bfa0f1f1269ea.upf",
+      "sha256": "9d01c5feeb6bf22222150310ad7bc5235c40d25df6a9ca33756bfa0f1f1269ea",
+      "size_bytes": 538267,
+      "original_sha256": "9d01c5feeb6bf22222150310ad7bc5235c40d25df6a9ca33756bfa0f1f1269ea",
+      "label": "Ga.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/Ga/orbitals/0d0f9b58f34c51680931337289cdce54bf04e80d3a2a0695384da42c407b7f90.orb",
+      "sha256": "0d0f9b58f34c51680931337289cdce54bf04e80d3a2a0695384da42c407b7f90",
+      "size_bytes": 304446,
+      "original_sha256": "0d0f9b58f34c51680931337289cdce54bf04e80d3a2a0695384da42c407b7f90",
+      "label": "Ga_gga_10au_130Ry_4s4p3d2f.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 3,
+        "counts": {
+          "S": 4,
+          "P": 4,
+          "D": 3,
+          "F": 2
+        },
+        "basis_dimension": 45
+      },
+      "dimensions_previous": {
+        "lmax": 4.0,
+        "counts": {
+          "S": 4,
+          "P": 4,
+          "D": 3,
+          "F": 2,
+          "G": 0
+        },
+        "basis_dimension": 45
+      }
+    }
+  ],
+  "used_by": [
+    "gaas-otf-2clri-skfilter-tau1e-3"
+  ],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  },
+  "publication": {
+    "status": "database_only"
+  }
+}
