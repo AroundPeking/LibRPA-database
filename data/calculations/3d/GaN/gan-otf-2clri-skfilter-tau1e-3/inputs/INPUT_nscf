@@ -1,0 +1,22 @@
+INPUT_PARAMETERS
+pseudo_dir                  ../assets/
+orbital_dir                 ../assets/
+calculation                 nscf
+ntype                       2
+nbands                      80
+ecutwfc                     120
+basis_type                  lcao
+ks_solver                   genelpa
+dft_functional              pbe
+nspin                       1
+gamma_only                  0
+kpar                        1
+smearing_method             gaussian
+smearing_sigma              1e-4
+symmetry                    -1
+init_chg                    file
+read_file_dir               ../producer/OUT.ABACUS/
+out_mat_xc                  1
+out_wfc_lcao                2
+out_band                    1
+out_level                   ie

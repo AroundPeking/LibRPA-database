@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "id": "gap-otf-2clri-skfilter-tau1e-3",
+  "record_type": "band",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "GaP",
+  "formula": "GaP",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw"
+  },
+  "species": [
+    {
+      "element": "Ga",
+      "set_id": "Ga-ONCV-21e-4s4p3d2f-45-noabf-d626d472",
+      "asset_aliases": {
+        "pp": "Ga.upf",
+        "nao": "Ga_gga_10au_130Ry_4s4p3d2f.orb"
+      },
+      "missing_roles": [],
+      "linkage": "matched PP and physical NAO by SHA-256; auxiliary basis generated on-the-fly via OTF 2c-LRI (no static ABFS declared or used)"
+    },
+    {
+      "element": "P",
+      "set_id": "P-ONCV-5e-3s3p2d-22-noabf",
+      "asset_aliases": {
+        "pp": "P.upf",
+        "nao": "P_gga_10au_110Ry_3s3p2d.orb"
+      },
+      "missing_roles": [],
+      "linkage": "matched PP and physical NAO by SHA-256; auxiliary basis generated on-the-fly via OTF 2c-LRI (no static ABFS declared or used)"
+    }
+  ],
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-06,
+    "evidence": [
+      "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/INPUT"
+    ],
+    "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri); exx_otf_eps_cut is not set in INPUT, so the running binary default 1e-6 applies; the archived SCF log prints eps_cut=1e-06, eta=0.003, w0=4, L_cap=10, shells=18."
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "f9c4854944c515c53c77606a85380a14a63c04c51870958d9837b6a07f182823",
+    "evidence": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/STRU"
+  },
+  "computational_scale": {
+    "atom_count": 2,
+    "ao_count": 67
+  },
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": "a61d9074530990f96dbf8118668a13e313a00a96",
+      "evidence": [
+        "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/logs/abacus_scf_stdout.log"
+      ],
+      "identity_note": "Executing binary prints \"Commit: a61d907 (Wed Nov 18 17:00:10 2026 +0800)\" and carries the OTF 2c-LRI generator worktree patch set. Ten earlier OTF records in this database declare 6bca502fb as the merge commit; the archived SCF log is the evidence for the value recorded here."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": "368191bebf055986648b12e6983da865af14edaa",
+      "executable_sha256": "34c3083778a2cdb771065078ff784c9bfadfc54ece8387750ac0973e10c6d519",
+      "evidence": [
+        "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/logs/librpa_gw_stdout.log"
+      ],
+      "identity_note": "master_ghj LibRPA with the 2026-12-02 symmetry head_star_weight fix (chi0_main.head_star_fix_20261202.exe, 16,655,024 bytes); GreenX c90d131."
+    }
+  },
+  "summary": {
+    "observable": "Restricted S(k)-filtered G0W0 selected-window path gap",
+    "gw_selected_window_gap_ev": 2.07015,
+    "exx_selected_window_gap_ev": 7.02756,
+    "pbe_gap_ev": 1.62176,
+    "gap_definition": "PBE 1.62176 eV is the reported selected band-path band_gap. EXX 7.02756 eV and G0W0 2.07015 eV are restricted frontier selected-window path gaps from the archived raw band tables; the full export spectra are rejected by the frontier audit (G0W0 11 nonfinite states; EXX 3 empty bands below the valence-band maximum), so these restricted values are not fundamental gaps. The restricted property definitions record the state indices and collapse locations.",
+    "notes": "Values are computed from the archived band tables; LibRPA prints the same band-path gaps (GW 2.0701498 / EXX 7.0275616 / DFT 1.6217608 eV), agreeing within 1e-5 eV. Provenance is mixed by design: the band-path tables and band-k states come from the 2026-12-05 00:01-00:29 NSCF stage run on the pre-cure mean field, while the SCF-mesh datasets read by the screening builder (dataset_band_out.txt, KS_eigenvector_0.dat, vxc_out.dat) are the 2026-12-05 15:19 SCF re-run that carries the S(k) metric filter (tau=1e-3). The filter shifts the SCF-mesh PBE gap from 1.670203 to 1.6786151 eV and Gamma frontier states by up to 27 meV; the archived band-path KS table agrees with the producer SCF band_out at Gamma within 0.46 meV. GW job 32204590 ran as one Slurm job on one node (partition regular, one MPI rank, 56 OpenMP threads). The frontier audit rejects the full export spectrum: G0W0 has 11 nonfinite states, the lowest offending state is band 67 at k-point 43 (0.50, 0.25, 0.75) with e_qp = -74.0926 eV; EXX has 3 empty bands whose minimum lies below the valence-band maximum (lowest raw empty state -7.96059 eV). The EXX and G0W0 summary values are restricted selected-window path gaps, not accepted fundamental gaps.",
+    "gates": [
+      "Native KPT band-path audit: all samples match the declared path",
+      "Finite states: G0W0 11 nonfinite, EXX 3 empty bands below VBM",
+      "Complete-spectrum gap: rejected by the frontier audit",
+      "Program completion: \"libRPA finished successfully\" in the archived LibRPA stdout"
+    ]
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Band gap",
+      "method": "PBE",
+      "value": 1.62176,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Selected band-path Kohn-Sham PBE gap computed from the archived KS band table over the audited native KPT_nscf path (8x8x8 Gamma-centred SCF mesh, SCF-mesh mean field filtered with the S(k) metric, tau=1e-3).",
+      "evidence": [
+        "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "summary_value",
+      "category": "electronic",
+      "label": "Restricted EXX frontier selected-window path gap",
+      "method": "EXX",
+      "value": 7.02756,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Restricted frontier selected-window path gap computed from the archived raw EXX band table (three occupied and four empty raw bands around the occupation boundary). 3 empty bands have a minimum below the valence-band maximum (lowest raw empty state -7.96059 eV), so the full export spectrum is ineligible; this restricted path value is not an accepted fundamental gap.",
+      "evidence": [
+        "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "summary_value",
+      "category": "electronic",
+      "label": "Restricted G0W0 frontier selected-window path gap",
+      "method": "G0W0",
+      "value": 2.07015,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Restricted frontier selected-window path gap computed from the archived raw G0W0 band table (three occupied and four empty raw bands around the occupation boundary). The declared export spectrum has 11 nonfinite states and a quasiparticle collapse; the lowest offending state is band 67 at k-point 43 (0.50, 0.25, 0.75) with e_qp = -74.0926 eV, so the full export spectrum is ineligible; this restricted path value is not an accepted fundamental gap.",
+      "evidence": [
+        "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/INPUT",
+        "sha256": "5bbe2278ab739bb08485f0d5fe7671821b3b9d245b525d86cf3a1e0460b62e37",
+        "size_bytes": 1181,
+        "original_sha256": "5bbe2278ab739bb08485f0d5fe7671821b3b9d245b525d86cf3a1e0460b62e37",
+        "original_name": "INPUT",
+        "label": "INPUT (SCF, PBE + OTF 2c-LRI)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/INPUT_nscf",
+        "sha256": "c465b87d3cbb7d1efcc695cafbba21d3df6acb02c798075f044b3db70686cce3",
+        "size_bytes": 719,
+        "original_sha256": "c465b87d3cbb7d1efcc695cafbba21d3df6acb02c798075f044b3db70686cce3",
+        "original_name": "INPUT",
+        "label": "INPUT_nscf (band-path NSCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/KPT_nscf",
+        "sha256": "937f10dc445662d35e82910f0c1c0bdc804c10a6061d73ed9a4785609774e387",
+        "size_bytes": 453,
+        "original_sha256": "937f10dc445662d35e82910f0c1c0bdc804c10a6061d73ed9a4785609774e387",
+        "original_name": "KPT",
+        "label": "KPT_nscf (native band path)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/KPT_scf",
+        "sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+        "size_bytes": 29,
+        "original_sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+        "original_name": "KPT",
+        "label": "KPT_scf (8x8x8 Gamma-centred SCF mesh)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/STRU",
+        "sha256": "7e32ec5f2a8facc819fa8391eb833d88c110b13be37924445f4f1b5da025888d",
+        "size_bytes": 337,
+        "original_sha256": "7e32ec5f2a8facc819fa8391eb833d88c110b13be37924445f4f1b5da025888d",
+        "original_name": "STRU",
+        "label": "STRU (primitive cell)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/band_kpath_info",
+        "sha256": "9dc5291f91c76735dba3dd757bcbb7d08ba35d77b6f69d8c4695ce91a35d0de6",
+        "size_bytes": 11406,
+        "original_sha256": "9dc5291f91c76735dba3dd757bcbb7d08ba35d77b6f69d8c4695ce91a35d0de6",
+        "original_name": "band_kpath_info",
+        "label": "band_kpath_info (67 bands, 211 k-points)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/dataset_KS_eigenvector_0.dat",
+        "sha256": "6bfbfc2b392be67b34b9f0c3c2007144c22a553cfb8dca2e12a00e73ad3e405e",
+        "size_bytes": 2083268,
+        "original_sha256": "6bfbfc2b392be67b34b9f0c3c2007144c22a553cfb8dca2e12a00e73ad3e405e",
+        "original_name": "KS_eigenvector_0.dat",
+        "label": "SCF KS eigenvectors after the S(k) filter (tau=1e-3)",
+        "transformation": "rewritten in place by the archived S(k) metric filter (tau=1e-3) before the GW run; archived bytes are the exact dataset read by LibRPA"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/dataset_band_out.txt",
+        "sha256": "9044fb074d32ce9e704b135d511f0a44f684bdeccf86a3e7fca69bf64b14da0d",
+        "size_bytes": 148074,
+        "original_sha256": "9044fb074d32ce9e704b135d511f0a44f684bdeccf86a3e7fca69bf64b14da0d",
+        "original_name": "band_out.txt",
+        "label": "dataset/band_out.txt (S(k)-filtered SCF mean field consumed by LibRPA)",
+        "transformation": "rewritten in place by the archived S(k) metric filter (tau=1e-3) before the GW run; archived bytes are the exact dataset read by LibRPA"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/dataset_band_out_producer.txt",
+        "sha256": "9f6d3905b5095fac25aaf75d0ca75871b49bc581ee1e2c6a53503f00c21a8868",
+        "size_bytes": 148074,
+        "original_sha256": "9f6d3905b5095fac25aaf75d0ca75871b49bc581ee1e2c6a53503f00c21a8868",
+        "original_name": "band_out.txt",
+        "label": "dataset/band_out.txt producer original before the S(k) filter",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/dataset_vxc_out.dat",
+        "sha256": "a69077db8f540ee56398809f94b56ca6eaaefe6e72e1bf4d03f70c1a7a9ee810",
+        "size_bytes": 92590,
+        "original_sha256": "a69077db8f540ee56398809f94b56ca6eaaefe6e72e1bf4d03f70c1a7a9ee810",
+        "original_name": "vxc_out.dat",
+        "label": "SCF Vxc after the S(k) filter (tau=1e-3)",
+        "transformation": "rewritten in place by the archived S(k) metric filter (tau=1e-3) before the GW run; archived bytes are the exact dataset read by LibRPA"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/gw_slurm_script.sh",
+        "sha256": "f7d14b6b5fbf415e697ef702e1ffcbc755fc66504e9535060e389ad887d2c057",
+        "size_bytes": 1034,
+        "original_sha256": "f6b78c4e8ce3bd844c6d692c23e605455c76a4d7b0331c9a88ce0938745f5bfd",
+        "original_name": "run_gw.slurm",
+        "label": "GW Slurm script (1 node, 56 threads, 6 h)",
+        "transformation": "the production-cluster project prefix was replaced with /HPC; no other changes"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/librpa.in",
+        "sha256": "cd8f17919b07e767790d5cb1605d44b2c8436d3e693850489580ccbaeba51f72",
+        "size_bytes": 1055,
+        "original_sha256": "cd8f17919b07e767790d5cb1605d44b2c8436d3e693850489580ccbaeba51f72",
+        "original_name": "librpa.in",
+        "label": "librpa.in (g0w0_band, nfreq=16, option_dielect_func=3, replace_w_head=t)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/make_velocity_matrix_generic.py",
+        "sha256": "bb11015a348d5bcab5d4729dee12672c797c32025071d2f98d38bc31b4cd6995",
+        "size_bytes": 3960,
+        "original_sha256": "bb11015a348d5bcab5d4729dee12672c797c32025071d2f98d38bc31b4cd6995",
+        "original_name": "make_velocity_matrix_generic.py",
+        "label": "Velocity-matrix generator script",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/sk_filter_script.py",
+        "sha256": "8ab1e5974d2c7790d7258b8f1c8350932200cb814411af4e6df89f2802913c12",
+        "size_bytes": 8633,
+        "original_sha256": "c06d394bee97f0ef329959b62dfd24b5070a34922457f63e6aaff63e6c449910",
+        "original_name": "build_multi_sk.py",
+        "label": "S(k) metric mean-field filter script (tau=1e-3)",
+        "transformation": "the production-cluster project prefix was replaced with /HPC; no other changes"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/EXX_band_spin_1.dat",
+        "sha256": "5edc2918ea3f6639315fba29b9afe61f814288a52685a7ebbbafec92dcde2314",
+        "size_bytes": 434871,
+        "original_sha256": "5edc2918ea3f6639315fba29b9afe61f814288a52685a7ebbbafec92dcde2314",
+        "original_name": "EXX_band_spin_1.dat",
+        "label": "EXX_band_spin_1.dat",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/GW_band_spin_1.dat",
+        "sha256": "35cbf5c209c735909388d11b73536ef8ca8ae4736e8777d27819cf35e8b73eaf",
+        "size_bytes": 434871,
+        "original_sha256": "35cbf5c209c735909388d11b73536ef8ca8ae4736e8777d27819cf35e8b73eaf",
+        "original_name": "GW_band_spin_1.dat",
+        "label": "GW_band_spin_1.dat",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/KS_band_spin_1.dat",
+        "sha256": "45ad6ffc91523093b19698b1898c7d0a9ae7b6c9086b202c4755aeacaccdb239",
+        "size_bytes": 434871,
+        "original_sha256": "45ad6ffc91523093b19698b1898c7d0a9ae7b6c9086b202c4755aeacaccdb239",
+        "original_name": "KS_band_spin_1.dat",
+        "label": "KS_band_spin_1.dat",
+        "transformation": "none"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/logs/abacus_nscf_stdout.log",
+        "sha256": "e9f925fc9770dce521a07eed7069723e05c706e0a92b57081baf35f6ef4f2a77",
+        "size_bytes": 834997,
+        "original_sha256": "e9f925fc9770dce521a07eed7069723e05c706e0a92b57081baf35f6ef4f2a77",
+        "original_name": "running_nscf.log",
+        "label": "ABACUS band-path NSCF stdout",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/logs/abacus_scf_stdout.log",
+        "sha256": "fd70156c5a046cfaaa33cee1c1bbc6defdadd062f30df35d1c70f8b3b1e14562",
+        "size_bytes": 321888,
+        "original_sha256": "fd70156c5a046cfaaa33cee1c1bbc6defdadd062f30df35d1c70f8b3b1e14562",
+        "original_name": "running_scf.log",
+        "label": "ABACUS SCF stdout (re-run with the S(k) cure, converged)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/logs/librpa_gw_stdout.log",
+        "sha256": "105601fdf71394b488e52cdff4e93f30ea86c1cd085c61652545821ab6a3d61a",
+        "size_bytes": 5487351,
+        "original_sha256": "5419e14ada569bdf76a72d87ad636eb52a5183cbd442d5046ca928895a88d43a",
+        "original_name": "run.out",
+        "label": "LibRPA g0w0_band stdout (program completion marker)",
+        "transformation": "the production-cluster project prefix was replaced with /HPC; no other changes"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/figures/ks_frontier.svg",
+        "sha256": "90e3f6e4791f49d0a92c69f33d7c8faf6fc82112694a5eeab953defe309d1838",
+        "size_bytes": 38866,
+        "original_sha256": "90e3f6e4791f49d0a92c69f33d7c8faf6fc82112694a5eeab953defe309d1838",
+        "label": "KS occupation-separated frontier",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/KS_band_spin_1.dat",
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/KPT_nscf"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/figures/exx_frontier.svg",
+        "sha256": "df2ddc8c3f8f91a87c04fdfe55f1ac968710724533e6a12c33b655dd59e3d05b",
+        "size_bytes": 38921,
+        "original_sha256": "df2ddc8c3f8f91a87c04fdfe55f1ac968710724533e6a12c33b655dd59e3d05b",
+        "label": "EXX occupation-separated frontier",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/EXX_band_spin_1.dat",
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/KPT_nscf"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/figures/gw_frontier.svg",
+        "sha256": "b2093f79a44810936884d5d207ce362ff5faeb16ae4f089907bc1fa2aba019af",
+        "size_bytes": 38800,
+        "original_sha256": "b2093f79a44810936884d5d207ce362ff5faeb16ae4f089907bc1fa2aba019af",
+        "label": "GW occupation-separated frontier",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/GW_band_spin_1.dat",
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/KPT_nscf"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/figures/band_frontier_metadata.json",
+        "sha256": "2b7c2701c3b209948f10f3ad0d45a79629b9b479426bb2dc971abd4edcce9c90",
+        "size_bytes": 1041701,
+        "original_sha256": "2b7c2701c3b209948f10f3ad0d45a79629b9b479426bb2dc971abd4edcce9c90",
+        "label": "Frontier display mappings, raw audit and provenance",
+        "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+        "source_paths": [
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/KS_band_spin_1.dat",
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/inputs/KPT_nscf",
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/EXX_band_spin_1.dat",
+          "data/calculations/3d/GaP/gap-otf-2clri-skfilter-tau1e-3/results/GW_band_spin_1.dat"
+        ],
+        "display_priority": "primary"
+      }
+    ]
+  },
+  "missing": [
+    "OTF 2c-LRI auxiliary basis functions were generated in memory at runtime and are not archived as static .abfs files.",
+    "The ABACUS production executable is no longer available; its identity is recorded only from the archived program output (Commit: a61d907).",
+    "SCF-stage matrix files and the velocity-matrix file built during the GW run are not archived.",
+    "The band-k eigenvector files read by LibRPA for the band path are not archived; the archived band tables and program logs are the remaining record.",
+    "The Slurm job stdout is not archived; program completion is evidenced by \"libRPA finished successfully\" in the archived LibRPA stdout."
+  ],
+  "source": {
+    "collection": "S(k)-filtered OTF 2c-LRI 3D semiconductor G0W0 benchmark (2026-12-05/08)",
+    "repository": "https://github.com/AroundPeking/LibRPA-database"
+  }
+}

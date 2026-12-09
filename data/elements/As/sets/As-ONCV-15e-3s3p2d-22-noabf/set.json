@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "As-ONCV-15e-3s3p2d-22-noabf",
+  "element": "As",
+  "family": "ONCV-or-other-recorded-PP",
+  "validation_scope": "PP and physical NAO payload shared with As-ONCV-15e-3s3p2d-22-abf557; the OTF 2c-LRI GW record gaas-otf-2clri-skfilter-tau1e-3 generates the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archives no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "gaas-paper-gw_xsoc_1e-10"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/As/pseudopotentials/74e21823d94edd4762de345811a3ce82f282f2768debef657399a61cfae3c7a2.upf",
+      "sha256": "74e21823d94edd4762de345811a3ce82f282f2768debef657399a61cfae3c7a2",
+      "size_bytes": 313941,
+      "original_sha256": "74e21823d94edd4762de345811a3ce82f282f2768debef657399a61cfae3c7a2",
+      "label": "As.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/As/orbitals/802cd4e693a96fd687d4da6e9a7cf9ac4013ec148ffe2ee0ccb8ebc41fd655b7.orb",
+      "sha256": "802cd4e693a96fd687d4da6e9a7cf9ac4013ec148ffe2ee0ccb8ebc41fd655b7",
+      "size_bytes": 187546,
+      "original_sha256": "802cd4e693a96fd687d4da6e9a7cf9ac4013ec148ffe2ee0ccb8ebc41fd655b7",
+      "label": "As_gga_10au_130Ry_3s3p2d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2
+        },
+        "basis_dimension": 22
+      },
+      "dimensions_previous": {
+        "lmax": 4.0,
+        "counts": {
+          "S": 3,
+          "P": 3,
+          "D": 2,
+          "F": 0,
+          "G": 0
+        },
+        "basis_dimension": 22
+      }
+    }
+  ],
+  "used_by": [
+    "gaas-otf-2clri-skfilter-tau1e-3"
+  ],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  },
+  "publication": {
+    "status": "database_only"
+  }
+}

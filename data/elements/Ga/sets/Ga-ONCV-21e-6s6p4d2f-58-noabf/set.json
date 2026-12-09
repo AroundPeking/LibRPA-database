@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "Ga-ONCV-21e-6s6p4d2f-58-noabf",
+  "element": "Ga",
+  "family": "ONCV-or-other-recorded-PP",
+  "validation_scope": "PP and physical NAO payload shared with Ga-ONCV-21e-6s6p4d2f-58-abf632; the OTF 2c-LRI GW record gan-otf-2clri-skfilter-tau1e-3 generates the auxiliary basis on the fly (exx_abfs_mode = otf_2c_lri) and archives no .abfs payload.",
+  "notes": "",
+  "source": {
+    "collection": "Published PP/NAO GW benchmark",
+    "case_id": "gan-paper-pca1e-6"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/Ga/pseudopotentials/9d01c5feeb6bf22222150310ad7bc5235c40d25df6a9ca33756bfa0f1f1269ea.upf",
+      "sha256": "9d01c5feeb6bf22222150310ad7bc5235c40d25df6a9ca33756bfa0f1f1269ea",
+      "size_bytes": 538267,
+      "original_sha256": "9d01c5feeb6bf22222150310ad7bc5235c40d25df6a9ca33756bfa0f1f1269ea",
+      "label": "Ga.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/Ga/orbitals/fdca55c2cf87df666d2fe201d32e633eaebb39724c115b5d6bd186877585efd5.orb",
+      "sha256": "fdca55c2cf87df666d2fe201d32e633eaebb39724c115b5d6bd186877585efd5",
+      "size_bytes": 331407,
+      "original_sha256": "fdca55c2cf87df666d2fe201d32e633eaebb39724c115b5d6bd186877585efd5",
+      "label": "Ga_gga_8au_100Ry_6s6p4d2f.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 3.0,
+        "counts": {
+          "S": 6,
+          "P": 6,
+          "D": 4,
+          "F": 2
+        },
+        "basis_dimension": 58
+      }
+    }
+  ],
+  "used_by": [
+    "gan-otf-2clri-skfilter-tau1e-3"
+  ],
+  "generation_provenance": {
+    "commit": null,
+    "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
+  },
+  "publication": {
+    "status": "database_only"
+  }
+}
