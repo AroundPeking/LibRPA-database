@@ -61,6 +61,8 @@ export function recordFacts(record) {
     gapScope: gaps?.scope ?? null,
     primary: primaryResult(record),
     inputs: fileCount(record, "inputs"),
+    uploaded: record.upload?.authored_at ?? null,
+    uploadedBy: record.upload?.author ?? null,
     recordUrl: recordJsonUrl(record),
     pageUrl: recordPageUrl(record),
   };
@@ -134,10 +136,13 @@ const SORT_READERS = {
   exx: facts => facts.exx,
   gw: facts => facts.gw,
   inputs: facts => facts.inputs,
+  // Upload time is an ISO 8601 string with the author's UTC offset; sorting
+  // needs one absolute instant, so read the parsed time instead of the text.
+  upload: facts => facts.uploaded ? Date.parse(facts.uploaded) : null,
 };
 
 export const SORT_KEYS = Object.keys(SORT_READERS);
-export const DEFAULT_DIRECTION = { material: "asc", id: "asc", workflow: "asc", type: "asc", atoms: "desc", ks: "desc", exx: "desc", gw: "desc", inputs: "desc" };
+export const DEFAULT_DIRECTION = { material: "asc", id: "asc", workflow: "asc", type: "asc", atoms: "desc", ks: "desc", exx: "desc", gw: "desc", inputs: "desc", upload: "desc" };
 
 // Missing values always sort last, in either direction; ties fall back to
 // material and then id so every ordering is total and stable.
@@ -160,6 +165,9 @@ export function sortFacts(list, key = "material", direction = DEFAULT_DIRECTION[
 
 const gapPrecision = facts => facts.gapScope === "sampled" ? 5 : 3;
 const missing = '<span class="not-reported">—</span>';
+// The stored instant keeps the author's UTC offset, so its leading date is
+// the author's local upload day; no timezone conversion is applied.
+const uploadDay = uploaded => String(uploaded).slice(0, 10);
 const gapCell = (key, label) => facts => {
   const value = facts[key];
   return `<td class="numeric${key === "gw" ? " gw-value" : ""}" data-label="${label}">${value === null ? missing : value.toFixed(gapPrecision(facts))}</td>`;
@@ -184,6 +192,7 @@ export const COLUMNS = [
   { key: "gw", label: "GW gap (eV)", sort: "gw", numeric: true, visible: false },
   { key: "primary", label: "Primary result", visible: true },
   { key: "elements", label: "Elements", visible: false },
+  { key: "upload", label: "Uploaded", sort: "upload", visible: false },
 ];
 
 export const DEFAULT_COLUMNS = COLUMNS.filter(column => column.fixed || column.visible).map(column => column.key);
@@ -199,6 +208,9 @@ const CELLS = {
   gw: gapCell("gw", "GW gap (eV)"),
   primary: primaryCell,
   elements: facts => `<td data-label="Elements"><div class="element-list">${facts.elements.map(symbol => `<span class="element-chip">${esc(symbol)}</span>`).join("")}</div></td>`,
+  upload: facts => facts.uploaded
+    ? `<td data-label="Uploaded"><time datetime="${esc(facts.uploaded)}">${esc(uploadDay(facts.uploaded))}</time>${facts.uploadedBy ? `<span class="table-description">${esc(facts.uploadedBy)}</span>` : ""}</td>`
+    : `<td data-label="Uploaded">${missing}</td>`,
 };
 
 export function visibleColumns(keys = DEFAULT_COLUMNS) {

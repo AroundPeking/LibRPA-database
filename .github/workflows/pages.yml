@@ -21,6 +21,10 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The catalog is rebuilt and checked here; upload provenance of
+          # every record needs the full git history.
+          fetch-depth: 0
       - name: 检查Pages配置（须先在Settings → Pages选择GitHub Actions）
         uses: actions/configure-pages@v5
         with:

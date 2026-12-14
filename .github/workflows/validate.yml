@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Upload provenance (time, author, commit) of every record is read
+          # from the git history when the catalog is built; a shallow clone
+          # cannot resolve the commits that added older records.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

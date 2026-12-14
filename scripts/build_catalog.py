@@ -30,6 +30,10 @@ LIGHTWEIGHT_CALC_KEYS = [
     "archive_completeness", "scientific_scope", "schema_version",
     "recommendation", "missing", "computational_scale", "associated_gw_run",
     "experimental_gap",
+    # Upload time, author and commit come from the git history at catalog
+    # build time; the compact catalog carries them so the detail page and
+    # the optional list column can show them without a second request.
+    "upload",
 ]
 
 LIGHTWEIGHT_SET_KEYS = [

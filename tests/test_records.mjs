@@ -1099,3 +1099,53 @@ test("on-the-fly auxiliary-basis records bind only pseudopotential and NAO paylo
     }
   }
 });
+
+test("every record carries upload provenance from the commit that added it", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const compact = JSON.parse(readFileSync(new URL("../database/catalog/calculations.json", import.meta.url), "utf8"));
+  const instant = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
+  for (const record of catalog.calculations) {
+    const upload = record.upload;
+    assert.ok(upload, `${record.id}: upload provenance is present`);
+    assert.match(upload.commit, /^[0-9a-f]{40}$/, `${record.id}: full commit hash`);
+    assert.match(upload.authored_at, instant, `${record.id}: authored_at is an ISO 8601 instant`);
+    assert.match(upload.committed_at, instant, `${record.id}: committed_at is an ISO 8601 instant`);
+    assert.equal(typeof upload.author, "string", `${record.id}: author`);
+    assert.ok(upload.author.length > 0, `${record.id}: author is not empty`);
+    assert.equal(typeof upload.git_author, "string", `${record.id}: the raw git author name is kept`);
+    assert.equal(upload.repository, "https://github.com/AroundPeking/LibRPA-database");
+  }
+  const compactById = new Map(compact.records.map(record => [record.id, record]));
+  for (const record of catalog.calculations) {
+    assert.deepEqual(compactById.get(record.id)?.upload, record.upload, `${record.id}: the compact catalog carries the same provenance`);
+  }
+  // Agent sessions that committed under their own tool name uploaded the
+  // owner's records; the alias shows the owner and keeps the raw name.
+  const aliased = catalog.calculations.filter(record => record.upload.git_author !== record.upload.author);
+  assert.ok(aliased.length > 0, "historical tool-authored commits are aliased");
+  for (const record of aliased) {
+    assert.equal(record.upload.author, "AroundPeking");
+    assert.equal(record.upload.git_author, "Codex");
+  }
+  assert.ok(!catalog.calculations.some(record => record.upload.author === "Codex"), "no record is displayed as authored by a tool");
+});
+
+test("the detail page and the optional list column show upload time, author and commit", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const record = catalog.calculations.find(record => record.id === "hbn-h2o-ads-delta-st-3x3-20261213");
+  const html = renderMaterial(record, []);
+  const instant = record.upload.authored_at.replace("+", "\\+");
+  assert.match(html, new RegExp(`<dt>Uploaded</dt><dd><time datetime="${instant}">2026-12-14 13:10 \\+08:00</time> by AroundPeking · <a href="https://github\\.com/AroundPeking/LibRPA-database/commit/${record.upload.commit}"`));
+  const facts = catalog.calculations.map(recordFacts);
+  const newest = sortFacts(facts, "upload", "desc");
+  assert.equal(newest[0].id, "hbn-h2o-ads-delta-st-3x3-20261213", "the newest upload sorts first in descending order");
+  assert.ok(Date.parse(newest.at(-1).uploaded) < Date.parse(newest[0].uploaded), "the oldest upload sorts last");
+  assert.ok(COLUMNS.some(column => column.key === "upload" && !column.fixed && !column.visible), "Uploaded is an optional column");
+  const columns = visibleColumns(["material", "upload"]);
+  assert.deepEqual(columns.map(column => column.key), ["material", "upload"]);
+  const row = renderMaterialRow(newest[0], columns);
+  assert.match(row, /<td data-label="Uploaded"><time datetime="[^"]+">2026-12-14<\/time><span class="table-description">AroundPeking<\/span><\/td>/);
+  const bare = { ...record, upload: null };
+  assert.ok(!renderMaterial(bare, []).includes("<dt>Uploaded</dt>"), "a record without provenance renders no upload row");
+  assert.match(renderMaterialRow({ ...newest[0], uploaded: null }, columns), /<td data-label="Uploaded"><span class="not-reported">—<\/span><\/td>/);
+});

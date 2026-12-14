@@ -58,7 +58,22 @@ data/calculations/{2d,3d}/<Material>/<case-id>/   record.json + inputs/ + result
 data/elements/<Element>/                          basis library payloads
 database/                                         catalog UI; data.json is the machine-readable catalog
 data/log-index.json                               exactly one owner per retained log
+data/upload-author-aliases.json                   git author name -> displayed uploader name
 ```
+
+## Upload time and author
+
+Every record in `database/data.json` carries an `upload` block with the commit
+that first added its `record.json`, the author and committer time of that
+commit, and the author name. It is computed from the git history whenever the
+catalog is built and is never stored as a separate copy, so it cannot drift
+from the history. Building or checking the catalog therefore needs the full
+history (`git fetch --unshallow` on a shallow clone); CI checks out the full
+history for this reason. A record that has no adding commit in the history
+fails the catalog check instead of being published without provenance.
+Commits that agents made under their own tool name are shown under the
+uploader's name through `data/upload-author-aliases.json`; the raw git author
+name stays available as `git_author`.
 
 ## Programmatic access and AI agents
 

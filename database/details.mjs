@@ -144,10 +144,19 @@ function crossFrontendNotice(record, allRecords) {
   return `<div class="notice cross-frontend"><strong>Same material across frontends</strong><p>This material is also covered by ${peers.length === 1 ? "1 other record from" : `${peers.length} other records from`} the ${esc(frontendLabel(peers[0]))} frontend. Those runs set their structures independently, so the values are cross-frontend reference points:</p>${compareTable(record, peers)}</div>`;
 }
 
+function uploadInfo(record) {
+  const upload = record.upload;
+  if (!upload?.commit) return "";
+  const repository = /^https:\/\/github\.com\/[^\s/]+\/[^\s/]+\/?$/.test(upload.repository || "") ? upload.repository.replace(/\/$/, "") : "";
+  const when = String(upload.authored_at || "").replace("T", " ").replace(/:\d\d([+-]\d\d:\d\d)$/, " $1");
+  const link = repository ? `<a href="${esc(`${repository}/commit/${upload.commit}`)}" target="_blank" rel="noopener">commit ${esc(upload.commit.slice(0, 7))} ↗</a>` : `commit ${esc(upload.commit.slice(0, 7))}`;
+  return `<dt>Uploaded</dt><dd>${when ? `<time datetime="${esc(upload.authored_at)}">${esc(when)}</time>` : ""}${upload.author ? ` by ${esc(upload.author)}` : ""} · ${link}</dd>`;
+}
+
 function sourceInfo(record) {
   const source = record.source || {};
   const safeRepository = /^https:\/\/github\.com\/[^\s]+$/.test(source.repository || "");
-  return `<dl class="metadata-list"><dt>Calculation ID</dt><dd><code>${esc(record.id)}</code></dd><dt>Collection</dt><dd>${esc(source.collection || "—")}</dd>${safeRepository ? `<dt>Source repository</dt><dd><a href="${esc(source.repository)}" target="_blank" rel="noopener">${esc(source.repository.replace("https://github.com/", ""))} ↗</a></dd>` : ""}<dt>Observable</dt><dd>${esc(record.summary?.observable || "—")}</dd></dl>`;
+  return `<dl class="metadata-list"><dt>Calculation ID</dt><dd><code>${esc(record.id)}</code></dd>${uploadInfo(record)}<dt>Collection</dt><dd>${esc(source.collection || "—")}</dd>${safeRepository ? `<dt>Source repository</dt><dd><a href="${esc(source.repository)}" target="_blank" rel="noopener">${esc(source.repository.replace("https://github.com/", ""))} ↗</a></dd>` : ""}<dt>Observable</dt><dd>${esc(record.summary?.observable || "—")}</dd></dl>`;
 }
 
 function archiveCompletenessNotice(record) {

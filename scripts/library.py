@@ -8,6 +8,7 @@ import json
 import math
 import re
 import struct
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -1693,6 +1694,101 @@ def _public_entry(item: dict) -> dict:
     return {key: value for key, value in item.items() if key != "publication"}
 
 
+RECORD_GLOB = "data/calculations/*/*/*/record.json"
+# 上传来源只认 git 历史里“首次加入该 record.json 的提交”，不另存副本：
+# 存下来的副本会随着记录的移动、重提交而过期，而历史本身就是唯一事实来源。
+UPLOAD_LOG_FIELDS = ("commit", "authored_at", "committed_at", "author")
+UPLOAD_LOG_FORMAT = "%x00" + "%x01".join(["%H", "%aI", "%cI", "%an"])
+UPLOAD_AUTHOR_ALIASES = Path("data/upload-author-aliases.json")
+GITHUB_REMOTE = re.compile(r"^(?:git@github\.com:|https?://github\.com/)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?$")
+
+
+def parse_upload_log(text: str) -> dict[str, dict]:
+    """把 ``git log --diff-filter=A --name-only`` 的输出整理成
+    ``{record 路径: {commit, authored_at, committed_at, author}}``。
+
+    git 从新到旧输出；同一路径被删除后再次加入时保留最新的一次加入，
+    因为那就是当前这份记录进入数据库的时刻。"""
+    added: dict[str, dict] = {}
+    for chunk in text.split("\x00"):
+        if not chunk.strip("\n"):
+            continue
+        header, _, names = chunk.partition("\n")
+        fields = header.strip("\n").split("\x01")
+        if len(fields) != len(UPLOAD_LOG_FIELDS):
+            raise ValueError("unexpected git log record while reading upload provenance")
+        entry = dict(zip(UPLOAD_LOG_FIELDS, fields))
+        for name in names.splitlines():
+            name = name.strip()
+            if name and name not in added:
+                added[name] = entry
+    return added
+
+
+def load_upload_author_aliases(root: Path) -> dict[str, str]:
+    """读取 ``data/upload-author-aliases.json``：git 历史里的作者名 → 展示名。
+
+    已公开提交的作者名无法改写；对照表只改变目录里的展示名，
+    原始的 git 作者名仍以 ``git_author`` 保留在每条记录旁。"""
+    path = root / UPLOAD_AUTHOR_ALIASES
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    authors = data.get("authors") if isinstance(data, dict) else None
+    if not isinstance(authors, dict) or not all(
+            isinstance(key, str) and key and isinstance(value, str) and value for key, value in authors.items()):
+        raise ValueError(f"{UPLOAD_AUTHOR_ALIASES}: expected a non-empty string mapping under 'authors'")
+    return dict(authors)
+
+
+def upload_provenance(root: Path, cases: list[dict]) -> tuple[dict[str, dict], str | None]:
+    """返回 ``({记录 id: 上传来源}, 仓库的 GitHub 地址或 None)``。
+
+    只有仓库根目录带 ``.git`` 时才查询历史，并且要求每条记录都能找到
+    来源提交；测试用的临时目录没有 git，此时返回空结果，不当作错误。
+    历史不完整（浅克隆）时旧记录会查不到来源，这同样是错误而不是
+    “暂无信息”——CI 与推送前的本地检查都必须使用完整历史。"""
+    if not (root / ".git").exists():
+        return {}, None
+    record_paths = {}
+    for path in sorted((root / "data/calculations").glob("*/*/*/record.json")):
+        record_paths[path.relative_to(root).as_posix()] = json.loads(path.read_text(encoding="utf-8")).get("id")
+    result = subprocess.run(
+        ["git", "-C", str(root), "log", "--diff-filter=A", "--no-renames", f"--format={UPLOAD_LOG_FORMAT}",
+         "--name-only", "--", f":(glob){RECORD_GLOB}"],
+        capture_output=True, encoding="utf-8", check=False,
+    )
+    if result.returncode != 0:
+        head = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "HEAD"],
+                              capture_output=True, encoding="utf-8", check=False)
+        if head.returncode == 0:
+            raise ValueError(f"could not read the git history for upload provenance: {result.stderr.strip()}")
+        # A repository without any commit has an empty history, which the
+        # missing-provenance check below reports for every record.
+        result.stdout = ""
+    added = parse_upload_log(result.stdout)
+    provenance = {}
+    for path, record_id in record_paths.items():
+        entry = added.get(path)
+        if entry is None:
+            shallow = subprocess.run(["git", "-C", str(root), "rev-parse", "--is-shallow-repository"],
+                                     capture_output=True, encoding="utf-8", check=False)
+            hint = " The history is a shallow clone; fetch the full history first." if shallow.stdout.strip() == "true" else ""
+            raise ValueError(f"{record_id or path}: upload provenance is missing because no commit that added {path} was found in the git history.{hint}")
+        provenance[record_id] = dict(entry)
+    for entry in provenance.values():
+        entry["git_author"] = entry["author"]
+        entry["author"] = load_upload_author_aliases(root).get(entry["author"], entry["author"])
+    remote = subprocess.run(["git", "-C", str(root), "remote", "get-url", "origin"],
+                            capture_output=True, encoding="utf-8", check=False)
+    match = GITHUB_REMOTE.match(remote.stdout.strip()) if remote.returncode == 0 else None
+    repository = f"https://github.com/{match.group(1)}" if match else None
+    missing = [case.get("id") for case in cases if case.get("id") not in provenance]
+    if missing:
+        raise ValueError(f"upload provenance is missing for: {', '.join(sorted(map(str, missing)))}")
+    return provenance, repository
+
+
 SPIN_ORBIT_INPUT = re.compile(r"(?im)^[ \t]*lspinorb[ \t]+1\b")
 SPIN_POLARIZED_INPUT = re.compile(r"(?im)^[ \t]*nspin[ \t]+2\b")
 AIMS_COLLINEAR_SPIN = re.compile(r"(?im)^[ \t]*spin[ \t]+collinear\b")
@@ -1752,14 +1848,17 @@ def _spin_polarized_enabled(root: Path, case: dict) -> bool:
 def build_catalog(root: Path) -> dict:
     sets, cases = load_records(root)
     validate(root, sets, cases)
+    uploads, repository = upload_provenance(root, cases)
     catalog_cases = []
     for case in cases:
         issues = completeness_issues(root, sets, case)
+        upload = uploads.get(case.get("id"))
         catalog_cases.append({**case,
                               "experimental_gap": case.get("experimental_gap"),
                               "spin_orbit": _spin_orbit_enabled(root, case),
                               "spin_polarized": _spin_polarized_enabled(root, case),
                               "functional": _mean_field_functional(root, case),
+                              "upload": {**upload, "repository": repository} if upload else None,
                               "archive_completeness": {
             "status": "incomplete" if issues else "complete",
             "issues": issues,
