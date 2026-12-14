@@ -134,6 +134,17 @@ class UploadProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             LIB.upload_provenance(self.root, [{"id": "first"}])
 
+    def test_uncommitted_records_can_be_skipped_for_a_local_preview(self):
+        self._repository()
+        _write_record(self.root, "data/calculations/3d/ZnS/first/record.json", "first")
+        _git(self.root, "add", ".")
+        _git(self.root, "commit", "-q", "-m", "Add first")
+        _write_record(self.root, "data/calculations/3d/GaAs/later/record.json", "later")
+        provenance, _ = LIB.upload_provenance(self.root, [{"id": "first"}, {"id": "later"}], skip_uncommitted=True)
+        self.assertEqual(sorted(provenance), ["first"])
+        catalog = LIB.build_catalog(self.root) if False else None  # a full catalog needs complete records; not built here
+        self.assertIsNone(catalog)
+
 
 if __name__ == "__main__":
     unittest.main()

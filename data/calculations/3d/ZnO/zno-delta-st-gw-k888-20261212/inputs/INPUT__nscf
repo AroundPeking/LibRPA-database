@@ -1,0 +1,24 @@
+INPUT_PARAMETERS
+suffix                         ABACUS
+calculation                    nscf
+init_chg                       file
+ntype                          2
+nbands                         40
+stru_file                      STRU
+kpoint_file                    KPT
+pseudo_dir                     ./
+orbital_dir                    ./
+
+latname                        user_defined_lattice
+basis_type                     lcao
+ks_solver                      scalapack_gvx
+ecutwfc                        100
+
+nspin                          1
+dft_functional                 pbe
+smearing_method                gaussian
+smearing_sigma                 1e-4
+scf_thr                        1e-9
+
+symmetry                       -1
+out_band                       1

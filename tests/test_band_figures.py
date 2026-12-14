@@ -381,8 +381,9 @@ class BandFigureTests(unittest.TestCase):
                 self.assertEqual(analysis["viewport"]["cut_states"], [])
                 self.assertTrue(analysis["viewport"]["selected_raw_window_frozen_before_sorting"])
         if declared:
-            # 每条可读 sidecar 的记录贡献 KS/EXX/GW 三张 frontier 图。
-            self.assertEqual(declared, 245)
+            # 每条可读 sidecar 的记录贡献 KS/EXX/GW 三张 frontier 图；
+            # Delta-Sternheimer GW 的 ZnO 记录没有 EXX 路径能带，只贡献 KS/GW 两张。
+            self.assertEqual(declared, 247)
 
     def test_nonpositive_selected_gap_unreferences_previous_svg_without_deleting(self):
         with tempfile.TemporaryDirectory() as tmp:

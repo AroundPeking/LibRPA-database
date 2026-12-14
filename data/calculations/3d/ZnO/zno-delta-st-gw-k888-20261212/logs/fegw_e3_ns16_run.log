@@ -1,0 +1,1158 @@
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+ Sat Dec 12 10:54:49 2026
+ MAKE THE DIR         : OUT.ABACUS/
+ RUNNING WITH DEVICE  : CPU / Intel(R) Xeon(R) Gold 6330 CPU @ 2.00GHz (x2)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: The lattice vector is left-handed; a right-handed vector is prefered.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 12 for Zn: [Ar] 3d10 4s2
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ UNIFORM GRID DIM     : 40 * 40 * 40
+ UNIFORM GRID DIM(BIG): 10 * 10 * 10
+ DONE(0.354788   SEC) : SETUP UNITCELL
+ DONE(0.411358   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ Self-consistent calculations for electrons
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       512             1           56            56            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 40
+ ELEMENT ORBITALS        NBASE       NATOM       
+ Zn      4s2p2d1f-9au    27          1           
+ O       2s2p1d-7au      13          1           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.527147   SEC) : INIT PLANEWAVE
+ START CHARGE         : ATOMIC
+ DONE(1.02506    SEC) : CHARGE
+ DONE(1.02726    SEC) : POTENTIALS
+
+ ================================================================
+ SELF-CONSISTENT: 
+ ================================================================
+ DONE(1.10855    SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ GV1   -5.87938169e+03   0.00000000e+00   7.0530e-02  16.73
+ GV2   -5.88086333e+03  -1.48163837e+00   7.6239e-02  16.10
+ GV3   -5.88230476e+03  -1.44142726e+00   1.0254e-02  17.67
+ GV4   -5.88230602e+03  -1.25500404e-03   2.5080e-03  17.61
+ GV5   -5.88230712e+03  -1.10611540e-03   2.0228e-04  17.61
+ GV6   -5.88230712e+03  -2.77719816e-06   5.7802e-05  17.65
+ GV7   -5.88230712e+03  -2.04778593e-07   6.7969e-06  16.69
+ GV8   -5.88230712e+03   6.96054951e-11   1.2371e-06  17.41
+ GV9   -5.88230712e+03  -7.11522839e-10   9.4416e-08  18.07
+ GV10  -5.88230712e+03   1.09048609e-10   2.0430e-08  17.01
+ GV11  -5.88230712e+03   1.26063286e-10   4.2934e-09  17.78
+ GV12  -5.88230712e+03  -4.09899027e-11   1.0770e-10  17.79
+Use rpa_ccp_rmesh_times=5 to calculate cut Coulomb
+EXX cal_Hs timing summary: full = 50.5334 s
+KS eigenvector writer: binary v1 MPI-IO, bounded pack buffer, file OUT.librpa/KS_eigenvector_0.dat
+rpa_pca_threshold: 0.0001
+rpa_ccp_rmesh_times_cut: 5
+rpa_ccp_rmesh_times_ewald: 2
+rpa_lcao_exx(Ha): -20.531426411335488
+etxc(Ha): -21.791416054750300
+etot(Ha): -216.170722162420020
+Etot_without_rpa(Ha): -214.910732519005194
+Ewald short-range tail:
+  mode: warn
+  lambda: 1.000000000000e+00
+  full-range source: exx_ccp_rmesh_times=2.000000000000e+00
+  exact radial mesh factor: 2.000000000000e+00
+  production period: 13 13 13
+  probe period: 15 15 15
+  production blocks: 1380
+  shell blocks: 4712
+  max |Vbare-Vgauss|_F: 0.000000000000e+00
+  sum |Vbare-Vgauss|_F: 0.000000000000e+00
+  relative max: 0.000000000000e+00
+  relative sum: 0.000000000000e+00
+  max Hermitian residual: 0.000000000000e+00
+  worst I,J,R: 0 0 0 0 0
+  worst distance/bare/Gaussian: 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00
+  coverage complete: true
+  expansion: 0
+  decision: accepted
+[FE-GW] mesh=3x3x3 order=4 ndof=1728 nquad=3375 nk=512 nch=218 nfreq=16 Ns=16 mu=0.366535 Ha
+[FE-GW] mode=ks_det_decoupled_Q ip=0 ks_occ=13 ritz_flipped_above_mu=6 max_occ_ritz_shift=13.887 eV
+[FE-GW] p 1/512 nctrl=40 max_iter=16 max_res=9.80e-06 elapsed_s=5.22
+[FE-GW] p 2/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.71
+[FE-GW] p 3/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.70
+[FE-GW] p 4/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.55
+[FE-GW] p 5/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.66
+[FE-GW] p 6/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.63
+[FE-GW] p 7/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.66
+[FE-GW] p 8/512 nctrl=40 max_iter=13 max_res=8.11e-06 elapsed_s=2.80
+[FE-GW] p 9/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.75
+[FE-GW] p 10/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.62
+[FE-GW] p 11/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.62
+[FE-GW] p 12/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.85
+[FE-GW] p 13/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.68
+[FE-GW] p 14/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.67
+[FE-GW] p 15/512 nctrl=40 max_iter=13 max_res=9.87e-06 elapsed_s=2.67
+[FE-GW] p 16/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.70
+[FE-GW] p 17/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.67
+[FE-GW] p 18/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.90
+[FE-GW] p 19/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.73
+[FE-GW] p 20/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.77
+[FE-GW] p 21/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.70
+[FE-GW] p 22/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.64
+[FE-GW] p 23/512 nctrl=40 max_iter=13 max_res=9.80e-06 elapsed_s=2.65
+[FE-GW] p 24/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 25/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.54
+[FE-GW] p 26/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.76
+[FE-GW] p 27/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.94
+[FE-GW] p 28/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.60
+[FE-GW] p 29/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.54
+[FE-GW] p 30/512 nctrl=40 max_iter=13 max_res=9.77e-06 elapsed_s=2.67
+[FE-GW] p 31/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.61
+[FE-GW] p 32/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.64
+[FE-GW] p 33/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.69
+[FE-GW] p 34/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.67
+[FE-GW] p 35/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.56
+[FE-GW] p 36/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.57
+[FE-GW] p 37/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.70
+[FE-GW] p 38/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.63
+[FE-GW] p 39/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.70
+[FE-GW] p 40/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.67
+[FE-GW] p 41/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.58
+[FE-GW] p 42/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.58
+[FE-GW] p 43/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.77
+[FE-GW] p 44/512 nctrl=40 max_iter=13 max_res=9.87e-06 elapsed_s=2.64
+[FE-GW] p 45/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.60
+[FE-GW] p 46/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.60
+[FE-GW] p 47/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.65
+[FE-GW] p 48/512 nctrl=40 max_iter=13 max_res=7.86e-06 elapsed_s=2.75
+[FE-GW] p 49/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.61
+[FE-GW] p 50/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.61
+[FE-GW] p 51/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.63
+[FE-GW] p 52/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.60
+[FE-GW] p 53/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.63
+[FE-GW] p 54/512 nctrl=40 max_iter=13 max_res=9.59e-06 elapsed_s=2.61
+[FE-GW] p 55/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.61
+[FE-GW] p 56/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.65
+[FE-GW] p 57/512 nctrl=40 max_iter=13 max_res=8.42e-06 elapsed_s=2.69
+[FE-GW] p 58/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.67
+[FE-GW] p 59/512 nctrl=40 max_iter=13 max_res=9.48e-06 elapsed_s=2.70
+[FE-GW] p 60/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.62
+[FE-GW] p 61/512 nctrl=40 max_iter=13 max_res=9.71e-06 elapsed_s=2.64
+[FE-GW] p 62/512 nctrl=40 max_iter=13 max_res=9.54e-06 elapsed_s=2.64
+[FE-GW] p 63/512 nctrl=40 max_iter=13 max_res=8.75e-06 elapsed_s=2.72
+[FE-GW] p 64/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.72
+[FE-GW] p 65/512 nctrl=40 max_iter=13 max_res=9.53e-06 elapsed_s=2.66
+[FE-GW] p 66/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.68
+[FE-GW] p 67/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.62
+[FE-GW] p 68/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 69/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.66
+[FE-GW] p 70/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.82
+[FE-GW] p 71/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.65
+[FE-GW] p 72/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.71
+[FE-GW] p 73/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.64
+[FE-GW] p 74/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.56
+[FE-GW] p 75/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.60
+[FE-GW] p 76/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.70
+[FE-GW] p 77/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.86
+[FE-GW] p 78/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.61
+[FE-GW] p 79/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.62
+[FE-GW] p 80/512 nctrl=40 max_iter=13 max_res=7.95e-06 elapsed_s=2.65
+[FE-GW] p 81/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.69
+[FE-GW] p 82/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.54
+[FE-GW] p 83/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.56
+[FE-GW] p 84/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.71
+[FE-GW] p 85/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.62
+[FE-GW] p 86/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.66
+[FE-GW] p 87/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.63
+[FE-GW] p 88/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.65
+[FE-GW] p 89/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.62
+[FE-GW] p 90/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.62
+[FE-GW] p 91/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.72
+[FE-GW] p 92/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.55
+[FE-GW] p 93/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.59
+[FE-GW] p 94/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.63
+[FE-GW] p 95/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.69
+[FE-GW] p 96/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.70
+[FE-GW] p 97/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.61
+[FE-GW] p 98/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.68
+[FE-GW] p 99/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.71
+[FE-GW] p 100/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.71
+[FE-GW] p 101/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.58
+[FE-GW] p 102/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.61
+[FE-GW] p 103/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.71
+[FE-GW] p 104/512 nctrl=40 max_iter=13 max_res=9.27e-06 elapsed_s=2.82
+[FE-GW] p 105/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.78
+[FE-GW] p 106/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.72
+[FE-GW] p 107/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.64
+[FE-GW] p 108/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.66
+[FE-GW] p 109/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.73
+[FE-GW] p 110/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.70
+[FE-GW] p 111/512 nctrl=40 max_iter=13 max_res=9.57e-06 elapsed_s=2.67
+[FE-GW] p 112/512 nctrl=40 max_iter=13 max_res=9.27e-06 elapsed_s=2.66
+[FE-GW] p 113/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.65
+[FE-GW] p 114/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.95
+[FE-GW] p 115/512 nctrl=40 max_iter=13 max_res=9.77e-06 elapsed_s=2.76
+[FE-GW] p 116/512 nctrl=40 max_iter=13 max_res=9.72e-06 elapsed_s=2.68
+[FE-GW] p 117/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.64
+[FE-GW] p 118/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.62
+[FE-GW] p 119/512 nctrl=40 max_iter=13 max_res=9.80e-06 elapsed_s=2.67
+[FE-GW] p 120/512 nctrl=40 max_iter=13 max_res=9.67e-06 elapsed_s=2.71
+[FE-GW] p 121/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.67
+[FE-GW] p 122/512 nctrl=40 max_iter=13 max_res=9.42e-06 elapsed_s=2.63
+[FE-GW] p 123/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.68
+[FE-GW] p 124/512 nctrl=40 max_iter=13 max_res=8.25e-06 elapsed_s=2.70
+[FE-GW] p 125/512 nctrl=40 max_iter=13 max_res=8.42e-06 elapsed_s=2.71
+[FE-GW] p 126/512 nctrl=40 max_iter=13 max_res=9.30e-06 elapsed_s=2.67
+[FE-GW] p 127/512 nctrl=40 max_iter=13 max_res=9.51e-06 elapsed_s=2.75
+[FE-GW] p 128/512 nctrl=40 max_iter=14 max_res=9.98e-06 elapsed_s=2.84
+[FE-GW] p 129/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.61
+[FE-GW] p 130/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.68
+[FE-GW] p 131/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.64
+[FE-GW] p 132/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.75
+[FE-GW] p 133/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.59
+[FE-GW] p 134/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.70
+[FE-GW] p 135/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.73
+[FE-GW] p 136/512 nctrl=40 max_iter=13 max_res=9.70e-06 elapsed_s=2.66
+[FE-GW] p 137/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.71
+[FE-GW] p 138/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.64
+[FE-GW] p 139/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.56
+[FE-GW] p 140/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.71
+[FE-GW] p 141/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.66
+[FE-GW] p 142/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.71
+[FE-GW] p 143/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.72
+[FE-GW] p 144/512 nctrl=40 max_iter=13 max_res=9.62e-06 elapsed_s=2.68
+[FE-GW] p 145/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 146/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.61
+[FE-GW] p 147/512 nctrl=40 max_iter=12 max_res=9.92e-06 elapsed_s=2.60
+[FE-GW] p 148/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.61
+[FE-GW] p 149/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.72
+[FE-GW] p 150/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.75
+[FE-GW] p 151/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.63
+[FE-GW] p 152/512 nctrl=40 max_iter=13 max_res=9.73e-06 elapsed_s=2.64
+[FE-GW] p 153/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.60
+[FE-GW] p 154/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.64
+[FE-GW] p 155/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.69
+[FE-GW] p 156/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.63
+[FE-GW] p 157/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.67
+[FE-GW] p 158/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.65
+[FE-GW] p 159/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.70
+[FE-GW] p 160/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.74
+[FE-GW] p 161/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.56
+[FE-GW] p 162/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.66
+[FE-GW] p 163/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.61
+[FE-GW] p 164/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.70
+[FE-GW] p 165/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.62
+[FE-GW] p 166/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.70
+[FE-GW] p 167/512 nctrl=40 max_iter=13 max_res=8.65e-06 elapsed_s=2.72
+[FE-GW] p 168/512 nctrl=40 max_iter=13 max_res=9.49e-06 elapsed_s=2.63
+[FE-GW] p 169/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.70
+[FE-GW] p 170/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.67
+[FE-GW] p 171/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.65
+[FE-GW] p 172/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.66
+[FE-GW] p 173/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.74
+[FE-GW] p 174/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.67
+[FE-GW] p 175/512 nctrl=40 max_iter=13 max_res=7.76e-06 elapsed_s=2.73
+[FE-GW] p 176/512 nctrl=40 max_iter=13 max_res=8.56e-06 elapsed_s=2.68
+[FE-GW] p 177/512 nctrl=40 max_iter=13 max_res=9.72e-06 elapsed_s=2.67
+[FE-GW] p 178/512 nctrl=40 max_iter=13 max_res=9.77e-06 elapsed_s=2.68
+[FE-GW] p 179/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.63
+[FE-GW] p 180/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.65
+[FE-GW] p 181/512 nctrl=40 max_iter=13 max_res=9.37e-06 elapsed_s=2.71
+[FE-GW] p 182/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.67
+[FE-GW] p 183/512 nctrl=40 max_iter=13 max_res=9.20e-06 elapsed_s=2.73
+[FE-GW] p 184/512 nctrl=40 max_iter=13 max_res=8.73e-06 elapsed_s=2.65
+[FE-GW] p 185/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.68
+[FE-GW] p 186/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.70
+[FE-GW] p 187/512 nctrl=40 max_iter=13 max_res=9.73e-06 elapsed_s=2.63
+[FE-GW] p 188/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.67
+[FE-GW] p 189/512 nctrl=40 max_iter=13 max_res=8.45e-06 elapsed_s=2.78
+[FE-GW] p 190/512 nctrl=40 max_iter=13 max_res=8.40e-06 elapsed_s=2.77
+[FE-GW] p 191/512 nctrl=40 max_iter=13 max_res=9.40e-06 elapsed_s=3.11
+[FE-GW] p 192/512 nctrl=40 max_iter=13 max_res=9.62e-06 elapsed_s=2.82
+[FE-GW] p 193/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.53
+[FE-GW] p 194/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.62
+[FE-GW] p 195/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.63
+[FE-GW] p 196/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.53
+[FE-GW] p 197/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.61
+[FE-GW] p 198/512 nctrl=40 max_iter=13 max_res=9.84e-06 elapsed_s=2.66
+[FE-GW] p 199/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.62
+[FE-GW] p 200/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.67
+[FE-GW] p 201/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.65
+[FE-GW] p 202/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.63
+[FE-GW] p 203/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.63
+[FE-GW] p 204/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.55
+[FE-GW] p 205/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.87
+[FE-GW] p 206/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.87
+[FE-GW] p 207/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=3.07
+[FE-GW] p 208/512 nctrl=40 max_iter=13 max_res=7.58e-06 elapsed_s=2.74
+[FE-GW] p 209/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.62
+[FE-GW] p 210/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.78
+[FE-GW] p 211/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.55
+[FE-GW] p 212/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.57
+[FE-GW] p 213/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.68
+[FE-GW] p 214/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.68
+[FE-GW] p 215/512 nctrl=40 max_iter=13 max_res=9.68e-06 elapsed_s=2.64
+[FE-GW] p 216/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.64
+[FE-GW] p 217/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.54
+[FE-GW] p 218/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=3.08
+[FE-GW] p 219/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.72
+[FE-GW] p 220/512 nctrl=40 max_iter=12 max_res=9.89e-06 elapsed_s=2.70
+[FE-GW] p 221/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.67
+[FE-GW] p 222/512 nctrl=40 max_iter=13 max_res=9.76e-06 elapsed_s=2.68
+[FE-GW] p 223/512 nctrl=40 max_iter=13 max_res=9.54e-06 elapsed_s=2.66
+[FE-GW] p 224/512 nctrl=40 max_iter=13 max_res=9.65e-06 elapsed_s=2.71
+[FE-GW] p 225/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.57
+[FE-GW] p 226/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.61
+[FE-GW] p 227/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.63
+[FE-GW] p 228/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.60
+[FE-GW] p 229/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.59
+[FE-GW] p 230/512 nctrl=40 max_iter=13 max_res=8.28e-06 elapsed_s=2.70
+[FE-GW] p 231/512 nctrl=40 max_iter=13 max_res=9.39e-06 elapsed_s=2.67
+[FE-GW] p 232/512 nctrl=40 max_iter=13 max_res=9.19e-06 elapsed_s=2.62
+[FE-GW] p 233/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.79
+[FE-GW] p 234/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.62
+[FE-GW] p 235/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.67
+[FE-GW] p 236/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.93
+[FE-GW] p 237/512 nctrl=40 max_iter=13 max_res=7.70e-06 elapsed_s=2.66
+[FE-GW] p 238/512 nctrl=40 max_iter=13 max_res=8.51e-06 elapsed_s=2.62
+[FE-GW] p 239/512 nctrl=40 max_iter=13 max_res=8.45e-06 elapsed_s=2.62
+[FE-GW] p 240/512 nctrl=40 max_iter=13 max_res=9.39e-06 elapsed_s=2.63
+[FE-GW] p 241/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.67
+[FE-GW] p 242/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.77
+[FE-GW] p 243/512 nctrl=40 max_iter=13 max_res=9.48e-06 elapsed_s=2.71
+[FE-GW] p 244/512 nctrl=40 max_iter=13 max_res=9.42e-06 elapsed_s=2.77
+[FE-GW] p 245/512 nctrl=40 max_iter=13 max_res=9.17e-06 elapsed_s=2.72
+[FE-GW] p 246/512 nctrl=40 max_iter=13 max_res=8.54e-06 elapsed_s=2.70
+[FE-GW] p 247/512 nctrl=40 max_iter=13 max_res=9.59e-06 elapsed_s=2.76
+[FE-GW] p 248/512 nctrl=40 max_iter=13 max_res=9.79e-06 elapsed_s=2.73
+[FE-GW] p 249/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.68
+[FE-GW] p 250/512 nctrl=40 max_iter=13 max_res=9.71e-06 elapsed_s=2.72
+[FE-GW] p 251/512 nctrl=40 max_iter=13 max_res=8.01e-06 elapsed_s=2.72
+[FE-GW] p 252/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.70
+[FE-GW] p 253/512 nctrl=40 max_iter=13 max_res=9.10e-06 elapsed_s=2.74
+[FE-GW] p 254/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.69
+[FE-GW] p 255/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.74
+[FE-GW] p 256/512 nctrl=40 max_iter=14 max_res=9.98e-06 elapsed_s=2.68
+[FE-GW] p 257/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.62
+[FE-GW] p 258/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 259/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.61
+[FE-GW] p 260/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.65
+[FE-GW] p 261/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.66
+[FE-GW] p 262/512 nctrl=40 max_iter=13 max_res=9.75e-06 elapsed_s=2.74
+[FE-GW] p 263/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 264/512 nctrl=40 max_iter=13 max_res=9.84e-06 elapsed_s=2.98
+[FE-GW] p 265/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.63
+[FE-GW] p 266/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.65
+[FE-GW] p 267/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.65
+[FE-GW] p 268/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.65
+[FE-GW] p 269/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.58
+[FE-GW] p 270/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.65
+[FE-GW] p 271/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.88
+[FE-GW] p 272/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.72
+[FE-GW] p 273/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.56
+[FE-GW] p 274/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.69
+[FE-GW] p 275/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.63
+[FE-GW] p 276/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.74
+[FE-GW] p 277/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=3.01
+[FE-GW] p 278/512 nctrl=40 max_iter=13 max_res=9.62e-06 elapsed_s=2.69
+[FE-GW] p 279/512 nctrl=40 max_iter=13 max_res=9.24e-06 elapsed_s=2.68
+[FE-GW] p 280/512 nctrl=40 max_iter=13 max_res=8.83e-06 elapsed_s=2.61
+[FE-GW] p 281/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.59
+[FE-GW] p 282/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.90
+[FE-GW] p 283/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.60
+[FE-GW] p 284/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.50
+[FE-GW] p 285/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.55
+[FE-GW] p 286/512 nctrl=40 max_iter=13 max_res=8.15e-06 elapsed_s=2.64
+[FE-GW] p 287/512 nctrl=40 max_iter=13 max_res=8.68e-06 elapsed_s=2.64
+[FE-GW] p 288/512 nctrl=40 max_iter=13 max_res=8.63e-06 elapsed_s=2.99
+[FE-GW] p 289/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.59
+[FE-GW] p 290/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.74
+[FE-GW] p 291/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.64
+[FE-GW] p 292/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.55
+[FE-GW] p 293/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.52
+[FE-GW] p 294/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.70
+[FE-GW] p 295/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.76
+[FE-GW] p 296/512 nctrl=40 max_iter=13 max_res=9.62e-06 elapsed_s=2.62
+[FE-GW] p 297/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.63
+[FE-GW] p 298/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=3.05
+[FE-GW] p 299/512 nctrl=40 max_iter=13 max_res=9.85e-06 elapsed_s=2.63
+[FE-GW] p 300/512 nctrl=40 max_iter=13 max_res=8.09e-06 elapsed_s=2.65
+[FE-GW] p 301/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.66
+[FE-GW] p 302/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.61
+[FE-GW] p 303/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.73
+[FE-GW] p 304/512 nctrl=40 max_iter=13 max_res=9.54e-06 elapsed_s=2.68
+[FE-GW] p 305/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.70
+[FE-GW] p 306/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.72
+[FE-GW] p 307/512 nctrl=40 max_iter=13 max_res=9.81e-06 elapsed_s=2.73
+[FE-GW] p 308/512 nctrl=40 max_iter=13 max_res=8.46e-06 elapsed_s=2.68
+[FE-GW] p 309/512 nctrl=40 max_iter=13 max_res=9.60e-06 elapsed_s=2.79
+[FE-GW] p 310/512 nctrl=40 max_iter=13 max_res=8.23e-06 elapsed_s=2.75
+[FE-GW] p 311/512 nctrl=40 max_iter=13 max_res=9.85e-06 elapsed_s=2.71
+[FE-GW] p 312/512 nctrl=40 max_iter=13 max_res=9.56e-06 elapsed_s=2.70
+[FE-GW] p 313/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.65
+[FE-GW] p 314/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.74
+[FE-GW] p 315/512 nctrl=40 max_iter=13 max_res=8.26e-06 elapsed_s=2.68
+[FE-GW] p 316/512 nctrl=40 max_iter=13 max_res=8.52e-06 elapsed_s=2.73
+[FE-GW] p 317/512 nctrl=40 max_iter=13 max_res=8.66e-06 elapsed_s=2.72
+[FE-GW] p 318/512 nctrl=40 max_iter=13 max_res=9.47e-06 elapsed_s=2.85
+[FE-GW] p 319/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.80
+[FE-GW] p 320/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.69
+[FE-GW] p 321/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.61
+[FE-GW] p 322/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.59
+[FE-GW] p 323/512 nctrl=40 max_iter=13 max_res=9.79e-06 elapsed_s=2.64
+[FE-GW] p 324/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.64
+[FE-GW] p 325/512 nctrl=40 max_iter=13 max_res=9.75e-06 elapsed_s=2.80
+[FE-GW] p 326/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.67
+[FE-GW] p 327/512 nctrl=40 max_iter=13 max_res=9.71e-06 elapsed_s=2.66
+[FE-GW] p 328/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.65
+[FE-GW] p 329/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.64
+[FE-GW] p 330/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.59
+[FE-GW] p 331/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.66
+[FE-GW] p 332/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.66
+[FE-GW] p 333/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.66
+[FE-GW] p 334/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.67
+[FE-GW] p 335/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.63
+[FE-GW] p 336/512 nctrl=40 max_iter=13 max_res=9.72e-06 elapsed_s=2.64
+[FE-GW] p 337/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.63
+[FE-GW] p 338/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.70
+[FE-GW] p 339/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.63
+[FE-GW] p 340/512 nctrl=40 max_iter=13 max_res=9.68e-06 elapsed_s=2.66
+[FE-GW] p 341/512 nctrl=40 max_iter=13 max_res=9.77e-06 elapsed_s=2.72
+[FE-GW] p 342/512 nctrl=40 max_iter=13 max_res=8.89e-06 elapsed_s=2.67
+[FE-GW] p 343/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.68
+[FE-GW] p 344/512 nctrl=40 max_iter=13 max_res=9.62e-06 elapsed_s=2.68
+[FE-GW] p 345/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.67
+[FE-GW] p 346/512 nctrl=40 max_iter=13 max_res=9.87e-06 elapsed_s=2.73
+[FE-GW] p 347/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.69
+[FE-GW] p 348/512 nctrl=40 max_iter=13 max_res=8.92e-06 elapsed_s=2.75
+[FE-GW] p 349/512 nctrl=40 max_iter=13 max_res=8.44e-06 elapsed_s=2.66
+[FE-GW] p 350/512 nctrl=40 max_iter=13 max_res=8.36e-06 elapsed_s=2.64
+[FE-GW] p 351/512 nctrl=40 max_iter=13 max_res=8.52e-06 elapsed_s=2.68
+[FE-GW] p 352/512 nctrl=40 max_iter=13 max_res=9.33e-06 elapsed_s=2.67
+[FE-GW] p 353/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.69
+[FE-GW] p 354/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.65
+[FE-GW] p 355/512 nctrl=40 max_iter=13 max_res=9.26e-06 elapsed_s=2.70
+[FE-GW] p 356/512 nctrl=40 max_iter=13 max_res=8.01e-06 elapsed_s=2.63
+[FE-GW] p 357/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.61
+[FE-GW] p 358/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.60
+[FE-GW] p 359/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.64
+[FE-GW] p 360/512 nctrl=40 max_iter=13 max_res=8.70e-06 elapsed_s=2.65
+[FE-GW] p 361/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.67
+[FE-GW] p 362/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.63
+[FE-GW] p 363/512 nctrl=40 max_iter=13 max_res=8.73e-06 elapsed_s=2.63
+[FE-GW] p 364/512 nctrl=40 max_iter=13 max_res=8.11e-06 elapsed_s=2.67
+[FE-GW] p 365/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.58
+[FE-GW] p 366/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.66
+[FE-GW] p 367/512 nctrl=40 max_iter=13 max_res=9.50e-06 elapsed_s=2.63
+[FE-GW] p 368/512 nctrl=40 max_iter=13 max_res=9.69e-06 elapsed_s=2.67
+[FE-GW] p 369/512 nctrl=40 max_iter=13 max_res=9.85e-06 elapsed_s=2.66
+[FE-GW] p 370/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.63
+[FE-GW] p 371/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.67
+[FE-GW] p 372/512 nctrl=40 max_iter=13 max_res=8.09e-06 elapsed_s=2.69
+[FE-GW] p 373/512 nctrl=40 max_iter=13 max_res=8.23e-06 elapsed_s=2.73
+[FE-GW] p 374/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.66
+[FE-GW] p 375/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.71
+[FE-GW] p 376/512 nctrl=40 max_iter=14 max_res=9.95e-06 elapsed_s=2.77
+[FE-GW] p 377/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.71
+[FE-GW] p 378/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.64
+[FE-GW] p 379/512 nctrl=40 max_iter=13 max_res=8.87e-06 elapsed_s=2.98
+[FE-GW] p 380/512 nctrl=40 max_iter=13 max_res=9.24e-06 elapsed_s=2.65
+[FE-GW] p 381/512 nctrl=40 max_iter=13 max_res=8.80e-06 elapsed_s=2.82
+[FE-GW] p 382/512 nctrl=40 max_iter=13 max_res=9.59e-06 elapsed_s=2.66
+[FE-GW] p 383/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.75
+[FE-GW] p 384/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.68
+[FE-GW] p 385/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 386/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.64
+[FE-GW] p 387/512 nctrl=40 max_iter=13 max_res=9.84e-06 elapsed_s=2.62
+[FE-GW] p 388/512 nctrl=40 max_iter=13 max_res=9.84e-06 elapsed_s=2.72
+[FE-GW] p 389/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=3.13
+[FE-GW] p 390/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.68
+[FE-GW] p 391/512 nctrl=40 max_iter=14 max_res=9.89e-06 elapsed_s=2.74
+[FE-GW] p 392/512 nctrl=40 max_iter=13 max_res=9.33e-06 elapsed_s=2.69
+[FE-GW] p 393/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.74
+[FE-GW] p 394/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=3.08
+[FE-GW] p 395/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.60
+[FE-GW] p 396/512 nctrl=40 max_iter=13 max_res=9.85e-06 elapsed_s=2.63
+[FE-GW] p 397/512 nctrl=40 max_iter=13 max_res=9.86e-06 elapsed_s=2.64
+[FE-GW] p 398/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.66
+[FE-GW] p 399/512 nctrl=40 max_iter=13 max_res=9.59e-06 elapsed_s=2.68
+[FE-GW] p 400/512 nctrl=40 max_iter=13 max_res=9.13e-06 elapsed_s=2.66
+[FE-GW] p 401/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=2.65
+[FE-GW] p 402/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.67
+[FE-GW] p 403/512 nctrl=40 max_iter=13 max_res=9.89e-06 elapsed_s=2.73
+[FE-GW] p 404/512 nctrl=40 max_iter=13 max_res=9.29e-06 elapsed_s=2.68
+[FE-GW] p 405/512 nctrl=40 max_iter=13 max_res=8.17e-06 elapsed_s=2.61
+[FE-GW] p 406/512 nctrl=40 max_iter=13 max_res=8.37e-06 elapsed_s=2.63
+[FE-GW] p 407/512 nctrl=40 max_iter=13 max_res=9.82e-06 elapsed_s=2.65
+[FE-GW] p 408/512 nctrl=40 max_iter=13 max_res=8.92e-06 elapsed_s=2.65
+[FE-GW] p 409/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.71
+[FE-GW] p 410/512 nctrl=40 max_iter=13 max_res=9.87e-06 elapsed_s=2.67
+[FE-GW] p 411/512 nctrl=40 max_iter=13 max_res=9.75e-06 elapsed_s=2.67
+[FE-GW] p 412/512 nctrl=40 max_iter=13 max_res=8.79e-06 elapsed_s=2.72
+[FE-GW] p 413/512 nctrl=40 max_iter=13 max_res=8.46e-06 elapsed_s=2.70
+[FE-GW] p 414/512 nctrl=40 max_iter=13 max_res=8.27e-06 elapsed_s=2.73
+[FE-GW] p 415/512 nctrl=40 max_iter=13 max_res=8.49e-06 elapsed_s=2.78
+[FE-GW] p 416/512 nctrl=40 max_iter=14 max_res=1.00e-05 elapsed_s=2.70
+[FE-GW] p 417/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.70
+[FE-GW] p 418/512 nctrl=40 max_iter=13 max_res=9.67e-06 elapsed_s=2.70
+[FE-GW] p 419/512 nctrl=40 max_iter=13 max_res=8.12e-06 elapsed_s=2.70
+[FE-GW] p 420/512 nctrl=40 max_iter=13 max_res=8.53e-06 elapsed_s=2.72
+[FE-GW] p 421/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.88
+[FE-GW] p 422/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.71
+[FE-GW] p 423/512 nctrl=40 max_iter=13 max_res=9.58e-06 elapsed_s=2.71
+[FE-GW] p 424/512 nctrl=40 max_iter=13 max_res=9.69e-06 elapsed_s=2.68
+[FE-GW] p 425/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.70
+[FE-GW] p 426/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.65
+[FE-GW] p 427/512 nctrl=40 max_iter=13 max_res=9.90e-06 elapsed_s=2.75
+[FE-GW] p 428/512 nctrl=40 max_iter=13 max_res=9.22e-06 elapsed_s=2.77
+[FE-GW] p 429/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.73
+[FE-GW] p 430/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.73
+[FE-GW] p 431/512 nctrl=40 max_iter=13 max_res=9.80e-06 elapsed_s=2.73
+[FE-GW] p 432/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=3.10
+[FE-GW] p 433/512 nctrl=40 max_iter=13 max_res=9.74e-06 elapsed_s=2.80
+[FE-GW] p 434/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.64
+[FE-GW] p 435/512 nctrl=40 max_iter=13 max_res=8.21e-06 elapsed_s=2.63
+[FE-GW] p 436/512 nctrl=40 max_iter=13 max_res=8.74e-06 elapsed_s=2.67
+[FE-GW] p 437/512 nctrl=40 max_iter=13 max_res=9.37e-06 elapsed_s=2.65
+[FE-GW] p 438/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.70
+[FE-GW] p 439/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.72
+[FE-GW] p 440/512 nctrl=40 max_iter=14 max_res=1.00e-05 elapsed_s=2.71
+[FE-GW] p 441/512 nctrl=40 max_iter=13 max_res=9.94e-06 elapsed_s=2.67
+[FE-GW] p 442/512 nctrl=40 max_iter=13 max_res=9.88e-06 elapsed_s=2.67
+[FE-GW] p 443/512 nctrl=40 max_iter=13 max_res=9.07e-06 elapsed_s=2.78
+[FE-GW] p 444/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 445/512 nctrl=40 max_iter=13 max_res=9.37e-06 elapsed_s=2.71
+[FE-GW] p 446/512 nctrl=40 max_iter=14 max_res=9.95e-06 elapsed_s=2.79
+[FE-GW] p 447/512 nctrl=40 max_iter=14 max_res=9.98e-06 elapsed_s=2.74
+[FE-GW] p 448/512 nctrl=40 max_iter=14 max_res=1.00e-05 elapsed_s=2.86
+[FE-GW] p 449/512 nctrl=40 max_iter=13 max_res=9.99e-06 elapsed_s=2.71
+[FE-GW] p 450/512 nctrl=40 max_iter=13 max_res=9.81e-06 elapsed_s=2.67
+[FE-GW] p 451/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.73
+[FE-GW] p 452/512 nctrl=40 max_iter=13 max_res=9.80e-06 elapsed_s=2.67
+[FE-GW] p 453/512 nctrl=40 max_iter=13 max_res=9.91e-06 elapsed_s=2.82
+[FE-GW] p 454/512 nctrl=40 max_iter=13 max_res=9.70e-06 elapsed_s=2.71
+[FE-GW] p 455/512 nctrl=40 max_iter=13 max_res=9.93e-06 elapsed_s=2.64
+[FE-GW] p 456/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.72
+[FE-GW] p 457/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.70
+[FE-GW] p 458/512 nctrl=40 max_iter=13 max_res=9.92e-06 elapsed_s=2.67
+[FE-GW] p 459/512 nctrl=40 max_iter=13 max_res=8.05e-06 elapsed_s=2.68
+[FE-GW] p 460/512 nctrl=40 max_iter=13 max_res=9.66e-06 elapsed_s=2.67
+[FE-GW] p 461/512 nctrl=40 max_iter=13 max_res=8.89e-06 elapsed_s=2.73
+[FE-GW] p 462/512 nctrl=40 max_iter=13 max_res=9.15e-06 elapsed_s=2.68
+[FE-GW] p 463/512 nctrl=40 max_iter=13 max_res=8.67e-06 elapsed_s=2.70
+[FE-GW] p 464/512 nctrl=40 max_iter=14 max_res=9.90e-06 elapsed_s=2.67
+[FE-GW] p 465/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.63
+[FE-GW] p 466/512 nctrl=40 max_iter=13 max_res=9.66e-06 elapsed_s=2.66
+[FE-GW] p 467/512 nctrl=40 max_iter=13 max_res=8.25e-06 elapsed_s=2.63
+[FE-GW] p 468/512 nctrl=40 max_iter=13 max_res=8.96e-06 elapsed_s=2.68
+[FE-GW] p 469/512 nctrl=40 max_iter=13 max_res=8.27e-06 elapsed_s=2.61
+[FE-GW] p 470/512 nctrl=40 max_iter=13 max_res=9.83e-06 elapsed_s=2.62
+[FE-GW] p 471/512 nctrl=40 max_iter=13 max_res=8.86e-06 elapsed_s=2.69
+[FE-GW] p 472/512 nctrl=40 max_iter=13 max_res=9.60e-06 elapsed_s=2.64
+[FE-GW] p 473/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.63
+[FE-GW] p 474/512 nctrl=40 max_iter=13 max_res=9.97e-06 elapsed_s=2.67
+[FE-GW] p 475/512 nctrl=40 max_iter=13 max_res=8.26e-06 elapsed_s=2.67
+[FE-GW] p 476/512 nctrl=40 max_iter=13 max_res=9.98e-06 elapsed_s=2.66
+[FE-GW] p 477/512 nctrl=40 max_iter=13 max_res=8.20e-06 elapsed_s=2.69
+[FE-GW] p 478/512 nctrl=40 max_iter=13 max_res=9.58e-06 elapsed_s=2.64
+[FE-GW] p 479/512 nctrl=40 max_iter=14 max_res=9.91e-06 elapsed_s=2.65
+[FE-GW] p 480/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.66
+[FE-GW] p 481/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.66
+[FE-GW] p 482/512 nctrl=40 max_iter=13 max_res=9.13e-06 elapsed_s=2.65
+[FE-GW] p 483/512 nctrl=40 max_iter=13 max_res=8.50e-06 elapsed_s=2.91
+[FE-GW] p 484/512 nctrl=40 max_iter=13 max_res=8.95e-06 elapsed_s=2.61
+[FE-GW] p 485/512 nctrl=40 max_iter=13 max_res=8.71e-06 elapsed_s=2.61
+[FE-GW] p 486/512 nctrl=40 max_iter=13 max_res=9.26e-06 elapsed_s=2.64
+[FE-GW] p 487/512 nctrl=40 max_iter=13 max_res=9.70e-06 elapsed_s=2.63
+[FE-GW] p 488/512 nctrl=40 max_iter=14 max_res=9.90e-06 elapsed_s=2.91
+[FE-GW] p 489/512 nctrl=40 max_iter=13 max_res=1.00e-05 elapsed_s=2.76
+[FE-GW] p 490/512 nctrl=40 max_iter=13 max_res=7.98e-06 elapsed_s=2.85
+[FE-GW] p 491/512 nctrl=40 max_iter=13 max_res=8.53e-06 elapsed_s=2.70
+[FE-GW] p 492/512 nctrl=40 max_iter=13 max_res=8.72e-06 elapsed_s=2.62
+[FE-GW] p 493/512 nctrl=40 max_iter=13 max_res=9.79e-06 elapsed_s=2.67
+[FE-GW] p 494/512 nctrl=40 max_iter=13 max_res=9.55e-06 elapsed_s=2.73
+[FE-GW] p 495/512 nctrl=40 max_iter=14 max_res=9.96e-06 elapsed_s=2.76
+[FE-GW] p 496/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.71
+[FE-GW] p 497/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.73
+[FE-GW] p 498/512 nctrl=40 max_iter=13 max_res=9.37e-06 elapsed_s=2.63
+[FE-GW] p 499/512 nctrl=40 max_iter=13 max_res=9.56e-06 elapsed_s=2.61
+[FE-GW] p 500/512 nctrl=40 max_iter=13 max_res=9.95e-06 elapsed_s=2.69
+[FE-GW] p 501/512 nctrl=40 max_iter=13 max_res=9.96e-06 elapsed_s=3.04
+[FE-GW] p 502/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.89
+[FE-GW] p 503/512 nctrl=40 max_iter=14 max_res=9.89e-06 elapsed_s=2.73
+[FE-GW] p 504/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.80
+[FE-GW] p 505/512 nctrl=40 max_iter=14 max_res=1.00e-05 elapsed_s=2.77
+[FE-GW] p 506/512 nctrl=40 max_iter=14 max_res=9.94e-06 elapsed_s=2.95
+[FE-GW] p 507/512 nctrl=40 max_iter=13 max_res=9.39e-06 elapsed_s=2.96
+[FE-GW] p 508/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=3.00
+[FE-GW] p 509/512 nctrl=40 max_iter=13 max_res=9.69e-06 elapsed_s=2.76
+[FE-GW] p 510/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.69
+[FE-GW] p 511/512 nctrl=40 max_iter=14 max_res=9.99e-06 elapsed_s=2.74
+[FE-GW] p 512/512 nctrl=40 max_iter=14 max_res=1.00e-05 elapsed_s=2.80
+[FE-GW] q=0 V_grid inverse: kept=216/218 max_eig=8.390152e+04 min_kept=9.494900e-04 min_all=5.361508e-05
+[FE-GW] iq=0 applying Gamma inverse_k2=438.05
+[FE-GW] q 1/512 contracted 29 k-points in 8.12 s
+[FE-GW] q 2/512 contracted 29 k-points in 7.54 s
+[FE-GW] q 3/512 contracted 29 k-points in 7.69 s
+[FE-GW] q 4/512 contracted 29 k-points in 7.33 s
+[FE-GW] q 5/512 contracted 29 k-points in 7.15 s
+[FE-GW] q 6/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 7/512 contracted 29 k-points in 7.70 s
+[FE-GW] q 8/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 9/512 contracted 29 k-points in 7.47 s
+[FE-GW] q 10/512 contracted 29 k-points in 7.48 s
+[FE-GW] q 11/512 contracted 29 k-points in 7.66 s
+[FE-GW] q 12/512 contracted 29 k-points in 7.64 s
+[FE-GW] q 13/512 contracted 29 k-points in 6.32 s
+[FE-GW] q 14/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 15/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 16/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 17/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 18/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 19/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 20/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 21/512 contracted 29 k-points in 7.43 s
+[FE-GW] q 22/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 23/512 contracted 29 k-points in 7.89 s
+[FE-GW] q 24/512 contracted 29 k-points in 8.28 s
+[FE-GW] q 25/512 contracted 29 k-points in 6.88 s
+[FE-GW] q 26/512 contracted 29 k-points in 8.27 s
+[FE-GW] q 27/512 contracted 29 k-points in 7.20 s
+[FE-GW] q 28/512 contracted 29 k-points in 6.11 s
+[FE-GW] q 29/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 30/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 31/512 contracted 29 k-points in 7.41 s
+[FE-GW] q 32/512 contracted 29 k-points in 7.56 s
+[FE-GW] q 33/512 contracted 29 k-points in 7.84 s
+[FE-GW] q 34/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 35/512 contracted 29 k-points in 7.90 s
+[FE-GW] q 36/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 37/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 38/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 39/512 contracted 29 k-points in 7.46 s
+[FE-GW] q 40/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 41/512 contracted 29 k-points in 7.90 s
+[FE-GW] q 42/512 contracted 29 k-points in 7.63 s
+[FE-GW] q 43/512 contracted 29 k-points in 8.14 s
+[FE-GW] q 44/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 45/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 46/512 contracted 29 k-points in 7.68 s
+[FE-GW] q 47/512 contracted 29 k-points in 8.11 s
+[FE-GW] q 48/512 contracted 29 k-points in 7.20 s
+[FE-GW] q 49/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 50/512 contracted 29 k-points in 8.05 s
+[FE-GW] q 51/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 52/512 contracted 29 k-points in 8.09 s
+[FE-GW] q 53/512 contracted 29 k-points in 8.14 s
+[FE-GW] q 54/512 contracted 29 k-points in 7.90 s
+[FE-GW] q 55/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 56/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 57/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 58/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 59/512 contracted 29 k-points in 8.07 s
+[FE-GW] q 60/512 contracted 29 k-points in 7.49 s
+[FE-GW] q 61/512 contracted 29 k-points in 6.99 s
+[FE-GW] q 62/512 contracted 29 k-points in 7.69 s
+[FE-GW] q 63/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 64/512 contracted 29 k-points in 8.10 s
+[FE-GW] q 65/512 contracted 29 k-points in 8.13 s
+[FE-GW] q 66/512 contracted 29 k-points in 8.23 s
+[FE-GW] q 67/512 contracted 29 k-points in 8.05 s
+[FE-GW] q 68/512 contracted 29 k-points in 8.21 s
+[FE-GW] q 69/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 70/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 71/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 72/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 73/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 74/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 75/512 contracted 29 k-points in 7.50 s
+[FE-GW] q 76/512 contracted 29 k-points in 7.14 s
+[FE-GW] q 77/512 contracted 29 k-points in 6.85 s
+[FE-GW] q 78/512 contracted 29 k-points in 7.45 s
+[FE-GW] q 79/512 contracted 29 k-points in 6.96 s
+[FE-GW] q 80/512 contracted 29 k-points in 7.51 s
+[FE-GW] q 81/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 82/512 contracted 29 k-points in 7.64 s
+[FE-GW] q 83/512 contracted 29 k-points in 7.45 s
+[FE-GW] q 84/512 contracted 29 k-points in 7.57 s
+[FE-GW] q 85/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 86/512 contracted 29 k-points in 7.63 s
+[FE-GW] q 87/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 88/512 contracted 29 k-points in 7.67 s
+[FE-GW] q 89/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 90/512 contracted 29 k-points in 7.61 s
+[FE-GW] q 91/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 92/512 contracted 29 k-points in 7.44 s
+[FE-GW] q 93/512 contracted 29 k-points in 7.52 s
+[FE-GW] q 94/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 95/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 96/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 97/512 contracted 29 k-points in 7.59 s
+[FE-GW] q 98/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 99/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 100/512 contracted 29 k-points in 6.60 s
+[FE-GW] q 101/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 102/512 contracted 29 k-points in 7.72 s
+[FE-GW] q 103/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 104/512 contracted 29 k-points in 8.04 s
+[FE-GW] q 105/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 106/512 contracted 29 k-points in 7.99 s
+[FE-GW] q 107/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 108/512 contracted 29 k-points in 8.17 s
+[FE-GW] q 109/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 110/512 contracted 29 k-points in 7.50 s
+[FE-GW] q 111/512 contracted 29 k-points in 7.60 s
+[FE-GW] q 112/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 113/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 114/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 115/512 contracted 29 k-points in 7.73 s
+[FE-GW] q 116/512 contracted 29 k-points in 6.80 s
+[FE-GW] q 117/512 contracted 29 k-points in 7.60 s
+[FE-GW] q 118/512 contracted 29 k-points in 7.33 s
+[FE-GW] q 119/512 contracted 29 k-points in 6.99 s
+[FE-GW] q 120/512 contracted 29 k-points in 7.61 s
+[FE-GW] q 121/512 contracted 29 k-points in 7.26 s
+[FE-GW] q 122/512 contracted 29 k-points in 6.63 s
+[FE-GW] q 123/512 contracted 29 k-points in 7.90 s
+[FE-GW] q 124/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 125/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 126/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 127/512 contracted 29 k-points in 7.64 s
+[FE-GW] q 128/512 contracted 29 k-points in 7.15 s
+[FE-GW] q 129/512 contracted 29 k-points in 8.12 s
+[FE-GW] q 130/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 131/512 contracted 29 k-points in 7.73 s
+[FE-GW] q 132/512 contracted 29 k-points in 8.02 s
+[FE-GW] q 133/512 contracted 29 k-points in 7.90 s
+[FE-GW] q 134/512 contracted 29 k-points in 6.02 s
+[FE-GW] q 135/512 contracted 29 k-points in 7.60 s
+[FE-GW] q 136/512 contracted 29 k-points in 5.85 s
+[FE-GW] q 137/512 contracted 29 k-points in 7.96 s
+[FE-GW] q 138/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 139/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 140/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 141/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 142/512 contracted 29 k-points in 7.78 s
+[FE-GW] q 143/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 144/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 145/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 146/512 contracted 29 k-points in 7.32 s
+[FE-GW] q 147/512 contracted 29 k-points in 7.75 s
+[FE-GW] q 148/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 149/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 150/512 contracted 29 k-points in 7.33 s
+[FE-GW] q 151/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 152/512 contracted 29 k-points in 6.76 s
+[FE-GW] q 153/512 contracted 29 k-points in 8.21 s
+[FE-GW] q 154/512 contracted 29 k-points in 7.73 s
+[FE-GW] q 155/512 contracted 29 k-points in 7.96 s
+[FE-GW] q 156/512 contracted 29 k-points in 7.84 s
+[FE-GW] q 157/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 158/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 159/512 contracted 29 k-points in 7.48 s
+[FE-GW] q 160/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 161/512 contracted 29 k-points in 7.71 s
+[FE-GW] q 162/512 contracted 29 k-points in 7.72 s
+[FE-GW] q 163/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 164/512 contracted 29 k-points in 8.26 s
+[FE-GW] q 165/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 166/512 contracted 29 k-points in 8.28 s
+[FE-GW] q 167/512 contracted 29 k-points in 7.53 s
+[FE-GW] q 168/512 contracted 29 k-points in 8.02 s
+[FE-GW] q 169/512 contracted 29 k-points in 8.04 s
+[FE-GW] q 170/512 contracted 29 k-points in 7.99 s
+[FE-GW] q 171/512 contracted 29 k-points in 7.41 s
+[FE-GW] q 172/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 173/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 174/512 contracted 29 k-points in 7.26 s
+[FE-GW] q 175/512 contracted 29 k-points in 8.14 s
+[FE-GW] q 176/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 177/512 contracted 29 k-points in 8.09 s
+[FE-GW] q 178/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 179/512 contracted 29 k-points in 6.10 s
+[FE-GW] q 180/512 contracted 29 k-points in 7.47 s
+[FE-GW] q 181/512 contracted 29 k-points in 6.22 s
+[FE-GW] q 182/512 contracted 29 k-points in 8.07 s
+[FE-GW] q 183/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 184/512 contracted 29 k-points in 7.68 s
+[FE-GW] q 185/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 186/512 contracted 29 k-points in 5.88 s
+[FE-GW] q 187/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 188/512 contracted 29 k-points in 7.42 s
+[FE-GW] q 189/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 190/512 contracted 29 k-points in 7.60 s
+[FE-GW] q 191/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 192/512 contracted 29 k-points in 7.58 s
+[FE-GW] q 193/512 contracted 29 k-points in 8.12 s
+[FE-GW] q 194/512 contracted 29 k-points in 7.97 s
+[FE-GW] q 195/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 196/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 197/512 contracted 29 k-points in 6.77 s
+[FE-GW] q 198/512 contracted 29 k-points in 7.97 s
+[FE-GW] q 199/512 contracted 29 k-points in 6.43 s
+[FE-GW] q 200/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 201/512 contracted 29 k-points in 8.04 s
+[FE-GW] q 202/512 contracted 29 k-points in 7.45 s
+[FE-GW] q 203/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 204/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 205/512 contracted 29 k-points in 5.55 s
+[FE-GW] q 206/512 contracted 29 k-points in 7.46 s
+[FE-GW] q 207/512 contracted 29 k-points in 6.01 s
+[FE-GW] q 208/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 209/512 contracted 29 k-points in 7.34 s
+[FE-GW] q 210/512 contracted 29 k-points in 6.73 s
+[FE-GW] q 211/512 contracted 29 k-points in 5.59 s
+[FE-GW] q 212/512 contracted 29 k-points in 8.15 s
+[FE-GW] q 213/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 214/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 215/512 contracted 29 k-points in 7.50 s
+[FE-GW] q 216/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 217/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 218/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 219/512 contracted 29 k-points in 7.97 s
+[FE-GW] q 220/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 221/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 222/512 contracted 29 k-points in 7.84 s
+[FE-GW] q 223/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 224/512 contracted 29 k-points in 7.69 s
+[FE-GW] q 225/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 226/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 227/512 contracted 29 k-points in 8.40 s
+[FE-GW] q 228/512 contracted 29 k-points in 7.99 s
+[FE-GW] q 229/512 contracted 29 k-points in 8.08 s
+[FE-GW] q 230/512 contracted 29 k-points in 6.41 s
+[FE-GW] q 231/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 232/512 contracted 29 k-points in 7.36 s
+[FE-GW] q 233/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 234/512 contracted 29 k-points in 8.29 s
+[FE-GW] q 235/512 contracted 29 k-points in 8.08 s
+[FE-GW] q 236/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 237/512 contracted 29 k-points in 6.33 s
+[FE-GW] q 238/512 contracted 29 k-points in 7.45 s
+[FE-GW] q 239/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 240/512 contracted 29 k-points in 8.08 s
+[FE-GW] q 241/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 242/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 243/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 244/512 contracted 29 k-points in 7.58 s
+[FE-GW] q 245/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 246/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 247/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 248/512 contracted 29 k-points in 7.56 s
+[FE-GW] q 249/512 contracted 29 k-points in 7.99 s
+[FE-GW] q 250/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 251/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 252/512 contracted 29 k-points in 8.23 s
+[FE-GW] q 253/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 254/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 255/512 contracted 29 k-points in 8.19 s
+[FE-GW] q 256/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 257/512 contracted 29 k-points in 8.10 s
+[FE-GW] q 258/512 contracted 29 k-points in 7.75 s
+[FE-GW] q 259/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 260/512 contracted 29 k-points in 7.84 s
+[FE-GW] q 261/512 contracted 29 k-points in 7.78 s
+[FE-GW] q 262/512 contracted 29 k-points in 7.42 s
+[FE-GW] q 263/512 contracted 29 k-points in 7.67 s
+[FE-GW] q 264/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 265/512 contracted 29 k-points in 8.23 s
+[FE-GW] q 266/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 267/512 contracted 29 k-points in 8.07 s
+[FE-GW] q 268/512 contracted 29 k-points in 6.04 s
+[FE-GW] q 269/512 contracted 29 k-points in 7.75 s
+[FE-GW] q 270/512 contracted 29 k-points in 7.89 s
+[FE-GW] q 271/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 272/512 contracted 29 k-points in 7.90 s
+[FE-GW] q 273/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 274/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 275/512 contracted 29 k-points in 8.38 s
+[FE-GW] q 276/512 contracted 29 k-points in 8.13 s
+[FE-GW] q 277/512 contracted 29 k-points in 8.11 s
+[FE-GW] q 278/512 contracted 29 k-points in 8.22 s
+[FE-GW] q 279/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 280/512 contracted 29 k-points in 7.77 s
+[FE-GW] q 281/512 contracted 29 k-points in 8.26 s
+[FE-GW] q 282/512 contracted 29 k-points in 8.20 s
+[FE-GW] q 283/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 284/512 contracted 29 k-points in 7.19 s
+[FE-GW] q 285/512 contracted 29 k-points in 7.48 s
+[FE-GW] q 286/512 contracted 29 k-points in 7.67 s
+[FE-GW] q 287/512 contracted 29 k-points in 7.47 s
+[FE-GW] q 288/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 289/512 contracted 29 k-points in 7.48 s
+[FE-GW] q 290/512 contracted 29 k-points in 8.19 s
+[FE-GW] q 291/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 292/512 contracted 29 k-points in 8.16 s
+[FE-GW] q 293/512 contracted 29 k-points in 7.68 s
+[FE-GW] q 294/512 contracted 29 k-points in 7.68 s
+[FE-GW] q 295/512 contracted 29 k-points in 8.17 s
+[FE-GW] q 296/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 297/512 contracted 29 k-points in 7.25 s
+[FE-GW] q 298/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 299/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 300/512 contracted 29 k-points in 8.14 s
+[FE-GW] q 301/512 contracted 29 k-points in 8.18 s
+[FE-GW] q 302/512 contracted 29 k-points in 8.12 s
+[FE-GW] q 303/512 contracted 29 k-points in 8.10 s
+[FE-GW] q 304/512 contracted 29 k-points in 8.23 s
+[FE-GW] q 305/512 contracted 29 k-points in 8.11 s
+[FE-GW] q 306/512 contracted 29 k-points in 8.16 s
+[FE-GW] q 307/512 contracted 29 k-points in 8.25 s
+[FE-GW] q 308/512 contracted 29 k-points in 8.02 s
+[FE-GW] q 309/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 310/512 contracted 29 k-points in 8.23 s
+[FE-GW] q 311/512 contracted 29 k-points in 8.05 s
+[FE-GW] q 312/512 contracted 29 k-points in 8.30 s
+[FE-GW] q 313/512 contracted 29 k-points in 8.13 s
+[FE-GW] q 314/512 contracted 29 k-points in 7.91 s
+[FE-GW] q 315/512 contracted 29 k-points in 8.33 s
+[FE-GW] q 316/512 contracted 29 k-points in 7.54 s
+[FE-GW] q 317/512 contracted 29 k-points in 7.57 s
+[FE-GW] q 318/512 contracted 29 k-points in 7.61 s
+[FE-GW] q 319/512 contracted 29 k-points in 8.16 s
+[FE-GW] q 320/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 321/512 contracted 29 k-points in 8.17 s
+[FE-GW] q 322/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 323/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 324/512 contracted 29 k-points in 7.07 s
+[FE-GW] q 325/512 contracted 29 k-points in 8.05 s
+[FE-GW] q 326/512 contracted 29 k-points in 8.21 s
+[FE-GW] q 327/512 contracted 29 k-points in 7.71 s
+[FE-GW] q 328/512 contracted 29 k-points in 8.18 s
+[FE-GW] q 329/512 contracted 29 k-points in 7.77 s
+[FE-GW] q 330/512 contracted 29 k-points in 8.09 s
+[FE-GW] q 331/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 332/512 contracted 29 k-points in 7.70 s
+[FE-GW] q 333/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 334/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 335/512 contracted 29 k-points in 8.18 s
+[FE-GW] q 336/512 contracted 29 k-points in 7.89 s
+[FE-GW] q 337/512 contracted 29 k-points in 8.04 s
+[FE-GW] q 338/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 339/512 contracted 29 k-points in 7.50 s
+[FE-GW] q 340/512 contracted 29 k-points in 7.50 s
+[FE-GW] q 341/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 342/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 343/512 contracted 29 k-points in 8.16 s
+[FE-GW] q 344/512 contracted 29 k-points in 8.07 s
+[FE-GW] q 345/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 346/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 347/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 348/512 contracted 29 k-points in 8.54 s
+[FE-GW] q 349/512 contracted 29 k-points in 8.02 s
+[FE-GW] q 350/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 351/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 352/512 contracted 29 k-points in 8.18 s
+[FE-GW] q 353/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 354/512 contracted 29 k-points in 7.84 s
+[FE-GW] q 355/512 contracted 29 k-points in 8.02 s
+[FE-GW] q 356/512 contracted 29 k-points in 7.73 s
+[FE-GW] q 357/512 contracted 29 k-points in 6.96 s
+[FE-GW] q 358/512 contracted 29 k-points in 8.04 s
+[FE-GW] q 359/512 contracted 29 k-points in 7.36 s
+[FE-GW] q 360/512 contracted 29 k-points in 8.20 s
+[FE-GW] q 361/512 contracted 29 k-points in 8.06 s
+[FE-GW] q 362/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 363/512 contracted 29 k-points in 7.99 s
+[FE-GW] q 364/512 contracted 29 k-points in 7.37 s
+[FE-GW] q 365/512 contracted 29 k-points in 8.22 s
+[FE-GW] q 366/512 contracted 29 k-points in 7.20 s
+[FE-GW] q 367/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 368/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 369/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 370/512 contracted 29 k-points in 8.26 s
+[FE-GW] q 371/512 contracted 29 k-points in 7.96 s
+[FE-GW] q 372/512 contracted 29 k-points in 7.38 s
+[FE-GW] q 373/512 contracted 29 k-points in 7.77 s
+[FE-GW] q 374/512 contracted 29 k-points in 6.04 s
+[FE-GW] q 375/512 contracted 29 k-points in 7.46 s
+[FE-GW] q 376/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 377/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 378/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 379/512 contracted 29 k-points in 7.91 s
+[FE-GW] q 380/512 contracted 29 k-points in 7.38 s
+[FE-GW] q 381/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 382/512 contracted 29 k-points in 7.70 s
+[FE-GW] q 383/512 contracted 29 k-points in 7.77 s
+[FE-GW] q 384/512 contracted 29 k-points in 6.96 s
+[FE-GW] q 385/512 contracted 29 k-points in 7.44 s
+[FE-GW] q 386/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 387/512 contracted 29 k-points in 5.63 s
+[FE-GW] q 388/512 contracted 29 k-points in 7.96 s
+[FE-GW] q 389/512 contracted 29 k-points in 7.77 s
+[FE-GW] q 390/512 contracted 29 k-points in 6.08 s
+[FE-GW] q 391/512 contracted 29 k-points in 7.61 s
+[FE-GW] q 392/512 contracted 29 k-points in 7.66 s
+[FE-GW] q 393/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 394/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 395/512 contracted 29 k-points in 8.26 s
+[FE-GW] q 396/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 397/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 398/512 contracted 29 k-points in 7.71 s
+[FE-GW] q 399/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 400/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 401/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 402/512 contracted 29 k-points in 7.76 s
+[FE-GW] q 403/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 404/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 405/512 contracted 29 k-points in 7.30 s
+[FE-GW] q 406/512 contracted 29 k-points in 7.55 s
+[FE-GW] q 407/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 408/512 contracted 29 k-points in 6.16 s
+[FE-GW] q 409/512 contracted 29 k-points in 7.38 s
+[FE-GW] q 410/512 contracted 29 k-points in 7.06 s
+[FE-GW] q 411/512 contracted 29 k-points in 7.52 s
+[FE-GW] q 412/512 contracted 29 k-points in 7.09 s
+[FE-GW] q 413/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 414/512 contracted 29 k-points in 5.74 s
+[FE-GW] q 415/512 contracted 29 k-points in 7.78 s
+[FE-GW] q 416/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 417/512 contracted 29 k-points in 7.56 s
+[FE-GW] q 418/512 contracted 29 k-points in 6.91 s
+[FE-GW] q 419/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 420/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 421/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 422/512 contracted 29 k-points in 7.81 s
+[FE-GW] q 423/512 contracted 29 k-points in 7.97 s
+[FE-GW] q 424/512 contracted 29 k-points in 8.16 s
+[FE-GW] q 425/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 426/512 contracted 29 k-points in 6.92 s
+[FE-GW] q 427/512 contracted 29 k-points in 7.99 s
+[FE-GW] q 428/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 429/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 430/512 contracted 29 k-points in 7.91 s
+[FE-GW] q 431/512 contracted 29 k-points in 7.53 s
+[FE-GW] q 432/512 contracted 29 k-points in 8.18 s
+[FE-GW] q 433/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 434/512 contracted 29 k-points in 6.08 s
+[FE-GW] q 435/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 436/512 contracted 29 k-points in 7.18 s
+[FE-GW] q 437/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 438/512 contracted 29 k-points in 7.94 s
+[FE-GW] q 439/512 contracted 29 k-points in 7.53 s
+[FE-GW] q 440/512 contracted 29 k-points in 7.57 s
+[FE-GW] q 441/512 contracted 29 k-points in 7.86 s
+[FE-GW] q 442/512 contracted 29 k-points in 7.49 s
+[FE-GW] q 443/512 contracted 29 k-points in 6.93 s
+[FE-GW] q 444/512 contracted 29 k-points in 7.32 s
+[FE-GW] q 445/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 446/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 447/512 contracted 29 k-points in 8.29 s
+[FE-GW] q 448/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 449/512 contracted 29 k-points in 7.75 s
+[FE-GW] q 450/512 contracted 29 k-points in 7.51 s
+[FE-GW] q 451/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 452/512 contracted 29 k-points in 7.58 s
+[FE-GW] q 453/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 454/512 contracted 29 k-points in 7.71 s
+[FE-GW] q 455/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 456/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 457/512 contracted 29 k-points in 7.57 s
+[FE-GW] q 458/512 contracted 29 k-points in 6.63 s
+[FE-GW] q 459/512 contracted 29 k-points in 7.85 s
+[FE-GW] q 460/512 contracted 29 k-points in 7.10 s
+[FE-GW] q 461/512 contracted 29 k-points in 7.22 s
+[FE-GW] q 462/512 contracted 29 k-points in 7.49 s
+[FE-GW] q 463/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 464/512 contracted 29 k-points in 7.69 s
+[FE-GW] q 465/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 466/512 contracted 29 k-points in 7.95 s
+[FE-GW] q 467/512 contracted 29 k-points in 7.47 s
+[FE-GW] q 468/512 contracted 29 k-points in 7.57 s
+[FE-GW] q 469/512 contracted 29 k-points in 7.49 s
+[FE-GW] q 470/512 contracted 29 k-points in 6.36 s
+[FE-GW] q 471/512 contracted 29 k-points in 7.77 s
+[FE-GW] q 472/512 contracted 29 k-points in 7.80 s
+[FE-GW] q 473/512 contracted 29 k-points in 7.88 s
+[FE-GW] q 474/512 contracted 29 k-points in 7.37 s
+[FE-GW] q 475/512 contracted 29 k-points in 7.61 s
+[FE-GW] q 476/512 contracted 29 k-points in 7.38 s
+[FE-GW] q 477/512 contracted 29 k-points in 7.87 s
+[FE-GW] q 478/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 479/512 contracted 29 k-points in 7.06 s
+[FE-GW] q 480/512 contracted 29 k-points in 7.93 s
+[FE-GW] q 481/512 contracted 29 k-points in 7.78 s
+[FE-GW] q 482/512 contracted 29 k-points in 7.96 s
+[FE-GW] q 483/512 contracted 29 k-points in 8.05 s
+[FE-GW] q 484/512 contracted 29 k-points in 7.98 s
+[FE-GW] q 485/512 contracted 29 k-points in 7.62 s
+[FE-GW] q 486/512 contracted 29 k-points in 8.17 s
+[FE-GW] q 487/512 contracted 29 k-points in 8.15 s
+[FE-GW] q 488/512 contracted 29 k-points in 8.21 s
+[FE-GW] q 489/512 contracted 29 k-points in 8.01 s
+[FE-GW] q 490/512 contracted 29 k-points in 7.49 s
+[FE-GW] q 491/512 contracted 29 k-points in 8.03 s
+[FE-GW] q 492/512 contracted 29 k-points in 8.12 s
+[FE-GW] q 493/512 contracted 29 k-points in 7.74 s
+[FE-GW] q 494/512 contracted 29 k-points in 7.82 s
+[FE-GW] q 495/512 contracted 29 k-points in 8.26 s
+[FE-GW] q 496/512 contracted 29 k-points in 6.83 s
+[FE-GW] q 497/512 contracted 29 k-points in 7.83 s
+[FE-GW] q 498/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 499/512 contracted 29 k-points in 8.35 s
+[FE-GW] q 500/512 contracted 29 k-points in 8.00 s
+[FE-GW] q 501/512 contracted 29 k-points in 8.08 s
+[FE-GW] q 502/512 contracted 29 k-points in 8.11 s
+[FE-GW] q 503/512 contracted 29 k-points in 7.92 s
+[FE-GW] q 504/512 contracted 29 k-points in 6.05 s
+[FE-GW] q 505/512 contracted 29 k-points in 7.91 s
+[FE-GW] q 506/512 contracted 29 k-points in 7.84 s
+[FE-GW] q 507/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 508/512 contracted 29 k-points in 7.51 s
+[FE-GW] q 509/512 contracted 29 k-points in 8.23 s
+[FE-GW] q 510/512 contracted 29 k-points in 7.79 s
+[FE-GW] q 511/512 contracted 29 k-points in 7.67 s
+[FE-GW] q 512/512 contracted 29 k-points in 8.19 s
+[FE-GW] COMPLETE solve_s=1380.49 contract_s=4544.81 out_dir=/HPC/ghj/fe_gw_ibx_ssh/cases/ZnO_k888/fegw_dst_clean/ZnO_cln_e3_ns16/out
+
+ TIME STATISTICS
+----------------------------------------------------------------------
+   CLASS_NAME            NAME         TIME/s   CALLS    AVG/s  PER/%  
+----------------------------------------------------------------------
+                 total                6367.61 13       489.82  100.00 
+ Driver          atomic_world         6367.61 1        6367.61 100.00 
+ Relax_Driver    relax_driver         6366.54 1        6366.54 99.98  
+ ESolver_KS      runner               6366.54 1        6366.54 99.98  
+ HSolverLCAO     solve                207.69  12       17.31   3.26   
+ HamiltLCAO      updateHk             97.77   6144     0.02    1.54   
+ OperatorLCAO    init                 97.75   30720    0.00    1.54   
+ elecstate       dm_from_psi          82.40   12       6.87    1.29   
+ ESolver_KS_LCAO after_scf            6158.34 1        6158.34 96.71  
+ ModuleIO        ctrl_scf_lcao        6158.18 1        6158.18 96.71  
+ RPA_LRI         postSCF              243.60  1        243.60  3.83   
+ RPA_LRI         cal_postSCF_exx      154.89  1        154.89  2.43   
+ LRI_CV          set_orbitals         64.84   3        21.61   1.02   
+ RPA_LRI         out_coulomb_k_v1     98.93   2        49.46   1.55   
+ RPA_LRI         output_ewald_coulomb 87.36   1        87.36   1.37   
+ YlmReal         rlylm                190.67  32793850 0.00    2.99   
+----------------------------------------------------------------------
+
+
+ START  Time  : Sat Dec 12 10:54:49 2026
+ FINISH Time  : Sat Dec 12 12:41:12 2026
+ TOTAL  Time  : 6383
+ SEE INFORMATION IN : OUT.ABACUS/

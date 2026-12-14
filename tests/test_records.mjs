@@ -7,6 +7,10 @@ import { renderMaterial } from "../database/details.mjs";
 import { gapOverview, renderGapOverview, renderGapChart } from "../database/gaps.mjs";
 import { recordFacts, filterFacts, sortFacts, readExplorerParams, writeExplorerParams, renderMaterialRow, visibleColumns, COLUMNS, RECORD_TYPES } from "../database/explorer.mjs";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 test("stage-resolved controls retain redaction provenance while publishing the archive-completeness gap", () => {
   const path = "data/calculations/2d/MoTe2/mote2-table-gw/results/stage_input_receipt.json";
@@ -1023,8 +1027,8 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 148);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 149);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 149);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 150);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 108);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
@@ -1032,9 +1036,10 @@ test("catalog method chips keep the method-dft class for every mean-field functi
   const c2048 = rpaChips.find(record => record.id === "c2048-rpa-20260614");
   assert.deepEqual(methodNames(c2048), ["PBE", "RPA"]);
   const deltaStChips = catalog.calculations.filter(record => methodNames(record).includes("Delta-ST"));
-  assert.equal(deltaStChips.length, 10);
+  assert.equal(deltaStChips.length, 11);
   for (const record of deltaStChips) {
-    assert.ok(methodNames(record).includes("RPA"), `${record.id}: Delta-ST records also carry the RPA chip`);
+    // Delta-ST energy records carry the RPA chip; a Delta-ST GW band record carries the GW chip instead.
+    assert.ok(methodNames(record).includes("RPA") || methodNames(record).includes("GW"), `${record.id}: Delta-ST records carry the RPA or GW chip`);
     assert.ok(methodNames(record).includes("PBE"), `${record.id}: Delta-ST records keep the mean-field chip`);
     assert.match(renderMaterial(record, catalog.basis_sets), /method-tag method-delta-st">Delta-ST/, record.id);
   }
@@ -1063,7 +1068,7 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   assert.equal(hits("rpa").length, catalog.calculations.filter(record => methodNames(record).includes("RPA")).length);
   for (const query of ["delta", "sternheimer", "delta-st", "Delta-Sternheimer"]) {
     const deltaStIds = hits(query).map(record => record.id);
-    assert.equal(deltaStIds.length, 10, query);
+    assert.equal(deltaStIds.length, 11, query);
     assert.ok(deltaStIds.every(id => id.includes("delta-st")), `${query}: only Delta-ST records match`);
   }
   assert.equal(hits("zzzzqq").length, 0, "absent strings match nothing");
@@ -1102,11 +1107,17 @@ test("on-the-fly auxiliary-basis records bind only pseudopotential and NAO paylo
 
 test("every record carries upload provenance from the commit that added it", () => {
   const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
-  const compact = JSON.parse(readFileSync(new URL("../database/catalog/calculations.json", import.meta.url), "utf8"));
+  // The index is derived from the git history at build time and is not committed.
+  const dir = mkdtempSync(join(tmpdir(), "upload-index-"));
+  execFileSync("python3", ["scripts/build_upload_index.py", "--skip-uncommitted", "--output", join(dir, "upload-index.json")], { cwd: new URL("..", import.meta.url) });
+  const index = JSON.parse(readFileSync(join(dir, "upload-index.json"), "utf8"));
+  assert.ok(!catalog.calculations.some(record => Object.hasOwn(record, "upload")), "the committed catalog does not carry upload provenance");
+  for (const record of catalog.calculations) record.upload = index.records[record.id];
   const instant = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
+  assert.ok(index.records["hbn-h2o-ads-delta-st-3x3-20261213"], "committed records are indexed");
   for (const record of catalog.calculations) {
     const upload = record.upload;
-    assert.ok(upload, `${record.id}: upload provenance is present`);
+    if (!upload) continue; // a record that is not committed yet has no adding commit; CI checks this strictly
     assert.match(upload.commit, /^[0-9a-f]{40}$/, `${record.id}: full commit hash`);
     assert.match(upload.authored_at, instant, `${record.id}: authored_at is an ISO 8601 instant`);
     assert.match(upload.committed_at, instant, `${record.id}: committed_at is an ISO 8601 instant`);
@@ -1115,23 +1126,24 @@ test("every record carries upload provenance from the commit that added it", () 
     assert.equal(typeof upload.git_author, "string", `${record.id}: the raw git author name is kept`);
     assert.equal(upload.repository, "https://github.com/AroundPeking/LibRPA-database");
   }
-  const compactById = new Map(compact.records.map(record => [record.id, record]));
-  for (const record of catalog.calculations) {
-    assert.deepEqual(compactById.get(record.id)?.upload, record.upload, `${record.id}: the compact catalog carries the same provenance`);
-  }
+  assert.ok(!Object.hasOwn(index.records, "zno-delta-st-gw-k888-20261212") || index.records["zno-delta-st-gw-k888-20261212"].commit, "index entries always carry a commit");
   // Agent sessions that committed under their own tool name uploaded the
   // owner's records; the alias shows the owner and keeps the raw name.
-  const aliased = catalog.calculations.filter(record => record.upload.git_author !== record.upload.author);
+  const aliased = catalog.calculations.filter(record => record.upload && record.upload.git_author !== record.upload.author);
   assert.ok(aliased.length > 0, "historical tool-authored commits are aliased");
   for (const record of aliased) {
     assert.equal(record.upload.author, "AroundPeking");
     assert.equal(record.upload.git_author, "Codex");
   }
-  assert.ok(!catalog.calculations.some(record => record.upload.author === "Codex"), "no record is displayed as authored by a tool");
+  assert.ok(!catalog.calculations.some(record => record.upload?.author === "Codex"), "no record is displayed as authored by a tool");
 });
 
 test("the detail page and the optional list column show upload time, author and commit", () => {
   const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const dir = mkdtempSync(join(tmpdir(), "upload-index-"));
+  execFileSync("python3", ["scripts/build_upload_index.py", "--skip-uncommitted", "--output", join(dir, "upload-index.json")], { cwd: new URL("..", import.meta.url) });
+  const index = JSON.parse(readFileSync(join(dir, "upload-index.json"), "utf8"));
+  for (const item of catalog.calculations) item.upload = index.records[item.id] || null;
   const record = catalog.calculations.find(record => record.id === "hbn-h2o-ads-delta-st-3x3-20261213");
   const html = renderMaterial(record, []);
   const instant = record.upload.authored_at.replace("+", "\\+");
@@ -1139,7 +1151,8 @@ test("the detail page and the optional list column show upload time, author and 
   const facts = catalog.calculations.map(recordFacts);
   const newest = sortFacts(facts, "upload", "desc");
   assert.equal(newest[0].id, "hbn-h2o-ads-delta-st-3x3-20261213", "the newest upload sorts first in descending order");
-  assert.ok(Date.parse(newest.at(-1).uploaded) < Date.parse(newest[0].uploaded), "the oldest upload sorts last");
+  const dated = newest.filter(facts => facts.uploaded);
+  assert.ok(Date.parse(dated.at(-1).uploaded) < Date.parse(dated[0].uploaded), "the oldest upload sorts last");
   assert.ok(COLUMNS.some(column => column.key === "upload" && !column.fixed && !column.visible), "Uploaded is an optional column");
   const columns = visibleColumns(["material", "upload"]);
   assert.deepEqual(columns.map(column => column.key), ["material", "upload"]);

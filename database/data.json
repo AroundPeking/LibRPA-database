@@ -12617,6 +12617,89 @@
     },
     {
       "schema_version": 1,
+      "id": "O-ONCV-6e-2s2p1d-13-noabf",
+      "element": "O",
+      "family": "ONCV PBE q6 + 2s2p1d physical NAO (7 au)",
+      "validation_scope": "Exact production PP and physical NAO payload of the ZnO finite-element Delta-Sternheimer G0W0 campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+      "source": {
+        "collection": "Complete finite-element Delta-Sternheimer G0W0 of zincblende ZnO on an 8x8x8 grid (2026-12-12)"
+      },
+      "files": [
+        {
+          "role": "pp",
+          "path": "data/elements/O/pseudopotentials/8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139.upf",
+          "sha256": "8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139",
+          "size_bytes": 89982,
+          "original_name": "O_ONCV_PBE-1.0.upf",
+          "original_sha256": "8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139",
+          "label": "O_ONCV_PBE-1.0.upf",
+          "transformation": "none",
+          "display_name": "O_ONCV_PBE-1.0.upf",
+          "download_name": "O_ONCV_PBE-1.0.upf",
+          "name_source": "recorded",
+          "original_names": [
+            "O_ONCV_PBE-1.0.upf"
+          ]
+        },
+        {
+          "role": "nao",
+          "path": "data/elements/O/orbitals/3f8509f68456425920fbb2e6ad41e03cf3cd0084da4e6fe5c57060daf108c6da.orb",
+          "sha256": "3f8509f68456425920fbb2e6ad41e03cf3cd0084da4e6fe5c57060daf108c6da",
+          "size_bytes": 80379,
+          "original_name": "O_gga_7au_100Ry_2s2p1d.orb",
+          "original_sha256": "3f8509f68456425920fbb2e6ad41e03cf3cd0084da4e6fe5c57060daf108c6da",
+          "label": "O_gga_7au_100Ry_2s2p1d.orb",
+          "transformation": "none",
+          "dimensions": {
+            "lmax": 2,
+            "counts": {
+              "S": 2,
+              "P": 2,
+              "D": 1
+            },
+            "basis_dimension": 13
+          },
+          "display_name": "O_gga_7au_100Ry_2s2p1d.orb",
+          "download_name": "O_gga_7au_100Ry_2s2p1d.orb",
+          "name_source": "recorded",
+          "original_names": [
+            "O_gga_7au_100Ry_2s2p1d.orb"
+          ]
+        }
+      ],
+      "used_by": [
+        "zno-delta-st-gw-k888-20261212"
+      ],
+      "label": {
+        "schema_version": 1,
+        "element": "O",
+        "valence_electrons": 6,
+        "orbital": {
+          "shells": "2s2p1d",
+          "channels": {
+            "S": 2,
+            "P": 2,
+            "D": 1
+          },
+          "dimension_per_atom": 13
+        },
+        "auxiliary": null,
+        "uses": [
+          {
+            "record_id": "zno-delta-st-gw-k888-20261212",
+            "material": "ZnO",
+            "formula": "ZnO",
+            "dimension": "3d",
+            "result": "GW gap 1.75 eV"
+          }
+        ],
+        "size_basis": "per atom",
+        "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
+        "sentence": "O: 6 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 1 calculation: ZnO GW gap 1.75 eV."
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "O-ONCV-6e-3s3p2d-22-noabf",
       "element": "O",
       "family": "ONCV PBE + 3s3p2d physical NAO",
@@ -24294,6 +24377,91 @@
         "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
         "sentence": "Zn: 20 valence electrons, 6s3p3d2f, 44 functions per atom, 499 auxiliary functions per atom. 1 calculation: ZnO GW gap 1.92 eV."
       }
+    },
+    {
+      "schema_version": 1,
+      "id": "Zn-ONCV-20e-4s2p2d1f-27-noabf",
+      "element": "Zn",
+      "family": "ONCV PBE q20 + 4s2p2d1f physical NAO (9 au)",
+      "validation_scope": "Exact production PP and physical NAO payload of the ZnO finite-element Delta-Sternheimer G0W0 campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+      "source": {
+        "collection": "Complete finite-element Delta-Sternheimer G0W0 of zincblende ZnO on an 8x8x8 grid (2026-12-12)"
+      },
+      "files": [
+        {
+          "role": "pp",
+          "path": "data/elements/Zn/pseudopotentials/cb86317885a005368bc104cd1ad62113a5f3c9cd3fb791fc9b9902a7fd71cbb0.upf",
+          "sha256": "cb86317885a005368bc104cd1ad62113a5f3c9cd3fb791fc9b9902a7fd71cbb0",
+          "size_bytes": 115337,
+          "original_name": "Zn_ONCV_PBE-1.0.upf",
+          "original_sha256": "cb86317885a005368bc104cd1ad62113a5f3c9cd3fb791fc9b9902a7fd71cbb0",
+          "label": "Zn_ONCV_PBE-1.0.upf",
+          "transformation": "none",
+          "display_name": "Zn_ONCV_PBE-1.0.upf",
+          "download_name": "Zn_ONCV_PBE-1.0.upf",
+          "name_source": "recorded",
+          "original_names": [
+            "Zn_ONCV_PBE-1.0.upf"
+          ]
+        },
+        {
+          "role": "nao",
+          "path": "data/elements/Zn/orbitals/dbba6cba1dbb0331c904f13e20abb4c4c3988b501e74660419eb60aa3fd0ab2a.orb",
+          "sha256": "dbba6cba1dbb0331c904f13e20abb4c4c3988b501e74660419eb60aa3fd0ab2a",
+          "size_bytes": 185283,
+          "original_name": "Zn_gga_9au_100Ry_4s2p2d1f.orb",
+          "original_sha256": "dbba6cba1dbb0331c904f13e20abb4c4c3988b501e74660419eb60aa3fd0ab2a",
+          "label": "Zn_gga_9au_100Ry_4s2p2d1f.orb",
+          "transformation": "none",
+          "dimensions": {
+            "lmax": 3,
+            "counts": {
+              "S": 4,
+              "P": 2,
+              "D": 2,
+              "F": 1
+            },
+            "basis_dimension": 27
+          },
+          "display_name": "Zn_gga_9au_100Ry_4s2p2d1f.orb",
+          "download_name": "Zn_gga_9au_100Ry_4s2p2d1f.orb",
+          "name_source": "recorded",
+          "original_names": [
+            "Zn_gga_9au_100Ry_4s2p2d1f.orb"
+          ]
+        }
+      ],
+      "used_by": [
+        "zno-delta-st-gw-k888-20261212"
+      ],
+      "label": {
+        "schema_version": 1,
+        "element": "Zn",
+        "valence_electrons": 20,
+        "orbital": {
+          "shells": "4s2p2d1f",
+          "channels": {
+            "S": 4,
+            "P": 2,
+            "D": 2,
+            "F": 1
+          },
+          "dimension_per_atom": 27
+        },
+        "auxiliary": null,
+        "uses": [
+          {
+            "record_id": "zno-delta-st-gw-k888-20261212",
+            "material": "ZnO",
+            "formula": "ZnO",
+            "dimension": "3d",
+            "result": "GW gap 1.75 eV"
+          }
+        ],
+        "size_basis": "per atom",
+        "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
+        "sentence": "Zn: 20 valence electrons, 4s2p2d1f, 27 functions per atom, no auxiliary basis. 1 calculation: ZnO GW gap 1.75 eV."
+      }
     }
   ],
   "calculations": [
@@ -24852,14 +25020,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -25223,14 +25383,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "67f8e16c9bec5beb348dd2a2d55f63da91027410",
-        "authored_at": "2026-12-04T22:43:16+08:00",
-        "committed_at": "2026-12-04T22:43:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -25775,14 +25927,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -26146,14 +26290,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "67f8e16c9bec5beb348dd2a2d55f63da91027410",
-        "authored_at": "2026-12-04T22:43:16+08:00",
-        "committed_at": "2026-12-04T22:43:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -26653,14 +26789,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -27024,14 +27152,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "67f8e16c9bec5beb348dd2a2d55f63da91027410",
-        "authored_at": "2026-12-04T22:43:16+08:00",
-        "committed_at": "2026-12-04T22:43:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -27576,14 +27696,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -27947,14 +28059,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "67f8e16c9bec5beb348dd2a2d55f63da91027410",
-        "authored_at": "2026-12-04T22:43:16+08:00",
-        "committed_at": "2026-12-04T22:43:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -28499,14 +28603,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -29468,14 +29564,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "2d502386e7fc3aae3113d5b1d97a21a6ec46756c",
-        "authored_at": "2026-11-26T10:36:14+08:00",
-        "committed_at": "2026-11-26T10:36:14+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -29946,14 +30034,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -30469,14 +30549,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -31017,14 +31089,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -31540,14 +31604,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -31900,14 +31956,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "f4be20138136486992006a516161f99ebf553e42",
-        "authored_at": "2026-12-05T08:41:33+08:00",
-        "committed_at": "2026-12-05T08:41:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -32373,14 +32421,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -32744,14 +32784,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "67f8e16c9bec5beb348dd2a2d55f63da91027410",
-        "authored_at": "2026-12-04T22:43:16+08:00",
-        "committed_at": "2026-12-04T22:43:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -33267,14 +33299,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -33806,14 +33830,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -34343,14 +34359,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -34824,14 +34832,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -36061,14 +36061,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "06e09daa1073774a71bef4480cc50453ed618c59",
-        "authored_at": "2026-12-14T13:10:25+08:00",
-        "committed_at": "2026-12-14T13:10:25+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -42807,14 +42799,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -43073,14 +43057,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -43383,14 +43359,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -43693,14 +43661,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -44081,14 +44041,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -44579,14 +44531,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -44848,14 +44792,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -45152,14 +45088,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -45464,14 +45392,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -45962,14 +45882,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -46352,14 +46264,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -46831,14 +46735,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -47221,14 +47117,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -47719,14 +47607,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -47988,14 +47868,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -48309,14 +48181,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -48621,14 +48485,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -49009,14 +48865,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -49488,14 +49336,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -49757,14 +49597,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -50061,14 +49893,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -50373,14 +50197,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -50761,14 +50577,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -51259,14 +51067,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -51710,14 +51510,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -52348,14 +52140,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -52609,14 +52393,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -52907,14 +52683,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -53213,14 +52981,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -53591,14 +53351,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -54059,14 +53811,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -54954,14 +54698,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "1ed9d18b5220838de26bfe6e187d02bce98bb190",
-        "authored_at": "2026-12-08T14:35:07+08:00",
-        "committed_at": "2026-12-08T14:35:07+08:00",
-        "author": "userchba",
-        "git_author": "userchba",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -55229,14 +54965,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -55714,14 +55442,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": null,
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -56026,14 +55746,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -56730,14 +56442,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "1ed9d18b5220838de26bfe6e187d02bce98bb190",
-        "authored_at": "2026-12-08T14:35:07+08:00",
-        "committed_at": "2026-12-08T14:35:07+08:00",
-        "author": "userchba",
-        "git_author": "userchba",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -57005,14 +56709,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -57272,14 +56968,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -57582,14 +57270,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -57892,14 +57572,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -58371,14 +58043,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -58639,14 +58303,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -58949,14 +58605,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -59259,14 +58907,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -59647,14 +59287,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -60126,14 +59758,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -60603,14 +60227,6 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -60830,14 +60446,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -61097,14 +60705,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -61457,14 +61057,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -61815,14 +61407,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -62307,14 +61891,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "23dc36c83363ff4312ae06a3ad5321bc59a154b5",
-        "authored_at": "2026-12-09T14:26:30+08:00",
-        "committed_at": "2026-12-09T14:26:30+08:00",
-        "author": "AroundPeking",
-        "git_author": "Codex",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -62830,14 +62406,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -63100,14 +62668,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -63404,14 +62964,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -63764,14 +63316,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -64258,14 +63802,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "23dc36c83363ff4312ae06a3ad5321bc59a154b5",
-        "authored_at": "2026-12-09T14:26:30+08:00",
-        "committed_at": "2026-12-09T14:26:30+08:00",
-        "author": "AroundPeking",
-        "git_author": "Codex",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -64737,14 +64273,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -65006,14 +64534,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -65310,14 +64830,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -65622,14 +65134,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -66114,14 +65618,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "23dc36c83363ff4312ae06a3ad5321bc59a154b5",
-        "authored_at": "2026-12-09T14:26:30+08:00",
-        "committed_at": "2026-12-09T14:26:30+08:00",
-        "author": "AroundPeking",
-        "git_author": "Codex",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -66593,14 +66089,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -66861,14 +66349,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -67171,14 +66651,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -67498,14 +66970,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -68040,14 +67504,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -68306,14 +67762,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -68616,14 +68064,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -68926,14 +68366,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -69192,14 +68624,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -69502,14 +68926,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -69812,14 +69228,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -70078,14 +69486,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -70388,14 +69788,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -70698,14 +70090,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -71213,14 +70597,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -71479,14 +70855,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -71789,14 +71157,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -72099,14 +71459,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -72367,14 +71719,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -72727,14 +72071,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -73085,14 +72421,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -73579,14 +72907,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "23dc36c83363ff4312ae06a3ad5321bc59a154b5",
-        "authored_at": "2026-12-09T14:26:30+08:00",
-        "committed_at": "2026-12-09T14:26:30+08:00",
-        "author": "AroundPeking",
-        "git_author": "Codex",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -74058,14 +73378,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -74767,14 +74079,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -75464,14 +74768,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -76041,14 +75337,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -76308,14 +75596,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -76660,14 +75940,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -77020,14 +76292,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -77512,14 +76776,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "23dc36c83363ff4312ae06a3ad5321bc59a154b5",
-        "authored_at": "2026-12-09T14:26:30+08:00",
-        "committed_at": "2026-12-09T14:26:30+08:00",
-        "author": "AroundPeking",
-        "git_author": "Codex",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -77991,14 +77247,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -78259,14 +77507,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -78569,14 +77809,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -78879,14 +78111,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -79424,14 +78648,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -79691,14 +78907,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -79995,14 +79203,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -80307,14 +79507,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -80695,14 +79887,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -81194,14 +80378,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -81464,14 +80640,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -81774,14 +80942,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -82084,14 +81244,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -82607,14 +81759,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -83203,14 +82347,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -83464,14 +82600,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -83810,14 +82938,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -84164,14 +83284,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -84838,14 +83950,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "7a47b3ef196562c49229a7df0dee5a06627f1e1b",
-        "authored_at": "2026-11-22T01:34:43+08:00",
-        "committed_at": "2026-11-22T12:05:38+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -85216,14 +84320,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -85684,14 +84780,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -86051,14 +85139,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "3c1f71627648cd8a4775f6879254598a52a6641b",
-        "authored_at": "2026-11-27T15:16:03+08:00",
-        "committed_at": "2026-11-27T15:16:03+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -86724,14 +85804,6 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
-      "upload": {
-        "commit": "626cc9170d297026af958fe8aabc60d7cee91e57",
-        "authored_at": "2026-10-18T02:13:33+08:00",
-        "committed_at": "2026-10-18T02:13:33+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -86991,14 +86063,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -87295,14 +86359,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -87607,14 +86663,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -87995,14 +87043,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "9d3a091beb3f54ed86bf29033c0d9c523d13263f",
-        "authored_at": "2026-12-06T11:54:31+08:00",
-        "committed_at": "2026-12-06T12:24:16+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -88474,14 +87514,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -88973,19 +88005,534 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
           "software.abacus.identity: full immutable commit or executable SHA-256 is required"
         ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "zno-delta-st-gw-k888-20261212",
+      "experimental_gap": null,
+      "material": "ZnO",
+      "formula": "ZnO",
+      "dimension": "3d",
+      "record_type": "band",
+      "workflow": {
+        "frontend": "abacus",
+        "task": "gw",
+        "response": "delta_sternheimer"
+      },
+      "source": {
+        "collection": "Complete finite-element Delta-Sternheimer G0W0 of zincblende ZnO on an 8x8x8 grid (2026-12-12)",
+        "run_directory": "fe_gw_ibx_ssh/cases/ZnO_k888",
+        "material_directory": "ZnO",
+        "reference": "Manuscript delta_st/04_delta_st_gw, section on ZB-ZnO (8x8x8, clean V_full), 2026-12-12"
+      },
+      "species": [
+        {
+          "element": "Zn",
+          "set_id": "Zn-ONCV-20e-4s2p2d1f-27-noabf",
+          "asset_aliases": {
+            "pp": "Zn_ONCV_PBE-1.0.upf",
+            "nao": "Zn_gga_9au_100Ry_4s2p2d1f.orb"
+          },
+          "linkage": "exact production PP and physical NAO (SHA-256 matched); auxiliary basis generated in-run by PCA",
+          "missing_roles": []
+        },
+        {
+          "element": "O",
+          "set_id": "O-ONCV-6e-2s2p1d-13-noabf",
+          "asset_aliases": {
+            "pp": "O_ONCV_PBE-1.0.upf",
+            "nao": "O_gga_7au_100Ry_2s2p1d.orb"
+          },
+          "linkage": "exact production PP and physical NAO (SHA-256 matched); auxiliary basis generated in-run by PCA",
+          "missing_roles": []
+        }
+      ],
+      "basis_candidates": [],
+      "software": {
+        "abacus": {
+          "source_url": "https://github.com/AroundPeking/abacus-develop",
+          "commit": null,
+          "executable_sha256": "3a9cb3b20cfac483bd7b5ace45d710ad562c4a071dc8e9835efb45fd67b45e4d",
+          "evidence": [
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/software_identity.txt",
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/fegw_e3_ns16_run.log"
+          ],
+          "note": "v3.11.0-beta10 build without Git metadata (the program prints 'Commit: unknown'); identified by the SHA-256 of the executable that was in the campaign's binary path before the 2026-12-13 rebuild."
+        },
+        "librpa": {
+          "source_url": "https://github.com/AESM-Group/LibRPA",
+          "commit": "dbb41f440580f3a92040ada36c6337a9efad7d58",
+          "evidence": [
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/librpa_sos.log"
+          ],
+          "note": "Source commit printed in the archived LibRPA output (branch pr109, build 2026-12-02); used for the SOS reference G0W0 bands only."
+        }
+      },
+      "auxiliary_basis": {
+        "mode": "pca_generated",
+        "threshold": 0.0001,
+        "evidence": [
+          "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/INPUT"
+        ]
+      },
+      "computational_scale": {
+        "atom_count": 2,
+        "n_bands": 22,
+        "n_path_kpoints": 116,
+        "ao_count": 40,
+        "irreducible_kpoints": 29
+      },
+      "performance": {
+        "cluster_label": "Songshanhu Intel Xeon (56-core nodes)",
+        "wall_time_seconds": 6383,
+        "nodes": 1,
+        "mpi_ranks": 1,
+        "omp_threads_per_rank": 56,
+        "evidence": [
+          "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/stage_table.csv"
+        ]
+      },
+      "structure_identity": {
+        "algorithm": "cell-sites-v1",
+        "sha256": "2f715ab8a896833f57910042d4c990b487f4a04b63d5bdf87ce23616a235b3df",
+        "evidence": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/STRU"
+      },
+      "summary": {
+        "observable": "Complete Delta-Sternheimer G0W0 Gamma-point direct gap (8x8x8 k/q mesh, FE e3/Ns16)",
+        "value": 2.81595,
+        "unit": "eV",
+        "gw_gap_ev": 2.81595,
+        "dft_gap_ev": 0.73403,
+        "gap_definition": "Gamma-point direct gap of zincblende ZnO: conduction band 14 minus the highest of the three O 2p valence bands (bands 11-13) at Gamma, from the complete finite-element Delta-Sternheimer G0W0 (Wc from Delta-Sternheimer chi0 with the Ewald-corrected reference Coulomb; self-energy = AO-space deterministic part + stochastic FE complement, 16 imaginary frequencies, Thiele analytic continuation, self-consistent QP solve). PBE and SOS reference values use the same states.",
+        "notes": "QP energies are solved on the 29 irreducible k points of the 8x8x8 grid, unfolded by the Oh symmetry operations and interpolated as QP-minus-PBE shifts onto the 116-point dense NSCF PBE path; path points off the grid are therefore interpolated. The three O 2p valence bands are split by 14.2 meV at Gamma in this e3/Ns16 result; the gap to band 13 alone is 2.8251 eV and to the triplet mean 2.8237 eV (the manuscript headline 2.825 eV uses band 13). FE-grid refinement at Gamma gives 2.8332 eV (e4/Ns32) and 2.8697 eV (e5/Ns32) for the same top-valence definition. No EXX band path was computed for this campaign. The archived ABACUS chi0 program output covers q point 2 only; the other 27 q points remain on the cluster. All-electron reference about 2.80 eV (LAPW+HLO).",
+        "gates": [],
+        "scope": "Specific 3D geometry, ONCV PBE pseudopotentials with DZP numerical orbitals, 8x8x8 k/q mesh, FE discretisation e3 with Ns16 stochastic vectors, 16 imaginary frequencies and the stated analytic continuation."
+      },
+      "properties": [
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap",
+          "method": "PBE",
+          "value": 0.73403,
+          "unit": "eV",
+          "status": "reported",
+          "evidence": [
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/KS_band_spin_1.dat",
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/high_symmetry_gaps.json"
+          ],
+          "definition": "PBE Gamma-point direct gap (conduction band 14 minus the highest O 2p valence band at Gamma, where the triplet is degenerate) on the 8x8x8 grid."
+        },
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap",
+          "method": "G0W0",
+          "value": 1.75328,
+          "unit": "eV",
+          "status": "reported",
+          "evidence": [
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/high_symmetry_gaps.json"
+          ],
+          "definition": "Reference G0W0 Gamma-point direct gap from the LibRPA sum-over-states calculation with the analytic head and wing correction on the same 8x8x8 grid; archived for comparison only."
+        },
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap",
+          "method": "Delta-ST G0W0",
+          "value": 2.81595,
+          "unit": "eV",
+          "status": "reported",
+          "evidence": [
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/GW_band_spin_1.dat",
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/qp_energies_ibz_e3_ns16.csv",
+            "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/high_symmetry_gaps.json"
+          ],
+          "definition": "Complete finite-element Delta-Sternheimer G0W0 Gamma-point direct gap (FE e3/Ns16), same states as the PBE and reference G0W0 values."
+        }
+      ],
+      "missing": [
+        "No EXX band path for this campaign.",
+        "ABACUS chi0 program output archived for q point 2 only.",
+        "Path bands off the 8x8x8 grid are interpolated QP shifts."
+      ],
+      "recommendation": null,
+      "files": {
+        "inputs": [
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/INPUT",
+            "sha256": "b7d9f31cddd4417fb0e80e1138e24e3be2f784bc2d1b4ecedd600316cc654788",
+            "size_bytes": 1435,
+            "label": "ABACUS input (FE-GW self-energy, e3/Ns16)",
+            "original_name": "INPUT",
+            "original_sha256": "b7d9f31cddd4417fb0e80e1138e24e3be2f784bc2d1b4ecedd600316cc654788",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/STRU",
+            "sha256": "2bdf1e7258c750fa996a829beb07ce43951fa38e7050bfa48987c53b10a9076f",
+            "size_bytes": 362,
+            "label": "ABACUS structure (zincblende ZnO, 2-atom cell)",
+            "original_name": "STRU",
+            "original_sha256": "2bdf1e7258c750fa996a829beb07ce43951fa38e7050bfa48987c53b10a9076f",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/KPT",
+            "sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+            "size_bytes": 29,
+            "label": "ABACUS k points (8x8x8)",
+            "original_name": "KPT",
+            "original_sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/frequency_grid.dat",
+            "sha256": "caaf194e0345bb04e31012e217670257ea946c120fe2f1f35765ec7edc6b78fe",
+            "size_bytes": 704,
+            "label": "Imaginary-frequency grid (16 points)",
+            "original_name": "frequency_grid.dat",
+            "original_sha256": "caaf194e0345bb04e31012e217670257ea946c120fe2f1f35765ec7edc6b78fe",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/INPUT__chi0_q2",
+            "sha256": "b7d9f31cddd4417fb0e80e1138e24e3be2f784bc2d1b4ecedd600316cc654788",
+            "size_bytes": 1435,
+            "label": "ABACUS input (FE Delta-Sternheimer chi0, q point 2)",
+            "original_name": "INPUT",
+            "original_sha256": "b7d9f31cddd4417fb0e80e1138e24e3be2f784bc2d1b4ecedd600316cc654788",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/INPUT__ref_coulomb",
+            "sha256": "b84f220656cb2862101a132f976f21e18ed9d31998bd2ecf0a6637f75a00f888",
+            "size_bytes": 1237,
+            "label": "ABACUS input (Ewald reference Coulomb)",
+            "original_name": "INPUT",
+            "original_sha256": "b84f220656cb2862101a132f976f21e18ed9d31998bd2ecf0a6637f75a00f888",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/INPUT__nscf",
+            "sha256": "5e5e095330b324c0bb36c0822c4e1bd405ff031f2088fecea462bc08799d1965",
+            "size_bytes": 751,
+            "label": "ABACUS input (dense NSCF band path, 116 k points)",
+            "original_name": "INPUT",
+            "original_sha256": "5e5e095330b324c0bb36c0822c4e1bd405ff031f2088fecea462bc08799d1965",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/KPT__nscf",
+            "sha256": "f1a9f86bdb7c3f1353595de68239379c25efeb0201f2830ae9872805563ee974",
+            "size_bytes": 166,
+            "label": "ABACUS band-path k points",
+            "original_name": "KPT",
+            "original_sha256": "f1a9f86bdb7c3f1353595de68239379c25efeb0201f2830ae9872805563ee974",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/librpa.in",
+            "sha256": "dd09fa7982f67d31a57ab3b18cbc2a51dd890c075f83a2d3cf6adc97e6c3eeed",
+            "size_bytes": 606,
+            "label": "LibRPA input (SOS reference G0W0)",
+            "original_name": "librpa.in",
+            "original_sha256": "dd09fa7982f67d31a57ab3b18cbc2a51dd890c075f83a2d3cf6adc97e6c3eeed",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/build_W_dst_zno_clean.py",
+            "sha256": "deaccf44140f369d45b98fe1cb97893bb4555837168cd3da8b236bbc41371e21",
+            "size_bytes": 12456,
+            "label": "Script assembling the Delta-Sternheimer Wc on the 8x8x8 grid",
+            "original_name": "build_W_dst_zno_clean.py",
+            "original_sha256": "deaccf44140f369d45b98fe1cb97893bb4555837168cd3da8b236bbc41371e21",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/sub__fegw_e3_ns16.sh",
+            "sha256": "336730024c059b3d7836c28ac41c7c323d5036fb6a3d9ccde44df5bf918dc7b4",
+            "size_bytes": 1674,
+            "label": "Slurm script (FE-GW self-energy, job 32248074)",
+            "original_name": "sub.sh",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/run_chunk__chi0_e3.sbatch",
+            "sha256": "91de342097dfa2352fa61450b3cbc1488b47615aa289fc8135341aa27cebd20a",
+            "size_bytes": 3431,
+            "label": "Slurm script (FE Delta-Sternheimer chi0)",
+            "original_name": "run_chunk.sbatch",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/sub__ref_coulomb.sh",
+            "sha256": "f8a4f4bc38b55eefc9aab931afb5e9670d469772051ba6b48b388f59ddfeb3b9",
+            "size_bytes": 814,
+            "label": "Slurm script (Ewald reference Coulomb, job 32247415)",
+            "original_name": "sub.sh",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/sub__nscf_band.sh",
+            "sha256": "b181d7b2ea02d86a7e6e25445c6e6edffa5c018fd200b0ee3874b814822233de",
+            "size_bytes": 808,
+            "label": "Slurm script (dense NSCF band path, job 32250062)",
+            "original_name": "sub.sh",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/"
+          }
+        ],
+        "results": [
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/sigc_fe_gw_full__e3_ns16.txt",
+            "sha256": "17f7cdc4811e779847a701ff8f44a2ab099669f94fd2a4ac46568dc5a265240b",
+            "size_bytes": 1217390,
+            "label": "Correlation self-energy on the imaginary axis, complete Delta-ST (SOS + FE complement), e3/Ns16",
+            "original_name": "sigc_fe_gw_full.txt",
+            "original_sha256": "17f7cdc4811e779847a701ff8f44a2ab099669f94fd2a4ac46568dc5a265240b",
+            "transformation": "none",
+            "method": "Delta-ST G0W0"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/sigc_fe_gw_det__e3_ns16.txt",
+            "sha256": "ffd2804491f2e7ece1bf3e009d67ab73bbbbfaacc633d68fb5a0f5602796e444",
+            "size_bytes": 1220724,
+            "label": "Correlation self-energy on the imaginary axis, deterministic AO-space part, e3/Ns16",
+            "original_name": "sigc_fe_gw_det.txt",
+            "original_sha256": "ffd2804491f2e7ece1bf3e009d67ab73bbbbfaacc633d68fb5a0f5602796e444",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/sigc_fe_gw_comp__e3_ns16.txt",
+            "sha256": "3d04050d5533cee6280a25b63a90496dd5a683ec5c5bc6fdec74adad371f08bf",
+            "size_bytes": 1240921,
+            "label": "Correlation self-energy on the imaginary axis, stochastic FE complement, e3/Ns16",
+            "original_name": "sigc_fe_gw_comp.txt",
+            "original_sha256": "3d04050d5533cee6280a25b63a90496dd5a683ec5c5bc6fdec74adad371f08bf",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/sigc_fe_gw_full__e5_ns32.txt",
+            "sha256": "eb23c6b7b434a9f60ab0f1d674372d48ef3aa190a0226433ebed7681de41894b",
+            "size_bytes": 124695,
+            "label": "Correlation self-energy on the imaginary axis, complete Delta-ST, e5/Ns32 (Gamma, L, X)",
+            "original_name": "sigc_fe_gw_full.txt",
+            "original_sha256": "eb23c6b7b434a9f60ab0f1d674372d48ef3aa190a0226433ebed7681de41894b",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/qp_energies_ibz_e3_ns16.csv",
+            "sha256": "69865fe509b0c6d5577a4a287ee4a7b3fda780f4e5dbfd24277d7d08079a3d5f",
+            "size_bytes": 51157,
+            "label": "Quasiparticle energies on the 29 irreducible 8x8x8 k points (e3/Ns16)",
+            "original_name": "_tmp_payload",
+            "original_sha256": "69865fe509b0c6d5577a4a287ee4a7b3fda780f4e5dbfd24277d7d08079a3d5f",
+            "transformation": "none",
+            "method": "Delta-ST G0W0"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/high_symmetry_gaps.json",
+            "sha256": "8773a600e022a9b65dce7ac295b5b159fae428631671f3fe34d77cc80c3c5757",
+            "size_bytes": 13552,
+            "label": "Direct gaps at Gamma, L, X, W, K and FE-grid convergence",
+            "original_name": "_tmp_payload",
+            "original_sha256": "8773a600e022a9b65dce7ac295b5b159fae428631671f3fe34d77cc80c3c5757",
+            "transformation": "none",
+            "method": "Delta-ST G0W0"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/KS_band_spin_1.dat",
+            "sha256": "f98b7abcb100953822d159587961d903686fd2824346e6455071e3dd0db3d6a9",
+            "size_bytes": 76098,
+            "label": "PBE bands on the 116-point path",
+            "original_name": "_tmp_payload",
+            "original_sha256": "f98b7abcb100953822d159587961d903686fd2824346e6455071e3dd0db3d6a9",
+            "transformation": "none",
+            "method": "PBE"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/GW_band_spin_1.dat",
+            "sha256": "aaab18442353a1f90601b25d765a6aae3a4d4aafc1ab6e24180d7b7f6e6bd5ed",
+            "size_bytes": 76098,
+            "label": "Complete Delta-ST G0W0 bands on the 116-point path (QP shifts interpolated from the 29 irreducible k points)",
+            "original_name": "_tmp_payload",
+            "original_sha256": "aaab18442353a1f90601b25d765a6aae3a4d4aafc1ab6e24180d7b7f6e6bd5ed",
+            "transformation": "none",
+            "method": "Delta-ST G0W0"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/stage_table.csv",
+            "sha256": "d69d03b60107967d634bfd49646cdec29d8900f7fccd048d7824b8dfd6ee1d5e",
+            "size_bytes": 343,
+            "label": "Measured resources per stage",
+            "original_name": "_tmp_payload",
+            "original_sha256": "d69d03b60107967d634bfd49646cdec29d8900f7fccd048d7824b8dfd6ee1d5e",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/analysis_thiele_qp_bands.py",
+            "sha256": "46afa87e4bd5f246145d970429fb53d1a1ab1b31816c6c91329b478aef10f680",
+            "size_bytes": 22865,
+            "label": "Analysis script: Thiele analytic continuation, self-consistent QP solve, symmetry unfolding and path interpolation",
+            "original_name": "plot_zno_complete_band.py",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/"
+          }
+        ],
+        "logs": [
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/fegw_e3_ns16_run.log",
+            "sha256": "e40632724a2477b96bb4c1205166341883114fc4526050e7078f7caa57d5fc67",
+            "size_bytes": 69483,
+            "label": "ABACUS FE-GW program output (e3/Ns16)",
+            "original_name": "run.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/fegw_e3_ns16_slurm.out",
+            "sha256": "1e80b143f67b8384301f63a6b7bd22e3cd379e17d7e48cef4fa4f09e3452c651",
+            "size_bytes": 108,
+            "label": "Slurm record of job 32248074",
+            "original_name": "slurm-32248074.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/ref_coulomb_run.log",
+            "sha256": "cea705ea04de3b99be459256ee4d972793445b9d173f93ef8133df68dddd5a1f",
+            "size_bytes": 7819,
+            "label": "ABACUS program output (Ewald reference Coulomb)",
+            "original_name": "run.log",
+            "original_sha256": "cea705ea04de3b99be459256ee4d972793445b9d173f93ef8133df68dddd5a1f",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/chi0_e3_q2_run.log",
+            "sha256": "d3f675f131177e8640b6af9db200da366fcaae5977f7e077e54a9f8d8b791053",
+            "size_bytes": 47169,
+            "label": "ABACUS FE Delta-Sternheimer chi0 program output (q point 2; the other 27 q points remain on the cluster)",
+            "original_name": "run.log",
+            "original_sha256": "d3f675f131177e8640b6af9db200da366fcaae5977f7e077e54a9f8d8b791053",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/librpa_sos.log",
+            "sha256": "65e62b2661760b67b0bb12f2e1f7497589881dccc51d5a3f694316d709ffbdf7",
+            "size_bytes": 4109455,
+            "label": "LibRPA program output (SOS reference G0W0)",
+            "original_name": "librpa_sos.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_output"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/logs/software_identity.txt",
+            "sha256": "fece7072c9924a8328e13d2440299341f5b1b1309e918987c757369a3e2283ac",
+            "size_bytes": 759,
+            "label": "Software identity of the campaign",
+            "original_name": "_tmp_payload",
+            "original_sha256": "fece7072c9924a8328e13d2440299341f5b1b1309e918987c757369a3e2283ac",
+            "transformation": "none",
+            "scientific_role": "software_identity"
+          }
+        ],
+        "figures": [
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/figures/ks_frontier.svg",
+            "sha256": "d74f0fca70ad14bdacfacbbab4bcf3ab383bd6e597eaff148c15ed450db23f9c",
+            "size_bytes": 21809,
+            "original_sha256": "d74f0fca70ad14bdacfacbbab4bcf3ab383bd6e597eaff148c15ed450db23f9c",
+            "label": "KS occupation-separated frontier",
+            "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+            "source_paths": [
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/KS_band_spin_1.dat",
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/KPT__nscf"
+            ],
+            "display_priority": "primary"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/figures/gw_frontier.svg",
+            "sha256": "0e80e92f24c4e2a5ab79f8025eebcf44a961899a47ac01a1dceddc26c438a027",
+            "size_bytes": 21625,
+            "original_sha256": "0e80e92f24c4e2a5ab79f8025eebcf44a961899a47ac01a1dceddc26c438a027",
+            "label": "GW occupation-separated frontier",
+            "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+            "source_paths": [
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/GW_band_spin_1.dat",
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/KPT__nscf"
+            ],
+            "display_priority": "primary"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/figures/band_frontier_metadata.json",
+            "sha256": "ed8073054a92ab4a6aba7c13e19ef376e1fe3659fe1a8a1208d3c69f399f9cbe",
+            "size_bytes": 213766,
+            "original_sha256": "ed8073054a92ab4a6aba7c13e19ef376e1fe3659fe1a8a1208d3c69f399f9cbe",
+            "label": "Frontier display mappings, raw audit and provenance",
+            "transformation": "derived frozen occupation-separated frontier display; raw data unchanged",
+            "source_paths": [
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/KS_band_spin_1.dat",
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/inputs/KPT__nscf",
+              "data/calculations/3d/ZnO/zno-delta-st-gw-k888-20261212/results/GW_band_spin_1.dat"
+            ],
+            "display_priority": "primary"
+          }
+        ]
+      },
+      "spin_orbit": false,
+      "spin_polarized": false,
+      "functional": "PBE",
+      "archive_completeness": {
+        "status": "complete",
+        "issues": []
       }
     },
     {
@@ -89241,14 +88788,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -89599,14 +89138,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -89974,14 +89505,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -90240,14 +89763,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -90550,14 +90065,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -90860,14 +90367,6 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
-      "upload": {
-        "commit": "02c0ec27ea5059178d1e524fc88d26ec36ab7000",
-        "authored_at": "2026-10-17T13:01:50+08:00",
-        "committed_at": "2026-10-17T13:01:50+08:00",
-        "author": "AroundPeking",
-        "git_author": "AroundPeking",
-        "repository": "https://github.com/AroundPeking/LibRPA-database"
-      },
       "archive_completeness": {
         "status": "complete",
         "issues": []

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Upload provenance (time, author, commit) of every record is read
-          # from the git history when the catalog is built; a shallow clone
+          # from the git history when the site is built; a shallow clone
           # cannot resolve the commits that added older records.
           fetch-depth: 0
       - uses: actions/setup-python@v5
@@ -38,6 +38,7 @@ jobs:
           name: validation-archive-completeness
           path: ${{ runner.temp }}/archive-completeness.json
           if-no-files-found: error
+      - run: python scripts/build_upload_index.py --check
       - run: python scripts/library.py --check-catalog
       - run: python scripts/build_indexes.py --check
       - run: python scripts/public_scan.py .

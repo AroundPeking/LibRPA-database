@@ -1,0 +1,45 @@
+INPUT_PARAMETERS
+suffix                         ABACUS
+calculation                    scf
+init_chg                       atomic
+ntype                          2
+nbands                         40
+stru_file                      STRU
+kpoint_file                    KPT
+pseudo_dir                     ./
+orbital_dir                    ./
+
+latname                        user_defined_lattice
+basis_type                     lcao
+ks_solver                      scalapack_gvx
+ecutwfc                        100
+
+nspin                          1
+dft_functional                 pbe
+smearing_method                gaussian
+smearing_sigma                 1e-4
+scf_thr                        1e-9
+scf_nmax                       150
+
+rpa                            1
+symmetry                       -1
+exx_separate_loop              1
+exx_pca_threshold              1e-4
+exx_singularity_correction     massidda
+exx_ewald_dimension            3
+exx_ccp_rmesh_times            2
+rpa_ccp_rmesh_times            5
+exx_real_number                1
+
+out_librpa_reader_version      1
+out_librpa_3d_coulomb_method   ewald
+
+out_sternheimer_librpa         1
+sternheimer_nfreq              16
+sternheimer_q_index            2
+sternheimer_delta              1
+sternheimer_delta_virtual_source ks_bands
+sternheimer_delta_max_states   0
+sternheimer_delta_norm_tol     1e-10
+sternheimer_response_discretization fe
+sternheimer_frequency_grid_file frequency_grid.dat

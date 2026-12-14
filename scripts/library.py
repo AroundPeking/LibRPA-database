@@ -1695,8 +1695,9 @@ def _public_entry(item: dict) -> dict:
 
 
 RECORD_GLOB = "data/calculations/*/*/*/record.json"
-# 上传来源只认 git 历史里“首次加入该 record.json 的提交”，不另存副本：
-# 存下来的副本会随着记录的移动、重提交而过期，而历史本身就是唯一事实来源。
+# 上传来源只认 git 历史里“首次加入该 record.json 的提交”。它由 scripts/build_upload_index.py
+# 在发布站点时生成到 database/upload-index.json，不进入提交的目录：一条记录的提交号只有在
+# 该记录提交之后才存在，写进提交的目录文件会让每条新记录的目录永远过期。
 UPLOAD_LOG_FIELDS = ("commit", "authored_at", "committed_at", "author")
 UPLOAD_LOG_FORMAT = "%x00" + "%x01".join(["%H", "%aI", "%cI", "%an"])
 UPLOAD_AUTHOR_ALIASES = Path("data/upload-author-aliases.json")
@@ -1741,13 +1742,15 @@ def load_upload_author_aliases(root: Path) -> dict[str, str]:
     return dict(authors)
 
 
-def upload_provenance(root: Path, cases: list[dict]) -> tuple[dict[str, dict], str | None]:
+def upload_provenance(root: Path, cases: list[dict], *, skip_uncommitted: bool = False) -> tuple[dict[str, dict], str | None]:
     """返回 ``({记录 id: 上传来源}, 仓库的 GitHub 地址或 None)``。
 
     只有仓库根目录带 ``.git`` 时才查询历史，并且要求每条记录都能找到
     来源提交；测试用的临时目录没有 git，此时返回空结果，不当作错误。
     历史不完整（浅克隆）时旧记录会查不到来源，这同样是错误而不是
-    “暂无信息”——CI 与推送前的本地检查都必须使用完整历史。"""
+    “暂无信息”——CI 与推送前的本地检查都必须使用完整历史。
+    ``skip_uncommitted=True`` 时，尚未进入 HEAD 的新记录不查询来源
+    （本地预览用）；已提交却查不到来源的记录仍然报错。"""
     if not (root / ".git").exists():
         return {}, None
     record_paths = {}
@@ -1767,9 +1770,16 @@ def upload_provenance(root: Path, cases: list[dict]) -> tuple[dict[str, dict], s
         # missing-provenance check below reports for every record.
         result.stdout = ""
     added = parse_upload_log(result.stdout)
+    tracked = set()
+    if skip_uncommitted:
+        tree = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "HEAD", "--", f":(glob){RECORD_GLOB}"],
+                              capture_output=True, encoding="utf-8", check=False)
+        tracked = set(tree.stdout.split()) if tree.returncode == 0 else set()
     provenance = {}
     for path, record_id in record_paths.items():
         entry = added.get(path)
+        if entry is None and skip_uncommitted and path not in tracked:
+            continue
         if entry is None:
             shallow = subprocess.run(["git", "-C", str(root), "rev-parse", "--is-shallow-repository"],
                                      capture_output=True, encoding="utf-8", check=False)
@@ -1784,7 +1794,7 @@ def upload_provenance(root: Path, cases: list[dict]) -> tuple[dict[str, dict], s
     match = GITHUB_REMOTE.match(remote.stdout.strip()) if remote.returncode == 0 else None
     repository = f"https://github.com/{match.group(1)}" if match else None
     missing = [case.get("id") for case in cases if case.get("id") not in provenance]
-    if missing:
+    if missing and not skip_uncommitted:
         raise ValueError(f"upload provenance is missing for: {', '.join(sorted(map(str, missing)))}")
     return provenance, repository
 
@@ -1848,17 +1858,14 @@ def _spin_polarized_enabled(root: Path, case: dict) -> bool:
 def build_catalog(root: Path) -> dict:
     sets, cases = load_records(root)
     validate(root, sets, cases)
-    uploads, repository = upload_provenance(root, cases)
     catalog_cases = []
     for case in cases:
         issues = completeness_issues(root, sets, case)
-        upload = uploads.get(case.get("id"))
         catalog_cases.append({**case,
                               "experimental_gap": case.get("experimental_gap"),
                               "spin_orbit": _spin_orbit_enabled(root, case),
                               "spin_polarized": _spin_polarized_enabled(root, case),
                               "functional": _mean_field_functional(root, case),
-                              "upload": {**upload, "repository": repository} if upload else None,
                               "archive_completeness": {
             "status": "incomplete" if issues else "complete",
             "issues": issues,

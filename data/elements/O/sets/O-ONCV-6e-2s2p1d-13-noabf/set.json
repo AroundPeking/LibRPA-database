@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "O-ONCV-6e-2s2p1d-13-noabf",
+  "element": "O",
+  "family": "ONCV PBE q6 + 2s2p1d physical NAO (7 au)",
+  "validation_scope": "Exact production PP and physical NAO payload of the ZnO finite-element Delta-Sternheimer G0W0 campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+  "source": {
+    "collection": "Complete finite-element Delta-Sternheimer G0W0 of zincblende ZnO on an 8x8x8 grid (2026-12-12)"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/O/pseudopotentials/8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139.upf",
+      "sha256": "8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139",
+      "size_bytes": 89982,
+      "original_name": "O_ONCV_PBE-1.0.upf",
+      "original_sha256": "8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139",
+      "label": "O_ONCV_PBE-1.0.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/O/orbitals/3f8509f68456425920fbb2e6ad41e03cf3cd0084da4e6fe5c57060daf108c6da.orb",
+      "sha256": "3f8509f68456425920fbb2e6ad41e03cf3cd0084da4e6fe5c57060daf108c6da",
+      "size_bytes": 80379,
+      "original_name": "O_gga_7au_100Ry_2s2p1d.orb",
+      "original_sha256": "3f8509f68456425920fbb2e6ad41e03cf3cd0084da4e6fe5c57060daf108c6da",
+      "label": "O_gga_7au_100Ry_2s2p1d.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 2,
+        "counts": {
+          "S": 2,
+          "P": 2,
+          "D": 1
+        },
+        "basis_dimension": 13
+      }
+    }
+  ],
+  "used_by": [
+    "zno-delta-st-gw-k888-20261212"
+  ]
+}

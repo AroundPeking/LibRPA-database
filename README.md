@@ -63,17 +63,17 @@ data/upload-author-aliases.json                   git author name -> displayed u
 
 ## Upload time and author
 
-Every record in `database/data.json` carries an `upload` block with the commit
-that first added its `record.json`, the author and committer time of that
-commit, and the author name. It is computed from the git history whenever the
-catalog is built and is never stored as a separate copy, so it cannot drift
-from the history. Building or checking the catalog therefore needs the full
-history (`git fetch --unshallow` on a shallow clone); CI checks out the full
-history for this reason. A record that has no adding commit in the history
-fails the catalog check instead of being published without provenance.
-Commits that agents made under their own tool name are shown under the
-uploader's name through `data/upload-author-aliases.json`; the raw git author
-name stays available as `git_author`.
+The website shows, for every record, the commit that first added its
+`record.json`, the author and committer time of that commit, and the author
+name, with a link to the commit on GitHub. The record page lists it in the
+overview and the record list has an optional `Uploaded` column. The data comes
+from `database/upload-index.json`, which `scripts/build_upload_index.py` derives
+from the git history when the site is built; it is not committed, because a
+record's adding commit exists only after the record itself is committed. CI
+checks out the full history and verifies that every committed record resolves
+to an adding commit. Commits that agents made under their own tool name are
+shown under the uploader's name through `data/upload-author-aliases.json`; the
+raw git author name stays available as `git_author`.
 
 ## Programmatic access and AI agents
 
