@@ -67,6 +67,12 @@ class ParseUploadLogTests(unittest.TestCase):
                           "committed_at": "2026-12-09T14:26:30+08:00", "author": "Second"})
         self.assertEqual(added["data/calculations/3d/ZnS/first/record.json"]["commit"], "a" * 40)
 
+    def test_a_utc_instant_ending_in_z_is_stored_with_a_numeric_offset(self):
+        text = "\x00" + "c" * 40 + "\x012026-12-14T16:37:30Z\x012026-12-14T16:37:30Z\x01Bot\nx/record.json\n"
+        entry = LIB.parse_upload_log(text)["x/record.json"]
+        self.assertEqual(entry["authored_at"], "2026-12-14T16:37:30+00:00")
+        self.assertEqual(entry["committed_at"], "2026-12-14T16:37:30+00:00")
+
     def test_empty_history_is_empty_and_a_damaged_record_is_rejected(self):
         self.assertEqual(LIB.parse_upload_log(""), {})
         with self.assertRaises(ValueError):

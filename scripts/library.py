@@ -1719,6 +1719,11 @@ def parse_upload_log(text: str) -> dict[str, dict]:
         if len(fields) != len(UPLOAD_LOG_FIELDS):
             raise ValueError("unexpected git log record while reading upload provenance")
         entry = dict(zip(UPLOAD_LOG_FIELDS, fields))
+        # Git prints a UTC offset of zero as "Z" (typical for commits made in a
+        # UTC environment); store every instant with a numeric offset instead.
+        for field in ("authored_at", "committed_at"):
+            if entry[field].endswith("Z"):
+                entry[field] = entry[field][:-1] + "+00:00"
         for name in names.splitlines():
             name = name.strip()
             if name and name not in added:
