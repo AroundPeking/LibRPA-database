@@ -1,0 +1,121 @@
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+ Thu Dec 10 15:54:43 2026
+ MAKE THE DIR         : OUT.librpa/
+ RUNNING WITH DEVICE  : CPU / AMD EPYC 9755 128-Core Processor (x2)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+ UNIFORM GRID DIM     : 108 * 108 * 288
+ UNIFORM GRID DIM(BIG): 27 * 27 * 72
+ DONE(0.34143    SEC) : SETUP UNITCELL
+ DONE(0.343304   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ Self-consistent calculations for electrons
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       9               1           64            64            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 23
+ ELEMENT ORBITALS        NBASE       NATOM       
+ O       2s2p1d-8au      13          1           
+ H       2s1p-8au        5           2           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.67788    SEC) : INIT PLANEWAVE
+ START CHARGE         : ATOMIC
+ DONE(1.13214    SEC) : CHARGE
+ DONE(1.15528    SEC) : POTENTIALS
+
+ ================================================================
+ SELF-CONSISTENT: 
+ ================================================================
+ DONE(1.62436    SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ LA1   -4.54528492e+02   0.00000000e+00   1.8307e-01   0.54
+ LA2   -4.54423772e+02   1.04719942e-01   1.2217e-01   0.46
+ LA3   -4.54382060e+02   4.17120244e-02   6.2350e-02   0.45
+ LA4   -4.54382532e+02  -4.71924793e-04   2.7028e-02   0.45
+ LA5   -4.54385457e+02  -2.92550479e-03   1.3341e-02   0.46
+ LA6   -4.54386963e+02  -1.50536173e-03   7.9881e-03   0.46
+ LA7   -4.54388032e+02  -1.06900522e-03   5.0872e-03   0.46
+ LA8   -4.54388450e+02  -4.18606965e-04   2.9692e-03   0.45
+ LA9   -4.54388744e+02  -2.93248218e-04   1.9648e-03   0.46
+ LA10  -4.54388827e+02  -8.38763577e-05   9.6703e-04   0.45
+ LA11  -4.54388858e+02  -3.09982225e-05   4.1627e-04   0.46
+ LA12  -4.54388884e+02  -2.57807698e-05   1.8988e-04   0.46
+ LA13  -4.54388886e+02  -1.43321050e-06   6.3032e-05   0.45
+ LA14  -4.54388890e+02  -4.48879148e-06   5.6217e-05   0.46
+ LA15  -4.54388891e+02  -9.26141329e-07   3.0473e-05   0.45
+ LA16  -4.54388892e+02  -1.10388476e-06   2.3465e-05   0.45
+ LA17  -4.54388893e+02  -5.68051799e-07   1.4474e-05   0.48
+ LA18  -4.54388893e+02  -5.92324685e-07   9.0558e-06   0.45
+ LA19  -4.54388893e+02  -4.00180360e-08   2.9504e-06   0.45
+ LA20  -4.54388893e+02  -1.82756961e-08   1.5165e-06   0.45
+ LA21  -4.54388893e+02  -1.67298741e-08   7.2833e-07   0.45
+ LA22  -4.54388893e+02   6.95958277e-10   2.1800e-07   0.45
+ LA23  -4.54388893e+02   7.09976050e-10   1.0889e-07   0.45
+ LA24  -4.54388893e+02  -5.09666903e-10   9.0284e-08   0.46
+ LA25  -4.54388893e+02  -4.78924476e-10   6.6338e-08   0.46
+ LA26  -4.54388893e+02  -5.06476651e-10   4.5995e-08   0.46
+ LA27  -4.54388893e+02   3.19025186e-12   3.3259e-08   0.45
+ LA28  -4.54388893e+02  -1.00541271e-11   2.3813e-08   0.46
+ LA29  -4.54388893e+02   2.61987350e-11   1.4117e-08   0.46
+ LA30  -4.54388893e+02  -6.69952891e-11   5.0317e-09   0.45
+ LA31  -4.54388893e+02  -2.61020607e-12   3.6837e-09   0.45
+ LA32  -4.54388893e+02   1.45978191e-11   2.9683e-09   0.46
+ LA33  -4.54388893e+02  -2.12683457e-12   1.1536e-09   0.46
+ LA34  -4.54388893e+02   2.80355466e-12   6.3225e-10   0.52
+Use rpa_ccp_rmesh_times=2 to calculate cut Coulomb
+EXX cal_Hs timing summary: full = 0.0033004 s
+KS eigenvector writer: binary v1 MPI-IO, bounded pack buffer, file OUT.librpa/KS_eigenvector_0.dat
+rpa_pca_threshold: 0.0001
+rpa_ccp_rmesh_times_cut: 2
+rpa_ccp_rmesh_times_ewald: 2
+rpa_lcao_exx(Ha): -3.844859747931562
+etxc(Ha): -4.133235780210358
+etot(Ha): -16.698477851001773
+Etot_without_rpa(Ha): -16.410101818722978
+Direct G-sum Coulomb diagnostic: iq=0 full_iq=0 dimension=2 naux=91 regular_points=102016 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.382730027000000
+Direct G-sum Coulomb diagnostic: iq=1 full_iq=1 dimension=2 naux=91 regular_points=97856 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.347045861000000
+Direct G-sum Coulomb diagnostic: iq=2 full_iq=2 dimension=2 naux=91 regular_points=97856 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.359836234000000
+Direct G-sum Coulomb diagnostic: iq=3 full_iq=3 dimension=2 naux=91 regular_points=97856 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.355222792000000
+Direct G-sum Coulomb diagnostic: iq=4 full_iq=4 dimension=2 naux=91 regular_points=97536 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.395026983000000
+Direct G-sum Coulomb diagnostic: iq=5 full_iq=5 dimension=2 naux=91 regular_points=97856 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.357502258000000
+Direct G-sum Coulomb diagnostic: iq=6 full_iq=6 dimension=2 naux=91 regular_points=97856 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.356173926000000
+Direct G-sum Coulomb diagnostic: iq=7 full_iq=7 dimension=2 naux=91 regular_points=97856 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.346685543000000
+Direct G-sum Coulomb diagnostic: iq=8 full_iq=8 dimension=2 naux=91 regular_points=97536 ecut_ry=110.000000000000000 kz_order=64 gamma_plane_order=8 hermitian_residual=0.000000000000000 elapsed_seconds=0.398536653000000
+Wrote strict 2D Coulomb head normalization to OUT.librpa/librpa_2d_coulomb_head.txt: A_lambda=45.57032503131468815, sheet_to_raw_scale=2.69309162247370670
+
+ TIME STATISTICS
+---------------------------------------------------------------
+   CLASS_NAME        NAME      TIME/s   CALLS    AVG/s  PER/%  
+---------------------------------------------------------------
+                 total         1296.83 13       99.76   100.00 
+ Driver          atomic_world  1296.83 1        1296.83 100.00 
+ Relax_Driver    relax_driver  1295.25 1        1295.25 99.88  
+ ESolver_KS      runner        1295.24 1        1295.24 99.88  
+ ESolver_KS_LCAO after_scf     1279.12 1        1279.12 98.63  
+ ModuleIO        ctrl_scf_lcao 1279.06 1        1279.06 98.63  
+---------------------------------------------------------------
+
+
+ START  Time  : Thu Dec 10 15:54:43 2026
+ FINISH Time  : Thu Dec 10 16:16:20 2026
+ TOTAL  Time  : 1297
+ SEE INFORMATION IN : OUT.librpa/

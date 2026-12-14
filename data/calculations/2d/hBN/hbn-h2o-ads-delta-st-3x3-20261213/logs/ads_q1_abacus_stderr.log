@@ -1,0 +1,27 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   HPC-node
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+Info: Local MPI proc number: 1,OpenMP thread number: 200,Total thread number: 200,Local thread limit: 256
+[MATCHED-COULOMB] Auto strict2D Gamma regularized with C0=2*pi*Lz (Lz=37.7943 Bohr, Area=174.516 Bohr^2, C0/Area=1.36073)
+[MATCHED-COULOMB] Wrote OUT.librpa/v1_sternheimer_coulomb_iq_1_rank0.dat (naux=1189, nblocks=231)
+[FE_PERIODIC] mesh=15x15x16 order=4 ndof=230400 nquad=450000 nch=1189 nkpairs=9 nfreq=12
+[FE_PERIODIC] z_frac: 0.0000 0.2317 0.3300 0.3717 0.4133 0.4550 0.4967 0.5383 0.5800 0.6217 0.6633 0.7050 0.7467 0.7883 0.8300 0.8959 1.0000
+[FE-SVD] n=0 nch=1189 smax=4.077e+00 rank(1e-3)=116 rank(1e-4)=393 rank(1e-5)=1059 rank(1e-6)=1164
+[FE-PROF] wall=12221.35s nocc_done=40 nch=1189 avg_rank=1161.0 svd_tol=1.0e-05 nblock=257 nret=217 lb=3 thr=200 avg_iter=9.81 | thread_sum(s): proj=709781.1 ham=135420.2 res=291513.3 fdm=147292.6 | svd=93.21s contract=233.35s
+[FE-PERIODIC] pair 1/9 mult=1 max_iter=16 max_res=1.00e-05 elapsed_s=12405.93
+[FE-SVD] n=0 nch=1189 smax=4.078e+00 rank(1e-3)=111 rank(1e-4)=340 rank(1e-5)=1020 rank(1e-6)=1162
+[FE-PROF] wall=20873.26s nocc_done=40 nch=1189 avg_rank=1174.8 svd_tol=1.0e-05 nblock=257 nret=217 lb=3 thr=200 avg_iter=9.19 | thread_sum(s): proj=1397135.2 ham=149214.2 res=511293.3 fdm=155506.9 | svd=107.03s contract=260.47s
+[FE-PERIODIC] pair 2/9 mult=2 max_iter=14 max_res=1.00e-05 elapsed_s=21066.33
+[FE-SVD] n=0 nch=1189 smax=4.078e+00 rank(1e-3)=110 rank(1e-4)=338 rank(1e-5)=1018 rank(1e-6)=1161
+[FE-PROF] wall=21967.03s nocc_done=40 nch=1189 avg_rank=1169.3 svd_tol=1.0e-05 nblock=257 nret=217 lb=3 thr=200 avg_iter=9.16 | thread_sum(s): proj=1417925.5 ham=150121.2 res=509053.7 fdm=154456.6 | svd=99.52s contract=410.71s
+[FE-PERIODIC] pair 4/9 mult=2 max_iter=14 max_res=1.00e-05 elapsed_s=22133.99
+[FE-SVD] n=0 nch=1189 smax=4.077e+00 rank(1e-3)=106 rank(1e-4)=306 rank(1e-5)=910 rank(1e-6)=1155
+[FE-PROF] wall=20978.55s nocc_done=40 nch=1189 avg_rank=1170.3 svd_tol=1.0e-05 nblock=257 nret=217 lb=3 thr=200 avg_iter=9.21 | thread_sum(s): proj=1404898.5 ham=149007.0 res=504507.1 fdm=153384.7 | svd=91.20s contract=333.54s
+[FE-PERIODIC] pair 5/9 mult=2 max_iter=13 max_res=1.00e-05 elapsed_s=21150.99
+[FE-SVD] n=0 nch=1189 smax=4.075e+00 rank(1e-3)=111 rank(1e-4)=341 rank(1e-5)=1020 rank(1e-6)=1161
+[FE-PROF] wall=21159.87s nocc_done=40 nch=1189 avg_rank=1174.8 svd_tol=1.0e-05 nblock=257 nret=217 lb=3 thr=200 avg_iter=9.15 | thread_sum(s): proj=1405886.9 ham=149791.3 res=509639.2 fdm=155414.9 | svd=104.73s contract=220.40s
+[FE-PERIODIC] pair 6/9 mult=2 max_iter=13 max_res=1.00e-05 elapsed_s=21331.21
+FE_WALL_S=102720.34 MAXRSS_KB=671421608

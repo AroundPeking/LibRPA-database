@@ -1023,16 +1023,16 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 147);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 148);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 148);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 149);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 108);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
-  assert.equal(rpaChips.length, 10);
+  assert.equal(rpaChips.length, 11);
   const c2048 = rpaChips.find(record => record.id === "c2048-rpa-20260614");
   assert.deepEqual(methodNames(c2048), ["PBE", "RPA"]);
   const deltaStChips = catalog.calculations.filter(record => methodNames(record).includes("Delta-ST"));
-  assert.equal(deltaStChips.length, 9);
+  assert.equal(deltaStChips.length, 10);
   for (const record of deltaStChips) {
     assert.ok(methodNames(record).includes("RPA"), `${record.id}: Delta-ST records also carry the RPA chip`);
     assert.ok(methodNames(record).includes("PBE"), `${record.id}: Delta-ST records keep the mean-field chip`);
@@ -1063,7 +1063,7 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   assert.equal(hits("rpa").length, catalog.calculations.filter(record => methodNames(record).includes("RPA")).length);
   for (const query of ["delta", "sternheimer", "delta-st", "Delta-Sternheimer"]) {
     const deltaStIds = hits(query).map(record => record.id);
-    assert.equal(deltaStIds.length, 9, query);
+    assert.equal(deltaStIds.length, 10, query);
     assert.ok(deltaStIds.every(id => id.includes("delta-st")), `${query}: only Delta-ST records match`);
   }
   assert.equal(hits("zzzzqq").length, 0, "absent strings match nothing");

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "H-GTH-1e-2s1p-5-noabf",
+  "element": "H",
+  "family": "GTH PBE q1 + 2s1p physical NAO (8 au DZP)",
+  "validation_scope": "Exact production PP and physical NAO payload of the 3x3 H2O/hBN finite-element Delta-Sternheimer RPA campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+  "notes": "5 atomic orbitals per H atom (2S + 1P); 8 au orbital, 100 Ry generation cutoff.",
+  "source": {
+    "collection": "Delta-Sternheimer finite-element RPA H2O/hBN adsorption campaign (2026-12-13)"
+  },
+  "files": [
+    {
+      "role": "pp",
+      "path": "data/elements/H/pseudopotentials/8695ac1e38068c261a028ba6411d83edf37da13432d3616923eef2301d66b22d.upf",
+      "sha256": "8695ac1e38068c261a028ba6411d83edf37da13432d3616923eef2301d66b22d",
+      "size_bytes": 42087,
+      "original_name": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+      "original_sha256": "8695ac1e38068c261a028ba6411d83edf37da13432d3616923eef2301d66b22d",
+      "label": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+      "transformation": "none"
+    },
+    {
+      "role": "nao",
+      "path": "data/elements/H/orbitals/38c8327dd6b16c0d02a5a34e688fdb2d4ec73e4a9de00a6e248e4d246db3c2fc.orb",
+      "sha256": "38c8327dd6b16c0d02a5a34e688fdb2d4ec73e4a9de00a6e248e4d246db3c2fc",
+      "size_bytes": 48149,
+      "original_name": "H_gga_8au_100Ry_2s1p.orb",
+      "original_sha256": "38c8327dd6b16c0d02a5a34e688fdb2d4ec73e4a9de00a6e248e4d246db3c2fc",
+      "label": "H_gga_8au_100Ry_2s1p.orb",
+      "transformation": "none",
+      "dimensions": {
+        "lmax": 1,
+        "counts": {
+          "S": 2,
+          "P": 1
+        },
+        "basis_dimension": 5
+      }
+    }
+  ],
+  "used_by": [
+    "hbn-h2o-ads-delta-st-3x3-20261213"
+  ],
+  "publication": {
+    "status": "database_only"
+  }
+}

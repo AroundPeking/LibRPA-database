@@ -1281,6 +1281,90 @@
     },
     {
       "schema_version": 1,
+      "id": "B-GTH-3e-2s2p1d-13-noabf",
+      "element": "B",
+      "family": "GTH PBE q3 + 2s2p1d physical NAO (8 au DZP)",
+      "validation_scope": "Exact production PP and physical NAO payload of the 3x3 H2O/hBN finite-element Delta-Sternheimer RPA campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+      "notes": "13 atomic orbitals per B atom (2S + 2P + 1D); 8 au orbital, 100 Ry generation cutoff.",
+      "source": {
+        "collection": "Delta-Sternheimer finite-element RPA H2O/hBN adsorption campaign (2026-12-13)"
+      },
+      "files": [
+        {
+          "role": "pp",
+          "path": "data/elements/B/pseudopotentials/f3fccc2fcce6ba431ee40acc90838c3293945061e80e5cc1b5079f1924f98183.upf",
+          "sha256": "f3fccc2fcce6ba431ee40acc90838c3293945061e80e5cc1b5079f1924f98183",
+          "size_bytes": 58908,
+          "original_name": "B-GTH-PBE-q3-cp2k-default-grid.upf",
+          "original_sha256": "f3fccc2fcce6ba431ee40acc90838c3293945061e80e5cc1b5079f1924f98183",
+          "label": "B-GTH-PBE-q3-cp2k-default-grid.upf",
+          "transformation": "none",
+          "display_name": "B-GTH-PBE-q3-cp2k-default-grid.upf",
+          "download_name": "B-GTH-PBE-q3-cp2k-default-grid.upf",
+          "name_source": "recorded",
+          "original_names": [
+            "B-GTH-PBE-q3-cp2k-default-grid.upf"
+          ]
+        },
+        {
+          "role": "nao",
+          "path": "data/elements/B/orbitals/ad38bd9aeb0e47c950f58a3857318f29b85712dbc11c1cbf0846e3c510b223b1.orb",
+          "sha256": "ad38bd9aeb0e47c950f58a3857318f29b85712dbc11c1cbf0846e3c510b223b1",
+          "size_bytes": 92677,
+          "original_name": "B_gga_8au_100Ry_2s2p1d.orb",
+          "original_sha256": "ad38bd9aeb0e47c950f58a3857318f29b85712dbc11c1cbf0846e3c510b223b1",
+          "label": "B_gga_8au_100Ry_2s2p1d.orb",
+          "transformation": "none",
+          "dimensions": {
+            "lmax": 2,
+            "counts": {
+              "S": 2,
+              "P": 2,
+              "D": 1
+            },
+            "basis_dimension": 13
+          },
+          "display_name": "B_gga_8au_100Ry_2s2p1d.orb",
+          "download_name": "B_gga_8au_100Ry_2s2p1d.orb",
+          "name_source": "recorded",
+          "original_names": [
+            "B_gga_8au_100Ry_2s2p1d.orb"
+          ]
+        }
+      ],
+      "used_by": [
+        "hbn-h2o-ads-delta-st-3x3-20261213"
+      ],
+      "label": {
+        "schema_version": 1,
+        "element": "B",
+        "valence_electrons": 3,
+        "orbital": {
+          "shells": "2s2p1d",
+          "channels": {
+            "S": 2,
+            "P": 2,
+            "D": 1
+          },
+          "dimension_per_atom": 13
+        },
+        "auxiliary": null,
+        "uses": [
+          {
+            "record_id": "hbn-h2o-ads-delta-st-3x3-20261213",
+            "material": "hBN",
+            "formula": "B9N9H6O3",
+            "dimension": "2d",
+            "result": null
+          }
+        ],
+        "size_basis": "per atom",
+        "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
+        "sentence": "B: 3 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 1 calculation: B9N9H6O3."
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "B-GTH-3e-3s3p2d-22-abf242",
       "element": "B",
       "family": "GTH",
@@ -6973,6 +7057,88 @@
     },
     {
       "schema_version": 1,
+      "id": "H-GTH-1e-2s1p-5-noabf",
+      "element": "H",
+      "family": "GTH PBE q1 + 2s1p physical NAO (8 au DZP)",
+      "validation_scope": "Exact production PP and physical NAO payload of the 3x3 H2O/hBN finite-element Delta-Sternheimer RPA campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+      "notes": "5 atomic orbitals per H atom (2S + 1P); 8 au orbital, 100 Ry generation cutoff.",
+      "source": {
+        "collection": "Delta-Sternheimer finite-element RPA H2O/hBN adsorption campaign (2026-12-13)"
+      },
+      "files": [
+        {
+          "role": "pp",
+          "path": "data/elements/H/pseudopotentials/8695ac1e38068c261a028ba6411d83edf37da13432d3616923eef2301d66b22d.upf",
+          "sha256": "8695ac1e38068c261a028ba6411d83edf37da13432d3616923eef2301d66b22d",
+          "size_bytes": 42087,
+          "original_name": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+          "original_sha256": "8695ac1e38068c261a028ba6411d83edf37da13432d3616923eef2301d66b22d",
+          "label": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+          "transformation": "none",
+          "display_name": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+          "download_name": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+          "name_source": "recorded",
+          "original_names": [
+            "H_GTH_PBE_q1_nosoc_gclog400.upf"
+          ]
+        },
+        {
+          "role": "nao",
+          "path": "data/elements/H/orbitals/38c8327dd6b16c0d02a5a34e688fdb2d4ec73e4a9de00a6e248e4d246db3c2fc.orb",
+          "sha256": "38c8327dd6b16c0d02a5a34e688fdb2d4ec73e4a9de00a6e248e4d246db3c2fc",
+          "size_bytes": 48149,
+          "original_name": "H_gga_8au_100Ry_2s1p.orb",
+          "original_sha256": "38c8327dd6b16c0d02a5a34e688fdb2d4ec73e4a9de00a6e248e4d246db3c2fc",
+          "label": "H_gga_8au_100Ry_2s1p.orb",
+          "transformation": "none",
+          "dimensions": {
+            "lmax": 1,
+            "counts": {
+              "S": 2,
+              "P": 1
+            },
+            "basis_dimension": 5
+          },
+          "display_name": "H_gga_8au_100Ry_2s1p.orb",
+          "download_name": "H_gga_8au_100Ry_2s1p.orb",
+          "name_source": "recorded",
+          "original_names": [
+            "H_gga_8au_100Ry_2s1p.orb"
+          ]
+        }
+      ],
+      "used_by": [
+        "hbn-h2o-ads-delta-st-3x3-20261213"
+      ],
+      "label": {
+        "schema_version": 1,
+        "element": "H",
+        "valence_electrons": 1,
+        "orbital": {
+          "shells": "2s1p",
+          "channels": {
+            "S": 2,
+            "P": 1
+          },
+          "dimension_per_atom": 5
+        },
+        "auxiliary": null,
+        "uses": [
+          {
+            "record_id": "hbn-h2o-ads-delta-st-3x3-20261213",
+            "material": "hBN",
+            "formula": "B9N9H6O3",
+            "dimension": "2d",
+            "result": null
+          }
+        ],
+        "size_basis": "per atom",
+        "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
+        "sentence": "H: 1 valence electrons, 2s1p, 5 functions per atom, no auxiliary basis. 1 calculation: B9N9H6O3."
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "H-GTHPBEq14s3p2dph-1e-4s3p-13-noabf",
       "element": "H",
       "family": "GTH PBE q1 + 4s3p2d physical NAO",
@@ -10943,6 +11109,91 @@
     },
     {
       "schema_version": 1,
+      "id": "N-GTH-5e-2s2p1d-13-noabf",
+      "element": "N",
+      "family": "GTH PBE q5 + 2s2p1d physical NAO (8 au DZP)",
+      "validation_scope": "Exact production PP and physical NAO payload of the 3x3 H2O/hBN finite-element Delta-Sternheimer RPA campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+      "notes": "13 atomic orbitals per N atom (2S + 2P + 1D); 8 au orbital, 100 Ry generation cutoff.",
+      "source": {
+        "collection": "Delta-Sternheimer finite-element RPA H2O/hBN adsorption campaign (2026-12-13)"
+      },
+      "files": [
+        {
+          "role": "pp",
+          "path": "data/elements/N/pseudopotentials/f30aaa82b74a8d4d622c3b760b913caadd94f2061fa1e7c30dd5ebf045293e47.upf",
+          "sha256": "f30aaa82b74a8d4d622c3b760b913caadd94f2061fa1e7c30dd5ebf045293e47",
+          "size_bytes": 58909,
+          "original_name": "N-GTH-PBE-q5-cp2k-default-grid.upf",
+          "original_sha256": "f30aaa82b74a8d4d622c3b760b913caadd94f2061fa1e7c30dd5ebf045293e47",
+          "label": "N-GTH-PBE-q5-cp2k-default-grid.upf",
+          "transformation": "none",
+          "display_name": "N-GTH-PBE-q5-cp2k-default-grid.upf",
+          "download_name": "N-GTH-PBE-q5-cp2k-default-grid.upf",
+          "name_source": "recorded",
+          "original_names": [
+            "N-GTH-PBE-q5-cp2k-default-grid.upf",
+            "N_GTH_PBE_q5_nosoc_gclog400.upf"
+          ]
+        },
+        {
+          "role": "nao",
+          "path": "data/elements/N/orbitals/91a13eefbf479e5784ef6a65978e815492aac67ab8a3ce1a30dbbc44effa7147.orb",
+          "sha256": "91a13eefbf479e5784ef6a65978e815492aac67ab8a3ce1a30dbbc44effa7147",
+          "size_bytes": 91387,
+          "original_name": "N_gga_8au_100Ry_2s2p1d.orb",
+          "original_sha256": "91a13eefbf479e5784ef6a65978e815492aac67ab8a3ce1a30dbbc44effa7147",
+          "label": "N_gga_8au_100Ry_2s2p1d.orb",
+          "transformation": "none",
+          "dimensions": {
+            "lmax": 2,
+            "counts": {
+              "S": 2,
+              "P": 2,
+              "D": 1
+            },
+            "basis_dimension": 13
+          },
+          "display_name": "N_gga_8au_100Ry_2s2p1d.orb",
+          "download_name": "N_gga_8au_100Ry_2s2p1d.orb",
+          "name_source": "recorded",
+          "original_names": [
+            "N_gga_8au_100Ry_2s2p1d.orb"
+          ]
+        }
+      ],
+      "used_by": [
+        "hbn-h2o-ads-delta-st-3x3-20261213"
+      ],
+      "label": {
+        "schema_version": 1,
+        "element": "N",
+        "valence_electrons": 5,
+        "orbital": {
+          "shells": "2s2p1d",
+          "channels": {
+            "S": 2,
+            "P": 2,
+            "D": 1
+          },
+          "dimension_per_atom": 13
+        },
+        "auxiliary": null,
+        "uses": [
+          {
+            "record_id": "hbn-h2o-ads-delta-st-3x3-20261213",
+            "material": "hBN",
+            "formula": "B9N9H6O3",
+            "dimension": "2d",
+            "result": null
+          }
+        ],
+        "size_basis": "per atom",
+        "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
+        "sentence": "N: 5 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 1 calculation: B9N9H6O3."
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "N-GTH-5e-3s3p2d-22-abf268",
       "element": "N",
       "family": "GTH",
@@ -12151,6 +12402,90 @@
       },
       "used_by": [],
       "previous_id": "Na-PP-unresolved-ca34912849fe"
+    },
+    {
+      "schema_version": 1,
+      "id": "O-GTH-6e-2s2p1d-13-noabf",
+      "element": "O",
+      "family": "GTH PBE q6 + 2s2p1d physical NAO (8 au DZP)",
+      "validation_scope": "Exact production PP and physical NAO payload of the 3x3 H2O/hBN finite-element Delta-Sternheimer RPA campaign; the product auxiliary basis was generated in-run by PCA (exx_pca_threshold 1e-4) and is not represented as an .abfs payload.",
+      "notes": "13 atomic orbitals per O atom (2S + 2P + 1D); 8 au orbital, 100 Ry generation cutoff.",
+      "source": {
+        "collection": "Delta-Sternheimer finite-element RPA H2O/hBN adsorption campaign (2026-12-13)"
+      },
+      "files": [
+        {
+          "role": "pp",
+          "path": "data/elements/O/pseudopotentials/40b933b320a33955ebb6125c5a47ff8b4bdbef83071c6e14eead4e15d73e26d4.upf",
+          "sha256": "40b933b320a33955ebb6125c5a47ff8b4bdbef83071c6e14eead4e15d73e26d4",
+          "size_bytes": 58909,
+          "original_name": "O_GTH_PBE_q6_nosoc_gclog400.upf",
+          "original_sha256": "40b933b320a33955ebb6125c5a47ff8b4bdbef83071c6e14eead4e15d73e26d4",
+          "label": "O_GTH_PBE_q6_nosoc_gclog400.upf",
+          "transformation": "none",
+          "display_name": "O_GTH_PBE_q6_nosoc_gclog400.upf",
+          "download_name": "O_GTH_PBE_q6_nosoc_gclog400.upf",
+          "name_source": "recorded",
+          "original_names": [
+            "O_GTH_PBE_q6_nosoc_gclog400.upf"
+          ]
+        },
+        {
+          "role": "nao",
+          "path": "data/elements/O/orbitals/a457c1823d484a173aab0bdd9d078fa631ae72e49334599b14f5b2417acce165.orb",
+          "sha256": "a457c1823d484a173aab0bdd9d078fa631ae72e49334599b14f5b2417acce165",
+          "size_bytes": 90876,
+          "original_name": "O_gga_8au_100Ry_2s2p1d.orb",
+          "original_sha256": "a457c1823d484a173aab0bdd9d078fa631ae72e49334599b14f5b2417acce165",
+          "label": "O_gga_8au_100Ry_2s2p1d.orb",
+          "transformation": "none",
+          "dimensions": {
+            "lmax": 2,
+            "counts": {
+              "S": 2,
+              "P": 2,
+              "D": 1
+            },
+            "basis_dimension": 13
+          },
+          "display_name": "O_gga_8au_100Ry_2s2p1d.orb",
+          "download_name": "O_gga_8au_100Ry_2s2p1d.orb",
+          "name_source": "recorded",
+          "original_names": [
+            "O_gga_8au_100Ry_2s2p1d.orb"
+          ]
+        }
+      ],
+      "used_by": [
+        "hbn-h2o-ads-delta-st-3x3-20261213"
+      ],
+      "label": {
+        "schema_version": 1,
+        "element": "O",
+        "valence_electrons": 6,
+        "orbital": {
+          "shells": "2s2p1d",
+          "channels": {
+            "S": 2,
+            "P": 2,
+            "D": 1
+          },
+          "dimension_per_atom": 13
+        },
+        "auxiliary": null,
+        "uses": [
+          {
+            "record_id": "hbn-h2o-ads-delta-st-3x3-20261213",
+            "material": "hBN",
+            "formula": "B9N9H6O3",
+            "dimension": "2d",
+            "result": null
+          }
+        ],
+        "size_basis": "per atom",
+        "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
+        "sentence": "O: 6 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 1 calculation: B9N9H6O3."
+      }
     },
     {
       "schema_version": 1,
@@ -34335,6 +34670,1013 @@
           "software.abacus.identity: full immutable commit or executable SHA-256 is required",
           "software.librpa.identity: full immutable commit or executable SHA-256 is required"
         ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "hbn-h2o-ads-delta-st-3x3-20261213",
+      "experimental_gap": null,
+      "material": "hBN",
+      "formula": "B9N9H6O3",
+      "dimension": "2d",
+      "record_type": "rpa_energy",
+      "workflow": {
+        "frontend": "abacus",
+        "task": "rpa",
+        "response": "delta_sternheimer"
+      },
+      "species": [
+        {
+          "element": "B",
+          "set_id": "B-GTH-3e-2s2p1d-13-noabf",
+          "asset_aliases": {
+            "pp": "B-GTH-PBE-q3-cp2k-default-grid.upf",
+            "nao": "B_gga_8au_100Ry_2s2p1d.orb"
+          },
+          "linkage": "exact production PP and physical NAO (SHA-256 matched); auxiliary basis generated in-run by PCA",
+          "missing_roles": []
+        },
+        {
+          "element": "N",
+          "set_id": "N-GTH-5e-2s2p1d-13-noabf",
+          "asset_aliases": {
+            "pp": "N-GTH-PBE-q5-cp2k-default-grid.upf",
+            "nao": "N_gga_8au_100Ry_2s2p1d.orb"
+          },
+          "linkage": "exact production PP and physical NAO (SHA-256 matched); auxiliary basis generated in-run by PCA",
+          "missing_roles": []
+        },
+        {
+          "element": "O",
+          "set_id": "O-GTH-6e-2s2p1d-13-noabf",
+          "asset_aliases": {
+            "pp": "O_GTH_PBE_q6_nosoc_gclog400.upf",
+            "nao": "O_gga_8au_100Ry_2s2p1d.orb"
+          },
+          "linkage": "exact production PP and physical NAO (SHA-256 matched); auxiliary basis generated in-run by PCA",
+          "missing_roles": []
+        },
+        {
+          "element": "H",
+          "set_id": "H-GTH-1e-2s1p-5-noabf",
+          "asset_aliases": {
+            "pp": "H_GTH_PBE_q1_nosoc_gclog400.upf",
+            "nao": "H_gga_8au_100Ry_2s1p.orb"
+          },
+          "linkage": "exact production PP and physical NAO (SHA-256 matched); auxiliary basis generated in-run by PCA",
+          "missing_roles": []
+        }
+      ],
+      "software": {
+        "abacus": {
+          "source_url": "https://github.com/AroundPeking/abacus-develop",
+          "commit": null,
+          "executable_sha256": "33cd72025b163b82249d6e0ecaa827beeb1e45b4e55e950a814d30df21631c6b",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_abacus_stdout.log"
+          ],
+          "note": "v3.11.0-beta10 build without Git metadata (log prints Commit: unknown); the FP32-projection/FP64-fallback ABACUS binary copied into the campaign bin/ directory is identified by its SHA-256."
+        },
+        "librpa": {
+          "source_url": "https://github.com/AESM-Group/LibRPA",
+          "commit": null,
+          "executable_sha256": "90221f55912de2740c278773071d8fbd6005bb0d13ebe523679b9e56bec088b7",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_librpa_stdout.log"
+          ],
+          "note": "chi0_main_finish.exe copied into the campaign bin/ directory; source export carries no Git metadata, so the executable SHA-256 is the identity."
+        }
+      },
+      "auxiliary_basis": {
+        "mode": "pca_generated",
+        "threshold": 0.0001,
+        "evidence": [
+          "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads__INPUT"
+        ]
+      },
+      "computational_scale": {
+        "atom_count": 21,
+        "ao_count": 257
+      },
+      "basis_candidates": [],
+      "performance": {
+        "cluster_label": "M9 AMD EPYC",
+        "wall_time_seconds": 190515,
+        "nodes": 1,
+        "mpi_ranks": 1,
+        "omp_threads_per_rank": 160,
+        "evidence": [
+          "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/results/hbn_h2o_rpa_3x3_qpoint_table.csv"
+        ]
+      },
+      "summary": {
+        "observable": "RPA adsorption energy of H2O on hBN (3x3 supercell, finite-element Delta-Sternheimer screening)",
+        "value": -90.9863,
+        "unit": "meV",
+        "definition": "dE_ads = E_RPA(H2O+hBN) - E_RPA(hBN) - E_RPA(H2O) with HF@PBE reference energies and the Delta-Sternheimer RPA correlation contribution summed over the five TRS-unique q points of the 3x3x1 mesh."
+      },
+      "properties": [
+        {
+          "key": "rpa_adsorption_energy",
+          "category": "energetic",
+          "label": "RPA adsorption energy",
+          "method": "RPA",
+          "value": -90.986,
+          "unit": "meV",
+          "status": "reported",
+          "definition": "H2O on a 3x3 hBN supercell (20 A vacuum, 8 au DZP NAO, GTH PBE pseudopotentials): HF@PBE adsorption energy plus the finite-element Delta-Sternheimer RPA correlation contribution; 3x3x1 k/q mesh, 15x15x16 graded FE mesh (230400 DOF), 12 minimax frequencies, strict-2D Coulomb with q-averaged head and nonzero wings at Gamma.",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/results/hbn_h2o_rpa_3x3_qpoint_table.csv"
+          ]
+        },
+        {
+          "key": "rpa_correlation_energy",
+          "category": "energetic",
+          "label": "RPA correlation energy of the H2O + 3x3 hBN system",
+          "method": "RPA",
+          "value": -4.7674319913721,
+          "unit": "Ha",
+          "status": "reported",
+          "definition": "Sum over the five TRS-unique q points (weights included) of the q-weighted Sternheimer RPA correlation energy of the 21-atom H2O + 3x3 hBN system.",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/results/hbn_h2o_rpa_3x3_qpoint_table.csv"
+          ]
+        },
+        {
+          "key": "rpa_adsorption_correlation_contribution",
+          "category": "energetic",
+          "label": "RPA correlation contribution to the adsorption energy",
+          "method": "RPA",
+          "value": -149.785,
+          "unit": "meV",
+          "status": "reported",
+          "definition": "dE_c = sum_q w_q [E_c(ads,q) - E_c(slab,q) - E_c(H2O,q)] over the five TRS-unique q points (q1=Gamma weight 1/9, q2/q4/q5/q6 weight 2/9 each).",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/results/hbn_h2o_rpa_3x3_qpoint_table.csv"
+          ]
+        },
+        {
+          "key": "hf_adsorption_energy",
+          "category": "energetic",
+          "label": "HF@PBE adsorption energy",
+          "method": "HF@PBE",
+          "value": 58.798,
+          "unit": "meV",
+          "status": "reported",
+          "definition": "Exact-exchange-at-PBE total energies (Etot_without_rpa) of the three Gamma-point SCF runs.",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_abacus_stdout.log"
+          ]
+        },
+        {
+          "key": "pbe_adsorption_energy",
+          "category": "energetic",
+          "label": "PBE adsorption energy",
+          "method": "PBE",
+          "value": -50.625,
+          "unit": "meV",
+          "status": "reported",
+          "definition": "PBE total energies of the three Gamma-point SCF runs.",
+          "evidence": [
+            "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_abacus_stdout.log"
+          ]
+        }
+      ],
+      "files": {
+        "inputs": [
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads__INPUT",
+            "sha256": "67c16e031df19d6544cf1334f2310357e2359493c88ebd260708c39ad8446e31",
+            "size_bytes": 1894,
+            "role": "inputs",
+            "label": "ABACUS input (H2O on 3x3 hBN (adsorption system))",
+            "original_name": "INPUT",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_scf_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads__KPT",
+            "sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5",
+            "size_bytes": 29,
+            "role": "inputs",
+            "label": "ABACUS k-point file (H2O on 3x3 hBN (adsorption system), 3x3x1 Gamma-centred)",
+            "original_name": "KPT",
+            "original_sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5",
+            "transformation": "none",
+            "scientific_role": "abacus_scf_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads__STRU",
+            "sha256": "dc0f7154f854496748927b9eb06cc636133b3461b573e01acc6279bd29e8400e",
+            "size_bytes": 1709,
+            "role": "inputs",
+            "label": "ABACUS STRU file (H2O on 3x3 hBN (adsorption system))",
+            "original_name": "STRU",
+            "original_sha256": "dc0f7154f854496748927b9eb06cc636133b3461b573e01acc6279bd29e8400e",
+            "transformation": "none",
+            "scientific_role": "abacus_stru"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads_q1__librpa.in",
+            "sha256": "a463bdf51f09b319805ec02366172db598b3a56e1286c33dbc0058ce546b43c6",
+            "size_bytes": 759,
+            "role": "inputs",
+            "label": "LibRPA input (ads, q1)",
+            "original_name": "librpa.in",
+            "original_sha256": "a463bdf51f09b319805ec02366172db598b3a56e1286c33dbc0058ce546b43c6",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads_q2__librpa.in",
+            "sha256": "42e84b01d73a06720fb53e6b17e4560b734ac1d0b3b37bd1d793aaaf9ef53f55",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (ads, q2)",
+            "original_name": "librpa.in",
+            "original_sha256": "42e84b01d73a06720fb53e6b17e4560b734ac1d0b3b37bd1d793aaaf9ef53f55",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads_q4__librpa.in",
+            "sha256": "08c0d7712cce77a34739abc244467d3c6412234b88b0cec2a54d7d378c26747d",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (ads, q4)",
+            "original_name": "librpa.in",
+            "original_sha256": "08c0d7712cce77a34739abc244467d3c6412234b88b0cec2a54d7d378c26747d",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads_q5__librpa.in",
+            "sha256": "6650cc7f9a2afe076c87a94488208cfd7fd120c10bc1b2d08268391609ee12ab",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (ads, q5)",
+            "original_name": "librpa.in",
+            "original_sha256": "6650cc7f9a2afe076c87a94488208cfd7fd120c10bc1b2d08268391609ee12ab",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads_q6__librpa.in",
+            "sha256": "fc70010578def2056c97ff0b837b0a496ff5f1be5984488ecc1e3a0e6139e65b",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (ads, q6)",
+            "original_name": "librpa.in",
+            "original_sha256": "fc70010578def2056c97ff0b837b0a496ff5f1be5984488ecc1e3a0e6139e65b",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab__INPUT",
+            "sha256": "fa9020fa85377e361c2ee6c52794bf3d76eea5b8c6b381c5b8fb87ac40e971d0",
+            "size_bytes": 1894,
+            "role": "inputs",
+            "label": "ABACUS input (3x3 hBN slab)",
+            "original_name": "INPUT",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_scf_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab__KPT",
+            "sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5",
+            "size_bytes": 29,
+            "role": "inputs",
+            "label": "ABACUS k-point file (3x3 hBN slab, 3x3x1 Gamma-centred)",
+            "original_name": "KPT",
+            "original_sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5",
+            "transformation": "none",
+            "scientific_role": "abacus_scf_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab__STRU.txt",
+            "sha256": "c111a309a3490aea816f8df5403f9d9e33ecf4c7ca0ddc16bb04c6700dea6223",
+            "size_bytes": 1394,
+            "role": "inputs",
+            "label": "ABACUS STRU file (3x3 hBN slab)",
+            "original_name": "STRU",
+            "original_sha256": "c111a309a3490aea816f8df5403f9d9e33ecf4c7ca0ddc16bb04c6700dea6223",
+            "transformation": "none",
+            "scientific_role": "abacus_stru_subsystem"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab_q1__librpa.in",
+            "sha256": "a463bdf51f09b319805ec02366172db598b3a56e1286c33dbc0058ce546b43c6",
+            "size_bytes": 759,
+            "role": "inputs",
+            "label": "LibRPA input (slab, q1)",
+            "original_name": "librpa.in",
+            "original_sha256": "a463bdf51f09b319805ec02366172db598b3a56e1286c33dbc0058ce546b43c6",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab_q2__librpa.in",
+            "sha256": "42e84b01d73a06720fb53e6b17e4560b734ac1d0b3b37bd1d793aaaf9ef53f55",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (slab, q2)",
+            "original_name": "librpa.in",
+            "original_sha256": "42e84b01d73a06720fb53e6b17e4560b734ac1d0b3b37bd1d793aaaf9ef53f55",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab_q4__librpa.in",
+            "sha256": "08c0d7712cce77a34739abc244467d3c6412234b88b0cec2a54d7d378c26747d",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (slab, q4)",
+            "original_name": "librpa.in",
+            "original_sha256": "08c0d7712cce77a34739abc244467d3c6412234b88b0cec2a54d7d378c26747d",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab_q5__librpa.in",
+            "sha256": "6650cc7f9a2afe076c87a94488208cfd7fd120c10bc1b2d08268391609ee12ab",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (slab, q5)",
+            "original_name": "librpa.in",
+            "original_sha256": "6650cc7f9a2afe076c87a94488208cfd7fd120c10bc1b2d08268391609ee12ab",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/slab_q6__librpa.in",
+            "sha256": "fc70010578def2056c97ff0b837b0a496ff5f1be5984488ecc1e3a0e6139e65b",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (slab, q6)",
+            "original_name": "librpa.in",
+            "original_sha256": "fc70010578def2056c97ff0b837b0a496ff5f1be5984488ecc1e3a0e6139e65b",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o__INPUT",
+            "sha256": "dcf80ead72e7dd1b94dd782d0ee7109a617dcf138a5af18736fe3458f8b0fcbc",
+            "size_bytes": 1893,
+            "role": "inputs",
+            "label": "ABACUS input (isolated H2O in the same cell)",
+            "original_name": "INPUT",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_scf_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o__KPT",
+            "sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5",
+            "size_bytes": 29,
+            "role": "inputs",
+            "label": "ABACUS k-point file (isolated H2O in the same cell, 3x3x1 Gamma-centred)",
+            "original_name": "KPT",
+            "original_sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5",
+            "transformation": "none",
+            "scientific_role": "abacus_scf_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o__STRU.txt",
+            "sha256": "a7bba1bbb4c065d8c7baab767acf580e63fbcd7091f995cdf1faf5f91f0026f3",
+            "size_bytes": 574,
+            "role": "inputs",
+            "label": "ABACUS STRU file (isolated H2O in the same cell)",
+            "original_name": "STRU",
+            "original_sha256": "a7bba1bbb4c065d8c7baab767acf580e63fbcd7091f995cdf1faf5f91f0026f3",
+            "transformation": "none",
+            "scientific_role": "abacus_stru_subsystem"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o_q1__librpa.in",
+            "sha256": "a463bdf51f09b319805ec02366172db598b3a56e1286c33dbc0058ce546b43c6",
+            "size_bytes": 759,
+            "role": "inputs",
+            "label": "LibRPA input (h2o, q1)",
+            "original_name": "librpa.in",
+            "original_sha256": "a463bdf51f09b319805ec02366172db598b3a56e1286c33dbc0058ce546b43c6",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o_q2__librpa.in",
+            "sha256": "42e84b01d73a06720fb53e6b17e4560b734ac1d0b3b37bd1d793aaaf9ef53f55",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (h2o, q2)",
+            "original_name": "librpa.in",
+            "original_sha256": "42e84b01d73a06720fb53e6b17e4560b734ac1d0b3b37bd1d793aaaf9ef53f55",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o_q4__librpa.in",
+            "sha256": "08c0d7712cce77a34739abc244467d3c6412234b88b0cec2a54d7d378c26747d",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (h2o, q4)",
+            "original_name": "librpa.in",
+            "original_sha256": "08c0d7712cce77a34739abc244467d3c6412234b88b0cec2a54d7d378c26747d",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o_q5__librpa.in",
+            "sha256": "6650cc7f9a2afe076c87a94488208cfd7fd120c10bc1b2d08268391609ee12ab",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (h2o, q5)",
+            "original_name": "librpa.in",
+            "original_sha256": "6650cc7f9a2afe076c87a94488208cfd7fd120c10bc1b2d08268391609ee12ab",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/h2o_q6__librpa.in",
+            "sha256": "fc70010578def2056c97ff0b837b0a496ff5f1be5984488ecc1e3a0e6139e65b",
+            "size_bytes": 637,
+            "role": "inputs",
+            "label": "LibRPA input (h2o, q6)",
+            "original_name": "librpa.in",
+            "original_sha256": "fc70010578def2056c97ff0b837b0a496ff5f1be5984488ecc1e3a0e6139e65b",
+            "transformation": "none",
+            "scientific_role": "librpa_rpa_input"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/frequencies_minimax_n12_ratio75.dat",
+            "sha256": "ca473ad03a69f4e2290b1a046cb4e11d9152ca3432711a77ce729a558929727f",
+            "size_bytes": 589,
+            "role": "inputs",
+            "label": "12-point minimax imaginary-frequency grid (Ha)",
+            "original_name": "frequencies_minimax_n12_ratio75.dat",
+            "original_sha256": "ca473ad03a69f4e2290b1a046cb4e11d9152ca3432711a77ce729a558929727f",
+            "transformation": "none",
+            "scientific_role": "frequency_grid"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/rpa_slurm_script.sh",
+            "sha256": "a62b859d6530e4b8d2c08f805cecf121338e641865166f1dbe495fe3e1127875",
+            "size_bytes": 4209,
+            "role": "inputs",
+            "label": "production chain script (ABACUS FE Delta-Sternheimer producer + LibRPA sternheimer_rpa)",
+            "original_name": "run_3x3_fp64fb_q.sh",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; scheduler job variable normalised",
+            "scientific_role": "abacus_run_script"
+          }
+        ],
+        "results": [
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/results/hbn_h2o_rpa_3x3_qpoint_table.csv",
+            "sha256": "9e4c1ff2071372be2a956b5aee0f6aa7e3a5a5119c765ad460637d005a5f638b",
+            "size_bytes": 1197,
+            "role": "results",
+            "label": "Per-q RPA correlation energies and resources of the 15 production runs (derived table; every value is copied from the archived LibRPA and ABACUS outputs)",
+            "original_name": null,
+            "original_sha256": null,
+            "transformation": "derived table assembled from the 15 archived LibRPA outputs (q-weighted EcRPA) and ABACUS stderr wall times",
+            "scientific_role": "campaign_result_table"
+          }
+        ],
+        "logs": [
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_abacus_stdout.log",
+            "sha256": "0d0b89859550ceee5fa39f1d6117dc9be75a2665e6e81b076f90282a91f729df",
+            "size_bytes": 8220,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (ads, q1)",
+            "original_name": "stdout.log",
+            "original_sha256": "0d0b89859550ceee5fa39f1d6117dc9be75a2665e6e81b076f90282a91f729df",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_abacus_stderr.log",
+            "sha256": "59c79551e137af68218382a08f139003d37e5132f4a2222045e3cff3d8933560",
+            "size_bytes": 2879,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (ads, q1)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q1_librpa_stdout.log",
+            "sha256": "46d5d01c39ab3158036096249dcc20b0406853cb1d7c07337ead5014d35f3008",
+            "size_bytes": 25302,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (ads, q1)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q2_abacus_stdout.log",
+            "sha256": "90b746910b22777a4e2b459fe936d7eaf58e7e70090b1ee69e8920b00afdae3a",
+            "size_bytes": 8092,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (ads, q2)",
+            "original_name": "stdout.log",
+            "original_sha256": "90b746910b22777a4e2b459fe936d7eaf58e7e70090b1ee69e8920b00afdae3a",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q2_abacus_stderr.log",
+            "sha256": "65a1e7d308749704ad52a3310791c415a16ee914619284992effaa803b45f098",
+            "size_bytes": 4267,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (ads, q2)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q2_librpa_stdout.log",
+            "sha256": "52f371189f2425e0eedeba81c0d1dff9d735688b2627fe4fd49db76a7f1a1932",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (ads, q2)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q4_abacus_stdout.log",
+            "sha256": "776e79d336d7c617a86ec7477d7f5b08d7d3b4f43558f23966e84e12d66d7238",
+            "size_bytes": 8092,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (ads, q4)",
+            "original_name": "stdout.log",
+            "original_sha256": "776e79d336d7c617a86ec7477d7f5b08d7d3b4f43558f23966e84e12d66d7238",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q4_abacus_stderr.log",
+            "sha256": "a4deb3d2d02623cab8f4352b8f89835435dba21670eb6acb5f678456a9cc99e0",
+            "size_bytes": 4267,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (ads, q4)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q4_librpa_stdout.log",
+            "sha256": "1bc63bde513e8bc00412a33587134d98c3da63bafc8ce2dac47782c40ab25d11",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (ads, q4)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q5_abacus_stdout.log",
+            "sha256": "6c10c3fd19693bc3770879869e7ccbb835a256ece4161ac2e174da5e0adbe112",
+            "size_bytes": 8092,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (ads, q5)",
+            "original_name": "stdout.log",
+            "original_sha256": "6c10c3fd19693bc3770879869e7ccbb835a256ece4161ac2e174da5e0adbe112",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q5_abacus_stderr.log",
+            "sha256": "1670851683d373772937fc57eab2c9238deaf374656094342b91967eb2ee2290",
+            "size_bytes": 4276,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (ads, q5)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q5_librpa_stdout.log",
+            "sha256": "6da51cd83db7c2eb5be99863c3ec8bf085111f7d819561e039fc4c53f66e4b7b",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (ads, q5)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q6_abacus_stdout.log",
+            "sha256": "d67a71e04013a75be6f36b3d1689a17bc1dc10c511f05d379be49b46ee567ce7",
+            "size_bytes": 8091,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (ads, q6)",
+            "original_name": "stdout.log",
+            "original_sha256": "d67a71e04013a75be6f36b3d1689a17bc1dc10c511f05d379be49b46ee567ce7",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q6_abacus_stderr.log",
+            "sha256": "812d1645c126cbcf3bed44ffcd23fe5875d76344d412979eabd849e50a1bdaa3",
+            "size_bytes": 4275,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (ads, q6)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/ads_q6_librpa_stdout.log",
+            "sha256": "8b70fc4d90ca4773554caf35545064f61ef799a4ff96e07ae016b6c1ededec1d",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (ads, q6)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q1_abacus_stdout.log",
+            "sha256": "ab748c3d9a08d7bf045b5a1f5dd825ba3337e3a9160197429ef181169b39fe1a",
+            "size_bytes": 7661,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (slab, q1)",
+            "original_name": "stdout.log",
+            "original_sha256": "ab748c3d9a08d7bf045b5a1f5dd825ba3337e3a9160197429ef181169b39fe1a",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q1_abacus_stderr.log",
+            "sha256": "6b1c8c04cb553d78bf1917112c34adc6fbbf8db82c97643e9299b9ab9d5d5c2d",
+            "size_bytes": 2871,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (slab, q1)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q1_librpa_stdout.log",
+            "sha256": "6a60de0958f2b9c9b935ffb54967c155fde96455894939692b412752233e39ee",
+            "size_bytes": 25035,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (slab, q1)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q2_abacus_stdout.log",
+            "sha256": "3aa2d94c14f47aac59794546f6990514062e45b7a1d8c523baa0f9536db42023",
+            "size_bytes": 7554,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (slab, q2)",
+            "original_name": "stdout.log",
+            "original_sha256": "3aa2d94c14f47aac59794546f6990514062e45b7a1d8c523baa0f9536db42023",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q2_abacus_stderr.log",
+            "sha256": "ac49d8d574e57ba7c7aada66c301e5a7f34a6bd75fbcf5cb8a2923e0b30fe82a",
+            "size_bytes": 4277,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (slab, q2)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q2_librpa_stdout.log",
+            "sha256": "dd4fc5041f2e6289073e2d634702c067fb9f58da70f1e8033eef241032c03dba",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (slab, q2)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q4_abacus_stdout.log",
+            "sha256": "d55ec3c38faf9e228b8e8ce32d0364e42b736b11c9015460726c0aa63dea2c8b",
+            "size_bytes": 7554,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (slab, q4)",
+            "original_name": "stdout.log",
+            "original_sha256": "d55ec3c38faf9e228b8e8ce32d0364e42b736b11c9015460726c0aa63dea2c8b",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q4_abacus_stderr.log",
+            "sha256": "9a1221768da3dc101c23b9cc9cbecd7c277fe7a5c448c0a41613b0030614e2ca",
+            "size_bytes": 4267,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (slab, q4)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q4_librpa_stdout.log",
+            "sha256": "4bc3823d371050a8ac74a965c7263fb73b18dc4ab4ac60674b10d20f8ffd46f9",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (slab, q4)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q5_abacus_stdout.log",
+            "sha256": "77777606031f887f1e80faaaa3c358c302a65f4ff82eeec1b00f7953c38ac78e",
+            "size_bytes": 7533,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (slab, q5)",
+            "original_name": "stdout.log",
+            "original_sha256": "77777606031f887f1e80faaaa3c358c302a65f4ff82eeec1b00f7953c38ac78e",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q5_abacus_stderr.log",
+            "sha256": "ae6c21f359bd38c24b0981dd389c43358f151e0daa348e6e9a8c8276b7a136c3",
+            "size_bytes": 4260,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (slab, q5)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q5_librpa_stdout.log",
+            "sha256": "5fe4136a723689df97a3ec43f971b6c24d2aaa66fe021ffdf4a10d892de2da0c",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (slab, q5)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q6_abacus_stdout.log",
+            "sha256": "e95bd1f87483d719d1580b3b1e701f89031240d169fcc41fa27d71de75081e5f",
+            "size_bytes": 7554,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (slab, q6)",
+            "original_name": "stdout.log",
+            "original_sha256": "e95bd1f87483d719d1580b3b1e701f89031240d169fcc41fa27d71de75081e5f",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q6_abacus_stderr.log",
+            "sha256": "b43c18418522a03cfb37e545cae86bb9c16c978e92544920f101f8d1749fc0f5",
+            "size_bytes": 4261,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (slab, q6)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/slab_q6_librpa_stdout.log",
+            "sha256": "2f771a48dc85749361934079baf477addc42efc4d67aa31c12c1e27260e67757",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (slab, q6)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q1_abacus_stdout.log",
+            "sha256": "fdfb072a9be7aad179d10b2f17f6ad31898518ee28756be950abee11d5134014",
+            "size_bytes": 8297,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (h2o, q1)",
+            "original_name": "stdout.log",
+            "original_sha256": "fdfb072a9be7aad179d10b2f17f6ad31898518ee28756be950abee11d5134014",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q1_abacus_stderr.log",
+            "sha256": "7bc62fa1e6c67298446cc4e23ee4d990ecc6ae5a8249a4fcae40788b9b2a347b",
+            "size_bytes": 2701,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (h2o, q1)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q1_librpa_stdout.log",
+            "sha256": "3ff3e4b3d16dc0f768b075de8784be8192bb7b28b4c9e1512b50ae44a70c9a01",
+            "size_bytes": 23695,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (h2o, q1)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q2_abacus_stdout.log",
+            "sha256": "b82ea973a8a2c8001cc5d3f98288afe22e4ffc8e045ce331e05c7bbbd967eeac",
+            "size_bytes": 7943,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (h2o, q2)",
+            "original_name": "stdout.log",
+            "original_sha256": "b82ea973a8a2c8001cc5d3f98288afe22e4ffc8e045ce331e05c7bbbd967eeac",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q2_abacus_stderr.log",
+            "sha256": "0732d87683a97f422fe83fdac2e349ad109e1c98713dc4001186f533f38341ed",
+            "size_bytes": 3969,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (h2o, q2)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q2_librpa_stdout.log",
+            "sha256": "af9e5a0f11a667de09e4d07ed49cfc79355714e31b9060057db98539e279cd25",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (h2o, q2)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q4_abacus_stdout.log",
+            "sha256": "991cc2f2cfb8afc3b931d0c58e03bc752b4e2393b99ac0daf0625755b5b6c433",
+            "size_bytes": 8007,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (h2o, q4)",
+            "original_name": "stdout.log",
+            "original_sha256": "991cc2f2cfb8afc3b931d0c58e03bc752b4e2393b99ac0daf0625755b5b6c433",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q4_abacus_stderr.log",
+            "sha256": "fba1fcbf21c62a4f25a3243d01eff2f899e5f613d685fffb9065a12c181c68ea",
+            "size_bytes": 3962,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (h2o, q4)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q4_librpa_stdout.log",
+            "sha256": "46b3603092114df6db987587c79d251b4bee0ff2c879c456052f67e7ee213e73",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (h2o, q4)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q5_abacus_stdout.log",
+            "sha256": "201bfeb9bf27b513c6b0f24277b81ed17df692efd2c2f1db927914e23f144408",
+            "size_bytes": 7942,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (h2o, q5)",
+            "original_name": "stdout.log",
+            "original_sha256": "201bfeb9bf27b513c6b0f24277b81ed17df692efd2c2f1db927914e23f144408",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q5_abacus_stderr.log",
+            "sha256": "c77e22ecf02df4771bb51a79595881c8d45da61ca19d0b1c4577d9930ebff801",
+            "size_bytes": 3972,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (h2o, q5)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q5_librpa_stdout.log",
+            "sha256": "a2129aa8869ac18e86cf88b469f9b0441cd7d0f1a93494f28b95c2874f6c7ea5",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (h2o, q5)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q6_abacus_stdout.log",
+            "sha256": "e439ccc351c327263829b23b29a29abca97709c2c3440181a3d32dddbd2517b7",
+            "size_bytes": 7942,
+            "role": "logs",
+            "label": "ABACUS FE Delta-Sternheimer producer stdout (h2o, q6)",
+            "original_name": "stdout.log",
+            "original_sha256": "e439ccc351c327263829b23b29a29abca97709c2c3440181a3d32dddbd2517b7",
+            "transformation": "none",
+            "scientific_role": "abacus_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q6_abacus_stderr.log",
+            "sha256": "02b2825e5469f0bef6546572eccc0556a58ae0b94d0454a19629eea7b5a7638d",
+            "size_bytes": 3971,
+            "role": "logs",
+            "label": "ABACUS FE producer stderr with FE_WALL_S/MaxRSS (h2o, q6)",
+            "original_name": "stderr.log",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/",
+            "scientific_role": "abacus_program_stderr"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/h2o_q6_librpa_stdout.log",
+            "sha256": "9b2d9ac7505564726f1dd06248de40e89f1dd884362bbf0f04a621d6c4ac94e9",
+            "size_bytes": 7279,
+            "role": "logs",
+            "label": "LibRPA sternheimer_rpa output (h2o, q6)",
+            "original_name": "librpa.out",
+            "original_sha256": null,
+            "transformation": "private paths redacted to /HPC/; private paths redacted to /HPC/; private paths redacted to /HPC/",
+            "scientific_role": "librpa_program_stdout"
+          },
+          {
+            "path": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/logs/rpa_slurm_stdout.log",
+            "sha256": "7d87d8502b6866171d6a32e0ccdaf818ff06c55df1b1e6af30ddfd30dc74b160",
+            "size_bytes": 7052,
+            "role": "logs",
+            "label": "production chain summary log (START/DONE lines with FE wall times)",
+            "original_name": "summary_fp64fb.log",
+            "original_sha256": "7d87d8502b6866171d6a32e0ccdaf818ff06c55df1b1e6af30ddfd30dc74b160",
+            "transformation": "none",
+            "scientific_role": "slurm_stdout"
+          }
+        ],
+        "figures": []
+      },
+      "structure_identity": {
+        "algorithm": "cell-sites-v1",
+        "evidence": "data/calculations/2d/hBN/hbn-h2o-ads-delta-st-3x3-20261213/inputs/ads__STRU",
+        "sha256": "40f9e1c8e06a12e6e10b6ed79aed3a0a85c9c0f7420469638b74aed76fee2c92"
+      },
+      "missing": [
+        "The 12 binary FE response files per run (v1_sternheimer_chi0_*, about 460-660 MB per run) and the Coulomb/LRI matrices are not archived; only inputs, program outputs and the derived per-q table are kept.",
+        "wall-clock gap: no single wall clock exists for the 15-task campaign; the performance block records the slowest producer task (ads q5) and the table carries every task's producer wall time.",
+        "The ABACUS and LibRPA executables come from a source export without Git metadata; only executable SHA-256 values are recorded.",
+        "The FE mesh (15x15x16) and the DZP basis have not been refined for the 3x3 cell; the 3x3x1 k/q mesh convergence has not been tested independently.",
+        "The 2x2 reference calculation (fe_14x14x20) used for the supercell-size comparison is not part of this record."
+      ],
+      "source": {
+        "collection": "Delta-Sternheimer finite-element RPA H2O/hBN adsorption campaign (2026-12-13)",
+        "runtime_provenance": "15 independent single-q tasks on M9 (1 node, 1 MPI rank, 64-200 OpenMP threads each); producer wall times 719-190516 s per task."
+      },
+      "recommendation": null,
+      "spin_orbit": false,
+      "spin_polarized": false,
+      "functional": "PBE",
+      "archive_completeness": {
+        "status": "complete",
+        "issues": []
       }
     },
     {

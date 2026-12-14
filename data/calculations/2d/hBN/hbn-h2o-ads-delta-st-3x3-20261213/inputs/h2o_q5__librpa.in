@@ -1,0 +1,28 @@
+task = sternheimer_rpa
+input_dir = ./OUT.librpa/
+output_level = info
+
+prefix_coul_full = v1_coulomb_full_iq_
+prefix_lri_coeff = v1_Cs_data_
+prefix_sternheimer_chi0 = v1_sternheimer_chi0_iq_
+fn_basis_wfc = basis_wfc_out
+fn_basis_aux = basis_aux_out
+version_coul_reader = 1
+version_lri_reader = 1
+
+sternheimer_iq = 5
+sternheimer_qweight = 0.2222222222222222
+use_rpa_gamma = true
+nfreq = 12
+option_dielect_func = 3
+replace_w_head = false
+sqrt_coulomb_threshold = 1e-10
+use_2d_dielectric = true
+use_pyatb = false
+
+parallel_routing = libri
+use_shrink_abfs = false
+use_shrink_chi = false
+use_symmetry_rpa = false
+use_kpara_scf_eigvec = false
+
