@@ -86,9 +86,9 @@ class UploadProvenanceTests(unittest.TestCase):
     def _repository(self):
         if shutil.which("git") is None:
             self.skipTest("git is not available")
-        _git(self.root, "init", "-q")
+        # Name the branch explicitly: the runner's init.defaultBranch may already be main.
+        _git(self.root, "init", "-q", "-b", "main")
         _git(self.root, "remote", "add", "origin", "git@github.com:AroundPeking/LibRPA-database.git")
-        _git(self.root, "checkout", "-q", "-b", "main")
 
     def test_the_adding_commit_supplies_time_author_and_repository(self):
         self._repository()

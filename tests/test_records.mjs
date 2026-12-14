@@ -1124,7 +1124,8 @@ test("every record carries upload provenance from the commit that added it", () 
     assert.equal(typeof upload.author, "string", `${record.id}: author`);
     assert.ok(upload.author.length > 0, `${record.id}: author is not empty`);
     assert.equal(typeof upload.git_author, "string", `${record.id}: the raw git author name is kept`);
-    assert.equal(upload.repository, "https://github.com/AroundPeking/LibRPA-database");
+    // The repository link is derived from the origin remote; a local clone has none.
+    assert.ok(upload.repository === null || upload.repository === "https://github.com/AroundPeking/LibRPA-database", `${record.id}: repository`);
   }
   assert.ok(!Object.hasOwn(index.records, "zno-delta-st-gw-k888-20261212") || index.records["zno-delta-st-gw-k888-20261212"].commit, "index entries always carry a commit");
   // Agent sessions that committed under their own tool name uploaded the
@@ -1150,7 +1151,8 @@ test("the detail page and the optional list column show upload time, author and 
   assert.match(html, new RegExp(`<dt>Uploaded</dt><dd><time datetime="${instant}">2026-12-14 13:10 \\+08:00</time> by AroundPeking · <a href="https://github\\.com/AroundPeking/LibRPA-database/commit/${record.upload.commit}"`));
   const facts = catalog.calculations.map(recordFacts);
   const newest = sortFacts(facts, "upload", "desc");
-  assert.equal(newest[0].id, "hbn-h2o-ads-delta-st-3x3-20261213", "the newest upload sorts first in descending order");
+  const newestId = facts.filter(facts => facts.uploaded).sort((a, b) => Date.parse(b.uploaded) - Date.parse(a.uploaded))[0].id;
+  assert.equal(newest[0].id, newestId, "the newest upload sorts first in descending order");
   const dated = newest.filter(facts => facts.uploaded);
   assert.ok(Date.parse(dated.at(-1).uploaded) < Date.parse(dated[0].uploaded), "the oldest upload sorts last");
   assert.ok(COLUMNS.some(column => column.key === "upload" && !column.fixed && !column.visible), "Uploaded is an optional column");
