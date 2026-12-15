@@ -105,9 +105,10 @@ import math
 METAL_STYLE = {"KS": ("#00A6B4", "9 5"), "EXX": ("#222222", "11 4 2 4"), "GW": ("#E64B35", "")}
 
 
-def metal_ranks(rel: np.ndarray, lo: float, hi: float):
-    """Bands entirely inside the window; per-k energy rank inside that set."""
-    bands = [i for i in range(rel.shape[1]) if rel[:, i].min() >= lo and rel[:, i].max() <= hi]
+def metal_ranks(rel: np.ndarray, lo: float, hi: float, semicore_cutoff: float | None = None):
+    """Bands entirely inside the window (and above the semicore cutoff); per-k energy rank inside that set."""
+    bands = [i for i in range(rel.shape[1]) if rel[:, i].min() >= lo and rel[:, i].max() <= hi
+             and not (semicore_cutoff is not None and rel[:, i].max() < semicore_cutoff)]
     ranks = np.sort(rel[:, bands], axis=1)
     return bands, ranks.T
 
@@ -174,3 +175,75 @@ def render_metal_svg(ranks: np.ndarray, nk: int, method: str, title: str, ticks,
                   f'<line x1="{right-178}" y1="{top+50}" x2="{right-116}" y2="{top+50}" stroke="#888888" stroke-width="1.2" stroke-dasharray="7 5"/>',
                   f'<text x="{right-102}" y="{top+57}" {font} font-size="23">E<tspan baseline-shift="sub" font-size="16">F</tspan></text>', '</svg>'])
     return "\n".join(parts) + "\n"
+
+
+HS_2D = {"\u0393": (0, 0, 0), "M": (.5, 0, 0), "K": (1 / 3, 1 / 3, 0)}
+HS_3D = {"\u0393": (0, 0, 0), "X": (.5, 0, .5), "W": (.5, .25, .75), "L": (.5, .5, .5), "K": (.375, .375, .75)}
+
+
+def hs_ticks(kfrac: np.ndarray, table: dict) -> list[tuple[int, str]]:
+    """Rows (0-based) of the high-symmetry points, read from the actual path coordinates.
+
+    Consecutive rows that repeat the same point (shared segment endpoints) are merged
+    into one tick placed between them.
+    """
+    hits = []
+    for ik, k in enumerate(kfrac):
+        for label, v in table.items():
+            if np.allclose(k, v, atol=1e-4):
+                hits.append((ik, label))
+    merged = []  # [label, first row, last row]
+    for ik, label in hits:
+        if merged and merged[-1][0] == label and ik - merged[-1][2] <= 1:
+            merged[-1][2] = ik
+        else:
+            merged.append([label, ik, ik])
+    return [(int(round((a + b) / 2)), label) for label, a, b in merged]
+
+
+def metal_window(rel: np.ndarray, minimum: int = 10, semicore_cutoff: float | None = None) -> tuple[float, float]:
+    """Window grown from the bands crossing the Fermi level alternately below and above,
+    until at least `minimum` bands lie fully inside. Bands entirely below `semicore_cutoff`
+    (deep semicore states) are never selected."""
+    tops, bottoms = rel.max(axis=0), rel.min(axis=0)
+    excluded = {i for i in range(rel.shape[1]) if semicore_cutoff is not None and tops[i] < semicore_cutoff}
+    rel = rel[:, [i for i in range(rel.shape[1]) if i not in excluded]] if excluded else rel
+    tops, bottoms = rel.max(axis=0), rel.min(axis=0)
+    chosen = {i for i in range(rel.shape[1]) if bottoms[i] <= 1e-3 and tops[i] >= -1e-3}
+    lo = min(bottoms[i] for i in chosen)
+    hi = max(tops[i] for i in chosen)
+    turn = "below"
+    while len(chosen) < min(minimum, rel.shape[1]):
+        def side(name):
+            if name == "below":
+                opts = [(lo - b, i) for i, (b, tp) in enumerate(zip(bottoms, tops)) if i not in chosen and tp <= hi]
+            else:
+                opts = [(tp - hi, i) for i, (b, tp) in enumerate(zip(bottoms, tops)) if i not in chosen and b >= lo]
+            return min(opts) if opts else None
+        # Alternate strictly below/above so the window stays centred on the Fermi level;
+        # a side whose next band lies more than 20 eV away (a core level) is skipped.
+        order_ = [turn, "above" if turn == "below" else "below"]
+        pick = None
+        for name in order_:
+            candidate = side(name)
+            if candidate and candidate[0] <= 20.0:
+                pick = candidate
+                turn = "above" if name == "below" else "below"
+                break
+        if pick is None:
+            rest = [c for c in (side("below"), side("above")) if c]
+            if not rest:
+                rest = [(i, i) for i in range(rel.shape[1]) if i not in chosen]
+                if not rest:
+                    break
+                i = rest[0][1]
+                lo, hi = min(lo, bottoms[i]), max(hi, tops[i])
+                chosen.add(i)
+                continue
+            i = min(rest)[1]
+        else:
+            i = pick[1]
+        lo, hi = min(lo, bottoms[i]), max(hi, tops[i])
+        chosen.add(i)
+    return float(lo), float(hi)
+    return lo, hi
