@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "id": "mos2-otf-gdla-gw-20261215",
+  "record_type": "band",
+  "dimension": "2d",
+  "material": "MoS2",
+  "formula": "MoS2",
+  "experimental_gap": null,
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw",
+    "sampling": "12x12x1_ibz_scf_plus_61k_G-M-K-G_band_path"
+  },
+  "species": [
+    {
+      "element": "Mo",
+      "set_id": "Mo-GTH-14e-4s2p2d1f-27-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "Mo.upf",
+        "nao": "Mo_14e-4s2p2d1f-27-abf256.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-PBE 14e PP + 4s2p2d1f NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI."
+    },
+    {
+      "element": "S",
+      "set_id": "S-GTH-6e-2s2p2d1f-25-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "S.upf",
+        "nao": "S_6e-2s2p2d1f-25-abf298.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-PBE 6e PP + 2s2p2d1f NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI."
+    }
+  ],
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-05,
+    "evidence": [
+      "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/INPUT"
+    ],
+    "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, exx_otf_eps_cut=1e-5, no static .abfs files, use_shrink_abfs=f, use_shrink_chi=f, n_aux=541)."
+  },
+  "computational_scale": {
+    "atom_count": 3,
+    "ao_count": 77,
+    "aux_count": 541,
+    "state_count": 77,
+    "occupied_states": 13,
+    "unoccupied_states": 64,
+    "k_grid": [
+      12,
+      12,
+      1
+    ],
+    "nfreq": 16
+  },
+  "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 8 OMP, LibGDLA)",
+  "nodes": 1,
+  "cpus": 32,
+  "elapsed_seconds": 553,
+  "performance": {
+    "wall_time_seconds": 553,
+    "nodes": 1,
+    "mpi_ranks": 4,
+    "omp_threads_per_rank": 8,
+    "gpus": 4,
+    "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 8 OMP, LibGDLA)",
+    "evidence": [
+      "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/gw_slurm_stdout.log",
+      "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/gw_stdout.log"
+    ]
+  },
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": null,
+      "executable_sha256": "f1d2d967116bdb9f3cd0981b99dda91447fc9019ba53f1aa3943d3f8c2d7a2cb",
+      "evidence": [
+        "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/software_identity.txt"
+      ],
+      "identity_note": "ABACUS master_ghj (149d21bef) with on-the-fly 2c-LRI ABF generator, 2D Ewald Coulomb splitting, and LibRPA reader v1 output."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "9c5dfdcc07d52349325ea8228f93b10120fe29b6b3a8151f4b94f362634b23d0",
+      "evidence": [
+        "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/gw_stdout.log",
+        "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/software_identity.txt"
+      ],
+      "identity_note": "LibRPA-GDLA build (HIP + LibDDLA + LibGDLA + FFTW, gfx906) achieving 9m13s wall time on 1 node x 4 DCU (4.8x faster than LibRI_GPU)."
+    }
+  },
+  "summary": {
+    "observable": "Direct K-K G0W0 band gap (strict-2D, OTF 2c-LRI + LibGDLA)",
+    "value": 2.4081,
+    "unit": "eV",
+    "gw_gap_ev": 2.4081,
+    "dft_gap_ev": 1.6645,
+    "gap_definition": "Direct K->K G0W0@PBE quasiparticle band gap of monolayer 1H-MoS2 along Gamma-M-K-Gamma (61 k-points, 12x12x1 SCF mesh, strict-2D dielectric screening, OTF 2c-LRI 541 ABFs, no shrink).",
+    "notes": "Fast DCU reference workflow (9m13s / 553 s wall time on 1 node x 4 DCU using parallel_routing=libgdla, use_gpu=t, use_symmetry=t, use_kpara_scf_eigvec=t, use_2d_dielectric=t). Smooth GW frontier bands (max|dE_GW|=0.151-0.295 eV vs max|dE_KS|=0.142-0.234 eV); PBE indirect Gamma->K gap 1.6645 eV (K->K 1.6729 eV) opens to direct K->K G0W0 gap 2.4081 eV. Note: 16-digit CSR matrices (out_mat_hs2 1 16, out_mat_r 1 16) were generated for high-precision velocity/self-energy matrix elements."
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap (PBE)",
+      "method": "PBE",
+      "value": 1.6645,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (PBE: indirect Gamma->K 1.6645 eV; direct K->K 1.6729 eV)",
+      "evidence": [
+        "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap (EXX)",
+      "method": "EXX",
+      "value": 6.2416,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (EXX along Gamma-M-K-Gamma: VBM=-1.5441 eV, CBM=4.6975 eV)",
+      "evidence": [
+        "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Direct K-K band gap (G0W0)",
+      "method": "GW",
+      "value": 2.4081,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path direct K->K G0W0@PBE quasiparticle band gap (VBM=-0.8982 eV at K, CBM=1.5099 eV at K; Gamma->Gamma 3.5168 eV, M->M 3.8533 eV)",
+      "evidence": [
+        "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/GW_band_spin_1.dat"
+      ],
+      "note": "High-energy unoccupied states outside the frontier window contain an analytic-continuation outlier; the reported 2.4081 eV is the verified smooth direct K->K gap inside the frontier window (bands 11-17)."
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/INPUT",
+        "sha256": "7b74eeded31f06bf9c196e55c5d12ac03c79127bd511319bf6815d88f1b55456",
+        "size_bytes": 1066,
+        "original_sha256": "7b74eeded31f06bf9c196e55c5d12ac03c79127bd511319bf6815d88f1b55456",
+        "original_name": "INPUT",
+        "label": "INPUT (ABACUS SCF + OTF 2c-LRI)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/INPUT_nscf",
+        "sha256": "8e003eb9fcbb8af9c0143967730100b5aa8f73526a560e525fce5a9426cc0f51",
+        "size_bytes": 555,
+        "original_sha256": "8e003eb9fcbb8af9c0143967730100b5aa8f73526a560e525fce5a9426cc0f51",
+        "original_name": "INPUT_nscf",
+        "label": "INPUT_nscf (ABACUS NSCF band path)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/KPT",
+        "sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "size_bytes": 31,
+        "original_sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "original_name": "KPT",
+        "label": "KPT (12x12x1 Gamma-centered SCF mesh)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/KPT_nscf",
+        "sha256": "d8dd2a2b5d710db5ba2db2b7671fa5b9f4d4acc3626f21b38e706ee3c6b5e191",
+        "size_bytes": 183,
+        "original_sha256": "d8dd2a2b5d710db5ba2db2b7671fa5b9f4d4acc3626f21b38e706ee3c6b5e191",
+        "original_name": "KPT_nscf",
+        "label": "KPT_nscf (Gamma-M-K-Gamma band path, 61 k-points)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/STRU",
+        "sha256": "95046e93c6b36296979fa63905d4163903996721cd421321f4656d7233563568",
+        "size_bytes": 402,
+        "original_sha256": "95046e93c6b36296979fa63905d4163903996721cd421321f4656d7233563568",
+        "original_name": "STRU",
+        "label": "STRU (monolayer 1H-MoS2, a=3.184 A, c=20.0 A)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/librpa.in",
+        "sha256": "b2c2df046625e9df3007a9d59b50b0d5695a9cbcf22341067316eb4099d962c7",
+        "size_bytes": 1225,
+        "original_sha256": "b2c2df046625e9df3007a9d59b50b0d5695a9cbcf22341067316eb4099d962c7",
+        "original_name": "librpa.in",
+        "label": "librpa.in (G0W0 + LibGDLA + strict 2D dielectric)",
+        "transformation": "none"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/KS_band_spin_1.dat",
+        "sha256": "bc5eaf5d0a137932f5f2d8037e5f85ab4d0bacb56ff05abbdd2ffd4e7df49594",
+        "size_bytes": 144021,
+        "original_sha256": "bc5eaf5d0a137932f5f2d8037e5f85ab4d0bacb56ff05abbdd2ffd4e7df49594",
+        "original_name": "KS_band_spin_1.dat",
+        "label": "KS_band_spin_1.dat (PBE bands along Gamma-M-K-Gamma)",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/EXX_band_spin_1.dat",
+        "sha256": "50fcb63c4e94d08044282eb201dd5f21756992c294fa48d45264dfa1f6170678",
+        "size_bytes": 144021,
+        "original_sha256": "50fcb63c4e94d08044282eb201dd5f21756992c294fa48d45264dfa1f6170678",
+        "original_name": "EXX_band_spin_1.dat",
+        "label": "EXX_band_spin_1.dat (EXX bands along Gamma-M-K-Gamma)",
+        "transformation": "none",
+        "method": "EXX"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/GW_band_spin_1.dat",
+        "sha256": "86c5251c3196fd2bf1148066910615321d4be7e153b9521b7e09ddbfdf681d52",
+        "size_bytes": 144021,
+        "original_sha256": "86c5251c3196fd2bf1148066910615321d4be7e153b9521b7e09ddbfdf681d52",
+        "original_name": "GW_band_spin_1.dat",
+        "label": "GW_band_spin_1.dat (GW bands along Gamma-M-K-Gamma)",
+        "transformation": "none",
+        "method": "GW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/gw_stdout.log",
+        "sha256": "ce7a07fa642178e730635396cb635caa51e420d653bd206f461745495a3e9290",
+        "size_bytes": 1695260,
+        "original_sha256": "8326313f965fc0f6e0ea83279a50d2ec5b7eabb69221bbed9e3c3b972d6a1a30",
+        "original_name": "gw_stdout.log",
+        "label": "LibRPA-GDLA G0W0 band stdout",
+        "transformation": "private paths, hostnames, usernames, and PIDs redacted; scientific timings and completion markers retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/gw_slurm_stdout.log",
+        "sha256": "1c88dbb6ffd931a3e62e35c1efeea76407e67543733febc6c565227c37aea530",
+        "size_bytes": 304,
+        "original_sha256": "e7b12c459450191b029ecceecb83e9f45f9d3b805c044a5a037dfd0834f85664",
+        "original_name": "gw_slurm_stdout.log",
+        "label": "Slurm job timing and completion marker",
+        "transformation": "private paths, hostnames, usernames, and PIDs redacted; scientific timings and completion markers retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/logs/software_identity.txt",
+        "sha256": "943d9776f5d1d4046845e0103d88c8c22cebf603d55e507b63fff41d49e26e53",
+        "size_bytes": 515,
+        "original_sha256": "943d9776f5d1d4046845e0103d88c8c22cebf603d55e507b63fff41d49e26e53",
+        "original_name": "software_identity.txt",
+        "label": "Recorded ABACUS & LibRPA-GDLA binary SHA-256 and DCU runtime metadata",
+        "transformation": "none"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/figures/ks_frontier.svg",
+        "sha256": "970d5e733783472e7471e76b7707bbce269297ab1c45a1b7110157950bf8f488",
+        "size_bytes": 15609,
+        "original_sha256": "970d5e733783472e7471e76b7707bbce269297ab1c45a1b7110157950bf8f488",
+        "original_name": "ks_frontier.svg",
+        "label": "ks_frontier.svg",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/KS_band_spin_1.dat",
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/figures/ks_frontier.json",
+        "sha256": "5faeb07f46b76c009a6533d803b2b638671e1cc7a53ae3acd6331c5bd14b6c89",
+        "size_bytes": 112799,
+        "original_sha256": "5faeb07f46b76c009a6533d803b2b638671e1cc7a53ae3acd6331c5bd14b6c89",
+        "original_name": "ks_frontier.json",
+        "label": "ks_frontier.json",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/figures/exx_frontier.svg",
+        "sha256": "3282a651e4ed0a440771671e4ddfcd25c2c88db5a2c26b639d1effbe49c7e8d0",
+        "size_bytes": 15564,
+        "original_sha256": "3282a651e4ed0a440771671e4ddfcd25c2c88db5a2c26b639d1effbe49c7e8d0",
+        "original_name": "exx_frontier.svg",
+        "label": "exx_frontier.svg",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/EXX_band_spin_1.dat",
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/figures/exx_frontier.json",
+        "sha256": "1d3997a2997b9133da2b5cd4c0e809b3784dca173d6b8cdf85bc79208d112182",
+        "size_bytes": 112681,
+        "original_sha256": "1d3997a2997b9133da2b5cd4c0e809b3784dca173d6b8cdf85bc79208d112182",
+        "original_name": "exx_frontier.json",
+        "label": "exx_frontier.json",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/EXX_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/figures/gw_frontier.svg",
+        "sha256": "eab7932868211537c329ed8a8691966db95a34a56841817138dd514f4582be42",
+        "size_bytes": 16420,
+        "original_sha256": "eab7932868211537c329ed8a8691966db95a34a56841817138dd514f4582be42",
+        "original_name": "gw_frontier.svg",
+        "label": "gw_frontier.svg",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/GW_band_spin_1.dat",
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/figures/gw_frontier.json",
+        "sha256": "04f24c33ea055ebc5a5804c5013bdb7dcc11834a5f57fe5a74d76b2869818e61",
+        "size_bytes": 116131,
+        "original_sha256": "04f24c33ea055ebc5a5804c5013bdb7dcc11834a5f57fe5a74d76b2869818e61",
+        "original_name": "gw_frontier.json",
+        "label": "gw_frontier.json",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/results/GW_band_spin_1.dat"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "2517eec6aa85cf951adea8a3846ec01f8e8e2b1d47040600c2edbb4b7e61b584",
+    "evidence": "data/calculations/2d/MoS2/mos2-otf-gdla-gw-20261215/inputs/STRU"
+  },
+  "missing": [
+    "OTF 2c-LRI auxiliary basis functions were generated on the fly in ABACUS (exx_abfs_mode=otf_2c_lri, n_aux=541) rather than archived as static .abfs files."
+  ],
+  "source": {
+    "collection": "2D MoS2 OTF 2c-LRI + LibGDLA DCU benchmark (2026-12-15)",
+    "repository": "https://github.com/AroundPeking/LibRPA-database"
+  }
+}
