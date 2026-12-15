@@ -471,7 +471,174 @@ def analyze_frontier(table: BandTable, occupied_count: int | None = None,
     return result
 
 
-METHOD_STYLE = {"KS": ("#00A6B4", "9 5"), "EXX": ("#222222", "11 4 2 4"), "GW": ("#E64B35", "")}
+METHOD_STYLE = {"KS": ("#00A6B4", "9 5"), "EXX": ("#222222", "11 4 2 4"), "GW": ("#E64B35", ""), "QSGW": ("#E64B35", "")}
+SPIN_METHOD_STYLE = {
+    "KS": ("#00A6B4", "#1B4F72"),
+    "EXX": ("#222222", "#666666"),
+    "GW": ("#E64B35", "#393F94"),
+    "QSGW": ("#E64B35", "#393F94"),
+}
+
+
+def render_spin_frontier_svg(
+    table_up: BandTable,
+    analysis_up: dict,
+    table_dn: BandTable,
+    analysis_dn: dict,
+    labels: list[dict],
+    title: str,
+    method: str,
+    grid_kpoints: list[int] | None = None,
+    break_after_indices: Iterable[int] = (),
+    subtitle: str | None = None,
+    legend_position: str = "top-right",
+) -> str:
+    """Spin-polarized single-method frontier SVG matching the database standard.
+
+    Uses the exact 1080x740 white-background serif black-box geometry of
+    ``render_frontier_svg``. Spin-up (solid + SCF grid dots) and spin-down
+    (dashed) share the method's combined VBM reference ``max(VBM_up, VBM_dn)``.
+    ``break_after_indices`` lists 1-based k-point indices after which a path
+    discontinuity occurs so polylines break cleanly instead of connecting across
+    separate Brillouin-zone segments.
+    """
+    color_up, color_dn = SPIN_METHOD_STYLE[method]
+    width, height = 1080, 740
+    left, right, top, bottom = 105, 1045, 88, 636
+
+    ref_up = analysis_up["reference"]["energy_ev"]
+    ref_dn = analysis_dn["reference"]["energy_ev"]
+    shared_vbm = max(ref_up, ref_dn)
+    shift_up = ref_up - shared_vbm
+    shift_dn = ref_dn - shared_vbm
+
+    lower = min(analysis_up["y_limits_ev"][0] + shift_up, analysis_dn["y_limits_ev"][0] + shift_dn)
+    upper = max(analysis_up["y_limits_ev"][1] + shift_up, analysis_dn["y_limits_ev"][1] + shift_dn)
+    xlow, xhigh = table_up.x[0], table_up.x[-1]
+    if xhigh <= xlow:
+        xhigh = xlow + 1
+    xmap = lambda x: left + (x - xlow) / (xhigh - xlow) * (right - left)
+    ymap = lambda e: top + (upper - e) / (upper - lower) * (bottom - top)
+    font = 'font-family="Times New Roman, DejaVu Serif, serif"'
+    breaks = set(break_after_indices)
+    sub_text = subtitle or "Collinear spin-polarized frozen frontier display (↑ solid, ↓ dashed)"
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="white"/>',
+        f'<text x="{left}" y="42" {font} font-size="29" font-weight="bold">{html.escape(title)} | {method}</text>',
+        f'<defs><clipPath id="frontier-clip"><rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}"/></clipPath></defs>',
+        f'<text x="{left}" y="68" {font} font-size="17" fill="#555555">{html.escape(sub_text)}</text>',
+    ]
+    step_target = (upper - lower) / 6
+    power = 10 ** math.floor(math.log10(step_target))
+    step = next(s * power for s in (1, 2, 2.5, 5, 10) if s * power >= step_target)
+    first = math.ceil(lower / step)
+    last = math.floor(upper / step)
+    for i in range(first * 2, last * 2 + 1):
+        value = i * step / 2
+        if value < lower - 1e-9 or value > upper + 1e-9:
+            continue
+        y = ymap(value)
+        major = i % 2 == 0
+        if major:
+            parts.append(f'<line x1="{left}" y1="{y:.3f}" x2="{right}" y2="{y:.3f}" stroke="#dddddd" stroke-width="1"/>')
+            parts.append(f'<text x="{left-13}" y="{y+7:.3f}" text-anchor="end" {font} font-size="21">{value:g}</text>')
+        length = 8 if major else 4
+        for origin, end in ((left, left + length), (right, right - length)):
+            parts.append(f'<line x1="{origin}" y1="{y:.3f}" x2="{end}" y2="{y:.3f}" stroke="black" stroke-width="1.8"/>')
+
+    for tick in labels:
+        x = xmap(tick["x"])
+        parts.append(f'<line x1="{x:.3f}" y1="{top}" x2="{x:.3f}" y2="{bottom}" stroke="#aaaaaa" stroke-width="1.4"/>')
+        parts.append(f'<text x="{x:.3f}" y="{bottom+29}" text-anchor="middle" {font} font-size="24">{html.escape(tick["label"])}</text>')
+        for y, end in ((top, top + 8), (bottom, bottom - 8)):
+            parts.append(f'<line x1="{x:.3f}" y1="{y}" x2="{x:.3f}" y2="{end}" stroke="black" stroke-width="1.8"/>')
+
+    parts.append(f'<line x1="{left}" y1="{ymap(0):.3f}" x2="{right}" y2="{ymap(0):.3f}" stroke="#888888" stroke-width="1.2"/>')
+
+    # Draw spin-up solid first, then spin-down dashed on top so degenerate segments show both.
+    for spin_tag, table, analysis, shift, color, dash, sw in (
+        ("up", table_up, analysis_up, shift_up, color_up, "", 2.5),
+        ("dn", table_dn, analysis_dn, shift_dn, color_dn, "9 5", 2.3),
+    ):
+        for rank, column in enumerate(zip(*analysis["display_energies_ev"]), 1):
+            points, drawing = [], False
+            for k, value in enumerate(column):
+                if value is None or not math.isfinite(value):
+                    drawing = False
+                    continue
+                points.append(f'{"M" if not drawing else "L"}{xmap(table.x[k]):.3f},{ymap(value + shift):.3f}')
+                drawing = (k + 1) not in breaks
+            dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+            if points:
+                parts.append(
+                    f'<path id="{method}-{spin_tag}-rank-{rank}" d="{" ".join(points)}" '
+                    f'fill="none" stroke="{color}" stroke-width="{sw}"{dash_attr} clip-path="url(#frontier-clip)"/>'
+                )
+        if grid_kpoints:
+            radius = 5.0 if spin_tag == "up" else 4.0
+            for rank, column in enumerate(zip(*analysis["display_energies_ev"]), 1):
+                dots = []
+                for row in grid_kpoints:
+                    index = row - 1
+                    if index < 0 or index >= len(column):
+                        raise ValueError("grid k-point index is outside the native path table")
+                    value = column[index]
+                    if value is None or not math.isfinite(value):
+                        continue
+                    dots.append(f'<circle cx="{xmap(table.x[index]):.3f}" cy="{ymap(value + shift):.3f}" r="{radius}"/>')
+                if dots:
+                    parts.append(
+                        f'<g id="{method}-{spin_tag}-grid-dots-{rank}" fill="{color}" clip-path="url(#frontier-clip)">'
+                        + "".join(dots) + "</g>"
+                    )
+
+    # VBM (hollow circle) and CBM (hollow square) across both spin channels
+    for edge, shape in (("vbm", "circle"), ("cbm", "square")):
+        seen = set()
+        counter = 0
+        for analysis, shift, color in ((analysis_up, shift_up, color_up), (analysis_dn, shift_dn, color_dn)):
+            for point in analysis[f"{edge}_endpoints"]:
+                pair = (round(point["x"], 6), round(point["aligned_energy_ev"] + shift, 4))
+                if pair in seen:
+                    continue
+                seen.add(pair)
+                counter += 1
+                x, y = xmap(point["x"]), ymap(point["aligned_energy_ev"] + shift)
+                ident = f'{method}-{edge.upper()}-{counter}'
+                if shape == "circle":
+                    parts.append(f'<circle id="{ident}" cx="{x:.3f}" cy="{y:.3f}" r="7.5" fill="none" stroke="{color}" stroke-width="2.5"/>')
+                else:
+                    parts.append(f'<rect id="{ident}" x="{x-6.5:.3f}" y="{y-6.5:.3f}" width="13" height="13" fill="none" stroke="{color}" stroke-width="2.5"/>')
+
+    # Legend box placement
+    lw, lh = 210, 102
+    if legend_position == "mid-right":
+        lx, ly = right - lw - 15, ymap(0.5 * (max(0.0, lower) + min(upper, analysis_up["selected_window_path_gap_ev"]))) - lh / 2
+    elif legend_position == "top-left":
+        lx, ly = left + 15, top + 13
+    else:
+        lx, ly = right - lw - 15, top + 13
+
+    parts.extend([
+        f'<rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}" fill="none" stroke="black" stroke-width="2.5"/>',
+        f'<text x="{(left+right)/2}" y="{bottom+64}" text-anchor="middle" {font} font-size="24">{html.escape(analysis_up["x_axis"])}</text>',
+        f'<text x="31" y="{(top+bottom)/2}" text-anchor="middle" transform="rotate(-90 31 {(top+bottom)/2})" {font} font-size="25">E − E<tspan baseline-shift="sub" font-size="18">VBM</tspan> (eV)</text>',
+        f'<rect x="{lx:.1f}" y="{ly:.1f}" width="{lw}" height="{lh}" fill="white" stroke="black" stroke-width="1.7"/>',
+        f'<line x1="{lx+12:.1f}" y1="{ly+22:.1f}" x2="{lx+70:.1f}" y2="{ly+22:.1f}" stroke="{color_up}" stroke-width="2.5"/>',
+        (f'<circle cx="{lx+41:.1f}" cy="{ly+22:.1f}" r="5.0" fill="{color_up}"/>' if grid_kpoints else ''),
+        f'<text x="{lx+82:.1f}" y="{ly+29:.1f}" {font} font-size="20">{method} (↑)</text>',
+        f'<line x1="{lx+12:.1f}" y1="{ly+52:.1f}" x2="{lx+70:.1f}" y2="{ly+52:.1f}" stroke="{color_dn}" stroke-width="2.3" stroke-dasharray="9 5"/>',
+        (f'<circle cx="{lx+41:.1f}" cy="{ly+52:.1f}" r="4.0" fill="{color_dn}"/>' if grid_kpoints else ''),
+        f'<text x="{lx+82:.1f}" y="{ly+59:.1f}" {font} font-size="20">{method} (↓)</text>',
+        f'<circle cx="{lx+20:.1f}" cy="{ly+82:.1f}" r="5.5" fill="none" stroke="{color_up}" stroke-width="2.1"/>',
+        f'<text x="{lx+33:.1f}" y="{ly+88:.1f}" {font} font-size="16">VBM</text>',
+        f'<rect x="{lx+106:.1f}" y="{ly+77:.1f}" width="10" height="10" fill="none" stroke="{color_up}" stroke-width="2.1"/>',
+        f'<text x="{lx+123:.1f}" y="{ly+88:.1f}" {font} font-size="16">CBM</text>',
+        '</svg>',
+    ])
+    return "\n".join(parts) + "\n"
 
 
 def render_frontier_svg(table: BandTable, analysis: dict, labels: list[dict], title: str, method: str,

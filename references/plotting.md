@@ -429,3 +429,67 @@ python3 .../scripts/plot_exciton_density.py --workdir . --nscf-dir wfk --amplitu
 That path needs numpy and takes minutes, which is why the record also archives the
 finished `.dat` slices: a reader who only wants to check the figure does not have
 to rerun the reconstruction.
+
+## Collinear spin-polarized and altermagnetic frontier bands
+
+Collinear two-channel spin records (`nspin = 2` in ABACUS or `spin collinear` in
+FHI-aims) use `render_spin_frontier_svg` in `scripts/plot_bands.py`. It keeps the
+exact `1080 × 740` white-background serif black-box geometry of single-spin
+`render_frontier_svg`, one figure per method (`ks_frontier.svg`,
+`qsgw_frontier.svg`, or `gw_frontier.svg`), with:
+
+- A shared method-own VBM reference `E_VBM = max(VBM_up, VBM_down)` and the same
+  frozen 3-occupied / 4-empty raw window per spin channel.
+- Spin-up drawn solid with filled SCF grid sampling dots (`#00A6B4` for KS,
+  `#E64B35` for GW/QSGW) and spin-down drawn dashed on top (`#1B4F72` for KS,
+  `#393F94` for GW/QSGW) so spin-degenerate segments show both channels while
+  altermagnetic or ferromagnetic spin splittings separate cleanly.
+- Explicit polyline breaks (`break_after_indices`) across Brillouin-zone path
+  discontinuities (such as `M | X`), never connecting discontinuous segments.
+
+## QSGW iteration convergence plotting standard
+
+Every QSGW record in the database must archive LibRPA's verbatim
+`results/qsgw_iterations.dat` and generate its primary convergence figure
+`figures/qsgw_gap_convergence.svg` plus provenance sidecar
+`figures/qsgw_gap_convergence.json` using the standard-library-only CLI
+`scripts/plot_qsgw_convergence.py`:
+
+```bash
+python3 scripts/plot_qsgw_convergence.py \
+    results/qsgw_iterations.dat \
+    --output figures/qsgw_gap_convergence.svg \
+    --calculation-id <record-id> \
+    --input-sha256 <sha256-of-librpa.in> \
+    --title "<Material>" \
+    --ks-label PBE \
+    --tol-ev 0.001
+```
+
+Visual and provenance requirements enforced by `scripts/plot_qsgw_convergence.py`:
+
+- **Shared database visual language**: `1080 × 740` white-background SVG,
+  explicit inline `Times New Roman, DejaVu Serif, serif` font attributes (no CSS
+  `<style>` blocks), `2.5 px` black axis frame, `1.8 px` inward major/minor ticks
+  on all four sides, `#dddddd` horizontal gridlines, and crisp black-bordered
+  white legend/diagnostics boxes (no rounded corners or tinted background cards).
+- **Database method palette**: `Iter 0` (KS/DFT starting point) in cyan
+  `#00A6B4` with a dashed horizontal baseline (`stroke-dasharray="9 5"`); QSGW
+  (`Iter >= 1`) in vermilion `#E64B35` solid curve with filled circular markers;
+  convergence residuals in black `#222222` (`max |Δε|` in eV, solid + squares)
+  and deep indigo `#393F94` (`‖R‖₂` in Ha, dashed + circles).
+- **Adaptive layout by iteration count**:
+  - **Single completed iteration (`max_iter == 1`, `layout = "single_panel_iter1"`)**:
+    single `1080 × 740` panel showing `0 (KS)` to `1 (QSGW)` with exact eV value
+    labels, vertical `ΔE_g` bracket, and a compact serif diagnostics box
+    reporting `max |Δε|`, `‖R‖₂`, optional tolerance, and convergence status.
+  - **Multi-iteration (`max_iter >= 2`, `layout = "two_panel_convergence"`)**:
+    stacked two-panel layout sharing an integer iteration axis — top panel
+    displays `E_g (eV)` with the KS reference baseline, bottom panel displays
+    `max |Δε| (eV)` and `‖R‖₂ (Ha)` on a `log10` axis with an optional dashed
+    convergence tolerance line (`--tol-ev`).
+- **Deterministic audit sidecar**: `<output>.json` records `schema_version`,
+  `calculation_id`, `input_sha256`, `iterations_sha256`, `layout`,
+  `iteration_count`, `converged`, `ks_gap_ev`, `final_qsgw_gap_ev`,
+  `delta_gap_ev`, `tolerance_ev`, and every parsed row from
+  `qsgw_iterations.dat`. Repeated runs are byte-idempotent.

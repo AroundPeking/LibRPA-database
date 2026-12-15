@@ -1187,6 +1187,7 @@ test("QSGW altermagnet records render the QSGW chip and both primary figures", (
   assert.equal(methodTag("QSGW"), '<span class="method-tag method-qsgw">QSGW</span>');
   const html = renderMaterial(mnf2, catalog.basis_sets, catalog.calculations);
   assert.match(html, /method-tag method-qsgw">QSGW/);
-  assert.match(html, /qsgw_band_spin_split\.svg/);
+  assert.match(html, /ks_frontier\.svg/);
+  assert.match(html, /qsgw_frontier\.svg/);
   assert.match(html, /qsgw_gap_convergence\.svg/);
 });

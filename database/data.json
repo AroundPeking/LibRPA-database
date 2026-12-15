@@ -78641,42 +78641,79 @@
         "figures": [
           {
             "role": "figures",
-            "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_band_spin_split.svg",
-            "sha256": "f8473196f1e11f49fa15e21cefdbf8e5879fe75172aab740d497e7f0417bb68d",
-            "size_bytes": 28711,
-            "original_sha256": "f8473196f1e11f49fa15e21cefdbf8e5879fe75172aab740d497e7f0417bb68d",
-            "original_name": "qsgw_band_spin_split.svg",
-            "label": "MnF2 altermagnetic spin-split bands (PBE vs QSGW Iter 1)",
-            "transformation": "derived band comparison figure from archived IBZ grid eigenvalues",
+            "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/ks_frontier.svg",
+            "sha256": "50a5a6356ef0c3712b75987379c6e129c0831ccd0b5f3750202046638ec22b62",
+            "size_bytes": 21478,
+            "original_sha256": "50a5a6356ef0c3712b75987379c6e129c0831ccd0b5f3750202046638ec22b62",
+            "original_name": "ks_frontier.svg",
+            "label": "MnF2 | KS (collinear spin-polarized frozen frontier)",
+            "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from archived spin-1/spin-2 KS bands",
             "source_paths": [
               "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
               "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/KPT"
+            ],
+            "display_priority": "primary"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_frontier.svg",
+            "sha256": "3dd43a36f69be35e07d001e49734fb06c1d5fdf271fc9a52fc2b1c8923719737",
+            "size_bytes": 22669,
+            "original_sha256": "3dd43a36f69be35e07d001e49734fb06c1d5fdf271fc9a52fc2b1c8923719737",
+            "original_name": "qsgw_frontier.svg",
+            "label": "MnF2 | QSGW Iter 1 (collinear spin-polarized frozen frontier)",
+            "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from archived spin-1/spin-2 QSGW bands",
+            "source_paths": [
               "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
               "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
-              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_eigenvalues.dat"
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/KPT"
             ],
-            "display_priority": "primary",
-            "tier": "referenced",
-            "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_band_spin_split.svg",
-            "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_band_spin_split.svg"
+            "display_priority": "primary"
           },
           {
             "role": "figures",
             "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_gap_convergence.svg",
-            "sha256": "239e41c419a0c00e93c020d68e3356ae3a88833da189746c42fe543d1d37237e",
-            "size_bytes": 3475,
-            "original_sha256": "239e41c419a0c00e93c020d68e3356ae3a88833da189746c42fe543d1d37237e",
+            "sha256": "de685a648262579bc72a94e8abde9aa1594967bee7038132784b92dd2b94e79b",
+            "size_bytes": 6860,
+            "original_sha256": "de685a648262579bc72a94e8abde9aa1594967bee7038132784b92dd2b94e79b",
             "original_name": "qsgw_gap_convergence.svg",
-            "label": "QSGW band gap convergence vs iteration",
-            "transformation": "derived QSGW iteration convergence figure from archived qsgw_iterations.dat",
+            "label": "MnF2 | QSGW band gap convergence vs iteration",
+            "transformation": "derived via scripts/plot_qsgw_convergence.py from archived qsgw_iterations.dat",
             "source_paths": [
               "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_iterations.dat",
-              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_eigenvalues.dat"
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/librpa.in"
             ],
-            "display_priority": "primary",
-            "tier": "referenced",
-            "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_gap_convergence.svg",
-            "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_gap_convergence.svg"
+            "display_priority": "primary"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/spin_band_frontier_metadata.json",
+            "sha256": "a3444bf16644247d1149681055fef377e49fdcbd867f6aa0a315ea808f6c43f0",
+            "size_bytes": 481625,
+            "original_sha256": "a3444bf16644247d1149681055fef377e49fdcbd867f6aa0a315ea808f6c43f0",
+            "original_name": "spin_band_frontier_metadata.json",
+            "label": "Spin-polarized frontier band figure audit sidecar",
+            "transformation": "generated audit metadata for ks_frontier.svg and qsgw_frontier.svg",
+            "source_paths": [
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_gap_convergence.json",
+            "sha256": "b06fc352ff100c4d29fed0fc8d4a3d278b7ee28ea6038cc48cf736186374713c",
+            "size_bytes": 1133,
+            "original_sha256": "b06fc352ff100c4d29fed0fc8d4a3d278b7ee28ea6038cc48cf736186374713c",
+            "original_name": "qsgw_gap_convergence.json",
+            "label": "QSGW iteration convergence figure audit sidecar",
+            "transformation": "generated via scripts/plot_qsgw_convergence.py from archived qsgw_iterations.dat",
+            "source_paths": [
+              "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_iterations.dat"
+            ]
           }
         ]
       },
