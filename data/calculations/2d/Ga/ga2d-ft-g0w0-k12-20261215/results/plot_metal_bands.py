@@ -96,3 +96,81 @@ def metal_band_svg(kfrac, ks_rel, gw_rel, ef_note, ticks, window, lo, hi, bands,
         fig.savefig(window[3], dpi=110, format="png"); plt.close(fig); return ""
     buf = StringIO(); fig.savefig(buf, format="svg"); plt.close(fig)
     return buf.getvalue()
+
+
+# ---- database-standard single-method figure (style of scripts/plot_bands.py) ----
+import html
+import math
+
+METAL_STYLE = {"KS": ("#00A6B4", "9 5"), "EXX": ("#222222", "11 4 2 4"), "GW": ("#E64B35", "")}
+
+
+def metal_ranks(rel: np.ndarray, lo: float, hi: float):
+    """Bands entirely inside the window; per-k energy rank inside that set."""
+    bands = [i for i in range(rel.shape[1]) if rel[:, i].min() >= lo and rel[:, i].max() <= hi]
+    ranks = np.sort(rel[:, bands], axis=1)
+    return bands, ranks.T
+
+
+def render_metal_svg(ranks: np.ndarray, nk: int, method: str, title: str, ticks, lo: float, hi: float,
+                     mesh_rows_: list[int], subtitle: str = "Window-only energy-rank display; energies relative to the PBE Fermi level") -> str:
+    color, dash = METAL_STYLE[method]
+    width, height = 1080, 740
+    left, right, top, bottom = 105, 1045, 88, 636
+    xmap = lambda i: left + (i - 1) / max(nk - 1, 1) * (right - left)
+    ymap = lambda e: top + (hi - e) / (hi - lo) * (bottom - top)
+    font = 'font-family="Times New Roman, DejaVu Serif, serif"'
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+             '<rect width="100%" height="100%" fill="white"/>',
+             f'<text x="{left}" y="42" {font} font-size="29" font-weight="bold">{html.escape(title)} | {method}</text>',
+             f'<defs><clipPath id="metal-clip"><rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}"/></clipPath></defs>',
+             f'<text x="{left}" y="68" {font} font-size="17" fill="#555555">{html.escape(subtitle)}</text>']
+    step_target = (hi - lo) / 6
+    power = 10 ** math.floor(math.log10(step_target))
+    step = next(s * power for s in (1, 2, 2.5, 5, 10) if s * power >= step_target)
+    for i in range(math.ceil(lo / step) * 2, math.floor(hi / step) * 2 + 1):
+        value = i * step / 2
+        y = ymap(value)
+        major = i % 2 == 0
+        if major:
+            parts.append(f'<line x1="{left}" y1="{y:.3f}" x2="{right}" y2="{y:.3f}" stroke="#dddddd" stroke-width="1"/>')
+            parts.append(f'<text x="{left-13}" y="{y+7:.3f}" text-anchor="end" {font} font-size="21">{value:g}</text>')
+        length = 8 if major else 4
+        for origin, end in ((left, left + length), (right, right - length)):
+            parts.append(f'<line x1="{origin}" y1="{y:.3f}" x2="{end}" y2="{y:.3f}" stroke="black" stroke-width="1.8"/>')
+    for row, label in ticks:
+        x = xmap(row + 1)
+        parts.append(f'<line x1="{x:.3f}" y1="{top}" x2="{x:.3f}" y2="{bottom}" stroke="#aaaaaa" stroke-width="1.4"/>')
+        parts.append(f'<text x="{x:.3f}" y="{bottom+29}" text-anchor="middle" {font} font-size="24">{html.escape(label)}</text>')
+        for y, end in ((top, top + 8), (bottom, bottom - 8)):
+            parts.append(f'<line x1="{x:.3f}" y1="{y}" x2="{x:.3f}" y2="{end}" stroke="black" stroke-width="1.8"/>')
+    parts.append(f'<line x1="{left}" y1="{ymap(0):.3f}" x2="{right}" y2="{ymap(0):.3f}" stroke="#888888" stroke-width="1.2" stroke-dasharray="7 5"/>')
+    for rank, column in enumerate(ranks, 1):
+        points, drawing = [], False
+        for k, value in enumerate(column):
+            if not math.isfinite(value):
+                drawing = False
+                continue
+            points.append(f'{"M" if not drawing else "L"}{xmap(k):.3f},{ymap(value):.3f}')
+            drawing = True
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        if points:
+            parts.append(f'<path id="{method}-rank-{rank}" d="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="2.5"{dash_attr} clip-path="url(#metal-clip)"/>')
+    dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+    dots = []
+    for column in ranks:
+        for row in mesh_rows_:
+            if row < nk and math.isfinite(column[row]):
+                dots.append(f'<circle cx="{xmap(row):.3f}" cy="{ymap(column[row]):.3f}" r="6.0"/>')
+    if dots:
+        parts.append(f'<g id="{method}-grid-dots" fill="{color}" clip-path="url(#metal-clip)">' + "".join(dots) + '</g>')
+    parts.extend([f'<rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}" fill="none" stroke="black" stroke-width="2.5"/>',
+                  f'<text x="{(left+right)/2}" y="{bottom+64}" text-anchor="middle" {font} font-size="24">native k-point index</text>',
+                  f'<text x="31" y="{(top+bottom)/2}" text-anchor="middle" transform="rotate(-90 31 {(top+bottom)/2})" {font} font-size="25">E − E<tspan baseline-shift="sub" font-size="18">F</tspan> (eV)</text>',
+                  f'<rect x="{right-190}" y="{top+13}" width="177" height="46" fill="white" stroke="black" stroke-width="1.7"/>',
+                  f'<line x1="{right-178}" y1="{top+36}" x2="{right-116}" y2="{top+36}" stroke="{color}" stroke-width="2.5"{dash_attr}/>',
+                  (f'<circle cx="{right-147}" cy="{top+36}" r="6.0" fill="{color}"/>' if dots else ''),
+                  f'<text x="{right-102}" y="{top+43}" {font} font-size="23">{method}</text>',
+                  f'<line x1="{right-178}" y1="{top+50}" x2="{right-116}" y2="{top+50}" stroke="#888888" stroke-width="1.2" stroke-dasharray="7 5"/>',
+                  f'<text x="{right-102}" y="{top+57}" {font} font-size="23">E<tspan baseline-shift="sub" font-size="16">F</tspan></text>', '</svg>'])
+    return "\n".join(parts) + "\n"

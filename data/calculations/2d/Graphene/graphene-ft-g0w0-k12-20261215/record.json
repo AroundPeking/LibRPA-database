@@ -348,11 +348,11 @@
       {
         "role": "results",
         "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/plot_metal_bands.py",
-        "sha256": "6f288ebf3e408d5430c9c470aaad9ae55e4979755c170fd99ff9b8452a8826ab",
-        "size_bytes": 4146,
+        "sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
+        "size_bytes": 9551,
         "label": "Plotting script: PBE vs G0W0 overlay with window-only per-k band reconnection",
         "original_name": "metal_fig.py",
-        "original_sha256": "6f288ebf3e408d5430c9c470aaad9ae55e4979755c170fd99ff9b8452a8826ab",
+        "original_sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
         "transformation": "none"
       }
     ],
@@ -431,34 +431,86 @@
     "figures": [
       {
         "role": "figures",
-        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/pbe_vs_gw.svg",
-        "sha256": "35f2e88e82faed5e3f7ad2a53f35310d8188fe0c9c18ecbec65d2aa34b6da99c",
-        "size_bytes": 80888,
-        "label": "pbe_vs_gw.svg",
-        "original_name": "pbe_vs_gw.svg",
-        "original_sha256": "35f2e88e82faed5e3f7ad2a53f35310d8188fe0c9c18ecbec65d2aa34b6da99c",
+        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/ks_frontier.svg",
+        "sha256": "dd59af58b4348fe8ee9f0e85f2e6aa360568f64b886843d2dc5629af15d1275d",
+        "size_bytes": 11085,
+        "label": "ks_frontier.svg",
+        "original_name": "ks_frontier.svg",
+        "original_sha256": "dd59af58b4348fe8ee9f0e85f2e6aa360568f64b886843d2dc5629af15d1275d",
         "transformation": "none",
-        "method": "GW",
+        "method": "KS",
         "source_paths": [
-          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat",
-          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat",
-          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/inputs/KPT_band"
+          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat"
         ]
       },
       {
         "role": "figures",
-        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/pbe_vs_gw.json",
-        "sha256": "6a49e7db56cac89198a8401c7b82aafe8e88c221c73ec8b32b3a333a852d4bbf",
-        "size_bytes": 1003,
-        "label": "pbe_vs_gw.json",
-        "original_name": "pbe_vs_gw.json",
-        "original_sha256": "6a49e7db56cac89198a8401c7b82aafe8e88c221c73ec8b32b3a333a852d4bbf",
+        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/ks_frontier.json",
+        "sha256": "d4341c90446d368f4fc33bee4290278ce7c3b7b0c148633c5c62b739247dadc4",
+        "size_bytes": 804,
+        "label": "ks_frontier.json",
+        "original_name": "ks_frontier.json",
+        "original_sha256": "d4341c90446d368f4fc33bee4290278ce7c3b7b0c148633c5c62b739247dadc4",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/exx_frontier.svg",
+        "sha256": "85b3c8e0c735425a589c7b24f8ebd5a8fdbdec2e42ee22e3abd53693370631ea",
+        "size_bytes": 5822,
+        "label": "exx_frontier.svg",
+        "original_name": "exx_frontier.svg",
+        "original_sha256": "85b3c8e0c735425a589c7b24f8ebd5a8fdbdec2e42ee22e3abd53693370631ea",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/EXX_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/exx_frontier.json",
+        "sha256": "72e757d986b79f388bbd1c745ec5e8d94bf394909b737c41fc52f272c426d3b3",
+        "size_bytes": 789,
+        "label": "exx_frontier.json",
+        "original_name": "exx_frontier.json",
+        "original_sha256": "72e757d986b79f388bbd1c745ec5e8d94bf394909b737c41fc52f272c426d3b3",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/EXX_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/gw_frontier.svg",
+        "sha256": "77109cfc218cc46d524fb9d677eb28f69bbdccd3946472eacb046f969590f0fc",
+        "size_bytes": 11016,
+        "label": "gw_frontier.svg",
+        "original_name": "gw_frontier.svg",
+        "original_sha256": "77109cfc218cc46d524fb9d677eb28f69bbdccd3946472eacb046f969590f0fc",
         "transformation": "none",
         "method": "GW",
         "source_paths": [
-          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat",
-          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat",
-          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/inputs/KPT_band"
+          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/gw_frontier.json",
+        "sha256": "93643ace3f246d67c10684e0faf0dd716e1174d11798c8f9645fa39cda334571",
+        "size_bytes": 812,
+        "label": "gw_frontier.json",
+        "original_name": "gw_frontier.json",
+        "original_sha256": "93643ace3f246d67c10684e0faf0dd716e1174d11798c8f9645fa39cda334571",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat"
         ]
       }
     ]

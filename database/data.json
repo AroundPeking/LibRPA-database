@@ -27473,11 +27473,11 @@
           {
             "role": "results",
             "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/plot_metal_bands.py",
-            "sha256": "6f288ebf3e408d5430c9c470aaad9ae55e4979755c170fd99ff9b8452a8826ab",
-            "size_bytes": 4146,
+            "sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
+            "size_bytes": 9551,
             "label": "Plotting script: PBE vs G0W0 overlay with window-only per-k band reconnection",
             "original_name": "metal_fig.py",
-            "original_sha256": "6f288ebf3e408d5430c9c470aaad9ae55e4979755c170fd99ff9b8452a8826ab",
+            "original_sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
             "transformation": "none"
           }
         ],
@@ -27556,34 +27556,86 @@
         "figures": [
           {
             "role": "figures",
-            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/pbe_vs_gw.svg",
-            "sha256": "c2503eee8625c782b4f321ca1b4170f4c40937b92e05fac511b3605c4b697fd2",
-            "size_bytes": 134155,
-            "label": "pbe_vs_gw.svg",
-            "original_name": "pbe_vs_gw.svg",
-            "original_sha256": "c2503eee8625c782b4f321ca1b4170f4c40937b92e05fac511b3605c4b697fd2",
+            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/ks_frontier.svg",
+            "sha256": "cfedc0a71aa6646662a327bbe8d505bda9cc1c6d6e37117ba8b7edb90e4e4e88",
+            "size_bytes": 34248,
+            "label": "ks_frontier.svg",
+            "original_name": "ks_frontier.svg",
+            "original_sha256": "cfedc0a71aa6646662a327bbe8d505bda9cc1c6d6e37117ba8b7edb90e4e4e88",
             "transformation": "none",
-            "method": "GW",
+            "method": "KS",
             "source_paths": [
-              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat",
-              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat",
-              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/inputs/KPT_band"
+              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat"
             ]
           },
           {
             "role": "figures",
-            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/pbe_vs_gw.json",
-            "sha256": "4939e02efdc85527a13e63600be7bc0a6090f344ae387b45c85afcf890c5c43f",
-            "size_bytes": 1070,
-            "label": "pbe_vs_gw.json",
-            "original_name": "pbe_vs_gw.json",
-            "original_sha256": "4939e02efdc85527a13e63600be7bc0a6090f344ae387b45c85afcf890c5c43f",
+            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/ks_frontier.json",
+            "sha256": "450ccb488a9d35b053ad5e9eb4068b050736be623e4692515afa89d2ddbdfc4b",
+            "size_bytes": 874,
+            "label": "ks_frontier.json",
+            "original_name": "ks_frontier.json",
+            "original_sha256": "450ccb488a9d35b053ad5e9eb4068b050736be623e4692515afa89d2ddbdfc4b",
+            "transformation": "none",
+            "method": "KS",
+            "source_paths": [
+              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/exx_frontier.svg",
+            "sha256": "c05a74f41a4f30a3037026286c51522f8adb98e18c40d07aa9967a0b220ef1b6",
+            "size_bytes": 16261,
+            "label": "exx_frontier.svg",
+            "original_name": "exx_frontier.svg",
+            "original_sha256": "c05a74f41a4f30a3037026286c51522f8adb98e18c40d07aa9967a0b220ef1b6",
+            "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/EXX_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/exx_frontier.json",
+            "sha256": "d1000db94d3b0b182a599610001d8dbb1be5f353a3e3a264a6d4717a26e2af42",
+            "size_bytes": 819,
+            "label": "exx_frontier.json",
+            "original_name": "exx_frontier.json",
+            "original_sha256": "d1000db94d3b0b182a599610001d8dbb1be5f353a3e3a264a6d4717a26e2af42",
+            "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/EXX_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/gw_frontier.svg",
+            "sha256": "9c61518a07cf732655120e00ce65deb4246c34bf8a550917bf9662a9c193c633",
+            "size_bytes": 56957,
+            "label": "gw_frontier.svg",
+            "original_name": "gw_frontier.svg",
+            "original_sha256": "9c61518a07cf732655120e00ce65deb4246c34bf8a550917bf9662a9c193c633",
             "transformation": "none",
             "method": "GW",
             "source_paths": [
-              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat",
-              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat",
-              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/inputs/KPT_band"
+              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/figures/gw_frontier.json",
+            "sha256": "528e6802d80bdcab2d0153e471fe7be848d37fba581edd50b2f882cb1b134800",
+            "size_bytes": 945,
+            "label": "gw_frontier.json",
+            "original_name": "gw_frontier.json",
+            "original_sha256": "528e6802d80bdcab2d0153e471fe7be848d37fba581edd50b2f882cb1b134800",
+            "transformation": "none",
+            "method": "GW",
+            "source_paths": [
+              "data/calculations/2d/Ga/ga2d-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat"
             ]
           }
         ]
@@ -29727,11 +29779,11 @@
           {
             "role": "results",
             "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/plot_metal_bands.py",
-            "sha256": "6f288ebf3e408d5430c9c470aaad9ae55e4979755c170fd99ff9b8452a8826ab",
-            "size_bytes": 4146,
+            "sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
+            "size_bytes": 9551,
             "label": "Plotting script: PBE vs G0W0 overlay with window-only per-k band reconnection",
             "original_name": "metal_fig.py",
-            "original_sha256": "6f288ebf3e408d5430c9c470aaad9ae55e4979755c170fd99ff9b8452a8826ab",
+            "original_sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
             "transformation": "none"
           }
         ],
@@ -29810,34 +29862,86 @@
         "figures": [
           {
             "role": "figures",
-            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/pbe_vs_gw.svg",
-            "sha256": "35f2e88e82faed5e3f7ad2a53f35310d8188fe0c9c18ecbec65d2aa34b6da99c",
-            "size_bytes": 80888,
-            "label": "pbe_vs_gw.svg",
-            "original_name": "pbe_vs_gw.svg",
-            "original_sha256": "35f2e88e82faed5e3f7ad2a53f35310d8188fe0c9c18ecbec65d2aa34b6da99c",
+            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/ks_frontier.svg",
+            "sha256": "dd59af58b4348fe8ee9f0e85f2e6aa360568f64b886843d2dc5629af15d1275d",
+            "size_bytes": 11085,
+            "label": "ks_frontier.svg",
+            "original_name": "ks_frontier.svg",
+            "original_sha256": "dd59af58b4348fe8ee9f0e85f2e6aa360568f64b886843d2dc5629af15d1275d",
             "transformation": "none",
-            "method": "GW",
+            "method": "KS",
             "source_paths": [
-              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat",
-              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat",
-              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/inputs/KPT_band"
+              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat"
             ]
           },
           {
             "role": "figures",
-            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/pbe_vs_gw.json",
-            "sha256": "6a49e7db56cac89198a8401c7b82aafe8e88c221c73ec8b32b3a333a852d4bbf",
-            "size_bytes": 1003,
-            "label": "pbe_vs_gw.json",
-            "original_name": "pbe_vs_gw.json",
-            "original_sha256": "6a49e7db56cac89198a8401c7b82aafe8e88c221c73ec8b32b3a333a852d4bbf",
+            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/ks_frontier.json",
+            "sha256": "d4341c90446d368f4fc33bee4290278ce7c3b7b0c148633c5c62b739247dadc4",
+            "size_bytes": 804,
+            "label": "ks_frontier.json",
+            "original_name": "ks_frontier.json",
+            "original_sha256": "d4341c90446d368f4fc33bee4290278ce7c3b7b0c148633c5c62b739247dadc4",
+            "transformation": "none",
+            "method": "KS",
+            "source_paths": [
+              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/exx_frontier.svg",
+            "sha256": "85b3c8e0c735425a589c7b24f8ebd5a8fdbdec2e42ee22e3abd53693370631ea",
+            "size_bytes": 5822,
+            "label": "exx_frontier.svg",
+            "original_name": "exx_frontier.svg",
+            "original_sha256": "85b3c8e0c735425a589c7b24f8ebd5a8fdbdec2e42ee22e3abd53693370631ea",
+            "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/EXX_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/exx_frontier.json",
+            "sha256": "72e757d986b79f388bbd1c745ec5e8d94bf394909b737c41fc52f272c426d3b3",
+            "size_bytes": 789,
+            "label": "exx_frontier.json",
+            "original_name": "exx_frontier.json",
+            "original_sha256": "72e757d986b79f388bbd1c745ec5e8d94bf394909b737c41fc52f272c426d3b3",
+            "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/EXX_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/gw_frontier.svg",
+            "sha256": "77109cfc218cc46d524fb9d677eb28f69bbdccd3946472eacb046f969590f0fc",
+            "size_bytes": 11016,
+            "label": "gw_frontier.svg",
+            "original_name": "gw_frontier.svg",
+            "original_sha256": "77109cfc218cc46d524fb9d677eb28f69bbdccd3946472eacb046f969590f0fc",
             "transformation": "none",
             "method": "GW",
             "source_paths": [
-              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/KS_band_spin_1.dat",
-              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat",
-              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/inputs/KPT_band"
+              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/figures/gw_frontier.json",
+            "sha256": "93643ace3f246d67c10684e0faf0dd716e1174d11798c8f9645fa39cda334571",
+            "size_bytes": 812,
+            "label": "gw_frontier.json",
+            "original_name": "gw_frontier.json",
+            "original_sha256": "93643ace3f246d67c10684e0faf0dd716e1174d11798c8f9645fa39cda334571",
+            "transformation": "none",
+            "method": "GW",
+            "source_paths": [
+              "data/calculations/2d/Graphene/graphene-ft-g0w0-k12-20261215/results/GW_twopole_band_spin_1.dat"
             ]
           }
         ]
@@ -65997,32 +66101,30 @@
         "figures": [
           {
             "role": "figures",
-            "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/figures/pbe_vs_gw.svg",
-            "sha256": "54b84950faea8c96fd2ed3ee870355fac41f2b94be95816d9233cae4f5520021",
-            "size_bytes": 40913,
-            "label": "pbe_vs_gw.svg",
-            "original_name": "pbe_vs_gw.svg",
-            "original_sha256": "54b84950faea8c96fd2ed3ee870355fac41f2b94be95816d9233cae4f5520021",
+            "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/figures/gw_frontier.svg",
+            "sha256": "b8458bb7f6733378ca1dd680fffad050627681282227d3f7c93253875e410aae",
+            "size_bytes": 19991,
+            "label": "gw_frontier.svg",
+            "original_name": "gw_frontier.svg",
+            "original_sha256": "b8458bb7f6733378ca1dd680fffad050627681282227d3f7c93253875e410aae",
             "transformation": "none",
             "method": "GW",
             "source_paths": [
-              "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat",
-              "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/KPT_band"
+              "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat"
             ]
           },
           {
             "role": "figures",
-            "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/figures/pbe_vs_gw.json",
-            "sha256": "85e5f361aa71079916e3a3037445725d6cdd89c4cae9693676165e3b143f4b05",
-            "size_bytes": 1046,
-            "label": "pbe_vs_gw.json",
-            "original_name": "pbe_vs_gw.json",
-            "original_sha256": "85e5f361aa71079916e3a3037445725d6cdd89c4cae9693676165e3b143f4b05",
+            "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/figures/gw_frontier.json",
+            "sha256": "bd3c56509c3219fcb6c506f74c2354d1678efa8a9a99c94c9e022555e6e5a8e9",
+            "size_bytes": 828,
+            "label": "gw_frontier.json",
+            "original_name": "gw_frontier.json",
+            "original_sha256": "bd3c56509c3219fcb6c506f74c2354d1678efa8a9a99c94c9e022555e6e5a8e9",
             "transformation": "none",
             "method": "GW",
             "source_paths": [
-              "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat",
-              "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/KPT_band"
+              "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat"
             ]
           }
         ]
@@ -66311,6 +66413,37 @@
             "original_sha256": "b148b7986daae579366064668533e4ac69fb7a1014da712db6cd38e2d7aa3b5f",
             "transformation": "none",
             "method": "GW"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_twopole_band_spin_1.dat",
+            "sha256": "5ef56765ad6c53295bc183626db1bd9883b5926def9a5f93c4d9c1ce9942354d",
+            "size_bytes": 89985,
+            "label": "GW_twopole_band_spin_1.dat",
+            "original_name": "self_energy_omega_band_00000.dat",
+            "original_sha256": null,
+            "transformation": "derived: all-frequency two-pole SK rational fit (LibRPA AnalyContTwoPole port) of the archived imaginary-axis self-energy, QP solved from the archived EXX energy",
+            "method": "GW"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/analysis_two_pole_analytic_continuation.py",
+            "sha256": "f842d65afa231d3c8597346154c8dee1f47166f9ce38e86dd4bbc4aa13d37575",
+            "size_bytes": 3334,
+            "label": "Post-processing script: all-frequency two-pole SK rational fit of the archived imaginary-axis self-energy and damped QP solve (port of LibRPA AnalyContTwoPole)",
+            "original_name": "twopole.py",
+            "original_sha256": "f842d65afa231d3c8597346154c8dee1f47166f9ce38e86dd4bbc4aa13d37575",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/plot_metal_bands.py",
+            "sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
+            "size_bytes": 9551,
+            "label": "Plotting script: single-method window-only energy-rank band figures",
+            "original_name": "metal_fig.py",
+            "original_sha256": "d4a2f3a3e92f06b7f3a91b6991d877c3e8a61feb1b98999ebdebe59136098624",
+            "transformation": "none"
           }
         ],
         "logs": [
@@ -66348,34 +66481,86 @@
         "figures": [
           {
             "role": "figures",
-            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/pbe_vs_gw.svg",
-            "sha256": "f75afb4791c2cc66b6f5bc48fed6fbc95b107bef997091e7aeac0a4c20e8b07e",
-            "size_bytes": 64296,
-            "label": "pbe_vs_gw.svg",
-            "original_name": "pbe_vs_gw.svg",
-            "original_sha256": "f75afb4791c2cc66b6f5bc48fed6fbc95b107bef997091e7aeac0a4c20e8b07e",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/ks_frontier.svg",
+            "sha256": "423d47f23c736e36143568a09e994c7510bf253cc2b2e5bb31b17529cb6961c9",
+            "size_bytes": 22839,
+            "label": "ks_frontier.svg",
+            "original_name": "ks_frontier.svg",
+            "original_sha256": "423d47f23c736e36143568a09e994c7510bf253cc2b2e5bb31b17529cb6961c9",
             "transformation": "none",
-            "method": "GW",
+            "method": "KS",
             "source_paths": [
-              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat",
-              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_band_spin_1.dat",
-              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/KPT_band"
+              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat"
             ]
           },
           {
             "role": "figures",
-            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/pbe_vs_gw.json",
-            "sha256": "6956a428fe750f08022eebe1d074181fe26ff9856c71c4a8d8019daca1868cb1",
-            "size_bytes": 1142,
-            "label": "pbe_vs_gw.json",
-            "original_name": "pbe_vs_gw.json",
-            "original_sha256": "6956a428fe750f08022eebe1d074181fe26ff9856c71c4a8d8019daca1868cb1",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/ks_frontier.json",
+            "sha256": "b2a46fe3cd820f46e984a6a46d8d2f4cfc4afe73700d43c23b4430597ca3b6ed",
+            "size_bytes": 933,
+            "label": "ks_frontier.json",
+            "original_name": "ks_frontier.json",
+            "original_sha256": "b2a46fe3cd820f46e984a6a46d8d2f4cfc4afe73700d43c23b4430597ca3b6ed",
+            "transformation": "none",
+            "method": "KS",
+            "source_paths": [
+              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/exx_frontier.svg",
+            "sha256": "220cb44e25697c323fa2351895b286d191b68a8acae397f05c0fccfb8d5fc100",
+            "size_bytes": 6592,
+            "label": "exx_frontier.svg",
+            "original_name": "exx_frontier.svg",
+            "original_sha256": "220cb44e25697c323fa2351895b286d191b68a8acae397f05c0fccfb8d5fc100",
+            "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/EXX_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/exx_frontier.json",
+            "sha256": "a0be6faae628290f00b14fe6f6b27bb7d878d5a26ad9738bd0f2a4ba88b18e3d",
+            "size_bytes": 884,
+            "label": "exx_frontier.json",
+            "original_name": "exx_frontier.json",
+            "original_sha256": "a0be6faae628290f00b14fe6f6b27bb7d878d5a26ad9738bd0f2a4ba88b18e3d",
+            "transformation": "none",
+            "method": "EXX",
+            "source_paths": [
+              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/EXX_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/gw_frontier.svg",
+            "sha256": "0d295c6e3de4ca5c130725e749d9cc78d52cf1b167a97bfcf8b22e39400b6169",
+            "size_bytes": 22678,
+            "label": "gw_frontier.svg",
+            "original_name": "gw_frontier.svg",
+            "original_sha256": "0d295c6e3de4ca5c130725e749d9cc78d52cf1b167a97bfcf8b22e39400b6169",
             "transformation": "none",
             "method": "GW",
             "source_paths": [
-              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat",
-              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_band_spin_1.dat",
-              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/KPT_band"
+              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_twopole_band_spin_1.dat"
+            ]
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/gw_frontier.json",
+            "sha256": "e8ca7b06d80171e9c2d5c87f550228dadc8acf7f2663146a2b95aca1173daf4b",
+            "size_bytes": 941,
+            "label": "gw_frontier.json",
+            "original_name": "gw_frontier.json",
+            "original_sha256": "e8ca7b06d80171e9c2d5c87f550228dadc8acf7f2663146a2b95aca1173daf4b",
+            "transformation": "none",
+            "method": "GW",
+            "source_paths": [
+              "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_twopole_band_spin_1.dat"
             ]
           }
         ]
