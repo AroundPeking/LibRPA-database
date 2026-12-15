@@ -7,7 +7,8 @@ const METHODS = [
 ].map(([key, label]) => ({ key, label }));
 const methodKeys = new Map([
   ...['PBE', 'PBESOL', 'KS', 'DFT', 'LDA', 'GGA', 'SCAN', 'HSE', 'HSE06'].map(name => [name, 'ks']),
-  ['EXX', 'exx'], ['G0W0', 'g0w0'], ['GW', 'gw'], ['GW PATH', 'gw'], ['QSGW', 'qsgw'], ['DMFT', 'dmft'],
+  ['EXX', 'exx'], ['G0W0', 'g0w0'], ['DELTA-ST G0W0', 'g0w0'], ['DELTA-STERNHEIMER G0W0', 'g0w0'],
+  ['GW', 'gw'], ['GW PATH', 'gw'], ['QSGW', 'qsgw'], ['DMFT', 'dmft'],
 ]);
 const methodKey = name => methodKeys.get(String(name).toUpperCase());
 const GAP_KEYS = new Set(['band_gap', 'sampled_path_gap_ev', 'path_gap_ev', 'sampled_path_gap', 'path_gap', 'sampled_grid_gap_ev']);

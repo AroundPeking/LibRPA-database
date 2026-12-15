@@ -496,6 +496,17 @@ test("zero gap is retained and invalid/non-eV values are not displayed as eV", (
   assert.equal(bandGap({ properties: [{ category: "electronic", key: "band_gap", method: "GW", unit: "Ha", value: 2 }] }), null);
 });
 
+test("Delta-Sternheimer G0W0 gaps report as the GW band gap, not as a DFT gap", () => {
+  const record = { properties: [
+    { category: "electronic", key: "band_gap", method: "PBE", value: 0.734, unit: "eV", status: "reported" },
+    { category: "electronic", key: "reference_band_gap", method: "G0W0", value: 1.753, unit: "eV", status: "reported" },
+    { category: "electronic", key: "band_gap", method: "Delta-ST G0W0", value: 2.816, unit: "eV", status: "reported" },
+  ] };
+  assert.equal(bandGap(record, "DFT"), 0.734);
+  assert.equal(bandGap(record, "EXX"), null);
+  assert.equal(bandGap(record, "GW"), 2.816);
+});
+
 test("archive URLs escape reserved characters and reject traversal", () => {
   assert.equal(publicPath("data/a #b?.orb"), "../data/a%20%23b%3F.orb");
   for (const value of ["../private", "/absolute", "https://host/a", "data/../bad", "data/a\\b"]) assert.equal(publicPath(value), null);

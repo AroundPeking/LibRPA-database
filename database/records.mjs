@@ -94,7 +94,7 @@ export function bandGap(record, method = "GW") {
 // is not a known many-body method is a Kohn-Sham gap, whatever functional
 // produced it. The record page still names the exact functional that ran.
 const MANY_BODY_FAMILY = [
-  [/^(?:G0W0|GW|GW path|QSGW)$/i, "GW"],
+  [/^(?:G0W0|GW|GW path|QSGW|Delta-ST G0W0|Delta-Sternheimer G0W0)$/i, "GW"],
   [/^EXX$/i, "EXX"],
   [/^RPA$/i, "RPA"],
   [/^BSE$/i, "BSE"],

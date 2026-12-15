@@ -12690,12 +12690,12 @@
             "material": "ZnO",
             "formula": "ZnO",
             "dimension": "3d",
-            "result": "GW gap 1.75 eV"
+            "result": null
           }
         ],
         "size_basis": "per atom",
         "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
-        "sentence": "O: 6 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 1 calculation: ZnO GW gap 1.75 eV."
+        "sentence": "O: 6 valence electrons, 2s2p1d, 13 functions per atom, no auxiliary basis. 1 calculation: ZnO."
       }
     },
     {
@@ -24455,12 +24455,12 @@
             "material": "ZnO",
             "formula": "ZnO",
             "dimension": "3d",
-            "result": "GW gap 1.75 eV"
+            "result": null
           }
         ],
         "size_basis": "per atom",
         "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
-        "sentence": "Zn: 20 valence electrons, 4s2p2d1f, 27 functions per atom, no auxiliary basis. 1 calculation: ZnO GW gap 1.75 eV."
+        "sentence": "Zn: 20 valence electrons, 4s2p2d1f, 27 functions per atom, no auxiliary basis. 1 calculation: ZnO."
       }
     }
   ],
@@ -88130,9 +88130,9 @@
           "definition": "PBE Gamma-point direct gap (conduction band 14 minus the highest O 2p valence band at Gamma, where the triplet is degenerate) on the 8x8x8 grid."
         },
         {
-          "key": "band_gap",
+          "key": "reference_band_gap",
           "category": "electronic",
-          "label": "Band gap",
+          "label": "Reference G0W0 band gap (sum-over-states)",
           "method": "G0W0",
           "value": 1.75328,
           "unit": "eV",
