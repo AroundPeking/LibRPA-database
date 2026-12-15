@@ -1,0 +1,105 @@
+--------------------------------------------------------------------------
+WARNING: There is at least one non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: hpcnode
+--------------------------------------------------------------------------
+Info: Local MPI proc number: 1,OpenMP thread number: 64,Total thread number: 64,Local thread limit: 256
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: e1f596801 (Fri Oct 23 01:59:58 2026 +0800)
+
+ Tue Dec 15 04:17:32 2026
+ MAKE THE DIR         : OUT.Ga/
+ RUNNING WITH DEVICE  : CPU / AMD EPYC 9755 128-Core Processor (x2)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 3 for Ga: [Ar] 3d10 4s2 4p1
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ UNIFORM GRID DIM     : 54 * 54 * 320
+ UNIFORM GRID DIM(BIG): 18 * 18 * 80
+ DONE(0.417659   SEC) : SETUP UNITCELL
+ DONE(0.42006    SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       121             1           64            64            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 82
+ ELEMENT ORBITALS        NBASE       NATOM       
+ Ga      3s3p3d2f-10au   41          2           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.515993   SEC) : INIT PLANEWAVE
+ START CHARGE         : FILE
+ DONE(0.717395   SEC) : CHARGE
+ DONE(0.722849   SEC) : POTENTIALS
+
+ ================================================================
+ NONSELF-CONSISTENT: 
+ ================================================================
+ DONE(0.786177   SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ GV1   -4.16046371e+03   0.00000000e+00   0.0000e+00   1.68
+
+ TIME STATISTICS
+--------------------------------------------------------------------------
+   CLASS_NAME               NAME            TIME/s  CALLS   AVG/s  PER/%  
+--------------------------------------------------------------------------
+                 total                      3.41   13       0.26   100.00 
+ Driver          atomic_world               3.41   1        3.41   100.00 
+ ESolver_KS_LCAO before_all_runners         0.66   1        0.66   19.20  
+ PW_Basis_Sup    setuptransform             0.26   1        0.26   7.59   
+ mymath          heapsort                   0.04   3        0.01   1.12   
+ PW_Basis_K      setuptransform             0.06   1        0.06   1.75   
+ Relax_Driver    relax_driver               2.16   1        2.16   63.17  
+ ESolver_KS      runner                     2.16   1        2.16   63.17  
+ ESolver_KS_LCAO before_scf                 0.06   1        0.06   1.85   
+ Potential       cal_veff                   0.08   3        0.03   2.30   
+ PotXC           cal_veff                   0.07   3        0.02   1.91   
+ XC_Functional   v_xc                       0.06   3        0.02   1.86   
+ HSolverLCAO     solve                      1.57   1        1.57   46.01  
+ HamiltLCAO      updateHk                   0.23   121      0.00   6.61   
+ OperatorLCAO    init                       0.23   605      0.00   6.61   
+ Veff            contributeHR               0.17   2        0.09   5.02   
+ Gint            cal_gint_vl                0.17   2        0.09   5.02   
+ Overlap         calculate_SR               0.04   1        0.04   1.12   
+ EKinetic        contributeHR               0.07   1        0.07   2.11   
+ EKinetic        calculate_HR               0.07   1        0.07   2.11   
+ HSolverLCAO     hamiltSolvePsiK            1.31   121      0.01   38.37  
+ ESolver_KS_LCAO after_scf                  0.41   1        0.41   12.03  
+ ModuleIO        ctrl_scf_lcao              0.38   1        0.38   11.02  
+ ModuleIO        write_wfc_nao              0.38   1        0.38   11.02  
+ ModuleIO        wfc_nao_write2file_complex 0.37   121      0.00   10.98  
+ ESolver_KS_LCAO after_all_runners          0.53   1        0.53   15.48  
+ ModuleIO        ctrl_runner_lcao           0.53   1        0.53   15.48  
+ ModuleIO        save_mat                   0.38   121      0.00   11.24  
+--------------------------------------------------------------------------
+
+
+ START  Time  : Tue Dec 15 04:17:32 2026
+ FINISH Time  : Tue Dec 15 04:17:35 2026
+ TOTAL  Time  : 3
+ SEE INFORMATION IN : OUT.Ga/

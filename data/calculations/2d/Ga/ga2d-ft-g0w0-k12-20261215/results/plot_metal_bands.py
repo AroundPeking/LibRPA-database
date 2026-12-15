@@ -1,0 +1,98 @@
+"""Metal band figures in the style of the metal-GW note.
+
+PBE (dashed teal) and G0W0 (solid red) overlaid, energies relative to the PBE
+Fermi level, window-only per-k band reconnection, dots on path points that
+belong to the SCF k mesh. Output is SVG with text kept as text.
+"""
+from __future__ import annotations
+
+import numpy as np
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+plt.rcParams["svg.fonttype"] = "none"
+plt.rcParams["font.family"] = "sans-serif"
+TEAL, RED, GREY = "#1f9e9e", "#d62728", "#9aa5b1"
+
+
+def path_coordinate(kfrac: np.ndarray) -> np.ndarray:
+    d = np.linalg.norm(np.diff(kfrac, axis=0), axis=1)
+    return np.concatenate([[0.0], np.cumsum(d)])
+
+
+def window_bands(rel: np.ndarray, lo: float, hi: float, index_range=None) -> list[int]:
+    if index_range:  # explicit band range of the note; the plot window clips the curves
+        return [i for i in range(rel.shape[1]) if index_range[0] <= i <= index_range[1]]
+    return [i for i in range(rel.shape[1]) if rel[:, i].min() >= lo and rel[:, i].max() <= hi]
+    return bands
+
+
+def reconnect(rel_ref: np.ndarray | None, rel_target: np.ndarray, sel: list[int]):
+    """Per-k energy ordering inside the selected window (database-style reconnection)."""
+    out_ref = np.full((rel_target.shape[0], len(sel)), np.nan)
+    out_tgt = np.full_like(out_ref, np.nan)
+    for ik in range(rel_target.shape[0]):
+        out_tgt[ik] = np.sort(rel_target[ik, sel])
+        if rel_ref is not None:
+            out_ref[ik] = np.sort(rel_ref[ik, sel])
+    return out_ref, out_tgt
+
+
+def mesh_rows(kfrac: np.ndarray, n: int) -> list[int]:
+    scaled = np.round(kfrac * n, 6)
+    return [ik for ik in range(kfrac.shape[0]) if np.all(np.abs(scaled[ik] - np.round(scaled[ik])) < 1e-6)]
+
+
+def direction_changes(kfrac: np.ndarray) -> list[int]:
+    rows = [0]
+    for ik in range(1, len(kfrac) - 1):
+        a, b = kfrac[ik] - kfrac[ik - 1], kfrac[ik + 1] - kfrac[ik]
+        if np.linalg.norm(a) > 1e-9 and np.linalg.norm(b) > 1e-9 and np.linalg.norm(a / np.linalg.norm(a) - b / np.linalg.norm(b)) > 1e-3:
+            rows.append(ik)
+    rows.append(len(kfrac) - 1)
+    return sorted(set(rows))
+
+
+HS = {"\u0393": (0, 0, 0), "X": (.5, 0, .5), "W": (.5, .25, .75), "L": (.5, .5, .5), "K": (.375, .375, .75),
+      "M": (.5, 0, 0), "S": (.5, .5, 0), "Y": (0, .5, 0)}
+
+
+def nearest_label(k) -> str:
+    best, name = 9.0, ""
+    for label, v in HS.items():
+        d = np.linalg.norm(np.subtract(k, v))
+        if d < best:
+            best, name = d, label
+    return name if best < 0.03 else ""
+
+
+def metal_band_svg(kfrac, ks_rel, gw_rel, ef_note, ticks, window, lo, hi, bands, mesh, labels, title, fmt="svg"):
+    """Return SVG text. ticks: [(row, label)]; mesh: rows on the SCF grid."""
+    x = path_coordinate(kfrac)
+    ref, tgt = reconnect(ks_rel, gw_rel, bands)
+    fig, ax = plt.subplots(figsize=(7.0, 4.8))
+    for n in range(ref.shape[1] if ref is not None else tgt.shape[1]):
+        if ref is not None:
+            ax.plot(x, ref[:, n], color=TEAL, ls="--", lw=1.2, label=(labels[0] if (n == 0 and len(labels) > 1) else None))
+        ax.plot(x, tgt[:, n], color=RED, ls="-", lw=1.4, label=labels[-1] if n == 0 else None)
+    if mesh:
+        for n in range(tgt.shape[1]):
+            ax.plot(x[mesh], tgt[mesh, n], ls="none", marker="o", ms=3.0, color=RED)
+            if ref is not None:
+                ax.plot(x[mesh], ref[mesh, n], ls="none", marker="o", ms=3.0, color=TEAL)
+    for row, label in ticks:
+        ax.axvline(x[row], color=GREY, lw=0.9, alpha=0.7)
+    ax.axhline(0.0, color=GREY, lw=0.9, ls=":")
+    ax.set_xticks([x[row] for row, _ in ticks], [label for _, label in ticks])
+    ax.set_xlim(x[0], x[-1]); ax.set_ylim(lo, hi)
+    ax.set_xlabel("k-path"); ax.set_ylabel("E - E$_F$ (eV)")
+    ax.set_title(title, fontsize=11)
+    ax.legend(loc="best", fontsize=9, framealpha=0.9)
+    fig.tight_layout()
+    from io import StringIO
+    if fmt == "png":
+        fig.savefig(window[3], dpi=110, format="png"); plt.close(fig); return ""
+    buf = StringIO(); fig.savefig(buf, format="svg"); plt.close(fig)
+    return buf.getvalue()

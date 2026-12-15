@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "id": "cu-aims-gw-light-zora-20261124",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "Cu",
+  "formula": "Cu",
+  "material_class": "metal",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "fhi_aims",
+    "task": "gw"
+  },
+  "species": [
+    {
+      "element": "Cu",
+      "set_id": "Cu-aims-light-zora",
+      "missing_roles": [],
+      "linkage": "byte-exact control.in inline species block hash-matched to the registered species_defaults payload"
+    }
+  ],
+  "software": {
+    "fhi_aims": {
+      "source_url": "https://fhi-aims.org",
+      "commit": null,
+      "executable_sha256": "3c1d9a4d1d89adc7f39f5e4e76db5b1e26dadd983c17ab65627f706bfa406176",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/logs/aims.out"
+      ],
+      "note": "FHI-aims version 261112 (aims.261112.scalapack.mpi.x); the executable hash is recorded in the run manifest."
+    }
+  },
+  "computational_scale": {
+    "atom_count": 1,
+    "state_count": 9,
+    "occupied_states": 5,
+    "unoccupied_states": 4,
+    "valence_electrons": 11,
+    "n_path_kpoints": 105
+  },
+  "cluster_label": "M9 AMD EPYC (CPU)",
+  "nodes": 1,
+  "cpus": 96,
+  "elapsed_seconds": 4860,
+  "summary": {
+    "observable": "Metallic band width (FHI-aims G0W0)",
+    "value": 6.64079,
+    "unit": "eV",
+    "gap_definition": "Energy span along the sampled k path of the bands crossing the Fermi level from the FHI-aims G0W0 band table; metal, no gap",
+    "notes": "FHI-aims built-in periodic GW (qpe_calc gw_expt, 64 frequency points, 16 Padé parameters, z-factor linearized solver) with the light species basis and scalar ZORA; the archived band table holds the 9 states inside the state_limits_ewin fermi -8 12 window."
+  },
+  "source": {
+    "collection": "Finite-temperature G0W0 of fcc Cu: FHI-aims reference and FHI-aims + LibRPA (2026-11-24 / 2026-12-08)"
+  },
+  "properties": [
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "G0W0",
+      "value": 6.64079,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled k path of the bands crossing the Fermi level (PBE bands 1, 2; metal, no gap) in the FHI-aims native G0W0 band table; relative to E_F the span runs from -5.47258 to 1.16821 eV",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/control.in",
+        "sha256": "81a5e408c4817dbc6eb4a33ee16fbfe51c676ca0529cec3270ecb1c251c4b906",
+        "size_bytes": 2768,
+        "label": "control.in",
+        "original_name": "control.in",
+        "original_sha256": "81a5e408c4817dbc6eb4a33ee16fbfe51c676ca0529cec3270ecb1c251c4b906",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/geometry.in",
+        "sha256": "4487b882c95564a7e3555df99d7d379d8f265674223784fd06d89fda39f28157",
+        "size_bytes": 194,
+        "label": "geometry.in",
+        "original_name": "geometry.in",
+        "original_sha256": "4487b882c95564a7e3555df99d7d379d8f265674223784fd06d89fda39f28157",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/run_manifest.sha256",
+        "sha256": "18e0dd21468e7fe3ed54900268adfca89b66b039f17ea6e56b413f62d0f30f24",
+        "size_bytes": 227,
+        "label": "SHA-256 manifest of the run (binary, control.in, geometry.in)",
+        "original_name": "manifest.sha256",
+        "original_sha256": "fe5b2384cd17fef1b435a7a229ee58925e64e52212ef7156acc05a2b36625a3d",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/KPT_band",
+        "sha256": "7081e45ef1fa8b45d7dca9074e477b85f486d5c6ccb719e3b78e0369153e9ee8",
+        "size_bytes": 318,
+        "label": "KPT_band",
+        "original_name": "control.in",
+        "original_sha256": "7081e45ef1fa8b45d7dca9074e477b85f486d5c6ccb719e3b78e0369153e9ee8",
+        "transformation": "derived Line-mode KPT listing the output band segments of control.in"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat",
+        "sha256": "ab6dcc92bf468612e17938e911b827e0d1796a3e7cee3bac3e1e9face304cc6e",
+        "size_bytes": 36015,
+        "label": "GW_band_spin_1.dat",
+        "original_name": "GW_band1001.out ... GW_band1005.out",
+        "original_sha256": null,
+        "transformation": "derived by concatenating the five FHI-aims GW band segments (Gamma-X, X-W, W-L, L-Gamma, Gamma-K; 21 points each) with values reprinted at 8 decimals",
+        "method": "GW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/logs/aims.out",
+        "sha256": "a5dbc930d3cd2d17d8ae94b94306471b0ca547e255a350586e5da1bcdda0d579",
+        "size_bytes": 3894650,
+        "label": "aims.out",
+        "original_name": "aims.out",
+        "original_sha256": "b9248f810b6ad7cbcc0c94a335d3cbd697dcf88550ba5139fd423a7d1752b101",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/logs/aims_slurm_stdout.log",
+        "sha256": "c73ca13f9bd20f2fb8cd6cb8e9a082923dbfea69ca6d4418e1ba7599a853958a",
+        "size_bytes": 163,
+        "label": "aims_slurm_stdout.log",
+        "original_name": "slurm-7688975.out",
+        "original_sha256": "c73ca13f9bd20f2fb8cd6cb8e9a082923dbfea69ca6d4418e1ba7599a853958a",
+        "transformation": "none"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/figures/pbe_vs_gw.svg",
+        "sha256": "54b84950faea8c96fd2ed3ee870355fac41f2b94be95816d9233cae4f5520021",
+        "size_bytes": 40913,
+        "label": "pbe_vs_gw.svg",
+        "original_name": "pbe_vs_gw.svg",
+        "original_sha256": "54b84950faea8c96fd2ed3ee870355fac41f2b94be95816d9233cae4f5520021",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat",
+          "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/KPT_band"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/figures/pbe_vs_gw.json",
+        "sha256": "85e5f361aa71079916e3a3037445725d6cdd89c4cae9693676165e3b143f4b05",
+        "size_bytes": 1046,
+        "label": "pbe_vs_gw.json",
+        "original_name": "pbe_vs_gw.json",
+        "original_sha256": "85e5f361aa71079916e3a3037445725d6cdd89c4cae9693676165e3b143f4b05",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/results/GW_band_spin_1.dat",
+          "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/KPT_band"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "a4deef5b74332c6ec7dd4129b0a9b74a954a2fee7f7ed11073e5106684575fb9",
+    "evidence": "data/calculations/3d/Cu/cu-aims-gw-light-zora-20261124/inputs/geometry.in"
+  }
+}

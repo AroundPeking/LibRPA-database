@@ -1038,10 +1038,10 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 159);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 160);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 163);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 164);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 117);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 120);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
   assert.equal(rpaChips.length, 11);
   const c2048 = rpaChips.find(record => record.id === "c2048-rpa-20260614");
@@ -1162,8 +1162,9 @@ test("the detail page and the optional list column show upload time, author and 
   assert.match(html, new RegExp(`<dt>Uploaded</dt><dd><time datetime="${instant}">2026-12-14 13:10 \\+08:00</time> by AroundPeking · <a href="https://github\\.com/AroundPeking/LibRPA-database/commit/${record.upload.commit}"`));
   const facts = catalog.calculations.map(recordFacts);
   const newest = sortFacts(facts, "upload", "desc");
-  const newestId = facts.filter(facts => facts.uploaded).sort((a, b) => Date.parse(b.uploaded) - Date.parse(a.uploaded))[0].id;
-  assert.equal(newest[0].id, newestId, "the newest upload sorts first in descending order");
+  // Several records can be uploaded in one commit; the top row must carry the newest instant (ties break by material and id).
+  const newestInstant = Math.max(...facts.filter(item => item.uploaded).map(item => Date.parse(item.uploaded)));
+  assert.ok(newest[0].uploaded && Date.parse(newest[0].uploaded) === newestInstant, "the newest upload sorts first in descending order");
   const dated = newest.filter(facts => facts.uploaded);
   assert.ok(Date.parse(dated.at(-1).uploaded) < Date.parse(dated[0].uploaded), "the oldest upload sorts last");
   assert.ok(COLUMNS.some(column => column.key === "upload" && !column.fixed && !column.visible), "Uploaded is an optional column");

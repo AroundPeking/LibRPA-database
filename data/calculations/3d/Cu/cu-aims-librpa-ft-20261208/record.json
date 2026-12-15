@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "id": "cu-aims-librpa-ft-20261208",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "Cu",
+  "formula": "Cu",
+  "material_class": "metal",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "fhi_aims",
+    "task": "g0w0_band"
+  },
+  "species": [
+    {
+      "element": "Cu",
+      "set_id": "Cu-aims-light-zora",
+      "missing_roles": [],
+      "linkage": "byte-exact control.in inline species block hash-matched to the registered species_defaults payload"
+    }
+  ],
+  "software": {
+    "fhi_aims": {
+      "source_url": "https://fhi-aims.org",
+      "commit": null,
+      "executable_sha256": "bfa61823497b8a8bb80dc73afdd642a1e5c12887283347bb1f8c1262122c46b7",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/logs/aims.out"
+      ],
+      "note": "FHI-aims version 261107 exporter (output librpa version:1 mommat shrink); the executable is the only 261107 build on the cluster (aims.261107.scalapack.mpi.x), identified by its SHA-256."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "90221f55912de2740c278773071d8fbd6005bb0d13ebe523679b9e56bec088b7",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/logs/gw_stdout.log"
+      ],
+      "note": "LibRPA metal-unified development build of 2026-12-08 (no Git metadata), Padé with n_params_anacon = 16."
+    }
+  },
+  "computational_scale": {
+    "atom_count": 1,
+    "state_count": 31,
+    "occupied_states": 15,
+    "unoccupied_states": 16,
+    "valence_electrons": 11,
+    "n_path_kpoints": 105
+  },
+  "cluster_label": "M9 AMD EPYC (CPU)",
+  "nodes": 1,
+  "cpus": 128,
+  "elapsed_seconds": 15165,
+  "summary": {
+    "observable": "Metallic band width (G0W0)",
+    "value": 8.61399,
+    "unit": "eV",
+    "gap_definition": "Energy span along the sampled k path of the bands crossing the Fermi level from the archived G0W0 band table; the material is a metal and carries no band gap"
+  },
+  "source": {
+    "collection": "Finite-temperature G0W0 of fcc Cu: FHI-aims reference and FHI-aims + LibRPA (2026-11-24 / 2026-12-08)"
+  },
+  "properties": [
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "PBE",
+      "value": 8.44414,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled k path of the bands crossing the Fermi level (PBE bands 15; metal, no gap) in the PBE band table; relative to E_F the span runs from -2.20037 to 6.24377 eV",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "EXX",
+      "value": 23.08956,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled k path of the bands crossing the Fermi level (PBE bands 15; metal, no gap) in the EXX band table; relative to E_F the span runs from -12.10362 to 10.98594 eV",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "GW",
+      "value": 8.61399,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled k path of the bands crossing the Fermi level (PBE bands 15; metal, no gap) in the G0W0 band table; relative to E_F the span runs from -1.88662 to 6.72737 eV",
+      "evidence": [
+        "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/control.in",
+        "sha256": "8fc6940c00464246b9a169d5308c44092e651901e11606ae0174b553a451e016",
+        "size_bytes": 2795,
+        "label": "control.in",
+        "original_name": "control.in",
+        "original_sha256": "8fc6940c00464246b9a169d5308c44092e651901e11606ae0174b553a451e016",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/geometry.in",
+        "sha256": "4487b882c95564a7e3555df99d7d379d8f265674223784fd06d89fda39f28157",
+        "size_bytes": 194,
+        "label": "geometry.in",
+        "original_name": "geometry.in",
+        "original_sha256": "4487b882c95564a7e3555df99d7d379d8f265674223784fd06d89fda39f28157",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/librpa.in",
+        "sha256": "9a3379ab83af1faa48b80cd1a081138f093ba8b5d525cca16f1b49ab5eb2baab",
+        "size_bytes": 1400,
+        "label": "librpa.in",
+        "original_name": "librpa.in",
+        "original_sha256": "9a3379ab83af1faa48b80cd1a081138f093ba8b5d525cca16f1b49ab5eb2baab",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/thermal_occupation_v1.dat",
+        "sha256": "fd75ffea3868a458e375dcd18d283d9ab4497b0dc280bf46d78cd72cd81dc5eb",
+        "size_bytes": 290,
+        "label": "thermal_occupation_v1.dat",
+        "original_name": "thermal_occupation_v1.dat",
+        "original_sha256": "fd75ffea3868a458e375dcd18d283d9ab4497b0dc280bf46d78cd72cd81dc5eb",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/thermal_response_ir.dat",
+        "sha256": "1fca1ac4ada9be249d5b10d0b5773b09be9e7e1f1afda43248676c0de937f05b",
+        "size_bytes": 296918,
+        "label": "thermal_response_ir.dat (sparse-ir response time grid)",
+        "original_name": "thermal_response_ir.dat",
+        "original_sha256": "1fca1ac4ada9be249d5b10d0b5773b09be9e7e1f1afda43248676c0de937f05b",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/thermal_gw_ir.dat",
+        "sha256": "eebc5c4ebf1d3ec5ef37253bca37fc779b0d2e0800587fc2f2e6eb615c388e7b",
+        "size_bytes": 1302836,
+        "label": "thermal_gw_ir.dat (sparse-ir GW operators)",
+        "original_name": "thermal_gw_ir.dat",
+        "original_sha256": "eebc5c4ebf1d3ec5ef37253bca37fc779b0d2e0800587fc2f2e6eb615c388e7b",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/band_kpath_info",
+        "sha256": "54dcedbad2f647caa820fec1484c61471413b0d30acdd66918106782c476f13c",
+        "size_bytes": 8635,
+        "label": "band_kpath_info (LibRPA band-path k list)",
+        "original_name": "band_kpath_info",
+        "original_sha256": "54dcedbad2f647caa820fec1484c61471413b0d30acdd66918106782c476f13c",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/stru_out",
+        "sha256": "783564841f15cf39f95e11f14a582a3a9d4524530301706017253ba9c6ffea15",
+        "size_bytes": 4111,
+        "label": "stru_out (LibRPA reader structure)",
+        "original_name": "stru_out",
+        "original_sha256": "783564841f15cf39f95e11f14a582a3a9d4524530301706017253ba9c6ffea15",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/basis_out",
+        "sha256": "91f1d1139bfeeb146dcb81d3dea4b0483f2169b77e79f2734533cf04f9b5bdf5",
+        "size_bytes": 362,
+        "label": "basis_out (LibRPA reader basis)",
+        "original_name": "basis_out",
+        "original_sha256": "91f1d1139bfeeb146dcb81d3dea4b0483f2169b77e79f2734533cf04f9b5bdf5",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/run_gw.slurm",
+        "sha256": "c8894c305f70d398c59394d31183e33f3625e59fe99d01710121d499c27ca6e4",
+        "size_bytes": 608,
+        "label": "Slurm script (LibRPA GW)",
+        "original_name": "run.slurm",
+        "original_sha256": "63de46cd6cdbae0c19f75f072713189708e4138471e88cc16c0b7a2ba26021e2",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/KPT_band",
+        "sha256": "8e0eb8963ea2e3439d663736f2992e768cd58ea84ea6a2ab4e6b1fd8387d40e6",
+        "size_bytes": 8710,
+        "label": "KPT_band",
+        "original_name": "band_kpath_info",
+        "original_sha256": "8e0eb8963ea2e3439d663736f2992e768cd58ea84ea6a2ab4e6b1fd8387d40e6",
+        "transformation": "derived Line-mode KPT listing the band_kpath_info k points"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat",
+        "sha256": "b43624f580bda7739fbcc25fe6aae76afae24048c15a49818e0aa19ceceea87b",
+        "size_bytes": 103005,
+        "label": "KS_band_spin_1.dat",
+        "original_name": "KS_band_spin_1.dat",
+        "original_sha256": "b43624f580bda7739fbcc25fe6aae76afae24048c15a49818e0aa19ceceea87b",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/EXX_band_spin_1.dat",
+        "sha256": "356e4a5ea92a6ff1a741b242ca811167cdcdb82f26bbaa64d88c31c466b1a1f1",
+        "size_bytes": 103005,
+        "label": "EXX_band_spin_1.dat",
+        "original_name": "EXX_band_spin_1.dat",
+        "original_sha256": "356e4a5ea92a6ff1a741b242ca811167cdcdb82f26bbaa64d88c31c466b1a1f1",
+        "transformation": "none",
+        "method": "EXX"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_band_spin_1.dat",
+        "sha256": "eb07c356096bff528708e2334082a798486ce82f4de07a1e92ade85cb36d5177",
+        "size_bytes": 103005,
+        "label": "GW_band_spin_1.dat",
+        "original_name": "GW_band_spin_1.dat",
+        "original_sha256": "eb07c356096bff528708e2334082a798486ce82f4de07a1e92ade85cb36d5177",
+        "transformation": "none",
+        "method": "GW"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/qp_energies_path.dat",
+        "sha256": "06b3aa29d3ba65e2a29597bb1248652f997f507653962f6f02608ebd45213761",
+        "size_bytes": 1073304,
+        "label": "Quasiparticle energies on the sampled band-path k points",
+        "original_name": "energy_qp",
+        "original_sha256": "06b3aa29d3ba65e2a29597bb1248652f997f507653962f6f02608ebd45213761",
+        "transformation": "none",
+        "method": "GW"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/Sigc_fermionic_grid.dat",
+        "sha256": "b148b7986daae579366064668533e4ac69fb7a1014da712db6cd38e2d7aa3b5f",
+        "size_bytes": 1799,
+        "label": "Correlation self-energy on the positive fermionic Matsubara frequencies",
+        "original_name": "Sigc_fermionic_grid.dat",
+        "original_sha256": "b148b7986daae579366064668533e4ac69fb7a1014da712db6cd38e2d7aa3b5f",
+        "transformation": "none",
+        "method": "GW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/logs/gw_stdout.log",
+        "sha256": "4b7720ac43045511b90d5753bfe7405e95bbee4eeb3348dca9a9699437a96db8",
+        "size_bytes": 3448226,
+        "label": "gw_stdout.log",
+        "original_name": "librpa.log",
+        "original_sha256": "2bcb424159c25b30e815b0668596d21e4593ffbb1ea0ca330b3eb14e3aba97fb",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/logs/aims.out",
+        "sha256": "27a94284f12769d266a15d9fd0009e2eed5dc3705388a55b5f19a029d1a34521",
+        "size_bytes": 206493,
+        "label": "aims.out",
+        "original_name": "aims.out",
+        "original_sha256": "4fa6171fe7dd83e24ccc352ead29f46fa1434d66d8d69f18bc0495fa9576f1b6",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/logs/aims.err",
+        "sha256": "07e60c5bb09854de4b88a86896ad1cae578b85a27b85f94b1e79cee4281ca901",
+        "size_bytes": 493,
+        "label": "aims.err",
+        "original_name": "aims.err",
+        "original_sha256": "01d7f9f236ec4da4e60978f0434a015de5081e6cf28d7e698cd481f7b1e07d8d",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/pbe_vs_gw.svg",
+        "sha256": "f75afb4791c2cc66b6f5bc48fed6fbc95b107bef997091e7aeac0a4c20e8b07e",
+        "size_bytes": 64296,
+        "label": "pbe_vs_gw.svg",
+        "original_name": "pbe_vs_gw.svg",
+        "original_sha256": "f75afb4791c2cc66b6f5bc48fed6fbc95b107bef997091e7aeac0a4c20e8b07e",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat",
+          "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_band_spin_1.dat",
+          "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/KPT_band"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/figures/pbe_vs_gw.json",
+        "sha256": "6956a428fe750f08022eebe1d074181fe26ff9856c71c4a8d8019daca1868cb1",
+        "size_bytes": 1142,
+        "label": "pbe_vs_gw.json",
+        "original_name": "pbe_vs_gw.json",
+        "original_sha256": "6956a428fe750f08022eebe1d074181fe26ff9856c71c4a8d8019daca1868cb1",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/KS_band_spin_1.dat",
+          "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/results/GW_band_spin_1.dat",
+          "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/KPT_band"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "a4deef5b74332c6ec7dd4129b0a9b74a954a2fee7f7ed11073e5106684575fb9",
+    "evidence": "data/calculations/3d/Cu/cu-aims-librpa-ft-20261208/inputs/geometry.in"
+  }
+}

@@ -208,7 +208,10 @@ test("property-class sidebar filter (altermagnets, metals) and QSGW method facet
   assert.deepEqual(parsed.methods, ["QSGW"]);
   assert.equal(writeExplorerParams(parsed).get("mc"), "altermagnet");
   assert.equal(readExplorerParams(new URLSearchParams("mc=invalid"), []).materialClass, "all");
-  assert.equal(filterFacts(facts, { materialClass: "metal" }).length, counts.materialClass.get("metal") || 0);
+  assert.ok((counts.materialClass.get("metal") || 0) >= 1, "the metal records are archived");
+  const metals = filterFacts(facts, { materialClass: "metal" });
+  assert.equal(metals.length, counts.materialClass.get("metal"));
+  assert.ok(metals.every(row => row.materialClass === "metal"));
   assert.equal(readExplorerParams(new URLSearchParams("mc=metal"), []).materialClass, "metal");
   assert.equal(writeExplorerParams(readExplorerParams(new URLSearchParams("mc=metal"), [])).get("mc"), "metal");
 });
