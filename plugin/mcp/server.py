@@ -378,7 +378,7 @@ def _band_gap(record: dict, method: str):
 # functional the archive has not seen yet (HSE06, PBE0, SCAN, ...) lands in the
 # Kohn-Sham column instead of disappearing from the overview.
 _MANY_BODY_FAMILY = (
-    (re.compile(r"^(?:G0W0|GW|GW path|QSGW)$", re.I), "GW"),
+    (re.compile(r"^(?:G0W0|GW|GW path|QSGW|Delta-ST G0W0|Delta-Sternheimer G0W0)$", re.I), "GW"),
     (re.compile(r"^EXX$", re.I), "EXX"),
     (re.compile(r"^RPA$", re.I), "RPA"),
     (re.compile(r"^BSE$", re.I), "BSE"),
