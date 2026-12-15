@@ -29,6 +29,10 @@ PRIVATE_PATH = re.compile(
 PROPERTY_CATEGORY = re.compile(r"^[a-z][a-z0-9_]*$")
 PROPERTY_STATUSES = {"reported", "validated", "provisional", "failed"}
 RECORD_TYPES = {"band", "large_system_gw", "rpa_energy", "reader_conversion", "bse"}
+# 按性质划分的材料大类：交错磁、金属。新增类别时在此登记，并同步前端筛选项与 MCP 枚举。
+MATERIAL_CLASSES = {"altermagnet", "metal"}
+# 金属没有带隙；每个方法以“跨越费米能级的能带在采样路径上的能量跨度”作为可比观测量。
+METAL_BAND_PROPERTY = "metal_band_width"
 # 外部存储直链必须是 https，主机名含点（排除裸 localhost），且不含空白或控制字符。
 EXTERNAL_URL = re.compile(
     r"^https://[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?"
@@ -492,6 +496,9 @@ def validate(root: Path, sets: list[dict], cases: list[dict]) -> None:
         case_ids.add(case_id)
         if case.get("dimension") not in {"2d", "3d"}:
             _fail(f"{label}: dimension must be 2d or 3d")
+        material_class = case.get("material_class")
+        if material_class is not None and material_class not in MATERIAL_CLASSES:
+            _fail(f"{label}.material_class: expected one of {sorted(MATERIAL_CLASSES)}")
         # Record-level scientific status labels were removed by design: the
         # database indexes complete calculations and does not judge whether a
         # result is correct.  A reintroduced top-level status field must fail
@@ -1465,7 +1472,10 @@ def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
                                 and bool(re.search(r"path|sampled", definition, re.I))
                                 and (bool(re.fullmatch(r"(?:sampled_)?path_gap(?:_ev)?", key))
                                      or bool(re.search(r"(?:sampled|archived|restricted).*path.*gap|path.*band.*gap", definition, re.I))))
-                if key == "band_gap" or restricted or sampled_path:
+                metal_band = (case.get("material_class") == "metal" and key == METAL_BAND_PROPERTY
+                              and bool(re.search(r"fermi", definition, re.I))
+                              and bool(re.search(r"band", definition, re.I)))
+                if key == "band_gap" or restricted or sampled_path or metal_band:
                     valid = True
                     break
             if not valid:

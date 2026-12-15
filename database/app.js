@@ -1,5 +1,5 @@
 import { matchesSearch, materialSearchText, basisSearchText, normalizeSearchText } from "./search.mjs";
-import { esc, recordElements } from "./records.mjs";
+import { esc, recordElements, MATERIAL_CLASS_LABELS } from "./records.mjs";
 import { installPreview, installBlobDownloads } from "./files.mjs";
 import { installRadial } from "./radial.mjs";
 import { installStructurePreview } from "./structure.mjs";
@@ -158,7 +158,7 @@ function activeFilterChips() {
   if (state.elements.length && state.mode === "materials") add("elements", `${state.elementMode === "only" ? "Only" : "Contains"} ${state.elements.map(esc).join(" · ")}`);
   if (state.mode === "materials") {
     if (state.dimension !== "all") add("dimension", state.dimension.toUpperCase());
-    if (state.materialClass !== "all") add("materialClass", state.materialClass === "altermagnet" ? "Altermagnets" : esc(state.materialClass));
+    if (state.materialClass !== "all") add("materialClass", esc(MATERIAL_CLASS_LABELS[state.materialClass] || state.materialClass));
     if (state.software !== "all") add("software", state.software === "fhi_aims" ? "FHI-aims" : "ABACUS");
     if (state.type !== "all") add("type", esc(RECORD_TYPES.find(type => type.value === state.type)?.label || state.type));
     for (const method of state.methods) add("method", esc(method), method);

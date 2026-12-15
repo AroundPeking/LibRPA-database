@@ -525,6 +525,8 @@ def _searchable_text(record: dict) -> str:
              ("id", "material", "formula", "dimension", "material_class", "record_type", "workflow")]
     if record.get("material_class") == "altermagnet":
         parts.append("altermagnet altermagnets")
+    if record.get("material_class") == "metal":
+        parts.append("metal metals")
     parts.append(" ".join(_method_chips(record)))
     parts.append(" ".join(_record_elements(record)))
     parts.append(_workflow_label(record))
@@ -980,7 +982,7 @@ TOOLS = [
             "element_mode": {"type": "string", "enum": ["all", "only"], "default": "all",
                              "description": "'all': contains every element; 'only': exactly this chemical system"},
             "dimension": {"type": "string", "enum": ["2d", "3d"]},
-            "material_class": {"type": "string", "enum": ["altermagnet"], "description": "e.g. 'altermagnet'"},
+            "material_class": {"type": "string", "enum": ["altermagnet", "metal"], "description": "property class of the material, e.g. 'altermagnet' or 'metal'"},
             "frontend": {"type": "string", "enum": ["abacus", "fhi_aims"]},
             "record_type": {"type": "string", "enum": list(RECORD_TYPES)},
             "methods": {**METHOD_LIST, "description": "every listed method chip must be present"},

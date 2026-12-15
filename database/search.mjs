@@ -1,4 +1,4 @@
-import { filesOf, recordElements, methodNames, recordTypeLabel, workflowFrontend, workflowLabel } from "./records.mjs";
+import { filesOf, recordElements, methodNames, recordTypeLabel, workflowFrontend, workflowLabel, MATERIAL_CLASS_SEARCH } from "./records.mjs";
 
 export function normalizeSearchText(value) {
   return String(value ?? "")
@@ -19,7 +19,7 @@ export function materialSearchText(record, basisSets = []) {
   if (!record) return "";
   return [
     record.material, record.formula, record.id, record.dimension,
-    record.material_class === "altermagnet" ? "altermagnet altermagnets" : (record.material_class || ""),
+    MATERIAL_CLASS_SEARCH[record.material_class] || (record.material_class || ""),
     workflowFrontend(record), workflowLabel(record), recordTypeLabel(record),
     ...recordElements(record),
     ...methodNames(record),

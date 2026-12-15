@@ -186,11 +186,12 @@ test("the API & agents page and llms.txt describe the read and write paths", () 
   assert.match(read("app.js"), /if \(path === "#\/agents"\) \{ renderAgents\(\); return; \}/);
 });
 
-test("altermagnet sidebar filter and QSGW method facet narrow the catalog and round-trip in URL", () => {
+test("property-class sidebar filter (altermagnets, metals) and QSGW method facet narrow the catalog and round-trip in URL", () => {
   const index = read("index.html");
   assert.match(index, /fieldset class="material-class-filter"/);
-  assert.match(index, /<legend>ALTERMAGNETS<\/legend>/);
-  assert.match(index, /name="materialClass" value="altermagnet"/);
+  assert.match(index, /<legend>PROPERTY CLASS<\/legend>/);
+  assert.match(index, /name="materialClass" value="altermagnet"[^]*?<span>Altermagnets<\/span>/);
+  assert.match(index, /name="materialClass" value="metal"[^]*?<span>Metals<\/span>/);
   assert.match(index, /name="method" value="QSGW"/);
   const counts = facetCounts(facts, {});
   assert.equal(counts.materialClass.get("all"), facts.length);
@@ -207,4 +208,10 @@ test("altermagnet sidebar filter and QSGW method facet narrow the catalog and ro
   assert.deepEqual(parsed.methods, ["QSGW"]);
   assert.equal(writeExplorerParams(parsed).get("mc"), "altermagnet");
   assert.equal(readExplorerParams(new URLSearchParams("mc=invalid"), []).materialClass, "all");
+  assert.ok((counts.materialClass.get("metal") || 0) >= 1, "the metal records are archived");
+  const metals = filterFacts(facts, { materialClass: "metal" });
+  assert.equal(metals.length, counts.materialClass.get("metal"));
+  assert.ok(metals.every(row => row.materialClass === "metal"));
+  assert.equal(readExplorerParams(new URLSearchParams("mc=metal"), []).materialClass, "metal");
+  assert.equal(writeExplorerParams(readExplorerParams(new URLSearchParams("mc=metal"), [])).get("mc"), "metal");
 });

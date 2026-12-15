@@ -1162,6 +1162,28 @@ libRPA finished successfully
         entry["definition"] = "GW observable"
         self.assertTrue(any("GW" in issue and "band_gap" in issue for issue in self.issues()))
 
+    def test_metal_records_report_metal_band_width_instead_of_gap(self):
+        self.case["material_class"] = "metal"
+        for entry in self.case["properties"]:
+            entry["key"] = "metal_band_width"
+            entry["label"] = "Metallic band width"
+            entry["definition"] = "Energy span along the sampled k path of the bands crossing the Fermi level; metal, no gap"
+        self.assertEqual(self.issues(), [])
+        self.case["properties"][2]["definition"] = "GW observable with no E_F statement"
+        self.assertTrue(any("GW" in issue and "band_gap" in issue for issue in self.issues()))
+        self.case["properties"][2]["definition"] = "Energy span of the bands crossing the Fermi level"
+        self.assertEqual(self.issues(), [])
+        self.case["material_class"] = "altermagnet"
+        self.assertTrue(any("GW" in issue and "band_gap" in issue for issue in self.issues()))
+
+    def test_material_class_must_be_registered(self):
+        for value in ("altermagnet", "metal", None):
+            self.case["material_class"] = value
+            self.lib.validate(self.root, [self.basis], [self.case])
+        self.case["material_class"] = "semimetal"
+        with self.assertRaises(ValueError):
+            self.lib.validate(self.root, [self.basis], [self.case])
+
     def test_hash_integrity_is_not_weakened_by_completeness(self):
         item = self.case["files"]["results"][0]
         (self.root / item["path"]).write_bytes(b"0 -2 2\n1 -1 3\n")

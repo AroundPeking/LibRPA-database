@@ -168,6 +168,15 @@ export function methodTag(method) {
   return `<span class="method-tag method-${tagClass}">${method}</span>`;
 }
 
+// 按性质划分的材料大类（交错磁、金属）。新增类别只需在这里登记，
+// 前端筛选项、搜索关键词和状态标签都会跟随。
+export const MATERIAL_CLASS_LABELS = Object.freeze({ altermagnet: "Altermagnets", metal: "Metals" });
+export const MATERIAL_CLASS_SEARCH = Object.freeze({ altermagnet: "altermagnet altermagnets", metal: "metal metals" });
+export function materialClassLabel(record) {
+  const key = record?.material_class;
+  return key && Object.hasOwn(MATERIAL_CLASS_LABELS, key) ? MATERIAL_CLASS_LABELS[key] : "";
+}
+
 export function socTag(record) {
   return record?.spin_orbit === true ? '<span class="method-tag method-soc">SOC</span>' : "";
 }

@@ -1,7 +1,7 @@
 // Materials-explorer logic shared by the catalog page and its regression
 // tests: per-record facts, faceted filtering, sorting, table columns, CSV and
 // JSON export, and the URL state of a search. Everything here is pure.
-import { esc, formulaHtml, recordElements, methodNames, methodTag, recordType, recordTypeLabel, workflowFrontend, workflowLabel, atomCount, primaryResult } from "./records.mjs";
+import { esc, formulaHtml, recordElements, methodNames, methodTag, recordType, recordTypeLabel, workflowFrontend, workflowLabel, atomCount, primaryResult, MATERIAL_CLASS_LABELS } from "./records.mjs";
 import { gapOverview } from "./gaps.mjs";
 
 export const SITE_ROOT = "https://aroundpeking.github.io/LibRPA-database";
@@ -307,7 +307,7 @@ export function readExplorerParams(params, knownElements = []) {
     elements,
     elementMode: params.get("elmode") === "only" ? "only" : "all",
     dimension: ["2d", "3d"].includes(params.get("dim")) ? params.get("dim") : "all",
-    materialClass: ["altermagnet"].includes(params.get("mc")) ? params.get("mc") : "all",
+    materialClass: Object.hasOwn(MATERIAL_CLASS_LABELS, params.get("mc")) ? params.get("mc") : "all",
     software: ["all", "abacus", "fhi_aims"].includes(params.get("sw")) ? params.get("sw") : "all",
     type: types.includes(params.get("type")) ? params.get("type") : "all",
     methods: listParam(params.get("methods")).filter(method => METHOD_FACETS.includes(method)),

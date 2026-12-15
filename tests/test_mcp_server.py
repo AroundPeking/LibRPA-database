@@ -269,6 +269,21 @@ class ToolTests(unittest.TestCase):
         overview = server.tool_database_overview({})
         self.assertEqual(overview["material_classes"], {"altermagnet": 1})
 
+    def test_metal_material_class_filter(self):
+        data = json.loads(json.dumps(FIXTURE))
+        data["calculations"].append(
+            _band("Graphene", "graphene-gw", ks=None, gw=None, material_class="metal",
+                  properties=[{"category": "electronic", "key": "metal_band_width", "method": "GW",
+                                "value": 13.585, "unit": "eV", "status": "reported"}])
+        )
+        server._catalog_cache.update(data=data, fetched=server.time.time())
+        metals = server.tool_search_materials({"material_class": "metal"})
+        self.assertEqual(self.ids(metals), ["graphene-gw"])
+        self.assertEqual(metals["records"][0]["material_class"], "metal")
+        self.assertIn("metals", server._searchable_text(data["calculations"][-1]))
+        overview = server.tool_database_overview({})
+        self.assertEqual(overview["material_classes"], {"metal": 1})
+
 
 class ProtocolTests(unittest.TestCase):
     def setUp(self):

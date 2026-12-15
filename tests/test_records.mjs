@@ -1038,10 +1038,10 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 159);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 160);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 161);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 162);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 117);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 119);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
   assert.equal(rpaChips.length, 11);
   const c2048 = rpaChips.find(record => record.id === "c2048-rpa-20260614");
