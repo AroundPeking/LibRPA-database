@@ -1169,8 +1169,10 @@ test("the detail page and the optional list column show upload time, author and 
   assert.ok(COLUMNS.some(column => column.key === "upload" && !column.fixed && !column.visible), "Uploaded is an optional column");
   const columns = visibleColumns(["material", "upload"]);
   assert.deepEqual(columns.map(column => column.key), ["material", "upload"]);
-  const row = renderMaterialRow(newest[0], columns);
+  const row = renderMaterialRow(facts.find(item => item.id === record.id), columns);
   assert.match(row, /<td data-label="Uploaded"><time datetime="[^"]+">2026-12-14<\/time><span class="table-description">AroundPeking<\/span><\/td>/);
+  const newestRow = renderMaterialRow(newest[0], columns);
+  assert.match(newestRow, new RegExp(`<td data-label="Uploaded"><time datetime="[^"]+">${newest[0].uploaded.slice(0, 10)}<\\/time><span class="table-description">${index.records[newest[0].id].author}<\\/span><\\/td>`));
   const bare = { ...record, upload: null };
   assert.ok(!renderMaterial(bare, []).includes("<dt>Uploaded</dt>"), "a record without provenance renders no upload row");
   assert.match(renderMaterialRow({ ...newest[0], uploaded: null }, columns), /<td data-label="Uploaded"><span class="not-reported">—<\/span><\/td>/);
