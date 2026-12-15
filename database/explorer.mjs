@@ -15,7 +15,7 @@ export const RECORD_TYPES = [
 
 // Method facets are the chips a row shows; the mean-field functional is left
 // out because nearly every record carries one.
-export const METHOD_FACETS = ["GW", "EXX", "RPA", "Delta-ST", "SPIN", "SOC"];
+export const METHOD_FACETS = ["GW", "QSGW", "EXX", "RPA", "Delta-ST", "SPIN", "SOC"];
 
 export function fileCount(record, kind) {
   if (Array.isArray(record?.files?.[kind])) return record.files[kind].length;
@@ -48,6 +48,7 @@ export function recordFacts(record) {
     material: record.material,
     formula: record.formula || record.material,
     dimension: record.dimension,
+    materialClass: record.material_class || null,
     frontend: workflowFrontend(record),
     workflow: workflowLabel(record),
     type: recordType(record),
@@ -69,7 +70,7 @@ export function recordFacts(record) {
 }
 
 export const DEFAULT_CRITERIA = Object.freeze({
-  query: "", elements: [], elementMode: "all", dimension: "all", software: "all",
+  query: "", elements: [], elementMode: "all", dimension: "all", materialClass: "all", software: "all",
   type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all",
 });
 
@@ -87,6 +88,7 @@ export function matchesCriteria(facts, criteria, { skip = null, queryMatch = nul
   if (skip !== "query" && queryMatch && !queryMatch(facts)) return false;
   if (skip !== "elements" && !matchesElements(facts.elements, c.elements, c.elementMode)) return false;
   if (skip !== "dimension" && c.dimension !== "all" && facts.dimension !== c.dimension) return false;
+  if (skip !== "materialClass" && c.materialClass !== "all" && facts.materialClass !== c.materialClass) return false;
   if (skip !== "software" && c.software !== "all" && facts.frontend !== c.software) return false;
   if (skip !== "type" && c.type !== "all" && facts.type !== c.type) return false;
   if (skip !== "methods" && !c.methods.every(method => facts.methods.includes(method))) return false;
@@ -119,6 +121,7 @@ function tally(allFacts, criteria, options, skip, keysOf) {
 export function facetCounts(allFacts, criteria, options = {}) {
   return {
     dimension: tally(allFacts, criteria, options, "dimension", facts => [facts.dimension]),
+    materialClass: tally(allFacts, criteria, options, "materialClass", facts => facts.materialClass ? [facts.materialClass] : []),
     software: tally(allFacts, criteria, options, "software", facts => [facts.frontend]),
     type: tally(allFacts, criteria, options, "type", facts => [facts.type]),
     methods: tally(allFacts, criteria, options, null, facts => facts.methods),
@@ -304,6 +307,7 @@ export function readExplorerParams(params, knownElements = []) {
     elements,
     elementMode: params.get("elmode") === "only" ? "only" : "all",
     dimension: ["2d", "3d"].includes(params.get("dim")) ? params.get("dim") : "all",
+    materialClass: ["altermagnet"].includes(params.get("mc")) ? params.get("mc") : "all",
     software: ["all", "abacus", "fhi_aims"].includes(params.get("sw")) ? params.get("sw") : "all",
     type: types.includes(params.get("type")) ? params.get("type") : "all",
     methods: listParam(params.get("methods")).filter(method => METHOD_FACETS.includes(method)),
@@ -324,6 +328,7 @@ export function writeExplorerParams(state) {
   put("el", (state.elements || []).join(","), "");
   put("elmode", state.elementMode, "all");
   put("dim", state.dimension, "all");
+  put("mc", state.materialClass, "all");
   put("sw", state.software, "all");
   put("type", state.type, "all");
   put("methods", (state.methods || []).join(","), "");

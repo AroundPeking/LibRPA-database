@@ -12,7 +12,7 @@ import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const DEFAULTS = { query: "", elements: [], elementMode: "all", dimension: "all", software: "all", type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all", sort: "material", dir: "asc", page: 1, size: PAGE_SIZES[0] };
+const DEFAULTS = { query: "", elements: [], elementMode: "all", dimension: "all", materialClass: "all", software: "all", type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all", sort: "material", dir: "asc", page: 1, size: PAGE_SIZES[0] };
 const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null };
 let bySet = new Map();
 let elements = [];
@@ -72,7 +72,7 @@ function queryIds(isBasis) {
 }
 
 function criteria() {
-  return { elements: state.elements, elementMode: state.elementMode, dimension: state.dimension, software: state.software, type: state.type, methods: state.methods, gapMin: state.gapMin, gapMax: state.gapMax, inputs: state.inputs };
+  return { elements: state.elements, elementMode: state.elementMode, dimension: state.dimension, materialClass: state.materialClass, software: state.software, type: state.type, methods: state.methods, gapMin: state.gapMin, gapMax: state.gapMax, inputs: state.inputs };
 }
 
 function filterOptions() {
@@ -131,6 +131,7 @@ function renderFacets() {
   const counts = facetCounts(state.facts, criteria(), filterOptions());
   const show = (attribute, map) => $$(`[${attribute}]`).forEach(node => { node.textContent = map.get(node.getAttribute(attribute)) || 0; });
   show("data-dimension-count", counts.dimension);
+  show("data-material-class-count", counts.materialClass);
   show("data-software-count", counts.software);
   show("data-type-count", counts.type);
   show("data-method-count", counts.methods);
@@ -157,6 +158,7 @@ function activeFilterChips() {
   if (state.elements.length && state.mode === "materials") add("elements", `${state.elementMode === "only" ? "Only" : "Contains"} ${state.elements.map(esc).join(" · ")}`);
   if (state.mode === "materials") {
     if (state.dimension !== "all") add("dimension", state.dimension.toUpperCase());
+    if (state.materialClass !== "all") add("materialClass", state.materialClass === "altermagnet" ? "Altermagnets" : esc(state.materialClass));
     if (state.software !== "all") add("software", state.software === "fhi_aims" ? "FHI-aims" : "ABACUS");
     if (state.type !== "all") add("type", esc(RECORD_TYPES.find(type => type.value === state.type)?.label || state.type));
     for (const method of state.methods) add("method", esc(method), method);
@@ -175,6 +177,7 @@ function syncFilters() {
   $(".ptable-panel").hidden = gaps;
   $(".search-panel").hidden = gaps;
   $(".dimension-filter").hidden = basis;
+  $(".material-class-filter").hidden = basis;
   $(".software-filter").hidden = basis;
   for (const selector of [".type-filter", ".method-filter", ".gap-filter", "#input-filter-control"]) $(selector).hidden = basis;
   $("#columns-menu").hidden = basis || gaps;
@@ -185,6 +188,7 @@ function syncFilters() {
   $("#gap-min").value = state.gapMin ?? "";
   $("#gap-max").value = state.gapMax ?? "";
   $$("input[name=dimension]").forEach(input => { input.checked = input.value === state.dimension; });
+  $$("input[name=materialClass]").forEach(input => { input.checked = input.value === state.materialClass; });
   $$("input[name=software]").forEach(input => { input.checked = input.value === state.software; });
   $$("input[name=type]").forEach(input => { input.checked = input.value === state.type; });
   $$("input[name=method]").forEach(input => { input.checked = state.methods.includes(input.value); });
@@ -430,6 +434,7 @@ function clearFilter(key, value) {
   if (key === "query") state.query = "";
   if (key === "elements") state.elements = [];
   if (key === "dimension") state.dimension = "all";
+  if (key === "materialClass") state.materialClass = "all";
   if (key === "software") state.software = "all";
   if (key === "type") state.type = "all";
   if (key === "method") state.methods = state.methods.filter(method => method !== value);
@@ -450,7 +455,7 @@ function installExplorer() {
     state.dir = dir || DEFAULT_DIRECTION[key] || "asc";
     updateFilter();
   });
-  for (const [name, key] of [["dimension", "dimension"], ["software", "software"], ["type", "type"], ["elmode", "elementMode"]]) {
+  for (const [name, key] of [["dimension", "dimension"], ["materialClass", "materialClass"], ["software", "software"], ["type", "type"], ["elmode", "elementMode"]]) {
     $$(`input[name=${name}]`).forEach(input => input.addEventListener("change", event => { state[key] = event.target.value; updateFilter(); }));
   }
   $$("input[name=method]").forEach(input => input.addEventListener("change", () => {

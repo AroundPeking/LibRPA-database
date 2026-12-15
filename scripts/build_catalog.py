@@ -23,7 +23,7 @@ PER_PAGE = 200  # records per calculation page; large enough for 122 now,
                  # small enough to stay under ~200 KB per page at scale
 
 LIGHTWEIGHT_CALC_KEYS = [
-    "id", "material", "formula", "dimension", "software", "workflow",
+    "id", "material", "formula", "dimension", "material_class", "software", "workflow",
     "record_type", "functional", "spin_orbit", "spin_polarized",
     "properties", "summary", "source", "species", "basis_candidates",
     "structure_identity", "paper_values", "performance",

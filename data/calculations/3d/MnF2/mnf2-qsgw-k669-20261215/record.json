@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "id": "mnf2-qsgw-k669-20261215",
+  "record_type": "band",
+  "material_class": "altermagnet",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "MnF2",
+  "formula": "MnF2",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "qsgw",
+    "qsgw_iterations_completed": 1,
+    "qsgw_max_iter_requested": 6,
+    "qsgw_converged": false,
+    "sampling": "regular_grid_6x6x9_ibz_65k"
+  },
+  "species": [
+    {
+      "element": "Mn",
+      "set_id": "Mn-ONCV-15e-6s3p3d2f-44-noabf",
+      "asset_aliases": {
+        "pp": "Mn.upf",
+        "nao": "Mn_gga_10au_100Ry_6s3p3d2f.orb"
+      },
+      "missing_roles": [],
+      "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+    },
+    {
+      "element": "F",
+      "set_id": "F-ONCV-7e-3s3p2d-22-noabf",
+      "asset_aliases": {
+        "pp": "F.upf",
+        "nao": "F_gga_10au_100Ry_3s3p2d.orb"
+      },
+      "missing_roles": [],
+      "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+    }
+  ],
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-05,
+    "evidence": [
+      "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/INPUT"
+    ],
+    "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, exx_otf_eps_cut=1e-5, exx_otf_lcap=0, n_aux=1184)."
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "f107980125a2470cbc6f1b0cab3d2029daa9fdf64f49be7f5e7980d3044f6a06",
+    "evidence": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/STRU"
+  },
+  "computational_scale": {
+    "atom_count": 6,
+    "ao_count": 176,
+    "aux_count": 1184,
+    "state_count": 176,
+    "k_grid": [
+      6,
+      6,
+      9
+    ],
+    "ibz_k_points": 65,
+    "nfreq": 16
+  },
+  "performance": {
+    "wall_time_seconds": 106087,
+    "nodes": 1,
+    "mpi_ranks": 1,
+    "omp_threads_per_rank": 48,
+    "cluster_label": "CPU compute node (1x48 OMP, Iter 1)",
+    "evidence": [
+      "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/librpa.out"
+    ]
+  },
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": null,
+      "executable_sha256": "d6783cf0350f5b3ddb0b4ea395682098a7fea6010b42d48f8c6d25cecb858dab",
+      "evidence": [
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/running_scf.log",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/software_identity.txt"
+      ],
+      "identity_note": "ABACUS v3.11.0-beta10 with OTF 2c-LRI ABF generator and LibRPA reader v1 output."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "8db7b988c3030ccd05aa9063823539548498094ca416b59605d72144dc3b153d",
+      "evidence": [
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/librpa.out",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/software_identity.txt"
+      ],
+      "identity_note": "LibRPA QSGW build (Dec 9 2026 17:50:11, git a0e11bdf; GreenX c90d131, LibRI 589f6f8, LibComm 12457e7, cereal d81e2f7)."
+    }
+  },
+  "summary": {
+    "observable": "QSGW gap (Iter 1)",
+    "value": 5.797841,
+    "unit": "eV",
+    "gw_gap_ev": 5.797841,
+    "qsgw_gap_ev": 5.797841,
+    "dft_gap_ev": 2.328135,
+    "gap_definition": "Rutile MnF2 (P4_2/mnm altermagnet) global 6x6x9 IBZ grid bandgap after QSGW iteration 1 (5.798 eV) vs PBE iteration 0 (2.328 eV). Single completed iteration archived; additional self-consistency iterations are planned on DCU.",
+    "notes": "Collinear spin-polarized (nspin=2) altermagnet MnF2 exhibiting symmetry-protected opposite-sign spin splitting along [110] vs [-110] (exact C4z + spin-flip symmetry verified in qsgw_eigenvalues.dat: +0.290 eV at (1/3,1/3,0) vs -0.290 eV at (-1/3,1/3,0) for CBM band 29). Iteration 1 wall time: 106,087 s (~29.47 h) on 1 CPU node (1 MPI x 48 OMP); job cancelled after Iter 1 to continue multi-iteration convergence on DCU."
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Band gap",
+      "method": "PBE",
+      "value": 2.328135,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Global 6x6x9 IBZ grid Kohn-Sham PBE bandgap (Iter 0: VBM=6.634666 eV at band 28, CBM=8.962801 eV at band 29)",
+      "evidence": [
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_iterations.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Band gap (QSGW Iter 1)",
+      "method": "QSGW",
+      "value": 5.797841,
+      "unit": "eV",
+      "status": "provisional",
+      "definition": "Global 6x6x9 IBZ grid QSGW quasiparticle bandgap after iteration 1 (VBM=4.942120 eV at band 28, CBM=10.739961 eV at band 29; not yet self-consistently converged, max_delta=7.654 eV, residual_l2=13.492 Ha)",
+      "evidence": [
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_iterations.dat",
+        "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_eigenvalues.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/INPUT",
+        "sha256": "a31681fc7a7fb8e79aaa61ec5f0553a24528bb0b4e94782ff46fec3ba970870e",
+        "size_bytes": 1556,
+        "original_sha256": "a31681fc7a7fb8e79aaa61ec5f0553a24528bb0b4e94782ff46fec3ba970870e",
+        "original_name": "INPUT",
+        "label": "INPUT (ABACUS SCF + OTF 2c-LRI)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/KPT",
+        "sha256": "552e8bb4cc8a772302369c271c6d81cb62b62242776d7c5c0f4f1758a298d791",
+        "size_bytes": 29,
+        "original_sha256": "552e8bb4cc8a772302369c271c6d81cb62b62242776d7c5c0f4f1758a298d791",
+        "original_name": "KPT",
+        "label": "KPT (6x6x9 Gamma-centered)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/STRU",
+        "sha256": "fe281d9d8ad763ba89c85276938ce481376f33ba00bc01ecc03a769debd3fbb3",
+        "size_bytes": 600,
+        "original_sha256": "fe281d9d8ad763ba89c85276938ce481376f33ba00bc01ecc03a769debd3fbb3",
+        "original_name": "STRU",
+        "label": "STRU (rutile MnF2, P4_2/mnm)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/librpa.in",
+        "sha256": "1c94b2638ecfef15f55690801f92131347e12045a4d5c93bcc57370907ea0bff",
+        "size_bytes": 1741,
+        "original_sha256": "1c94b2638ecfef15f55690801f92131347e12045a4d5c93bcc57370907ea0bff",
+        "original_name": "librpa.in",
+        "label": "librpa.in (QSGW)",
+        "transformation": "redacted private cluster paths to /HPC/"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/run.slurm",
+        "sha256": "ea1fde3e3c4b062d1481770dd78569bfe72788f4c743b8b12b5fcebce6cb5ed7",
+        "size_bytes": 501,
+        "original_sha256": "ea1fde3e3c4b062d1481770dd78569bfe72788f4c743b8b12b5fcebce6cb5ed7",
+        "original_name": "run.slurm",
+        "label": "run.slurm (sanitized)",
+        "transformation": "redacted private paths, usernames, and hostnames"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_iterations.dat",
+        "sha256": "a66437be1a8d04849970a41d14b6bb6348f359f1f26829f26eb6972432db8005",
+        "size_bytes": 442,
+        "original_sha256": "a66437be1a8d04849970a41d14b6bb6348f359f1f26829f26eb6972432db8005",
+        "original_name": "qsgw_iterations.dat",
+        "label": "QSGW iteration convergence log",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_eigenvalues.dat",
+        "sha256": "c390802bace5d5d64eb1a0d83678590a62b37ba798d061e7c62573060420ee72",
+        "size_bytes": 4957029,
+        "original_sha256": "c390802bace5d5d64eb1a0d83678590a62b37ba798d061e7c62573060420ee72",
+        "original_name": "qsgw_eigenvalues.dat",
+        "label": "QSGW eigenvalues across 65 IBZ k-points",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_qp.csv",
+        "sha256": "500eca1354c14a56a5e7f87c6625a18686112f498de57bf14ead891743f52605",
+        "size_bytes": 6024036,
+        "original_sha256": "500eca1354c14a56a5e7f87c6625a18686112f498de57bf14ead891743f52605",
+        "original_name": "qsgw_qp.csv",
+        "label": "QSGW quasiparticle table (CSV)",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
+        "sha256": "c10f4946dc76b03c808a099eb9789b62cdff06873f8e853d575b46224952dbd8",
+        "size_bytes": 53011,
+        "original_sha256": "c10f4946dc76b03c808a099eb9789b62cdff06873f8e853d575b46224952dbd8",
+        "original_name": "KS_band_spin_1.dat",
+        "label": "KS_band_spin_1.dat (PBE spin-up along IBZ grid)",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
+        "sha256": "26292009e5075345350a0d43995717dd2b6155648be4b80fc0da6a4645b851ee",
+        "size_bytes": 53011,
+        "original_sha256": "26292009e5075345350a0d43995717dd2b6155648be4b80fc0da6a4645b851ee",
+        "original_name": "KS_band_spin_2.dat",
+        "label": "KS_band_spin_2.dat (PBE spin-down along IBZ grid)",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
+        "sha256": "55cb833f2000fed86a65ffc4e800b2be520e2b1076af3d4cc678e0a27024bc28",
+        "size_bytes": 53224,
+        "original_sha256": "55cb833f2000fed86a65ffc4e800b2be520e2b1076af3d4cc678e0a27024bc28",
+        "original_name": "QSGW_band_spin_1.dat",
+        "label": "QSGW_band_spin_1.dat (QSGW Iter 1 spin-up along IBZ grid)",
+        "transformation": "none",
+        "method": "QSGW"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
+        "sha256": "5a0c0d6abe5f834e8e0361e0b5620da69e3a1f2ca6f6300427a6b3ca04add840",
+        "size_bytes": 53224,
+        "original_sha256": "5a0c0d6abe5f834e8e0361e0b5620da69e3a1f2ca6f6300427a6b3ca04add840",
+        "original_name": "QSGW_band_spin_2.dat",
+        "label": "QSGW_band_spin_2.dat (QSGW Iter 1 spin-down along IBZ grid)",
+        "transformation": "none",
+        "method": "QSGW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/running_scf.log",
+        "sha256": "75b00c642c00c4991909b5267612034a13524051adda0064a8b9bd0abc7f7a16",
+        "size_bytes": 64190,
+        "original_sha256": "75b00c642c00c4991909b5267612034a13524051adda0064a8b9bd0abc7f7a16",
+        "original_name": "running_scf.log",
+        "label": "ABACUS SCF + OTF 2c-LRI log",
+        "transformation": "redacted private paths, hostnames, and PIDs"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/librpa.out",
+        "sha256": "54330bf1de88f4b820e0020ffac5ee6fbb505dd64b5bd33dd8ca308fabce2213",
+        "size_bytes": 246458,
+        "original_sha256": "54330bf1de88f4b820e0020ffac5ee6fbb505dd64b5bd33dd8ca308fabce2213",
+        "original_name": "librpa.out",
+        "label": "LibRPA QSGW Iter 1 stdout",
+        "transformation": "redacted private paths, hostnames, and PIDs"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/logs/software_identity.txt",
+        "sha256": "62f918bd00caa902244be11d1c30c124a6578eacf485be18b0c15d2311aee077",
+        "size_bytes": 806,
+        "original_sha256": "62f918bd00caa902244be11d1c30c124a6578eacf485be18b0c15d2311aee077",
+        "original_name": "software_identity.txt",
+        "label": "Recorded ABACUS & LibRPA binary SHA-256",
+        "transformation": "none"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_band_spin_split.svg",
+        "sha256": "f8473196f1e11f49fa15e21cefdbf8e5879fe75172aab740d497e7f0417bb68d",
+        "size_bytes": 28711,
+        "original_sha256": "f8473196f1e11f49fa15e21cefdbf8e5879fe75172aab740d497e7f0417bb68d",
+        "original_name": "qsgw_band_spin_split.svg",
+        "label": "MnF2 altermagnetic spin-split bands (PBE vs QSGW Iter 1)",
+        "transformation": "derived band comparison figure from archived IBZ grid eigenvalues",
+        "source_paths": [
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_eigenvalues.dat"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_gap_convergence.svg",
+        "sha256": "239e41c419a0c00e93c020d68e3356ae3a88833da189746c42fe543d1d37237e",
+        "size_bytes": 3475,
+        "original_sha256": "239e41c419a0c00e93c020d68e3356ae3a88833da189746c42fe543d1d37237e",
+        "original_name": "qsgw_gap_convergence.svg",
+        "label": "QSGW band gap convergence vs iteration",
+        "transformation": "derived QSGW iteration convergence figure from archived qsgw_iterations.dat",
+        "source_paths": [
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_iterations.dat",
+          "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/qsgw_eigenvalues.dat"
+        ],
+        "display_priority": "primary"
+      }
+    ]
+  },
+  "missing": [
+    "OTF 2c-LRI auxiliary basis functions were generated in-memory at runtime (exx_otf_out_abfs=0) rather than archived as static .abfs files.",
+    "Only QSGW iteration 1 was completed on CPU (29.47 h); subsequent self-consistency iterations are deferred to DCU.",
+    "Dense high-symmetry band-path interpolation (fn_band_kpath_info) was disabled; archived band files reflect the 6x6x9 IBZ regular grid."
+  ],
+  "source": {
+    "collection": "Altermagnet QSGW benchmark (2026-12-15)",
+    "repository": "https://github.com/AroundPeking/LibRPA-database"
+  }
+}

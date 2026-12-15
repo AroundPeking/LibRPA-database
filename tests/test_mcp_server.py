@@ -253,6 +253,22 @@ class ToolTests(unittest.TestCase):
         material = server.tool_get_material({"record_id": "gaas-a"})
         self.assertEqual(material["derived"]["gaps"]["gw_ev"], 1.4)
 
+    def test_altermagnet_material_class_and_qsgw_filters(self):
+        data = json.loads(json.dumps(FIXTURE))
+        data["calculations"].append(
+            _band("MnF2", "mnf2-qsgw", ks=2.328, gw=5.798, material_class="altermagnet",
+                  spin_polarized=True, workflow={"frontend": "abacus", "task": "qsgw"})
+        )
+        server._catalog_cache.update(data=data, fetched=server.time.time())
+        am = server.tool_search_materials({"material_class": "altermagnet"})
+        self.assertEqual(self.ids(am), ["mnf2-qsgw"])
+        self.assertEqual(am["records"][0]["material_class"], "altermagnet")
+        self.assertIn("QSGW", am["records"][0]["methods"])
+        qsgw = server.tool_search_materials({"methods": ["QSGW"]})
+        self.assertEqual(self.ids(qsgw), ["mnf2-qsgw"])
+        overview = server.tool_database_overview({})
+        self.assertEqual(overview["material_classes"], {"altermagnet": 1})
+
 
 class ProtocolTests(unittest.TestCase):
     def setUp(self):

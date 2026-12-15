@@ -1018,7 +1018,7 @@ test("catalog spin-setting flags mark exactly the records with explicit input sw
   assert.deepEqual(spinIds, [
     "c-delta-st-rpa-20260824", "h2-delta-st-rpa-20260906", "li2-delta-st-rpa-20260913",
     "lih-molecule-delta-st-rpa-20260913", "lih-solid-delta-st-rpa-20260831", "mgo-delta-st-rpa-20260829",
-    "n2-delta-st-rpa-20260913", "nio-aims-gw-int", "si-delta-st-rpa-20260824", "sic-delta-st-rpa-20260829",
+    "mnf2-qsgw-k669-20261215", "n2-delta-st-rpa-20260913", "nio-aims-gw-int", "si-delta-st-rpa-20260824", "sic-delta-st-rpa-20260829",
   ]);
   for (const record of catalog.calculations) {
     const html = renderMaterial(record, catalog.basis_sets);
@@ -1038,8 +1038,8 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 149);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 150);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 150);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 151);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 108);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
@@ -1071,7 +1071,7 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   const hits = query => catalog.calculations.filter(record => matchesSearch(texts.get(record.id), query));
   assert.equal(hits("soc").length, 7);
   assert.ok(hits("soc").some(record => record.material === "GaAs"));
-  assert.equal(hits("spin").length, 10);
+  assert.equal(hits("spin").length, 11);
   assert.ok(hits("spin").some(record => record.material === "NiO"), "the NiO spin record is still found");
   assert.equal(hits("GW SOC").length, 7);
   assert.equal(hits("gw").length, catalog.calculations.filter(record => methodNames(record).includes("GW")).length);
@@ -1174,4 +1174,17 @@ test("the detail page and the optional list column show upload time, author and 
   const bare = { ...record, upload: null };
   assert.ok(!renderMaterial(bare, []).includes("<dt>Uploaded</dt>"), "a record without provenance renders no upload row");
   assert.match(renderMaterialRow({ ...newest[0], uploaded: null }, columns), /<td data-label="Uploaded"><span class="not-reported">—<\/span><\/td>/);
+});
+
+test("QSGW altermagnet records render the QSGW chip and both primary figures", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const mnf2 = catalog.calculations.find(record => record.id === "mnf2-qsgw-k669-20261215");
+  assert.ok(mnf2, "mnf2-qsgw-k669-20261215 is archived");
+  assert.equal(mnf2.material_class, "altermagnet");
+  assert.deepEqual(methodNames(mnf2), ["PBE", "GW", "QSGW"]);
+  assert.equal(methodTag("QSGW"), '<span class="method-tag method-qsgw">QSGW</span>');
+  const html = renderMaterial(mnf2, catalog.basis_sets, catalog.calculations);
+  assert.match(html, /method-tag method-qsgw">QSGW/);
+  assert.match(html, /qsgw_band_spin_split\.svg/);
+  assert.match(html, /qsgw_gap_convergence\.svg/);
 });

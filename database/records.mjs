@@ -143,7 +143,9 @@ export function methodNames(record) {
   const methods = [];
   if (declared || new RegExp("(?:^|[^a-z])(?:KS|PBEsol|PBE|SCAN|HSE|LDA|GGA|DFT)(?:[^a-z]|$)", "i").test(evidence)) methods.push(functional || "DFT");
   if (new RegExp("(?:^|[^a-z])EXX(?:[^a-z]|$)", "i").test(evidence)) methods.push("EXX");
-  if (new RegExp("(?:^|[^a-z])(?:GW|G0W0)(?:[^a-z]|$)", "i").test(evidence)) methods.push("GW");
+  const isQsgw = record?.workflow?.task === "qsgw" || new RegExp("(?:^|[^a-z])QSGW(?:[^a-z]|$)", "i").test(evidence);
+  if (isQsgw || new RegExp("(?:^|[^a-z])(?:GW|G0W0)(?:[^a-z]|$)", "i").test(evidence)) methods.push("GW");
+  if (isQsgw) methods.push("QSGW");
   // RPA is the headline method for RPA-energy records; the property can sit
   // outside the "electronic" category, so check the full property list
   if (recordType(record) === "rpa_energy" || (record.properties || []).some(p => p.method === "RPA" && p.status !== "failed")) methods.push("RPA");

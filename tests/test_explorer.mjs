@@ -185,3 +185,26 @@ test("the API & agents page and llms.txt describe the read and write paths", () 
   assert.match(llms, /not global fundamental gaps/);
   assert.match(read("app.js"), /if \(path === "#\/agents"\) \{ renderAgents\(\); return; \}/);
 });
+
+test("altermagnet sidebar filter and QSGW method facet narrow the catalog and round-trip in URL", () => {
+  const index = read("index.html");
+  assert.match(index, /fieldset class="material-class-filter"/);
+  assert.match(index, /<legend>ALTERMAGNETS<\/legend>/);
+  assert.match(index, /name="materialClass" value="altermagnet"/);
+  assert.match(index, /name="method" value="QSGW"/);
+  const counts = facetCounts(facts, {});
+  assert.equal(counts.materialClass.get("all"), facts.length);
+  assert.ok((counts.materialClass.get("altermagnet") || 0) >= 1);
+  assert.ok((counts.methods.get("QSGW") || 0) >= 1);
+  const altermagnets = filterFacts(facts, { materialClass: "altermagnet" });
+  assert.equal(altermagnets.length, counts.materialClass.get("altermagnet"));
+  assert.ok(altermagnets.some(row => row.id === "mnf2-qsgw-k669-20261215"));
+  const qsgw = filterFacts(facts, { methods: ["QSGW"] });
+  assert.equal(qsgw.length, counts.methods.get("QSGW"));
+  assert.ok(qsgw.some(row => row.id === "mnf2-qsgw-k669-20261215"));
+  const parsed = readExplorerParams(new URLSearchParams("mc=altermagnet&methods=QSGW"), []);
+  assert.equal(parsed.materialClass, "altermagnet");
+  assert.deepEqual(parsed.methods, ["QSGW"]);
+  assert.equal(writeExplorerParams(parsed).get("mc"), "altermagnet");
+  assert.equal(readExplorerParams(new URLSearchParams("mc=invalid"), []).materialClass, "all");
+});

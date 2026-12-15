@@ -228,7 +228,7 @@ ELEMENT_SYMBOLS = frozenset((
     "Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og").split())
 RECORD_TYPES = ("band", "large_system_gw", "rpa_energy", "bse", "reader_conversion")
 MEAN_FIELD_FUNCTIONALS = ("PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE")
-METHOD_FACETS = ("GW", "EXX", "RPA", "BSE", "Delta-ST", "SPIN", "SOC")
+METHOD_FACETS = ("GW", "QSGW", "EXX", "RPA", "BSE", "Delta-ST", "SPIN", "SOC")
 GAP_SCOPES = {
     "band": "band-structure record; the value keeps the record's own gap definition "
             "(often a sampled k-path observable, not a global fundamental gap)",
@@ -300,8 +300,11 @@ def _method_names(record: dict) -> list:
         methods.append(functional or "DFT")
     if re.search(r"(?:^|[^a-z])EXX(?:[^a-z]|$)", evidence, re.I):
         methods.append("EXX")
-    if re.search(r"(?:^|[^a-z])(?:GW|G0W0)(?:[^a-z]|$)", evidence, re.I):
+    is_qsgw = (record.get("workflow") or {}).get("task") == "qsgw" or bool(re.search(r"(?:^|[^a-z])QSGW(?:[^a-z]|$)", evidence, re.I))
+    if is_qsgw or re.search(r"(?:^|[^a-z])(?:GW|G0W0)(?:[^a-z]|$)", evidence, re.I):
         methods.append("GW")
+    if is_qsgw:
+        methods.append("QSGW")
     if _record_type(record) == "rpa_energy" or any(
             item.get("method") == "RPA" and item.get("status") != "failed" for item in record.get("properties") or []):
         methods.append("RPA")
@@ -499,6 +502,7 @@ def _record_summary(record: dict) -> dict:
         "material": record.get("material"),
         "formula": record.get("formula"),
         "dimension": record.get("dimension"),
+        "material_class": record.get("material_class"),
         "record_type": record.get("record_type"),
         "frontend": _frontend(record),
         "workflow": _workflow_label(record),
@@ -518,7 +522,9 @@ def _record_summary(record: dict) -> dict:
 
 def _searchable_text(record: dict) -> str:
     parts = [str(record.get(key, "")) for key in
-             ("id", "material", "formula", "dimension", "record_type", "workflow")]
+             ("id", "material", "formula", "dimension", "material_class", "record_type", "workflow")]
+    if record.get("material_class") == "altermagnet":
+        parts.append("altermagnet altermagnets")
     parts.append(" ".join(_method_chips(record)))
     parts.append(" ".join(_record_elements(record)))
     parts.append(_workflow_label(record))
@@ -584,13 +590,16 @@ def _optional_number(arguments: dict, name: str):
 
 def tool_database_overview(arguments: dict) -> dict:
     records, sets = _records(), _basis_sets()
-    elements, kinds, frontends, dimensions, methods = {}, {}, {}, {}, {}
+    elements, kinds, frontends, dimensions, methods, material_classes = {}, {}, {}, {}, {}, {}
     for record in records:
         for symbol in _record_elements(record):
             elements[symbol] = elements.get(symbol, 0) + 1
         for bucket, key in ((kinds, _record_type(record)), (frontends, _frontend(record)),
                             (dimensions, record.get("dimension"))):
             bucket[key] = bucket.get(key, 0) + 1
+        if record.get("material_class"):
+            mc = record["material_class"]
+            material_classes[mc] = material_classes.get(mc, 0) + 1
         for chip in _method_chips(record):
             methods[chip] = methods.get(chip, 0) + 1
     return {
@@ -599,6 +608,7 @@ def tool_database_overview(arguments: dict) -> dict:
         "materials": len({record.get("material") for record in records}),
         "basis_sets": len(sets),
         "dimensions": dimensions,
+        "material_classes": material_classes,
         "record_types": kinds,
         "frontends": frontends,
         "methods": methods,
@@ -619,6 +629,7 @@ def tool_database_overview(arguments: dict) -> dict:
 def tool_search_materials(arguments: dict) -> dict:
     query = str(arguments.get("query") or "").strip()
     dimension = arguments.get("dimension")
+    material_class = arguments.get("material_class")
     record_type = arguments.get("record_type")
     frontend = arguments.get("frontend")
     elements = _string_list(arguments.get("elements"), "elements")
@@ -638,6 +649,8 @@ def tool_search_materials(arguments: dict) -> dict:
     matches = []
     for record in _records():
         if dimension and record.get("dimension") != dimension:
+            continue
+        if material_class and record.get("material_class") != material_class:
             continue
         if record_type and _record_type(record) != record_type:
             continue
@@ -754,12 +767,14 @@ def tool_read_file(arguments: dict) -> dict:
 def tool_get_band_table(arguments: dict) -> dict:
     record = _find_record(str(arguments.get("record_id", "")))
     method = str(arguments.get("method", "GW")).upper()
-    if method not in {"KS", "EXX", "GW"}:
-        raise ValueError("method must be one of KS, EXX, GW")
+    if method not in {"KS", "EXX", "GW", "QSGW"}:
+        raise ValueError("method must be one of KS, EXX, GW, QSGW")
     results = (record.get("files") or {}).get("results", [])
+    suffixes = (f"{method}_band_spin_1.dat", f"{method}_bands.dat")
+    if method == "GW":
+        suffixes = suffixes + ("QSGW_band_spin_1.dat", "QSGW_bands.dat")
     file = next((entry for entry in results
-                 if str(entry.get("path", "")).endswith((f"{method}_band_spin_1.dat",
-                                                         f"{method}_bands.dat"))), None)
+                 if str(entry.get("path", "")).endswith(suffixes)), None)
     if file is None:
         available = sorted(str(entry.get("path", "")).split("/")[-1] for entry in results)
         raise ValueError(f"no {method} band table in {record.get('id')}; "
@@ -965,6 +980,7 @@ TOOLS = [
             "element_mode": {"type": "string", "enum": ["all", "only"], "default": "all",
                              "description": "'all': contains every element; 'only': exactly this chemical system"},
             "dimension": {"type": "string", "enum": ["2d", "3d"]},
+            "material_class": {"type": "string", "enum": ["altermagnet"], "description": "e.g. 'altermagnet'"},
             "frontend": {"type": "string", "enum": ["abacus", "fhi_aims"]},
             "record_type": {"type": "string", "enum": list(RECORD_TYPES)},
             "methods": {**METHOD_LIST, "description": "every listed method chip must be present"},
@@ -1017,7 +1033,7 @@ TOOLS = [
                        "window with band_start/band_count; by default every exported band is returned.",
         "inputSchema": {"type": "object", "properties": {
             "record_id": {"type": "string"},
-            "method": {"type": "string", "enum": ["KS", "EXX", "GW"], "default": "GW"},
+            "method": {"type": "string", "enum": ["KS", "EXX", "GW", "QSGW"], "default": "GW"},
             "band_start": {"type": "integer", "minimum": 1},
             "band_count": {"type": "integer", "minimum": 1},
         }, "required": ["record_id"]},
