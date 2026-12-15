@@ -13,7 +13,7 @@
     "qsgw_iterations_completed": 1,
     "qsgw_max_iter_requested": 6,
     "qsgw_converged": false,
-    "sampling": "regular_grid_6x6x9_ibz_65k"
+    "sampling": "regular_grid_6x6x9_ibz_65k_with_dense_kpath_122k"
   },
   "species": [
     {
@@ -103,7 +103,7 @@
     "qsgw_gap_ev": 5.797841,
     "dft_gap_ev": 2.328135,
     "gap_definition": "Rutile MnF2 (P4_2/mnm altermagnet) global 6x6x9 IBZ grid bandgap after QSGW iteration 1 (5.798 eV) vs PBE iteration 0 (2.328 eV). Single completed iteration archived; additional self-consistency iterations are planned on DCU.",
-    "notes": "Collinear spin-polarized (nspin=2) altermagnet MnF2 exhibiting symmetry-protected opposite-sign spin splitting along [110] vs [-110] (exact C4z + spin-flip symmetry verified in qsgw_eigenvalues.dat: +0.290 eV at (1/3,1/3,0) vs -0.290 eV at (-1/3,1/3,0) for CBM band 29). Iteration 1 wall time: 106,087 s (~29.47 h) on 1 CPU node (1 MPI x 48 OMP); job cancelled after Iter 1 to continue multi-iteration convergence on DCU."
+    "notes": "Collinear spin-polarized (nspin=2) altermagnet MnF2 exhibiting symmetry-protected opposite-sign spin splitting along [110] vs [-110] (exact C4z + spin-flip symmetry verified in qsgw_eigenvalues.dat: +0.290 eV at (1/3,1/3,0) vs -0.290 eV at (1/3,-1/3,0) for CBM band 30). Iteration 1 wall time: 106,087 s (~29.47 h) on 1 CPU node (1 MPI x 48 OMP); job cancelled after Iter 1 to continue multi-iteration convergence on DCU. Dense high-symmetry band plots (122 unique k-points along M'-Gamma-M | X-Gamma-Y) use exact ABACUS band_KS_eigenvalue_k_*.txt for KS (PBE) and band-space clamped CubicSpline quasiparticle-shift interpolation (Delta E_n,s(k) = E^QSGW - E^PBE across the 14 coinciding 6x6x9 grid knots) added to exact ABACUS KS eigenvalues for QSGW Iter 1; AO-basis H_QSGW(R) Fourier interpolation was rejected due to ill-conditioned overlap matrix S (min(S) = 3.996e-5 at Gamma) causing long-range ringing."
   },
   "properties": [
     {
@@ -249,58 +249,46 @@
       {
         "role": "results",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
-        "sha256": "c10f4946dc76b03c808a099eb9789b62cdff06873f8e853d575b46224952dbd8",
-        "size_bytes": 53011,
-        "original_sha256": "c10f4946dc76b03c808a099eb9789b62cdff06873f8e853d575b46224952dbd8",
+        "sha256": "3dc80839f524cd76a3a6471e2241a77256eabfac04e347571d71e1f60152e23e",
+        "size_bytes": 397327,
+        "original_sha256": "3dc80839f524cd76a3a6471e2241a77256eabfac04e347571d71e1f60152e23e",
         "original_name": "KS_band_spin_1.dat",
-        "label": "KS_band_spin_1.dat (PBE spin-up along IBZ grid)",
-        "transformation": "none",
-        "method": "PBE",
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat"
+        "label": "KS_band_spin_1.dat (PBE spin-up, 122-pt dense k-path M'-Γ-M | X-Γ-Y)",
+        "transformation": "exact ABACUS dataset/band_KS_eigenvalue_k_*.txt deduped from 124 to 122 unique k-points",
+        "method": "PBE"
       },
       {
         "role": "results",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
-        "sha256": "26292009e5075345350a0d43995717dd2b6155648be4b80fc0da6a4645b851ee",
-        "size_bytes": 53011,
-        "original_sha256": "26292009e5075345350a0d43995717dd2b6155648be4b80fc0da6a4645b851ee",
+        "sha256": "bfd7ba79eb4c50abba5d90f0d21e8ded3f04fce0a438abc18c9fa73c695dedba",
+        "size_bytes": 397327,
+        "original_sha256": "bfd7ba79eb4c50abba5d90f0d21e8ded3f04fce0a438abc18c9fa73c695dedba",
         "original_name": "KS_band_spin_2.dat",
-        "label": "KS_band_spin_2.dat (PBE spin-down along IBZ grid)",
-        "transformation": "none",
-        "method": "PBE",
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat"
+        "label": "KS_band_spin_2.dat (PBE spin-down, 122-pt dense k-path M'-Γ-M | X-Γ-Y)",
+        "transformation": "exact ABACUS dataset/band_KS_eigenvalue_k_*.txt deduped from 124 to 122 unique k-points",
+        "method": "PBE"
       },
       {
         "role": "results",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
-        "sha256": "55cb833f2000fed86a65ffc4e800b2be520e2b1076af3d4cc678e0a27024bc28",
-        "size_bytes": 53224,
-        "original_sha256": "55cb833f2000fed86a65ffc4e800b2be520e2b1076af3d4cc678e0a27024bc28",
+        "sha256": "f5a019ea6eff3b28c3ff3c93f1e031730093594f51b1c2523fa125f420270050",
+        "size_bytes": 399160,
+        "original_sha256": "f5a019ea6eff3b28c3ff3c93f1e031730093594f51b1c2523fa125f420270050",
         "original_name": "QSGW_band_spin_1.dat",
-        "label": "QSGW_band_spin_1.dat (QSGW Iter 1 spin-up along IBZ grid)",
-        "transformation": "none",
-        "method": "QSGW",
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat"
+        "label": "QSGW_band_spin_1.dat (QSGW Iter 1 spin-up, 122-pt dense k-path via ΔE CubicSpline)",
+        "transformation": "exact ABACUS PBE dense path + clamped CubicSpline quasiparticle shift ΔE_n,σ(k) across 14 coinciding 6x6x9 knots",
+        "method": "QSGW"
       },
       {
         "role": "results",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
-        "sha256": "5a0c0d6abe5f834e8e0361e0b5620da69e3a1f2ca6f6300427a6b3ca04add840",
-        "size_bytes": 53224,
-        "original_sha256": "5a0c0d6abe5f834e8e0361e0b5620da69e3a1f2ca6f6300427a6b3ca04add840",
+        "sha256": "6829020d453b00633a6b20dfd3e56bbce08cc64348e2efe3475a86a4ce051d8b",
+        "size_bytes": 399160,
+        "original_sha256": "6829020d453b00633a6b20dfd3e56bbce08cc64348e2efe3475a86a4ce051d8b",
         "original_name": "QSGW_band_spin_2.dat",
-        "label": "QSGW_band_spin_2.dat (QSGW Iter 1 spin-down along IBZ grid)",
-        "transformation": "none",
-        "method": "QSGW",
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/8bfeb593a651614f01b68a6ac1d61d31d4dc9bdd/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat"
+        "label": "QSGW_band_spin_2.dat (QSGW Iter 1 spin-down, 122-pt dense k-path via ΔE CubicSpline)",
+        "transformation": "exact ABACUS PBE dense path + clamped CubicSpline quasiparticle shift ΔE_n,σ(k) across 14 coinciding 6x6x9 knots",
+        "method": "QSGW"
       }
     ],
     "logs": [
@@ -348,40 +336,34 @@
       {
         "role": "figures",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/ks_frontier.svg",
-        "sha256": "50a5a6356ef0c3712b75987379c6e129c0831ccd0b5f3750202046638ec22b62",
-        "size_bytes": 21478,
-        "original_sha256": "50a5a6356ef0c3712b75987379c6e129c0831ccd0b5f3750202046638ec22b62",
+        "sha256": "bca72e0b67e6533ace2fedb07b9eb6e7c5102a5141f4587fc78035b9272b2d02",
+        "size_bytes": 46879,
+        "original_sha256": "bca72e0b67e6533ace2fedb07b9eb6e7c5102a5141f4587fc78035b9272b2d02",
         "original_name": "ks_frontier.svg",
-        "label": "MnF2 | KS (collinear spin-polarized frozen frontier)",
-        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from archived spin-1/spin-2 KS bands",
+        "label": "MnF2 | KS (122-pt dense k-path, collinear spin-polarized frontier)",
+        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from 122-pt spin-1/spin-2 KS bands",
         "source_paths": [
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/KPT"
         ],
-        "display_priority": "primary",
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/13856547d2df792efce5cd0184edc790f91daf7a/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/ks_frontier.svg",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/13856547d2df792efce5cd0184edc790f91daf7a/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/ks_frontier.svg"
+        "display_priority": "primary"
       },
       {
         "role": "figures",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_frontier.svg",
-        "sha256": "3dd43a36f69be35e07d001e49734fb06c1d5fdf271fc9a52fc2b1c8923719737",
-        "size_bytes": 22669,
-        "original_sha256": "3dd43a36f69be35e07d001e49734fb06c1d5fdf271fc9a52fc2b1c8923719737",
+        "sha256": "c17af84684b4e004e56e74f5e9858643ffd0fe93878f2244700bbddf91e4441f",
+        "size_bytes": 48068,
+        "original_sha256": "c17af84684b4e004e56e74f5e9858643ffd0fe93878f2244700bbddf91e4441f",
         "original_name": "qsgw_frontier.svg",
-        "label": "MnF2 | QSGW Iter 1 (collinear spin-polarized frozen frontier)",
-        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from archived spin-1/spin-2 QSGW bands",
+        "label": "MnF2 | QSGW Iter 1 (122-pt dense k-path, collinear spin-polarized frontier)",
+        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from 122-pt spin-1/spin-2 QSGW bands",
         "source_paths": [
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/inputs/KPT"
         ],
-        "display_priority": "primary",
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/13856547d2df792efce5cd0184edc790f91daf7a/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_frontier.svg",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/13856547d2df792efce5cd0184edc790f91daf7a/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/qsgw_frontier.svg"
+        "display_priority": "primary"
       },
       {
         "role": "figures",
@@ -404,21 +386,18 @@
       {
         "role": "figures",
         "path": "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/spin_band_frontier_metadata.json",
-        "sha256": "a3444bf16644247d1149681055fef377e49fdcbd867f6aa0a315ea808f6c43f0",
-        "size_bytes": 481625,
-        "original_sha256": "a3444bf16644247d1149681055fef377e49fdcbd867f6aa0a315ea808f6c43f0",
+        "sha256": "cee8dbf779bc0d2457d71074f854519a70a9761332a7ee3e13095cdedcee2ec5",
+        "size_bytes": 531650,
+        "original_sha256": "cee8dbf779bc0d2457d71074f854519a70a9761332a7ee3e13095cdedcee2ec5",
         "original_name": "spin_band_frontier_metadata.json",
-        "label": "Spin-polarized frontier band figure audit sidecar",
-        "transformation": "generated audit metadata for ks_frontier.svg and qsgw_frontier.svg",
+        "label": "Spin-polarized dense-path frontier band figure audit sidecar",
+        "transformation": "generated audit metadata for 122-pt ks_frontier.svg and qsgw_frontier.svg",
         "source_paths": [
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_1.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/KS_band_spin_2.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_1.dat",
           "data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/results/QSGW_band_spin_2.dat"
-        ],
-        "tier": "referenced",
-        "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/13856547d2df792efce5cd0184edc790f91daf7a/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/spin_band_frontier_metadata.json",
-        "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/13856547d2df792efce5cd0184edc790f91daf7a/data/calculations/3d/MnF2/mnf2-qsgw-k669-20261215/figures/spin_band_frontier_metadata.json"
+        ]
       },
       {
         "role": "figures",
@@ -440,8 +419,7 @@
   },
   "missing": [
     "OTF 2c-LRI auxiliary basis functions were generated in-memory at runtime (exx_otf_out_abfs=0) rather than archived as static .abfs files.",
-    "Only QSGW iteration 1 was completed on CPU (29.47 h); subsequent self-consistency iterations are deferred to DCU.",
-    "Dense high-symmetry band-path interpolation (fn_band_kpath_info) was disabled; archived band files reflect the 6x6x9 IBZ regular grid."
+    "Only QSGW iteration 1 was completed on CPU (29.47 h); subsequent self-consistency iterations are deferred to DCU."
   ],
   "source": {
     "collection": "Altermagnet QSGW benchmark (2026-12-15)",
