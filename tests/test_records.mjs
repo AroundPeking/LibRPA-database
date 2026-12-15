@@ -1013,7 +1013,7 @@ test("SPIN label renders only for records whose catalog entry enables collinear 
 test("catalog spin-setting flags mark exactly the records with explicit input switches", () => {
   const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
   const socIds = catalog.calculations.filter(record => record.spin_orbit === true).map(record => record.id);
-  assert.deepEqual(socIds, ["gate-soc-gw-20261204", "gete-soc-gw-20261204", "in2se3-soc-gw-20261204", "inse-soc-gw-20261204", "phosphorene-soc-gw-20261204", "snse-soc-gw-20261204", "gaas-abacus-gw-soc-32freq"]);
+  assert.deepEqual(socIds, ["cuinp2se6-soc-gw-20261213", "gate-soc-gw-20261204", "gete-soc-gw-20261204", "in2se3-soc-gw-20261204", "in2se3-soc-gw-dipcor-20261212", "inse-soc-gw-20261204", "mos2-soc-gw-20261201", "mose2-soc-gw-20261208", "phosphorene-soc-gw-20261204", "phosphorene-soc-gw-20261212", "snse-soc-gw-20261204", "tis3-soc-gw-20261204", "ws2-soc-gw-20261208", "wse2-soc-gw-20261208", "gaas-abacus-gw-soc-32freq"]);
   const spinIds = catalog.calculations.filter(record => record.spin_polarized === true).map(record => record.id);
   assert.deepEqual(spinIds, [
     "c-delta-st-rpa-20260824", "h2-delta-st-rpa-20260906", "li2-delta-st-rpa-20260913",
@@ -1038,10 +1038,10 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 150);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 151);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 159);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 160);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 108);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 117);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
   assert.equal(rpaChips.length, 11);
   const c2048 = rpaChips.find(record => record.id === "c2048-rpa-20260614");
@@ -1069,11 +1069,11 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   };
   const texts = new Map(catalog.calculations.map(record => [record.id, text(record)]));
   const hits = query => catalog.calculations.filter(record => matchesSearch(texts.get(record.id), query));
-  assert.equal(hits("soc").length, 7);
+  assert.equal(hits("soc").length, 15);
   assert.ok(hits("soc").some(record => record.material === "GaAs"));
   assert.equal(hits("spin").length, 11);
   assert.ok(hits("spin").some(record => record.material === "NiO"), "the NiO spin record is still found");
-  assert.equal(hits("GW SOC").length, 7);
+  assert.equal(hits("GW SOC").length, 15);
   assert.equal(hits("gw").length, catalog.calculations.filter(record => methodNames(record).includes("GW")).length);
   assert.equal(hits("exx").length, catalog.calculations.filter(record => methodNames(record).includes("EXX")).length);
   assert.equal(hits("rpa").length, catalog.calculations.filter(record => methodNames(record).includes("RPA")).length);

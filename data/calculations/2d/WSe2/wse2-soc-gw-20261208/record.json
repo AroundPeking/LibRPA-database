@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "id": "wse2-soc-gw-20261208",
+  "experimental_gap": null,
+  "dimension": "2d",
+  "material": "WSe2",
+  "formula": "WSe2",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw"
+  },
+  "species": [
+    {
+      "element": "W",
+      "set_id": "W-GTHSOC-14e-6s3p3d2f-44-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "W-GTH-SOC-PBE-q14-cp2k-default-grid.upf",
+        "nao": "W_gga_8au_100Ry_6s3p3d2f.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-SOC physical NAO set; auxiliary basis generated on the fly by ABACUS exx_abfs_mode otf_2c_lri (no standalone .abfs payload)."
+    },
+    {
+      "element": "Se",
+      "set_id": "Se-GTHSOC-6e-3s3p3d2f-41-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "Se-GTH-SOC-PBE-q6-cp2k-default-grid-1.upf",
+        "nao": "Se_gga_8au_100Ry_3s3p3d2f.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-SOC physical NAO set; auxiliary basis generated on the fly by ABACUS exx_abfs_mode otf_2c_lri (no standalone .abfs payload)."
+    }
+  ],
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": "e1eb4c9648e7c5f3e295ad1967dfde9473922165",
+      "executable_sha256": null,
+      "evidence": [
+        "data/calculations/2d/WSe2/wse2-soc-gw-20261208/logs/gw_stdout.log"
+      ],
+      "note": "master_ghj development tree of AroundPeking/abacus-develop at commit e1eb4c9648e7c5f3e295ad1967dfde9473922165, built on the cluster without Git metadata (the program prints 'Commit: unknown')."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "feeb4ee6e6d3caccb44c8e8030615d6ee043169c70f5f66d9e32a787c0f080ec",
+      "evidence": [
+        "data/calculations/2d/WSe2/wse2-soc-gw-20261208/logs/gw_stdout.log"
+      ]
+    }
+  },
+  "computational_scale": {
+    "atom_count": 3,
+    "state_count": 252,
+    "occupied_states": 26,
+    "unoccupied_states": 226
+  },
+  "cluster_label": "M9 AMD EPYC (CPU)",
+  "nodes": 1,
+  "cpus": 128,
+  "elapsed_seconds": 18450,
+  "summary": {
+    "observable": "Sampled path G0W0+SOC band gap",
+    "value": 1.90878,
+    "unit": "eV",
+    "gap_definition": "Sampled k-path CBM minus VBM from full two-component spinor strict-2D G0W0+SOC bands"
+  },
+  "source": {
+    "collection": "2D SOC G0W0 strict-2D benchmark (2026-12-04 to 2026-12-13 reproduction)"
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "PBE",
+      "value": 1.2478,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (PBE+SOC, full two-component spinor bands)",
+      "evidence": [
+        "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "EXX",
+      "value": 5.19883,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (EXX+SOC, full two-component spinor bands)",
+      "evidence": [
+        "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "GW",
+      "value": 1.90878,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (strict-2D G0W0@PBE+SOC, full two-component spinor bands)",
+      "evidence": [
+        "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/INPUT",
+        "sha256": "1cd585dcdf9aff554c8a4fac2724425baa244e3a486b0d2604199adc9562b123",
+        "size_bytes": 1404,
+        "label": "INPUT",
+        "original_name": "INPUT",
+        "original_sha256": "1cd585dcdf9aff554c8a4fac2724425baa244e3a486b0d2604199adc9562b123",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/KPT",
+        "sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "size_bytes": 31,
+        "label": "KPT",
+        "original_name": "KPT",
+        "original_sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/STRU",
+        "sha256": "c06514f226cbcd6556d1b237d9dd486827d1992ef292917978cd97694efbe22e",
+        "size_bytes": 542,
+        "label": "STRU",
+        "original_name": "STRU",
+        "original_sha256": "c06514f226cbcd6556d1b237d9dd486827d1992ef292917978cd97694efbe22e",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/KPT_nscf",
+        "sha256": "da6bab3ebe023c24e8c900e8b922f7de3edee4bc5691f3d278a7813b089b1a25",
+        "size_bytes": 198,
+        "label": "KPT_nscf",
+        "original_name": "KPT",
+        "original_sha256": "da6bab3ebe023c24e8c900e8b922f7de3edee4bc5691f3d278a7813b089b1a25",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/librpa.in",
+        "sha256": "42e08e5d097517367a221eb1475192d8f531190beb2aa5f383db40fb2273b6b9",
+        "size_bytes": 1153,
+        "label": "librpa.in",
+        "original_name": "wse2.librpa.in",
+        "original_sha256": "6d0dc3c3a46eb4a9a39b4e028e291d9d97c513ae5fe4b7f80c376c8790a9a921",
+        "transformation": "private paths and host identifiers redacted; scientific parameters retained"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/KS_band_spin_1.dat",
+        "sha256": "e0bfef3a3cc320f37d5ccf8e2884c25c0369608c21a85515ba10a340706dbd55",
+        "size_bytes": 920931,
+        "label": "KS_band_spin_1.dat",
+        "original_name": "KS_band_spin_1.dat",
+        "original_sha256": "e0bfef3a3cc320f37d5ccf8e2884c25c0369608c21a85515ba10a340706dbd55",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/EXX_band_spin_1.dat",
+        "sha256": "df89e8365da055508130a3b7e46edd36be8ebbe5c3d2730b74036430e22dd2e2",
+        "size_bytes": 920931,
+        "label": "EXX_band_spin_1.dat",
+        "original_name": "EXX_band_spin_1.dat",
+        "original_sha256": "df89e8365da055508130a3b7e46edd36be8ebbe5c3d2730b74036430e22dd2e2",
+        "transformation": "none",
+        "method": "EXX"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/GW_band_spin_1.dat",
+        "sha256": "7e5977bba9da7066fb81f70b088a65f0dcd1e8a9946f6e7f8510a37c66dc1c02",
+        "size_bytes": 920931,
+        "label": "GW_band_spin_1.dat",
+        "original_name": "GW_band_spin_1.dat",
+        "original_sha256": "7e5977bba9da7066fb81f70b088a65f0dcd1e8a9946f6e7f8510a37c66dc1c02",
+        "transformation": "none",
+        "method": "GW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/logs/gw_stdout.log",
+        "sha256": "5ddc2ab63a0fa835c015f05559850b8931f5c12d1d73bc52388db367ff714cb7",
+        "size_bytes": 5691090,
+        "label": "gw_stdout.log",
+        "original_name": "LibRPA.out",
+        "original_sha256": "0cb7e1806f424c4f267c270b4ac444155ef04506787a0edd03ef0130dce28507",
+        "transformation": "private paths and host identifiers redacted; completion markers retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/logs/gw_slurm_stdout.log",
+        "sha256": "4434e4a480e8a4fb6b462c7584168bee5b2736b3ebff367178cd277477ced016",
+        "size_bytes": 119,
+        "label": "gw_slurm_stdout.log",
+        "original_name": "slurm.out",
+        "original_sha256": "f160b04d7bbea220f1126cee954242ddeaad586eda9b467ebdd8248accef08e8",
+        "transformation": "private paths and host identifiers redacted; completion markers retained"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/figures/ks_frontier.svg",
+        "sha256": "078641f139dd004546151581d55ea523c56c95bed60cbeb3e37c33d4f6bc400f",
+        "size_bytes": 22655,
+        "label": "ks_frontier.svg",
+        "original_name": "_tmp_payload",
+        "original_sha256": "078641f139dd004546151581d55ea523c56c95bed60cbeb3e37c33d4f6bc400f",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/KS_band_spin_1.dat",
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/figures/ks_frontier.json",
+        "sha256": "9340d9b62dd07aa984a89aafa3c6a4cd3fd5b8cd19b5b5e41be6bde8d5365579",
+        "size_bytes": 525025,
+        "label": "ks_frontier.json",
+        "original_name": "_tmp_payload",
+        "original_sha256": "9340d9b62dd07aa984a89aafa3c6a4cd3fd5b8cd19b5b5e41be6bde8d5365579",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/figures/exx_frontier.svg",
+        "sha256": "561043a09ee4b3c08b65a02207ea016abd67c71cac1742bcef2ea5b7d79b646c",
+        "size_bytes": 23826,
+        "label": "exx_frontier.svg",
+        "original_name": "_tmp_payload",
+        "original_sha256": "561043a09ee4b3c08b65a02207ea016abd67c71cac1742bcef2ea5b7d79b646c",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/EXX_band_spin_1.dat",
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/figures/exx_frontier.json",
+        "sha256": "50b203ac9b999d2c7b28d41d152e463c41126cafe482e713616c0c697a6c8cae",
+        "size_bytes": 524922,
+        "label": "exx_frontier.json",
+        "original_name": "_tmp_payload",
+        "original_sha256": "50b203ac9b999d2c7b28d41d152e463c41126cafe482e713616c0c697a6c8cae",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/EXX_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/figures/gw_frontier.svg",
+        "sha256": "7a6cb2bcced4046e52aba1d025562948dae0736e4b2df718ddf33777dc7f69f0",
+        "size_bytes": 22470,
+        "label": "gw_frontier.svg",
+        "original_name": "_tmp_payload",
+        "original_sha256": "7a6cb2bcced4046e52aba1d025562948dae0736e4b2df718ddf33777dc7f69f0",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/GW_band_spin_1.dat",
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/figures/gw_frontier.json",
+        "sha256": "bafa15fb11d6ec130edd5ee19ce924d6f90e80d7aa33d30e4acbb841dd3f58db",
+        "size_bytes": 524470,
+        "label": "gw_frontier.json",
+        "original_name": "_tmp_payload",
+        "original_sha256": "bafa15fb11d6ec130edd5ee19ce924d6f90e80d7aa33d30e4acbb841dd3f58db",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/WSe2/wse2-soc-gw-20261208/results/GW_band_spin_1.dat"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "41791682109f95dda27e0b090d87c32fa1706caf6e60f5ba256f6ce9a183095d",
+    "evidence": "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/STRU"
+  },
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-05,
+    "evidence": [
+      "data/calculations/2d/WSe2/wse2-soc-gw-20261208/inputs/INPUT"
+    ]
+  }
+}

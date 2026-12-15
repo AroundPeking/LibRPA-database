@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "phosphorene-soc-gw-20261212",
+  "experimental_gap": null,
+  "dimension": "2d",
+  "material": "Phosphorene",
+  "formula": "P",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw"
+  },
+  "species": [
+    {
+      "element": "P",
+      "set_id": "P-GTHSOC-5e-2s2p1d-13-abf163",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "P-GTH-SOC-PBE-q5-cp2k-default-grid.upf",
+        "nao": "P_gga_10au_100Ry_2s2p1d.orb",
+        "abf": "P_GTH-PBE-DZP_2clri_v2_eps3e-4_163.abfs"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched GTH-SOC + 2c-LRI v2 set."
+    }
+  ],
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": null,
+      "executable_sha256": "1a3549a6a26ef3ebad10339b80c09555a4ffbcd601b5a3528307a25380d42405",
+      "evidence": [
+        "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/logs/gw_stdout.log"
+      ]
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "feeb4ee6e6d3caccb44c8e8030615d6ee043169c70f5f66d9e32a787c0f080ec",
+      "evidence": [
+        "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/logs/gw_stdout.log"
+      ]
+    }
+  },
+  "computational_scale": {
+    "atom_count": 4,
+    "state_count": 104,
+    "occupied_states": 20,
+    "unoccupied_states": 84
+  },
+  "cluster_label": "M9 AMD EPYC (CPU)",
+  "nodes": 1,
+  "cpus": 112,
+  "elapsed_seconds": 1883,
+  "summary": {
+    "observable": "Sampled path G0W0+SOC band gap",
+    "value": 2.10039,
+    "unit": "eV",
+    "gap_definition": "Sampled k-path CBM minus VBM from full two-component spinor strict-2D G0W0+SOC bands"
+  },
+  "source": {
+    "collection": "2D SOC G0W0 strict-2D benchmark (2026-12-04 to 2026-12-13 reproduction)"
+  },
+  "properties": [
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "PBE",
+      "value": 0.92278,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (PBE+SOC, full two-component spinor bands)",
+      "evidence": [
+        "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "EXX",
+      "value": 5.84695,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (EXX+SOC, full two-component spinor bands)",
+      "evidence": [
+        "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/EXX_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "band_gap",
+      "category": "electronic",
+      "label": "Sampled path gap",
+      "method": "GW",
+      "value": 2.10039,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Sampled k-path CBM minus VBM (strict-2D G0W0@PBE+SOC, full two-component spinor bands)",
+      "evidence": [
+        "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/INPUT",
+        "sha256": "a60b88892cca74553c4df0092fc075679cfec255355fb18b358457bf80666534",
+        "size_bytes": 1324,
+        "label": "INPUT",
+        "original_name": "INPUT",
+        "original_sha256": "a60b88892cca74553c4df0092fc075679cfec255355fb18b358457bf80666534",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/KPT",
+        "sha256": "85e1e0f1268b74007220353002d738cf4b4ff39576a4e3b012d063ab5b026392",
+        "size_bytes": 31,
+        "label": "KPT",
+        "original_name": "KPT",
+        "original_sha256": "85e1e0f1268b74007220353002d738cf4b4ff39576a4e3b012d063ab5b026392",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/STRU",
+        "sha256": "2ac747a69902935390001f4757e56b6b96fe0d464a01d88ab8b28c8e155b6fd2",
+        "size_bytes": 517,
+        "label": "STRU",
+        "original_name": "STRU",
+        "original_sha256": "2ac747a69902935390001f4757e56b6b96fe0d464a01d88ab8b28c8e155b6fd2",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/KPT_nscf",
+        "sha256": "76ba73e6f3aba8527f2ee184be67f17be3370d7cd31ab48e1dd21c4d03fd39dc",
+        "size_bytes": 175,
+        "label": "KPT_nscf",
+        "original_name": "KPT",
+        "original_sha256": "76ba73e6f3aba8527f2ee184be67f17be3370d7cd31ab48e1dd21c4d03fd39dc",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/librpa.in",
+        "sha256": "93e55effd8ee2edef652298f5f7dcf85f4975a181673768904ad3d096c9140f0",
+        "size_bytes": 1147,
+        "label": "librpa.in",
+        "original_name": "phosphorene.librpa.in",
+        "original_sha256": "38f3a05dedc704432b80e91d49f5ba8f63c5c1929ffd3495193097cd300464a2",
+        "transformation": "private paths and host identifiers redacted; scientific parameters retained"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/KS_band_spin_1.dat",
+        "sha256": "57e7332d17ca8a628c299851c977141f6ecb07ef017a93d304ccb0740a43526e",
+        "size_bytes": 193431,
+        "label": "KS_band_spin_1.dat",
+        "original_name": "KS_band_spin_1.dat",
+        "original_sha256": "57e7332d17ca8a628c299851c977141f6ecb07ef017a93d304ccb0740a43526e",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/EXX_band_spin_1.dat",
+        "sha256": "4890b23733a7174b42c1b8419de1958e0d3858cd080f740b502814abe55aad7e",
+        "size_bytes": 193431,
+        "label": "EXX_band_spin_1.dat",
+        "original_name": "EXX_band_spin_1.dat",
+        "original_sha256": "4890b23733a7174b42c1b8419de1958e0d3858cd080f740b502814abe55aad7e",
+        "transformation": "none",
+        "method": "EXX"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/GW_band_spin_1.dat",
+        "sha256": "8b1f53746d92108b66fe000df9468de212af510c6a3c30be27b09caffa3c943d",
+        "size_bytes": 193431,
+        "label": "GW_band_spin_1.dat",
+        "original_name": "GW_band_spin_1.dat",
+        "original_sha256": "8b1f53746d92108b66fe000df9468de212af510c6a3c30be27b09caffa3c943d",
+        "transformation": "none",
+        "method": "GW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/logs/gw_stdout.log",
+        "sha256": "7cc27af455ed416fac8aebdcf06a8f5cad117af2f6d24b9788741cbafa6a73e4",
+        "size_bytes": 2510437,
+        "label": "gw_stdout.log",
+        "original_name": "LibRPA.out",
+        "original_sha256": "4390b8002bfb9a5c6671043fc18903d8cc95753f47f872eb013fca03b998076f",
+        "transformation": "private paths and host identifiers redacted; completion markers retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/logs/gw_slurm_stdout.log",
+        "sha256": "f63f5e6945fc68a5500582b4c8fd8d7b99b7a217c6b8d9cbc4053b1fdba69f16",
+        "size_bytes": 121,
+        "label": "gw_slurm_stdout.log",
+        "original_name": "slurm.out",
+        "original_sha256": "4080118a6fefe631768a27eed85563ccbf49d804de30724be6de854c9824a134",
+        "transformation": "private paths and host identifiers redacted; completion markers retained"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/figures/ks_frontier.svg",
+        "sha256": "199e4d734af14ba28c3b9d6cbc5c776926bd855145483ffb0dd1eb944fb99e21",
+        "size_bytes": 14568,
+        "label": "ks_frontier.svg",
+        "original_name": "_tmp_payload",
+        "original_sha256": "199e4d734af14ba28c3b9d6cbc5c776926bd855145483ffb0dd1eb944fb99e21",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/KS_band_spin_1.dat",
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/figures/ks_frontier.json",
+        "sha256": "a7c2b2c48e0fa1413797bdbe6e622c6e7ec60972a8e8742763311d599c4dbb3e",
+        "size_bytes": 146178,
+        "label": "ks_frontier.json",
+        "original_name": "_tmp_payload",
+        "original_sha256": "a7c2b2c48e0fa1413797bdbe6e622c6e7ec60972a8e8742763311d599c4dbb3e",
+        "transformation": "none",
+        "method": "KS",
+        "source_paths": [
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/figures/exx_frontier.svg",
+        "sha256": "32f90d8ff3ed208905743f46f2172f0a549aa886d0b803055e244a6903900f61",
+        "size_bytes": 15516,
+        "label": "exx_frontier.svg",
+        "original_name": "_tmp_payload",
+        "original_sha256": "32f90d8ff3ed208905743f46f2172f0a549aa886d0b803055e244a6903900f61",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/EXX_band_spin_1.dat",
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/figures/exx_frontier.json",
+        "sha256": "327653c15670dd09bd561d3cf4918921bc79513fa1fa1a34f9835678935f040c",
+        "size_bytes": 143781,
+        "label": "exx_frontier.json",
+        "original_name": "_tmp_payload",
+        "original_sha256": "327653c15670dd09bd561d3cf4918921bc79513fa1fa1a34f9835678935f040c",
+        "transformation": "none",
+        "method": "EXX",
+        "source_paths": [
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/EXX_band_spin_1.dat"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/figures/gw_frontier.svg",
+        "sha256": "c3fee1e6fedf0c4464026c0a3d20a4fec814be9178fcf511882164c201bd5516",
+        "size_bytes": 14936,
+        "label": "gw_frontier.svg",
+        "original_name": "_tmp_payload",
+        "original_sha256": "c3fee1e6fedf0c4464026c0a3d20a4fec814be9178fcf511882164c201bd5516",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/GW_band_spin_1.dat",
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/KPT"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/figures/gw_frontier.json",
+        "sha256": "ff3381701a4bc2a4c183053e9fc0c089063a1737bfabf78458d9ac9aabd9bb7b",
+        "size_bytes": 145915,
+        "label": "gw_frontier.json",
+        "original_name": "_tmp_payload",
+        "original_sha256": "ff3381701a4bc2a4c183053e9fc0c089063a1737bfabf78458d9ac9aabd9bb7b",
+        "transformation": "none",
+        "method": "GW",
+        "source_paths": [
+          "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/results/GW_band_spin_1.dat"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "12074943730e22115106f065ce83caa1b0d0b46667ff54a0ffa1f74137cc6723",
+    "evidence": "data/calculations/2d/Phosphorene/phosphorene-soc-gw-20261212/inputs/STRU"
+  }
+}
