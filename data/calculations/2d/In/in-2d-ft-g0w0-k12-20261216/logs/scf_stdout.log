@@ -1,0 +1,106 @@
+srun: ROUTE: split_hostlist: hl=<REDACTED_NODE> tree_width 0
+Info: Local MPI proc number: 4,OpenMP thread number: 7,Total thread number: 28,Local thread limit: 32
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+ Wed Dec 16 14:56:43 2026
+ MAKE THE DIR         : OUT.In/
+ RUNNING WITH DEVICE  : CPU / Hygon C86 7185 32-core Processor (x1)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 3 for In: [Kr] 4d10 5s2 5p1
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ UNIFORM GRID DIM     : 60 * 60 * 320
+ UNIFORM GRID DIM(BIG): 12 * 12 * 80
+ DONE(0.173926   SEC) : SETUP UNITCELL
+ DONE(0.180013   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ Self-consistent calculations for electrons
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       144             4           7             28            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 82
+ ELEMENT ORBITALS        NBASE       NATOM       
+ In      3s3p3d2f-10au   41          2           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.376902   SEC) : INIT PLANEWAVE
+ START CHARGE         : ATOMIC
+ DONE(1.15105    SEC) : CHARGE
+ DONE(1.36106    SEC) : POTENTIALS
+
+ ================================================================
+ SELF-CONSISTENT: 
+ ================================================================
+ DONE(1.70394    SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ GV1   -3.61530833e+03   0.00000000e+00   4.2369e-02   5.46
+ GV2   -3.61518163e+03   1.26697473e-01   3.3514e-02   5.49
+ GV3   -3.61519130e+03  -9.67018712e-03   9.9139e-03   5.18
+ GV4   -3.61519597e+03  -4.67097661e-03   5.2960e-03   6.45
+ GV5   -3.61519590e+03   7.33531037e-05   3.9093e-03   6.99
+ GV6   -3.61519593e+03  -2.83381968e-05   1.2697e-03   7.01
+ GV7   -3.61519584e+03   9.35431536e-05   7.9819e-04  12.66
+ GV8   -3.61519586e+03  -2.78072484e-05   3.0774e-04   5.08
+ GV9   -3.61519587e+03  -6.82492166e-06   6.6059e-05   5.22
+ GV10  -3.61519588e+03  -8.97982658e-06   4.1081e-05   5.11
+ GV11  -3.61519588e+03   4.47685530e-07   6.7799e-06   5.13
+ GV12  -3.61519588e+03  -9.54587548e-07   4.0931e-06   5.14
+ GV13  -3.61519588e+03  -1.23341711e-07   1.0235e-06  10.21
+ GV14  -3.61519588e+03  -7.90772562e-08   6.2291e-07   5.09
+ GV15  -3.61519588e+03  -7.59550631e-09   1.9860e-07   5.09
+ GV16  -3.61519588e+03  -9.65196199e-10   1.0102e-07   5.11
+ GV17  -3.61519588e+03  -2.81128861e-09   7.7592e-08   5.09
+ GV18  -3.61519588e+03  -2.08816485e-11   1.1637e-08   7.25
+ GV19  -3.61519588e+03  -6.86774219e-10   8.6728e-09   5.09
+ GV20  -3.61519588e+03   2.86929319e-10   1.5372e-09   5.27
+ GV21  -3.61519588e+03   3.15544911e-10   1.2493e-09   5.28
+ GV22  -3.61519588e+03  -3.57308208e-10   7.4322e-11   6.33
+
+ TIME STATISTICS
+-------------------------------------------------------------
+  CLASS_NAME        NAME       TIME/s  CALLS   AVG/s  PER/%  
+-------------------------------------------------------------
+               total           137.54 13       10.58  100.00 
+ Driver        atomic_world    137.54 1        137.54 100.00 
+ Relax_Driver  relax_driver    136.18 1        136.18 99.01  
+ ESolver_KS    runner          136.18 1        136.18 99.01  
+ Potential     cal_veff        1.67   23       0.07   1.22   
+ PotXC         cal_veff        1.47   23       0.06   1.07   
+ XC_Functional v_xc            1.46   23       0.06   1.06   
+ HSolverLCAO   solve           132.59 22       6.03   96.39  
+ HamiltLCAO    updateHk        18.66  3168     0.01   13.57  
+ OperatorLCAO  init            18.65  15840    0.00   13.56  
+ Veff          contributeHR    18.30  22       0.83   13.31  
+ Gint          cal_gint_vl     18.30  22       0.83   13.31  
+ Gint          hr_gint_to_hR   18.30  22       0.83   13.30  
+ HSolverLCAO   hamiltSolvePsiK 98.73  3168     0.03   71.78  
+ LCAO_domain   dm2rho          14.48  22       0.66   10.53  
+-------------------------------------------------------------
+
+
+ START  Time  : Wed Dec 16 14:56:43 2026
+ FINISH Time  : Wed Dec 16 14:59:01 2026
+ TOTAL  Time  : 138
+ SEE INFORMATION IN : OUT.In/

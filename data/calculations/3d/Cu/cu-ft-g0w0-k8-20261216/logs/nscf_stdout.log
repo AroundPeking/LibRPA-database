@@ -1,0 +1,60 @@
+srun: ROUTE: split_hostlist: hl=<REDACTED_NODE> tree_width 0
+Info: Local MPI proc number: 4,OpenMP thread number: 7,Total thread number: 28,Local thread limit: 32
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+ Tue Dec 15 21:36:43 2026
+ MAKE THE DIR         : OUT.Cu/
+ RUNNING WITH DEVICE  : CPU / Hygon C86 7185 32-core Processor (x1)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 11 for Cu: [Ar] 3d10 4s1
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ UNIFORM GRID DIM     : 32 * 32 * 32
+ UNIFORM GRID DIM(BIG): 8 * 8 * 8
+ DONE(0.159507   SEC) : SYMMETRY
+ DONE(0.159535   SEC) : SETUP UNITCELL
+ DONE(0.345433   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       29              4           7             28            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 44
+ ELEMENT ORBITALS        NBASE       NATOM       
+ Cu      6s3p3d2f-10au   44          1           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.352081   SEC) : INIT PLANEWAVE
+ START CHARGE         : FILE
+ DONE(0.915275   SEC) : CHARGE
+ DONE(0.917258   SEC) : POTENTIALS
+
+ ================================================================
+ NONSELF-CONSISTENT: 
+ ================================================================
+ DONE(1.10191    SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ GV1   -5.15299605e+03   0.00000000e+00   6.0949e-16   3.82
+slurmstepd: error: *** STEP 23833075.1 ON <REDACTED_NODE> CANCELLED AT 2026-12-15T21:37:03 ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.

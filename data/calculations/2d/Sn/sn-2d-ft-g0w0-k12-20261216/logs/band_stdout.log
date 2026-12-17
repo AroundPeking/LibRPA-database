@@ -1,0 +1,97 @@
+srun: ROUTE: split_hostlist: hl=<REDACTED_NODE> tree_width 0
+Info: Local MPI proc number: 4,OpenMP thread number: 7,Total thread number: 28,Local thread limit: 32
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta10
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+ Wed Dec 16 20:53:30 2026
+ MAKE THE DIR         : OUT.Sn_band/
+ RUNNING WITH DEVICE  : CPU / Hygon C86 7185 32-core Processor (x1)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 4 for Sn: [Kr] 4d10 5s2 5p2
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ UNIFORM GRID DIM     : 60 * 60 * 320
+ UNIFORM GRID DIM(BIG): 12 * 12 * 80
+ DONE(0.342561   SEC) : SETUP UNITCELL
+ DONE(0.347116   SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       61              4           7             28            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 82
+ ELEMENT ORBITALS        NBASE       NATOM       
+ Sn      3s3p3d2f-10au   41          2           
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.437404   SEC) : INIT PLANEWAVE
+ START CHARGE         : FILE
+ DONE(2.06797    SEC) : CHARGE
+ DONE(2.26081    SEC) : POTENTIALS
+
+ ================================================================
+ NONSELF-CONSISTENT: 
+ ================================================================
+ DONE(2.59549    SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ GV1   -4.28736823e+03   0.00000000e+00   0.0000e+00   2.87
+
+ TIME STATISTICS
+--------------------------------------------------------------------------
+   CLASS_NAME               NAME            TIME/s  CALLS   AVG/s  PER/%  
+--------------------------------------------------------------------------
+                 total                      8.59   13       0.66   100.00 
+ Driver          atomic_world               8.59   1        8.59   100.00 
+ Driver          reading                    0.17   1        0.17   1.95   
+ ESolver_KS_LCAO before_all_runners         2.05   1        2.05   23.92  
+ ppcell_vl       init_vloc                  0.19   1        0.19   2.22   
+ Relax_Driver    relax_driver               4.13   1        4.13   48.11  
+ ESolver_KS      runner                     4.13   1        4.13   48.11  
+ ESolver_KS_LCAO before_scf                 0.33   1        0.33   3.89   
+ module_charge   set_rho_core               0.23   1        0.23   2.71   
+ Potential       cal_veff                   0.20   3        0.07   2.31   
+ PW_Basis_Sup    real2recip                 0.10   18       0.01   1.16   
+ PotXC           cal_veff                   0.18   3        0.06   2.08   
+ XC_Functional   v_xc                       0.18   3        0.06   2.07   
+ HSolverLCAO     solve                      2.62   1        2.62   30.53  
+ HamiltLCAO      updateHk                   1.08   61       0.02   12.58  
+ OperatorLCAO    init                       1.08   305      0.00   12.57  
+ Veff            contributeHR               2.01   2        1.00   23.39  
+ Gint            cal_gint_vl                2.01   2        1.00   23.39  
+ Gint            hr_gint_to_hR              2.01   2        1.00   23.38  
+ HSolverLCAO     hamiltSolvePsiK            1.52   61       0.02   17.70  
+ ESolver_KS_LCAO after_scf                  0.93   1        0.93   10.82  
+ module_charge   atomic_rho                 0.21   1        0.21   2.39   
+ ModuleIO        ctrl_scf_lcao              0.65   1        0.65   7.60   
+ ModuleIO        write_wfc_nao              0.65   1        0.65   7.60   
+ ModuleIO        wfc_nao_write2file_complex 0.63   61       0.01   7.37   
+ ESolver_KS_LCAO after_all_runners          2.19   1        2.19   25.52  
+ ModuleIO        ctrl_runner_lcao           2.19   1        2.19   25.52  
+ ModuleIO        save_mat                   1.00   61       0.02   11.63  
+--------------------------------------------------------------------------
+
+
+ START  Time  : Wed Dec 16 20:53:30 2026
+ FINISH Time  : Wed Dec 16 20:53:39 2026
+ TOTAL  Time  : 9
+ SEE INFORMATION IN : OUT.Sn_band/

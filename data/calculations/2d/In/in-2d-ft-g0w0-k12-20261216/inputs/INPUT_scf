@@ -1,0 +1,23 @@
+INPUT_PARAMETERS
+suffix          In
+ntype           1
+latname         user_defined_lattice
+basis_type      lcao
+dft_functional  pbe
+nspin           1
+lspinorb        0
+nbands          82
+ecutwfc         100
+ks_solver       scalapack_gvx
+pseudo_dir      ./
+orbital_dir     ./
+nelec_delta     0
+smearing_method fd
+smearing_sigma  0.0019000869380733278
+scf_thr         1e-10
+scf_nmax        200
+mixing_type     broyden
+mixing_beta     0.2
+out_chg         1
+calculation     scf
+symmetry        -1

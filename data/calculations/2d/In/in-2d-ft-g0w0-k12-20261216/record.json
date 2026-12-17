@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "id": "in-2d-ft-g0w0-k12-20261216",
+  "experimental_gap": null,
+  "dimension": "2d",
+  "material": "In",
+  "formula": "In",
+  "material_class": "metal",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "gw",
+    "sampling": "12x12x1_ibz_scf_full_bz_g0w0_with_61pt_dense_G-M-K-G_band_path"
+  },
+  "species": [
+    {
+      "element": "In",
+      "set_id": "In-DojoNCSR-13e-3s3p3d2f-41-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "In.upf",
+        "nao": "In_phys.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched PseudoDojo NC-SR 13e pseudopotential + 3s3p3d2f NAO; auxiliary basis generated on the fly by ABACUS exx_abfs_mode otf_2c_lri (no standalone .abfs payload)."
+    }
+  ],
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/AroundPeking/abacus-develop",
+      "commit": null,
+      "executable_sha256": "f1d2d967116bdb9f3cd0981b99dda91447fc9019ba53f1aa3943d3f8c2d7a2cb",
+      "evidence": [
+        "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/scf_stdout.log"
+      ],
+      "note": "ABACUS LCAO OTF 2c-LRI build on DCU cluster; identified by the executable SHA-256."
+    },
+    "librpa": {
+      "source_url": "https://github.com/AESM-Group/LibRPA",
+      "commit": null,
+      "executable_sha256": "b80e9fca41dffbe13e7ab875b4131d912277139addc7635eb63bf0e0070e9f6f",
+      "evidence": [
+        "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/gw_stdout.log"
+      ],
+      "note": "LibRPA master_ghj finite-temperature HIP/DDLA DCU build (use_gpu_replace_scalapack=t, linear_algorithm=ddla, eigensolver_method=scalapack); Pade AC (n_params_anacon=-1)."
+    }
+  },
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-06,
+    "evidence": [
+      "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/INPUT"
+    ],
+    "note": "On-the-fly 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, n_abf=414, shrink_abfs_pca_thr=1e-4, shrink_lu_inv_thr=1e-3)."
+  },
+  "computational_scale": {
+    "atom_count": 2,
+    "ao_count": 82,
+    "aux_count": 414,
+    "state_count": 82,
+    "occupied_states": 13,
+    "unoccupied_states": 69,
+    "k_grid": [
+      12,
+      12,
+      1
+    ],
+    "nfreq": 45
+  },
+  "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 7 OMP, DDLA)",
+  "nodes": 1,
+  "cpus": 28,
+  "elapsed_seconds": 8821,
+  "performance": {
+    "wall_time_seconds": 8821,
+    "nodes": 1,
+    "mpi_ranks": 4,
+    "omp_threads_per_rank": 7,
+    "gpus": 4,
+    "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 7 OMP, DDLA)",
+    "evidence": [
+      "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/gw_stdout.log"
+    ]
+  },
+  "summary": {
+    "observable": "Occupied valence bandwidth (G0W0)",
+    "value": 7.25849,
+    "unit": "eV",
+    "gap_definition": "Occupied valence bandwidth (Fermi level E_F - band 11 at Gamma) of 2D planar honeycomb In along the 61-point Gamma-M-K-Gamma path in G0W0 (K-point Dirac crossing at +1.598 eV above E_F; metal, no gap)"
+  },
+  "source": {
+    "collection": "Finite-temperature G0W0 bands of 2D metals (ABACUS OTF 2c-LRI + LibRPA master_ghj on DCU, 2026-12-16)"
+  },
+  "properties": [
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Occupied valence bandwidth",
+      "method": "PBE",
+      "value": 7.07684,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Occupied valence bandwidth (Fermi level E_F - band 11 at Gamma) of 2D planar honeycomb In along the 61-point Gamma-M-K-Gamma path in PBE (K-point Dirac crossing at +1.568 eV above E_F; metal, no gap)",
+      "evidence": [
+        "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Occupied valence bandwidth",
+      "method": "GW",
+      "value": 7.25849,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Occupied valence bandwidth (Fermi level E_F - band 11 at Gamma) of 2D planar honeycomb In along the 61-point Gamma-M-K-Gamma path in G0W0 (K-point Dirac crossing at +1.598 eV above E_F; metal, no gap)",
+      "evidence": [
+        "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/GW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/INPUT",
+        "sha256": "341ba2f48388f2f8aa7a304ef86ba7cbdf98ad8d1108d5b90860bc322ec77d18",
+        "size_bytes": 1016,
+        "label": "INPUT",
+        "original_name": "INPUT_nscf",
+        "original_sha256": "341ba2f48388f2f8aa7a304ef86ba7cbdf98ad8d1108d5b90860bc322ec77d18",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/INPUT_scf",
+        "sha256": "4f55441af2435ca6296338760eb06aa10bd8a2711cdf63cbccbfda5c92c0e4b8",
+        "size_bytes": 493,
+        "label": "INPUT_scf",
+        "original_name": "INPUT_scf",
+        "original_sha256": "4f55441af2435ca6296338760eb06aa10bd8a2711cdf63cbccbfda5c92c0e4b8",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/INPUT_band",
+        "sha256": "b62fc53f86ebac1ee1270b71761ec5cb57733cfef06c7f04d7e94f124201a088",
+        "size_bytes": 496,
+        "label": "INPUT_band",
+        "original_name": "INPUT_band",
+        "original_sha256": "b62fc53f86ebac1ee1270b71761ec5cb57733cfef06c7f04d7e94f124201a088",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/KPT",
+        "sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "size_bytes": 31,
+        "label": "KPT",
+        "original_name": "KPT",
+        "original_sha256": "05a733a9c1d13b4fe7c347c8db5c6d5b72ed5dbf37a24302e53d451562c01c1b",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/KPT_band",
+        "sha256": "ad10bfef752b1cc72f8dd805e542edc16a5b3f6de66145e59ac9b50314127e50",
+        "size_bytes": 172,
+        "label": "KPT_band",
+        "original_name": "KPT_band",
+        "original_sha256": "ad10bfef752b1cc72f8dd805e542edc16a5b3f6de66145e59ac9b50314127e50",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/STRU",
+        "sha256": "afea2104fffb86cbbf7f4a94f9a2b9e89f5e902815fffe20124ae7ed948e8079",
+        "size_bytes": 267,
+        "label": "STRU",
+        "original_name": "STRU",
+        "original_sha256": "afea2104fffb86cbbf7f4a94f9a2b9e89f5e902815fffe20124ae7ed948e8079",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/librpa.in",
+        "sha256": "38841741821ccb5bea3112011787f9a720d5b25d1ef6c074561d3e55b9d50f4b",
+        "size_bytes": 1644,
+        "label": "librpa.in",
+        "original_name": "librpa.in",
+        "original_sha256": "38841741821ccb5bea3112011787f9a720d5b25d1ef6c074561d3e55b9d50f4b",
+        "transformation": "none"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/KS_band_spin_1.dat",
+        "sha256": "b5bce2fc8bd2cf3403ce2f27f925df51d1a90331ed2030f1f108d5f0b756581c",
+        "size_bytes": 153171,
+        "label": "KS_band_spin_1.dat",
+        "original_name": "KS_band_spin_1.dat",
+        "original_sha256": "b5bce2fc8bd2cf3403ce2f27f925df51d1a90331ed2030f1f108d5f0b756581c",
+        "transformation": "none",
+        "method": "KS"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/GW_band_spin_1.dat",
+        "sha256": "5b7a7189747bd01c0c03bc8e6f611e8100a7297f06fde7a412d12c7672b135d5",
+        "size_bytes": 153171,
+        "label": "GW_band_spin_1.dat",
+        "original_name": "GW_band_spin_1.dat",
+        "original_sha256": "5b7a7189747bd01c0c03bc8e6f611e8100a7297f06fde7a412d12c7672b135d5",
+        "transformation": "none",
+        "method": "GW"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/band_kpath_info",
+        "sha256": "97e2390bdf408b37bd531c9b895ec4f7f83ec190afbae9b60b15578a16decf35",
+        "size_bytes": 3380,
+        "label": "band_kpath_info",
+        "original_name": "band_kpath_info",
+        "original_sha256": "97e2390bdf408b37bd531c9b895ec4f7f83ec190afbae9b60b15578a16decf35",
+        "transformation": "none"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/scf_stdout.log",
+        "sha256": "cb6b395a1190cd910a971b6e6d1c321b99cb9f030bf3d25bddc3ac4ed0afff47",
+        "size_bytes": 5828,
+        "label": "scf_stdout.log",
+        "original_name": "abacus_scf.out",
+        "original_sha256": "25797ef8521080e87acaab11c050e1d95c146c88f94388b06e41cb45eb78d8a5",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/nscf_stdout.log",
+        "sha256": "b2c0615ee31261190e92490d11f5f92da9037fc266ace24636406f5a604bba72",
+        "size_bytes": 16297,
+        "label": "nscf_stdout.log",
+        "original_name": "abacus_nscf.out",
+        "original_sha256": "7ca243de5164baaadae5f7e00016cdcfd2199a269e10a8893c412a473368c3fb",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/band_stdout.log",
+        "sha256": "58b38e9ade1714c1879b6c816a4e51b1459b443964e6aeb43d8e1e4ad1a913e3",
+        "size_bytes": 5680,
+        "label": "band_stdout.log",
+        "original_name": "abacus_band.out",
+        "original_sha256": "ee9eae3a71e2a1282bb3faba6f60b68c23940ca19f764370a16ec42d442d3e94",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/logs/gw_stdout.log",
+        "sha256": "50fe22b63a6e8ffd665be049f9f11ab2d12de40c96e01d875ff912bfe7635250",
+        "size_bytes": 2303910,
+        "label": "gw_stdout.log",
+        "original_name": "librpa.log",
+        "original_sha256": "26bc634b7640558df02cbc78d0f84c4bc9e1f407d4146f0872aaf66565e6a10f",
+        "transformation": "private paths and host identifiers redacted; scientific content retained"
+      }
+    ],
+    "figures": [
+      {
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/figures/ks_frontier.svg",
+        "sha256": "9fc4257557c9b4df775a109d50c8052aa7432255b0c404d7189a009ed5f28c68",
+        "size_bytes": 22568,
+        "label": "ks_frontier.svg",
+        "original_name": "ks_frontier.svg",
+        "original_sha256": "9fc4257557c9b4df775a109d50c8052aa7432255b0c404d7189a009ed5f28c68",
+        "source_paths": [
+          "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/figures/ks_frontier.json",
+        "sha256": "bf6d148361e11d4b3d17571100c78b60fc44af7507f9628c723662a69f639f5f",
+        "size_bytes": 707,
+        "label": "ks_frontier.json",
+        "original_name": "ks_frontier.json",
+        "original_sha256": "bf6d148361e11d4b3d17571100c78b60fc44af7507f9628c723662a69f639f5f",
+        "source_paths": [
+          "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/KS_band_spin_1.dat"
+        ]
+      },
+      {
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/figures/gw_frontier.svg",
+        "sha256": "79c6e31cd63ee0aa9e307bc58bdc0e53775c793d05a698010d3700ec72cb8a10",
+        "size_bytes": 22276,
+        "label": "gw_frontier.svg",
+        "original_name": "gw_frontier.svg",
+        "original_sha256": "79c6e31cd63ee0aa9e307bc58bdc0e53775c793d05a698010d3700ec72cb8a10",
+        "source_paths": [
+          "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/GW_band_spin_1.dat"
+        ]
+      },
+      {
+        "path": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/figures/gw_frontier.json",
+        "sha256": "061380efb9ca419f52ffa1fdbf7c2653124bf52e385d6d2b954a81d282b26277",
+        "size_bytes": 707,
+        "label": "gw_frontier.json",
+        "original_name": "gw_frontier.json",
+        "original_sha256": "061380efb9ca419f52ffa1fdbf7c2653124bf52e385d6d2b954a81d282b26277",
+        "source_paths": [
+          "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/results/GW_band_spin_1.dat"
+        ]
+      }
+    ]
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "9326bc075a18d10a4158468d866dcb55d1d38a72c93021c194f1e54322e386df",
+    "evidence": "data/calculations/2d/In/in-2d-ft-g0w0-k12-20261216/inputs/STRU"
+  }
+}
