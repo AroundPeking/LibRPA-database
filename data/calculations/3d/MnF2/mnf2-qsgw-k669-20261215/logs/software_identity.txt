@@ -1,0 +1,20 @@
+Software identity for mnf2-qsgw-k669-20261215
+=============================================
+
+ABACUS:
+  Version: v3.11.0-beta10 (Commit: unknown in binary banner)
+  Source URL: https://github.com/AroundPeking/abacus-develop
+  Executable SHA-256: d6783cf0350f5b3ddb0b4ea395682098a7fea6010b42d48f8c6d25cecb858dab
+  Role: Spin-polarized PBE SCF and on-the-fly 2c-LRI auxiliary basis (exx_abfs_mode = otf_2c_lri) producer
+
+LibRPA (Iter 1 CPU checkpoint):
+  Build: Release build Dec 9 2026 17:50:11 (commit a0e11bdf; GreenX c90d131, LibRI 589f6f8, LibComm 12457e7, cereal d81e2f7)
+  Source URL: https://github.com/AESM-Group/LibRPA
+  Executable SHA-256: 8db7b988c3030ccd05aa9063823539548498094ca416b59605d72144dc3b153d
+  Role: Initial QSGW Iter 1 checkpoint on CPU (1 MPI x 48 OMP)
+
+LibRPA (Iter 2-8 DCU LibGDLA/DDLA continuation):
+  Build: Release build Dec 16 2026 15:27:46 (commit 9b39e47c with k-BLACS distributed eigenvector support for QSGW; GreenX c90d131, LibRI 589f6f8, LibComm 12457e7, cereal d81e2f7, LibDDLA/LibGDLA)
+  Source URL: https://github.com/AESM-Group/LibRPA
+  Executable SHA-256: 4ebc1c045638e95ba03921ca1fc3747d980331200f29d0c539481c620aa6a51d
+  Role: Multi-iteration QSGW continuation (Iter 2-8) on 2 DCU nodes (8 MPI x 7 OMP, 8 DCUs; ~95 min/iter)
