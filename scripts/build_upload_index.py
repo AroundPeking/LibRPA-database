@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the upload-provenance index (time, author, commit of every record).
+"""Build the upload-provenance index (time, author, GitHub account, commit of every record).
 
-The index is derived from the git history when the site is built and is not
-committed: a record's adding commit exists only after the record is committed,
-so a committed copy could never describe the commit that ships it.
+Calculation records and basis records alike are indexed. The index is derived
+from the git history when the site is built and is not committed: a record's
+adding commit exists only after the record is committed, so a committed copy
+could never describe the commit that ships it.
 """
 
 from __future__ import annotations
@@ -16,8 +17,8 @@ from library import load_records, upload_provenance
 
 
 def build_index(root: Path, *, skip_uncommitted: bool = False) -> dict:
-    _, cases = load_records(root)
-    provenance, repository = upload_provenance(root, cases, skip_uncommitted=skip_uncommitted)
+    sets, cases = load_records(root)
+    provenance, repository = upload_provenance(root, [*sets, *cases], skip_uncommitted=skip_uncommitted)
     return {
         "schema_version": 1,
         "repository": repository,
@@ -32,7 +33,7 @@ def main() -> int:
     parser.add_argument("--skip-uncommitted", action="store_true", help="local preview before committing: leave out records that are not in HEAD")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="write the index")
-    mode.add_argument("--check", action="store_true", help="verify that every committed record has upload provenance")
+    mode.add_argument("--check", action="store_true", help="verify that every committed record and basis set has upload provenance with a known GitHub account")
     args = parser.parse_args()
     index = build_index(args.root, skip_uncommitted=args.skip_uncommitted)
     if args.check and args.skip_uncommitted:

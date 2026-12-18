@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { bandGap, archivedBandGap, paperGap, boundFiles, publicPath, fileUrl, fileMirrorUrl, filesByPath, fileName, downloadName, setRelation, methodNames, methodTag, socTag, spinPolTag, inputStage, recordType, recordTypeLabel, atomCount, primaryResult, performanceSummary, workflowFrontend, frontendLabel, structureFingerprint, sameStructureRecords, crossFrontendRecords } from "../database/records.mjs";
 import { renderFiles } from "../database/files.mjs";
 import { renderPropertyPanel } from "../database/properties.mjs";
-import { renderMaterial } from "../database/details.mjs";
+import { renderMaterial, renderBasis } from "../database/details.mjs";
 import { gapOverview, renderGapOverview, renderGapChart } from "../database/gaps.mjs";
 import { recordFacts, filterFacts, sortFacts, readExplorerParams, writeExplorerParams, renderMaterialRow, visibleColumns, COLUMNS, RECORD_TYPES } from "../database/explorer.mjs";
 import { readFileSync } from "node:fs";
@@ -1125,6 +1125,7 @@ test("every record carries upload provenance from the commit that added it", () 
   assert.ok(!catalog.calculations.some(record => Object.hasOwn(record, "upload")), "the committed catalog does not carry upload provenance");
   for (const record of catalog.calculations) record.upload = index.records[record.id];
   const instant = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
+  const login = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
   assert.ok(index.records["hbn-h2o-ads-delta-st-3x3-20261213"], "committed records are indexed");
   for (const record of catalog.calculations) {
     const upload = record.upload;
@@ -1135,8 +1136,18 @@ test("every record carries upload provenance from the commit that added it", () 
     assert.equal(typeof upload.author, "string", `${record.id}: author`);
     assert.ok(upload.author.length > 0, `${record.id}: author is not empty`);
     assert.equal(typeof upload.git_author, "string", `${record.id}: the raw git author name is kept`);
+    // The contributor is the GitHub account of the commit author; the author's email stays out of the published index.
+    assert.match(upload.github, login, `${record.id}: the GitHub account of the commit author`);
+    assert.ok(!Object.hasOwn(upload, "author_email"), `${record.id}: the author email is not published`);
     // The repository link is derived from the origin remote; a local clone has none.
     assert.ok(upload.repository === null || upload.repository === "https://github.com/AroundPeking/LibRPA-database", `${record.id}: repository`);
+  }
+  // Basis records are indexed like calculation records.
+  for (const set of catalog.basis_sets) {
+    const upload = index.records[set.id];
+    if (!upload) continue; // a basis record that is not committed yet has no adding commit; CI checks this strictly
+    assert.match(upload.commit, /^[0-9a-f]{40}$/, `${set.id}: full commit hash`);
+    assert.match(upload.github, login, `${set.id}: the GitHub account of the commit author`);
   }
   assert.ok(!Object.hasOwn(index.records, "zno-delta-st-gw-k888-20261212") || index.records["zno-delta-st-gw-k888-20261212"].commit, "index entries always carry a commit");
   // Agent sessions that committed under their own tool name uploaded the
@@ -1159,7 +1170,7 @@ test("the detail page and the optional list column show upload time, author and 
   const record = catalog.calculations.find(record => record.id === "hbn-h2o-ads-delta-st-3x3-20261213");
   const html = renderMaterial(record, []);
   const instant = record.upload.authored_at.replace("+", "\\+");
-  assert.match(html, new RegExp(`<dt>Uploaded</dt><dd><time datetime="${instant}">2026-12-14 13:10 \\+08:00</time> by AroundPeking · <a href="https://github\\.com/AroundPeking/LibRPA-database/commit/${record.upload.commit}"`));
+  assert.match(html, new RegExp(`<dt>Uploaded</dt><dd><time datetime="${instant}">2026-12-14 13:10 \\+08:00</time> by <a href="https://github\\.com/AroundPeking" target="_blank" rel="noopener">@AroundPeking</a> · <a href="https://github\\.com/AroundPeking/LibRPA-database/commit/${record.upload.commit}"`));
   const facts = catalog.calculations.map(recordFacts);
   const newest = sortFacts(facts, "upload", "desc");
   // Several records can be uploaded in one commit; the top row must carry the newest instant (ties break by material and id).
@@ -1173,10 +1184,47 @@ test("the detail page and the optional list column show upload time, author and 
   const row = renderMaterialRow(facts.find(item => item.id === record.id), columns);
   assert.match(row, /<td data-label="Uploaded"><time datetime="[^"]+">2026-12-14<\/time><span class="table-description">AroundPeking<\/span><\/td>/);
   const newestRow = renderMaterialRow(newest[0], columns);
-  assert.match(newestRow, new RegExp(`<td data-label="Uploaded"><time datetime="[^"]+">${newest[0].uploaded.slice(0, 10)}<\\/time><span class="table-description">${index.records[newest[0].id].author}<\\/span><\\/td>`));
+  assert.match(newestRow, new RegExp(`<td data-label="Uploaded"><time datetime="[^"]+">${newest[0].uploaded.slice(0, 10)}<\\/time><span class="table-description">${index.records[newest[0].id].github}<\\/span><\\/td>`));
   const bare = { ...record, upload: null };
   assert.ok(!renderMaterial(bare, []).includes("<dt>Uploaded</dt>"), "a record without provenance renders no upload row");
+  assert.ok(!renderMaterial(bare, []).includes("contributor-line"), "a record without provenance renders no contributor line");
   assert.match(renderMaterialRow({ ...newest[0], uploaded: null }, columns), /<td data-label="Uploaded"><span class="not-reported">—<\/span><\/td>/);
+});
+
+test("every entry page names its contributor under the title", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../database/data.json", import.meta.url), "utf8"));
+  const dir = mkdtempSync(join(tmpdir(), "upload-index-"));
+  execFileSync("python3", ["scripts/build_upload_index.py", "--skip-uncommitted", "--output", join(dir, "upload-index.json")], { cwd: new URL("..", import.meta.url) });
+  const index = JSON.parse(readFileSync(join(dir, "upload-index.json"), "utf8"));
+  for (const entry of [...catalog.calculations, ...catalog.basis_sets]) entry.upload = index.records[entry.id] || null;
+  const line = /<p class="contributor-line"><span class="contributor-label">Contributor<\/span><a class="contributor-badge" href="https:\/\/github\.com\/([A-Za-z0-9-]+)" target="_blank" rel="noopener" aria-label="Contributor \1 on GitHub">@\1<\/a><span class="contributor-meta">Uploaded <time datetime="[^"]+">\d{4}-\d{2}-\d{2}<\/time> · <a href="https:\/\/github\.com\/AroundPeking\/LibRPA-database\/commit\/[0-9a-f]{40}" target="_blank" rel="noopener">commit [0-9a-f]{7} ↗<\/a><\/span><\/p>/;
+  const headerOf = (html, end) => html.slice(html.indexOf('<div class="detail-header">'), html.indexOf(end, html.indexOf('<div class="detail-header">')));
+  for (const record of catalog.calculations) {
+    if (!record.upload) continue; // a record that is not committed yet has no adding commit; CI checks this strictly
+    const html = renderMaterial(record, catalog.basis_sets, catalog.calculations);
+    const badge = line.exec(html);
+    assert.ok(badge, `${record.id}: the contributor line links the GitHub account and the commit that added the record`);
+    assert.ok(headerOf(html, "detail-header-actions").includes(badge[0]), `${record.id}: the contributor is named in the page header`);
+    assert.equal(badge[1], record.upload.github, `${record.id}: the badge names the GitHub account`);
+  }
+  for (const set of catalog.basis_sets) {
+    if (!set.upload) continue;
+    const html = renderBasis(set, catalog.calculations);
+    const badge = line.exec(html);
+    assert.ok(badge, `${set.id}: the contributor line links the GitHub account and the commit that added the basis record`);
+    assert.ok(headerOf(html, "</div></div>").includes(badge[0]), `${set.id}: the contributor is named in the page header`);
+    assert.ok(html.includes("<dt>Uploaded</dt>"), `${set.id}: the evidence section lists the upload`);
+  }
+  // Without a resolvable account the line still names the commit author, escaped, but never as a profile link.
+  const record = catalog.calculations.find(record => record.upload);
+  const hostile = `AroundPeking"><script>alert(1)</script>`;
+  const unlinked = renderMaterial({ ...record, upload: { ...record.upload, github: null, author: hostile } }, []);
+  assert.ok(unlinked.includes('<span class="contributor-badge">AroundPeking&quot;&gt;&lt;script&gt;'), "the commit author is escaped");
+  assert.ok(!unlinked.includes("<script>alert(1)"), "the commit author cannot inject markup");
+  const malformed = renderMaterial({ ...record, upload: { ...record.upload, github: hostile } }, []);
+  assert.ok(!malformed.includes('class="contributor-badge" href='), "a malformed account never becomes a profile link");
+  assert.ok(malformed.includes('<span class="contributor-badge">AroundPeking</span>'), "a malformed account falls back to the escaped commit author");
+  assert.ok(!malformed.includes("<script>alert(1)"), "a malformed account cannot inject markup");
 });
 
 test("QSGW altermagnet records render the QSGW chip and both primary figures", () => {

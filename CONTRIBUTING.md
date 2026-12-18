@@ -242,7 +242,12 @@ write API. Fork the repository, create a branch named `add/<case-id>`, add the
 record with its evidence, regenerate the generated files with the scripts, and
 run the checks above. Then open a pull request against `main`. The template
 asks for the candidate summary: source run, observable and its exact scope,
-software identity, basis bindings, and limitations. **Validate database** runs
+software identity, basis bindings, and limitations. Every entry page names the
+GitHub account of the commit that adds it. Either commit with GitHub's
+anonymous address (`<id>+<login>@users.noreply.github.com`, which carries the
+account by itself) or add your commit email and GitHub login to
+`data/upload-github-accounts.json` in the same pull request; **Validate
+database** fails when the account of an adding commit is unknown. **Validate database** runs
 on every pull request. After a maintainer merges, **Publish database** deploys
 the site and **External archive sync** moves new payload bytes to the dataset
 archive, so contributors need no archive account.

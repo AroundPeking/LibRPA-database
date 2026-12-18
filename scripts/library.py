@@ -1705,18 +1705,24 @@ def _public_entry(item: dict) -> dict:
 
 
 RECORD_GLOB = "data/calculations/*/*/*/record.json"
-# 上传来源只认 git 历史里“首次加入该 record.json 的提交”。它由 scripts/build_upload_index.py
+SET_GLOB = "data/elements/*/sets/*/set.json"
+# 上传来源只认 git 历史里“首次加入该 record.json / set.json 的提交”。它由 scripts/build_upload_index.py
 # 在发布站点时生成到 database/upload-index.json，不进入提交的目录：一条记录的提交号只有在
 # 该记录提交之后才存在，写进提交的目录文件会让每条新记录的目录永远过期。
-UPLOAD_LOG_FIELDS = ("commit", "authored_at", "committed_at", "author")
-UPLOAD_LOG_FORMAT = "%x00" + "%x01".join(["%H", "%aI", "%cI", "%an"])
+UPLOAD_LOG_FIELDS = ("commit", "authored_at", "committed_at", "author", "author_email")
+UPLOAD_LOG_FORMAT = "%x00" + "%x01".join(["%H", "%aI", "%cI", "%an", "%ae"])
 UPLOAD_AUTHOR_ALIASES = Path("data/upload-author-aliases.json")
+UPLOAD_GITHUB_ACCOUNTS = Path("data/upload-github-accounts.json")
+# GitHub 的登录名：字母、数字、连字符，最长 39 个字符。
+GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
+# GitHub 为账号提供的匿名提交邮箱；登录名直接写在地址里，无需对照表。
+GITHUB_NOREPLY_EMAIL = re.compile(r"^(?:\d+\+)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)@users\.noreply\.github\.com$")
 GITHUB_REMOTE = re.compile(r"^(?:git@github\.com:|https?://github\.com/)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?$")
 
 
 def parse_upload_log(text: str) -> dict[str, dict]:
     """把 ``git log --diff-filter=A --name-only`` 的输出整理成
-    ``{record 路径: {commit, authored_at, committed_at, author}}``。
+    ``{记录路径: {commit, authored_at, committed_at, author, author_email}}``。
 
     git 从新到旧输出；同一路径被删除后再次加入时保留最新的一次加入，
     因为那就是当前这份记录进入数据库的时刻。"""
@@ -1757,23 +1763,55 @@ def load_upload_author_aliases(root: Path) -> dict[str, str]:
     return dict(authors)
 
 
+def load_upload_github_accounts(root: Path) -> dict[str, str]:
+    """读取 ``data/upload-github-accounts.json``：git 作者邮箱 → GitHub 账号。
+
+    条目页展示的贡献者是该条目加入仓库时那次提交对应的 GitHub 账号。
+    提交里只记录作者名和邮箱；使用 GitHub 匿名邮箱的提交可以直接从邮箱
+    得到账号，其余邮箱在这里登记。"""
+    path = root / UPLOAD_GITHUB_ACCOUNTS
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    accounts = data.get("accounts") if isinstance(data, dict) else None
+    if not isinstance(accounts, dict) or not all(
+            isinstance(key, str) and key and isinstance(value, str) and GITHUB_LOGIN.fullmatch(value)
+            for key, value in accounts.items()):
+        raise ValueError(f"{UPLOAD_GITHUB_ACCOUNTS}: expected a mapping of author emails to GitHub logins under 'accounts'")
+    return dict(accounts)
+
+
+def github_account(name: str, email: str, accounts: dict[str, str]) -> str | None:
+    """返回提交作者对应的 GitHub 账号；无法确定时返回 None。"""
+    noreply = GITHUB_NOREPLY_EMAIL.fullmatch(email.strip())
+    if noreply:
+        return noreply.group(1)
+    account = accounts.get(email.strip())
+    return account if account and GITHUB_LOGIN.fullmatch(account) else None
+
+
 def upload_provenance(root: Path, cases: list[dict], *, skip_uncommitted: bool = False) -> tuple[dict[str, dict], str | None]:
     """返回 ``({记录 id: 上传来源}, 仓库的 GitHub 地址或 None)``。
 
-    只有仓库根目录带 ``.git`` 时才查询历史，并且要求每条记录都能找到
-    来源提交；测试用的临时目录没有 git，此时返回空结果，不当作错误。
+    计算记录（``record.json``）和基组记录（``set.json``）都按首次加入它的
+    提交登记：提交号、作者与提交时间、作者名，以及作者对应的 GitHub 账号
+    ``github``。只有仓库根目录带 ``.git`` 时才查询历史，并且要求每条记录
+    都能找到来源提交；测试用的临时目录没有 git，此时返回空结果，不当作错误。
     历史不完整（浅克隆）时旧记录会查不到来源，这同样是错误而不是
     “暂无信息”——CI 与推送前的本地检查都必须使用完整历史。
+    ``cases`` 列出应当有上传来源的记录 id（计算记录与基组记录）。
     ``skip_uncommitted=True`` 时，尚未进入 HEAD 的新记录不查询来源
     （本地预览用）；已提交却查不到来源的记录仍然报错。"""
     if not (root / ".git").exists():
         return {}, None
     record_paths = {}
-    for path in sorted((root / "data/calculations").glob("*/*/*/record.json")):
-        record_paths[path.relative_to(root).as_posix()] = json.loads(path.read_text(encoding="utf-8")).get("id")
+    for pattern, key in (("data/calculations/*/*/*/record.json", "id"), ("data/elements/*/sets/*/set.json", "id")):
+        for path in sorted(root.glob(pattern)):
+            record_paths[path.relative_to(root).as_posix()] = json.loads(path.read_text(encoding="utf-8")).get(key)
+    globs = [f":(glob){RECORD_GLOB}", f":(glob){SET_GLOB}"]
     result = subprocess.run(
         ["git", "-C", str(root), "log", "--diff-filter=A", "--no-renames", f"--format={UPLOAD_LOG_FORMAT}",
-         "--name-only", "--", f":(glob){RECORD_GLOB}"],
+         "--name-only", "--", *globs],
         capture_output=True, encoding="utf-8", check=False,
     )
     if result.returncode != 0:
@@ -1787,11 +1825,14 @@ def upload_provenance(root: Path, cases: list[dict], *, skip_uncommitted: bool =
     added = parse_upload_log(result.stdout)
     tracked = set()
     if skip_uncommitted:
-        tree = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "HEAD", "--", f":(glob){RECORD_GLOB}"],
+        tree = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "HEAD", "--", *globs],
                               capture_output=True, encoding="utf-8", check=False)
         tracked = set(tree.stdout.split()) if tree.returncode == 0 else set()
+    accounts = load_upload_github_accounts(root)
+    aliases = load_upload_author_aliases(root)
     provenance = {}
-    for path, record_id in record_paths.items():
+    unattributed = []
+    for path, record_id in sorted(record_paths.items()):
         entry = added.get(path)
         if entry is None and skip_uncommitted and path not in tracked:
             continue
@@ -1800,10 +1841,21 @@ def upload_provenance(root: Path, cases: list[dict], *, skip_uncommitted: bool =
                                      capture_output=True, encoding="utf-8", check=False)
             hint = " The history is a shallow clone; fetch the full history first." if shallow.stdout.strip() == "true" else ""
             raise ValueError(f"{record_id or path}: upload provenance is missing because no commit that added {path} was found in the git history.{hint}")
-        provenance[record_id] = dict(entry)
-    for entry in provenance.values():
-        entry["git_author"] = entry["author"]
-        entry["author"] = load_upload_author_aliases(root).get(entry["author"], entry["author"])
+        if record_id in provenance:
+            raise ValueError(f"{record_id}: two records share this id, so their upload provenance cannot be told apart")
+        email = entry["author_email"]
+        account = github_account(entry["author"], email, accounts)
+        if account is None:
+            unattributed.append(f"{record_id} (commit author {entry['author']} <{email}>)")
+        # The author email is only looked up here; the published index carries names and accounts.
+        provenance[record_id] = {
+            **{key: entry[key] for key in ("commit", "authored_at", "committed_at")},
+            "git_author": entry["author"], "author": aliases.get(entry["author"], entry["author"]), "github": account,
+        }
+    if unattributed:
+        raise ValueError(
+            "the GitHub account of the commit author is unknown for: " + ", ".join(sorted(unattributed))
+            + f". Add the author's email and GitHub login to {UPLOAD_GITHUB_ACCOUNTS} so every record page can name its contributor.")
     remote = subprocess.run(["git", "-C", str(root), "remote", "get-url", "origin"],
                             capture_output=True, encoding="utf-8", check=False)
     match = GITHUB_REMOTE.match(remote.stdout.strip()) if remote.returncode == 0 else None

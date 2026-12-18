@@ -144,13 +144,40 @@ function crossFrontendNotice(record, allRecords) {
   return `<div class="notice cross-frontend"><strong>Same material across frontends</strong><p>This material is also covered by ${peers.length === 1 ? "1 other record from" : `${peers.length} other records from`} the ${esc(frontendLabel(peers[0]))} frontend. Those runs set their structures independently, so the values are cross-frontend reference points:</p>${compareTable(record, peers)}</div>`;
 }
 
-function uploadInfo(record) {
-  const upload = record.upload;
+// Upload provenance comes from the commit that first added the record. The
+// contributor is the GitHub account of that commit's author; the account is
+// resolved when the site is built, and only a well-formed login becomes a link.
+const GITHUB_LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+const uploadRepository = upload => /^https:\/\/github\.com\/[^\s/]+\/[^\s/]+\/?$/.test(upload?.repository || "") ? upload.repository.replace(/\/$/, "") : "";
+const githubProfile = login => GITHUB_LOGIN.test(login || "") ? `https://github.com/${login}` : "";
+const commitLink = upload => {
+  const repository = uploadRepository(upload);
+  const label = `commit ${esc(upload.commit.slice(0, 7))} ↗`;
+  return repository ? `<a href="${esc(`${repository}/commit/${upload.commit}`)}" target="_blank" rel="noopener">${label}</a>` : label;
+};
+
+function contributorLine(entry) {
+  const upload = entry.upload;
   if (!upload?.commit) return "";
-  const repository = /^https:\/\/github\.com\/[^\s/]+\/[^\s/]+\/?$/.test(upload.repository || "") ? upload.repository.replace(/\/$/, "") : "";
+  const profile = githubProfile(upload.github);
+  const account = profile ? upload.github : upload.author;
+  if (!account) return "";
+  const badge = profile
+    ? `<a class="contributor-badge" href="${esc(profile)}" target="_blank" rel="noopener" aria-label="Contributor ${esc(account)} on GitHub">@${esc(account)}</a>`
+    : `<span class="contributor-badge">${esc(account)}</span>`;
+  const day = String(upload.authored_at || "").slice(0, 10);
+  return `<p class="contributor-line"><span class="contributor-label">Contributor</span>${badge}<span class="contributor-meta">${day ? `Uploaded <time datetime="${esc(upload.authored_at)}">${esc(day)}</time> · ` : ""}${commitLink(upload)}</span></p>`;
+}
+
+function uploadInfo(entry) {
+  const upload = entry.upload;
+  if (!upload?.commit) return "";
   const when = String(upload.authored_at || "").replace("T", " ").replace(/:\d\d([+-]\d\d:\d\d)$/, " $1");
-  const link = repository ? `<a href="${esc(`${repository}/commit/${upload.commit}`)}" target="_blank" rel="noopener">commit ${esc(upload.commit.slice(0, 7))} ↗</a>` : `commit ${esc(upload.commit.slice(0, 7))}`;
-  return `<dt>Uploaded</dt><dd>${when ? `<time datetime="${esc(upload.authored_at)}">${esc(when)}</time>` : ""}${upload.author ? ` by ${esc(upload.author)}` : ""} · ${link}</dd>`;
+  const profile = githubProfile(upload.github);
+  const by = profile
+    ? `<a href="${esc(profile)}" target="_blank" rel="noopener">@${esc(upload.github)}</a>`
+    : upload.author ? esc(upload.author) : "";
+  return `<dt>Uploaded</dt><dd>${when ? `<time datetime="${esc(upload.authored_at)}">${esc(when)}</time>` : ""}${by ? ` by ${by}` : ""} · ${commitLink(upload)}</dd>`;
 }
 
 function sourceInfo(record) {
@@ -353,7 +380,7 @@ export function renderMaterial(record, sets, allRecords = [], { cite = false } =
   const nav = sections.map(item => jump(item.id, item.nav)).join("");
   const body = sections.map((item, index) => section(item.id, String(index + 1).padStart(2, "0"), item.title, item.html, item.open === true, item.badge || "")).join("");
   return `<div class="breadcrumb"><a href="#/materials">Materials</a><span>/</span><span>${esc(record.material)}</span></div>
-    <div class="detail-header"><div><div class="detail-tags"><span class="dimension-tag">${esc(record.dimension.toUpperCase())}</span><span class="record-type-tag">${esc(recordTypeLabel(record))}</span><span class="frontend-tag">${esc(workflowLabel(record))}</span>${chips(methodNames(record))}${spinPolTag(record)}${socTag(record)}</div><h1>${formulaHtml(record.material)}${record.formula && record.formula !== record.material ? ` <small>${formulaHtml(record.formula)}</small>` : ""}</h1><p class="detail-id"><code>${esc(record.id)}</code><button type="button" class="copy-id" data-copy="${esc(record.id)}" aria-label="Copy record ID ${esc(record.id)}">Copy ID</button><a href="${materialLink(record)}?cite=1" data-section="record-citation">Cite this record</a></p></div><div class="detail-header-actions"><button class="primary-button" type="button" data-section="${readerConversion ? "record-inputs" : "record-inputs"}">${readerConversion ? (inputs.length ? `View inputs (${inputs.length})` : "Input availability") : inputs.length ? `View inputs (${inputs.length})` : "Input availability"}<span aria-hidden="true">↓</span></button>${bulkDownloadButton(record)}<button class="outline-button" type="button" data-section="record-api">API <span aria-hidden="true">{ }</span></button></div></div>
+    <div class="detail-header"><div><div class="detail-tags"><span class="dimension-tag">${esc(record.dimension.toUpperCase())}</span><span class="record-type-tag">${esc(recordTypeLabel(record))}</span><span class="frontend-tag">${esc(workflowLabel(record))}</span>${chips(methodNames(record))}${spinPolTag(record)}${socTag(record)}</div><h1>${formulaHtml(record.material)}${record.formula && record.formula !== record.material ? ` <small>${formulaHtml(record.formula)}</small>` : ""}</h1><p class="detail-id"><code>${esc(record.id)}</code><button type="button" class="copy-id" data-copy="${esc(record.id)}" aria-label="Copy record ID ${esc(record.id)}">Copy ID</button><a href="${materialLink(record)}?cite=1" data-section="record-citation">Cite this record</a></p>${contributorLine(record)}</div><div class="detail-header-actions"><button class="primary-button" type="button" data-section="${readerConversion ? "record-inputs" : "record-inputs"}">${readerConversion ? (inputs.length ? `View inputs (${inputs.length})` : "Input availability") : inputs.length ? `View inputs (${inputs.length})` : "Input availability"}<span aria-hidden="true">↓</span></button>${bulkDownloadButton(record)}<button class="outline-button" type="button" data-section="record-api">API <span aria-hidden="true">{ }</span></button></div></div>
     <p class="record-status">${esc(validationState)}</p><div class="result-strip">${resultStrip}</div>
     ${citationBox(record, cite)}<div class="detail-layout"><aside class="section-nav"><p class="kicker">IN THIS RECORD</p>${nav}<div class="section-tools"><button type="button" class="text-button" data-expand="true">Expand all</button><button type="button" class="text-button" data-expand="false">Collapse all</button></div></aside><div class="detail-content">${body}</div></div>${apiBox(record)}${jsonLd(record)}`;
 }
@@ -382,13 +409,13 @@ export function renderBasis(set, calculations) {
   const linked = calculations.filter(record => (record.species || []).some(s => s.set_id === set.id) || (record.basis_candidates || []).some(s => s.set_id === set.id));
   const payloads = (set.files || []).filter(file => ["pp", "nao", "abf", "for_aux"].includes(file.role));
   const evidence = (set.files || []).filter(file => !payloads.includes(file));
-  return `<div class="breadcrumb"><a href="#/basis">Basis library</a><span>/</span><span>${esc(set.element)}</span></div><div class="detail-header"><div><p class="kicker">ELEMENT BASIS RECORD</p><h1>${esc(set.element)} <small>${esc(set.family || "Basis set")}</small></h1><p class="detail-id">${esc(set.id)}</p></div></div>
+  return `<div class="breadcrumb"><a href="#/basis">Basis library</a><span>/</span><span>${esc(set.element)}</span></div><div class="detail-header"><div><p class="kicker">ELEMENT BASIS RECORD</p><h1>${esc(set.element)} <small>${esc(set.family || "Basis set")}</small></h1><p class="detail-id">${esc(set.id)}</p>${contributorLine(set)}</div></div>
     ${basisFactBlock(set, linked)}
     <div class="notice"><strong>Basis data record</strong><p>${esc(set.validation_scope || "Basis data and provenance")}</p>${set.notes ? `<p>${esc(set.notes)}</p>` : ""}</div>
     ${section("basis-assets", "01", "Basis files", `<p class="section-intro">Readable download names are separate from immutable storage. Descriptive aliases are labelled explicitly; calculation-specific filenames are used where available.</p>${renderFiles(payloads)}`, true, `${payloads.length} files`)}
     ${section("basis-radial", "02", "Radial orbitals by angular momentum", radialSection(set), true, "NAO / ABF")}
     ${section("basis-calculations", "03", "Linked calculations", linked.length ? `<ul class="linked-records">${linked.map(record => `<li><a href="${materialLink(record)}"><strong>${esc(record.material)}</strong><span>${esc(record.id)}</span></a><span class="dimension-tag">${esc(record.dimension.toUpperCase())}</span><span class="relation-label">${esc(setRelation(record, set.id))}</span></li>`).join("")}</ul>` : '<p class="empty-panel">This basis record currently presents generation data independently from material calculations.</p>', true, `${linked.length} records`)}
-    ${section("basis-evidence", "04", "Generation evidence &amp; source", `<dl class="metadata-list"><dt>Collection</dt><dd>${esc(set.source?.collection || "—")}</dd><dt>License</dt><dd>${esc(set.source?.license || "See the source collection terms")}</dd><dt>Generation status</dt><dd>${esc(set.generation_provenance?.status || "—")}</dd></dl>${renderFiles(evidence)}`, false, `${evidence.length} files`)}`;
+    ${section("basis-evidence", "04", "Generation evidence &amp; source", `<dl class="metadata-list">${uploadInfo(set)}<dt>Collection</dt><dd>${esc(set.source?.collection || "—")}</dd><dt>License</dt><dd>${esc(set.source?.license || "See the source collection terms")}</dd><dt>Generation status</dt><dd>${esc(set.generation_provenance?.status || "—")}</dd></dl>${renderFiles(evidence)}`, false, `${evidence.length} files`)}`;
 }
 
 export function installDetailActions(view, getRecord) {

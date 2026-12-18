@@ -588,15 +588,16 @@ async function start() {
     if (!Array.isArray(calcsData.records) || !Array.isArray(setsData.records)) throw new Error("Invalid catalog format");
     state.calculations = calcsData.records;
     state.sets = setsData.records;
-    // Upload time, author and commit come from the git history when the site is
-    // built (scripts/build_upload_index.py) and ship as a separate file, so a
-    // record never has to carry the commit that adds it.
+    // Upload time, author, GitHub account and commit come from the git history
+    // when the site is built (scripts/build_upload_index.py) and ship as a
+    // separate file, so a record never has to carry the commit that adds it.
+    // Calculation records and basis records are indexed alike.
     try {
       const uploadResp = await fetch("upload-index.json", { cache: "no-cache" });
       if (uploadResp.ok) {
         const uploads = await uploadResp.json();
         if (uploads && uploads.records && typeof uploads.records === "object") {
-          for (const record of state.calculations) if (uploads.records[record.id]) record.upload = uploads.records[record.id];
+          for (const entry of [...state.calculations, ...state.sets]) if (uploads.records[entry.id]) entry.upload = uploads.records[entry.id];
         }
       }
     } catch {}

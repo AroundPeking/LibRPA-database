@@ -63,7 +63,8 @@ export function recordFacts(record) {
     primary: primaryResult(record),
     inputs: fileCount(record, "inputs"),
     uploaded: record.upload?.authored_at ?? null,
-    uploadedBy: record.upload?.author ?? null,
+    // The optional Uploaded column names the GitHub account of the commit that added the record.
+    uploadedBy: record.upload?.github ?? record.upload?.author ?? null,
     recordUrl: recordJsonUrl(record),
     pageUrl: recordPageUrl(record),
   };

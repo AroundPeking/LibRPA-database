@@ -59,21 +59,29 @@ data/elements/<Element>/                          basis library payloads
 database/                                         catalog UI; data.json is the machine-readable catalog
 data/log-index.json                               exactly one owner per retained log
 data/upload-author-aliases.json                   git author name -> displayed uploader name
+data/upload-github-accounts.json                   git author email -> GitHub account shown as contributor
 ```
 
-## Upload time and author
+## Upload time and contributor
 
-The website shows, for every record, the commit that first added its
-`record.json`, the author and committer time of that commit, and the author
-name, with a link to the commit on GitHub. The record page lists it in the
-overview and the record list has an optional `Uploaded` column. The data comes
+The website shows, for every entry (calculation records and basis records
+alike), the commit that first added its `record.json` or `set.json`, the
+author and committer time of that commit, and the GitHub account of its
+author, with links to the account and to the commit on GitHub. The entry page
+names the contributor directly under its title and repeats the details in its
+overview; the record list has an optional `Uploaded` column. The data comes
 from `database/upload-index.json`, which `scripts/build_upload_index.py` derives
 from the git history when the site is built; it is not committed, because a
 record's adding commit exists only after the record itself is committed. CI
-checks out the full history and verifies that every committed record resolves
-to an adding commit. Commits that agents made under their own tool name are
+checks out the full history and verifies that every committed entry resolves
+to an adding commit whose author has a known GitHub account. A commit made
+with GitHub's own `@users.noreply.github.com` address resolves from the
+address itself; any other author email is listed in
+`data/upload-github-accounts.json`, and a new contributor adds one line there
+in the same change. Commits that agents made under their own tool name are
 shown under the uploader's name through `data/upload-author-aliases.json`; the
-raw git author name stays available as `git_author`.
+raw git author name stays available as `git_author`, and author emails are
+not published.
 
 ## Programmatic access and AI agents
 
