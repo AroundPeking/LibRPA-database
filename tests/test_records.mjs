@@ -1018,7 +1018,7 @@ test("catalog spin-setting flags mark exactly the records with explicit input sw
   assert.deepEqual(spinIds, [
     "c-delta-st-rpa-20260824", "h2-delta-st-rpa-20260906", "li2-delta-st-rpa-20260913",
     "lih-molecule-delta-st-rpa-20260913", "lih-solid-delta-st-rpa-20260831", "mgo-delta-st-rpa-20260829",
-    "mnf2-qsgw-k669-20261215", "n2-delta-st-rpa-20260913", "nio-aims-gw-int", "si-delta-st-rpa-20260824", "sic-delta-st-rpa-20260829",
+    "mnf2-qsgw-k669-20261215", "mnte-qsgw-k664-20261221", "n2-delta-st-rpa-20260913", "nio-aims-gw-int", "si-delta-st-rpa-20260824", "sic-delta-st-rpa-20260829",
   ]);
   for (const record of catalog.calculations) {
     const html = renderMaterial(record, catalog.basis_sets);
@@ -1038,8 +1038,8 @@ test("catalog method chips keep the method-dft class for every mean-field functi
       assert.ok(["DFT", "PBE", "LDA", "GGA", "PBEsol", "SCAN", "HSE"].includes(text), `${record.id}: unexpected chip text ${text}`);
     }
   }
-  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 168);
-  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 169);
+  assert.equal(catalog.calculations.filter(record => record.functional === "PBE").length, 169);
+  assert.equal(catalog.calculations.filter(record => methodNames(record).includes("PBE")).length, 170);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("DFT")).length, 0);
   assert.equal(catalog.calculations.filter(record => methodNames(record).includes("EXX")).length, 121);
   const rpaChips = catalog.calculations.filter(record => methodNames(record).includes("RPA"));
@@ -1071,7 +1071,7 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   const hits = query => catalog.calculations.filter(record => matchesSearch(texts.get(record.id), query));
   assert.equal(hits("soc").length, 15);
   assert.ok(hits("soc").some(record => record.material === "GaAs"));
-  assert.equal(hits("spin").length, 11);
+  assert.equal(hits("spin").length, 12);
   assert.ok(hits("spin").some(record => record.material === "NiO"), "the NiO spin record is still found");
   assert.equal(hits("GW SOC").length, 15);
   assert.equal(hits("gw").length, catalog.calculations.filter(record => methodNames(record).includes("GW")).length);
