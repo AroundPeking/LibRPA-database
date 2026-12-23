@@ -155,9 +155,9 @@
       {
         "role": "inputs",
         "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/INPUT",
-        "sha256": "64157880aaaecff8d406d0e3b5d824a5fed95ba00cd38d3a05f5a21052da0909",
-        "size_bytes": 1571,
-        "original_sha256": "64157880aaaecff8d406d0e3b5d824a5fed95ba00cd38d3a05f5a21052da0909",
+        "sha256": "e77cff7e64be9f01fbd7f4542b2342b3f67db4471828b548ba14e404ba3ed646",
+        "size_bytes": 1497,
+        "original_sha256": "e77cff7e64be9f01fbd7f4542b2342b3f67db4471828b548ba14e404ba3ed646",
         "original_name": "INPUT",
         "label": "INPUT (ABACUS PBE0 SCF + OTF 2c-LRI)",
         "transformation": "redacted cluster paths/identifiers"
@@ -195,9 +195,9 @@
       {
         "role": "inputs",
         "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/run.slurm",
-        "sha256": "a7334b780c49e7f497428e324b4c932ffb4e716ffe53d057fe1e40f3787a87a4",
-        "size_bytes": 1868,
-        "original_sha256": "a7334b780c49e7f497428e324b4c932ffb4e716ffe53d057fe1e40f3787a87a4",
+        "sha256": "ae79266851417fff4075386e9f67ec8d6320dc5dbd989d4411db290092faacab",
+        "size_bytes": 1308,
+        "original_sha256": "ae79266851417fff4075386e9f67ec8d6320dc5dbd989d4411db290092faacab",
         "original_name": "run.slurm",
         "label": "Slurm submission script (redacted)",
         "transformation": "redacted cluster paths/identifiers"
@@ -309,9 +309,9 @@
       {
         "role": "logs",
         "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/running_scf.log",
-        "sha256": "e4379677104c76147ea93a6b373d34627edc7580ceaaaddd4efca8254c593250",
-        "size_bytes": 151043,
-        "original_sha256": "e4379677104c76147ea93a6b373d34627edc7580ceaaaddd4efca8254c593250",
+        "sha256": "cd58fa883cba05b22ba735a782d83ec36b0ae4f5165cedcbbfdefe907533e913",
+        "size_bytes": 150967,
+        "original_sha256": "cd58fa883cba05b22ba735a782d83ec36b0ae4f5165cedcbbfdefe907533e913",
         "original_name": "running_scf.log",
         "label": "ABACUS PBE0 SCF log (redacted)",
         "transformation": "redacted cluster paths/identifiers"
@@ -319,9 +319,9 @@
       {
         "role": "logs",
         "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/librpa.out",
-        "sha256": "eca7348756395669e1168fc49781fc1e849d665ee6f20644859f2308edfa408b",
-        "size_bytes": 300014,
-        "original_sha256": "eca7348756395669e1168fc49781fc1e849d665ee6f20644859f2308edfa408b",
+        "sha256": "98c6500bca964f414dcc931f620cfaf4c4fd78204966e728ee21568faf191081",
+        "size_bytes": 299440,
+        "original_sha256": "98c6500bca964f414dcc931f620cfaf4c4fd78204966e728ee21568faf191081",
         "original_name": "librpa.out",
         "label": "LibRPA QSGW@PBE0 output log (redacted)",
         "transformation": "redacted cluster paths/identifiers"
@@ -346,7 +346,13 @@
         "original_sha256": "1f474805c92ee83f04623af80799ffd77b12eafac60d3d2e0104a3cfff902752",
         "original_name": "ks_frontier.svg",
         "label": "PBE0 (KS) spin-polarized frontier bands",
-        "transformation": "none"
+        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from native 111-pt spin-1/spin-2 bands",
+        "source_paths": [
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/KS_band_spin_1.dat",
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/KS_band_spin_2.dat",
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
       },
       {
         "role": "figures",
@@ -356,7 +362,13 @@
         "original_sha256": "420de5ffc1910f58ef6054bb67dfb79705eed839df6f5b4d629fca6a333d7df1",
         "original_name": "gw_frontier.svg",
         "label": "G0W0@PBE0 spin-polarized frontier bands",
-        "transformation": "none"
+        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from native 111-pt spin-1/spin-2 bands",
+        "source_paths": [
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_band_spin_1.dat",
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_band_spin_2.dat",
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
       },
       {
         "role": "figures",
@@ -366,7 +378,13 @@
         "original_sha256": "3b672948818a03e2f34afe174395ab19f32d2a23a9add77b298f9dba6869b4a2",
         "original_name": "qsgw_frontier.svg",
         "label": "QSGW@PBE0 (Iter 7) spin-polarized frontier bands",
-        "transformation": "none"
+        "transformation": "derived via scripts/plot_bands.py render_spin_frontier_svg from native 111-pt spin-1/spin-2 bands",
+        "source_paths": [
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/QSGW_band_spin_1.dat",
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/QSGW_band_spin_2.dat",
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
       },
       {
         "role": "figures",

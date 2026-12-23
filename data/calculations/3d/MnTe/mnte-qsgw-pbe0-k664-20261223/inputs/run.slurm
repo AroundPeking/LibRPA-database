@@ -7,14 +7,14 @@
 #SBATCH --gres=dcu:4
 #SBATCH --mem=100G
 #SBATCH --time=24:00:00
-#SBATCH -o /work1/ghj/altermagnet_qsgw_20261215/runs/mnte_dojo_k664_pbe0_dcu/qsgw_gdla_head_band/librpa_gdla_%j.out
+#SBATCH -o <CLUSTER_PATH>
 
 set -euo pipefail
 source /etc/profile.d/modules.sh
 module purge
 module load compiler/cmake/3.24.1 compiler/devtoolset/11.2.1 mpi/hpcx/2.13.1/gcc-11.2.1 compiler/rocm/dtk/25.04.3 mathlib/fftw/3.3.8/double/gnu
-export MKLROOT=/public/software/compiler/intel/2021.3.0/mkl
-export LD_LIBRARY_PATH="/work1/ghj/altermagnet_qsgw_20261215/soft/install_gdla_fuse/lib64:/work1/ghj/altermagnet_qsgw_20261215/soft/install_gdla_fuse/lib:/work1/ghj/altermagnet_qsgw_20261215/soft/deps/libgdla/lib:/work1/ghj/altermagnet_qsgw_20261215/soft/deps/libddla/lib:$ROCM_PATH/llvm/lib:$ROCM_PATH/lib:$MKLROOT/lib/intel64:${LD_LIBRARY_PATH:-}"
+export MKLROOT=<CLUSTER_SOFTWARE>
+export LD_LIBRARY_PATH="<CLUSTER_PATH>"
 
 unset LIBRPA_DIAG_STOP_AFTER_TAU0
 export OMP_NUM_THREADS=7
@@ -39,7 +39,7 @@ export OMPI_MCA_btl_tcp_if_include=ib0
 export OMPI_MCA_coll_hcoll_enable=0
 export OMPI_MCA_coll_ucc_enable=0
 
-cd "/work1/ghj/altermagnet_qsgw_20261215/runs/mnte_dojo_k664_pbe0_dcu/qsgw_gdla_head_band"
+cd "<CLUSTER_PATH>"
 ulimit -s unlimited
 ulimit -c 0
-time -p mpirun -np 8 --map-by ppr:4:node --rank-by node --bind-to none   ./run_rank.sh "/work1/ghj/altermagnet_qsgw_20261215/soft/install_gdla_fuse/bin/chi0_main.exe"
+time -p mpirun -np 8 --map-by ppr:4:node --rank-by node --bind-to none   ./run_rank.sh "<CLUSTER_PATH>"

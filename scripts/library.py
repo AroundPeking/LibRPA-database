@@ -876,7 +876,11 @@ def _method(value: object) -> str | None:
         return "GW"
     if "EXX" in text or "EXACT EXCHANGE" in text:
         return "EXX"
-    if re.search(r"(?:\b|_)(?:KS|PBE|DFT)(?:\b|_)", text):
+    # "PBE" is the mean-field family bucket, not a claim that the run used PBE:
+    # hybrid and meta-GGA starting points (HSE06, PBE0, SCAN, ...) belong here
+    # too, so a KS gap declared under its real functional still satisfies the
+    # archive's mean-field band-evidence requirement.
+    if re.search(r"(?:\b|_)(?:KS|PBE(?:0|sol)?|DFT|LDA|GGA|SCAN|HSE(?:06)?)(?:\b|_)", text):
         return "PBE"
     return None
 
