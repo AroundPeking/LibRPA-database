@@ -1567,5 +1567,101 @@ class ExternalizeScriptTests(unittest.TestCase):
         self.assertEqual({item.get("revision") for item in plan}, {self.REVISION})
 
 
+class QSGWConvergenceTests(unittest.TestCase):
+    """QSGW intakes must archive the standard iteration-convergence figure."""
+
+    # Reuse the completeness fixture without inheriting its QSGW-unaware tests.
+    @classmethod
+    def setUpClass(cls):
+        LibraryTests.setUpClass()
+        cls.lib = LibraryTests.lib
+
+    _add_file = LibraryTests._add_file
+    _input = CompletenessTests._input
+    _add_method = CompletenessTests._add_method
+    issues = CompletenessTests.issues
+    tearDown = CompletenessTests.tearDown
+
+    SVG = (b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">'
+           b'<text>QSGW convergence (Iter 0-7): band gap eV and residuals</text>'
+           b'<path d="M 0 80 L 100 50 L 200 20" fill="none" stroke="black"/></svg>')
+
+    def setUp(self):
+        CompletenessTests.setUp(self)
+        self.case["workflow"] = {"frontend": "abacus", "task": "qsgw",
+                                 "qsgw_iterations_completed": 7}
+        self.iterations = self._add_file(self.prefix + "results/qsgw_iterations.dat",
+                                         b"iter max_delta_eV gap_eV\n0 0.0 1.0\n1 0.1 1.4\n", "results")
+        self.case["files"]["results"].append(self.iterations)
+        self.svg = self._add_file(self.prefix + "figures/qsgw_gap_convergence.svg", self.SVG, "figures")
+        self.svg["source_paths"] = [self.iterations["path"]]
+        self.svg["display_priority"] = "primary"
+        self.audit = {"schema_version": 1, "calculation_id": "si-control",
+                      "iterations_sha256": self.iterations["sha256"],
+                      "iterations": [{"iter": 0, "gap_ev": 1.0}, {"iter": 1, "gap_ev": 1.4}]}
+        self.sidecar = self._add_file(self.prefix + "figures/qsgw_gap_convergence.json",
+                                      json.dumps(self.audit).encode(), "figures")
+        self.sidecar["source_paths"] = [self.iterations["path"]]
+        self.case["files"]["figures"].extend([self.svg, self.sidecar])
+
+    def _rewrite(self, item, data):
+        (self.root / item["path"]).write_bytes(data)
+        item["sha256"] = hashlib.sha256(data).hexdigest()
+
+    def _convergence_issues(self):
+        return [issue for issue in self.issues() if issue.startswith("qsgw_convergence:")]
+
+    def test_complete_qsgw_convergence_archive_is_accepted(self):
+        self.assertEqual(self.issues(), [])
+
+    def test_qsgw_without_convergence_figure_or_sidecar_is_blocked(self):
+        self.case["files"]["figures"] = self.case["files"]["figures"][:1]
+        issues = self._convergence_issues()
+        self.assertTrue(any("qsgw_gap_convergence.svg is required" in issue for issue in issues))
+        self.assertTrue(any("audit sidecar is required" in issue for issue in issues))
+
+    def test_qsgw_without_iteration_data_is_blocked(self):
+        self.case["files"]["results"] = [item for item in self.case["files"]["results"]
+                                         if item is not self.iterations]
+        self.assertTrue(any("qsgw_iterations.dat" in issue for issue in self._convergence_issues()))
+
+    def test_convergence_figure_needs_same_record_iteration_provenance(self):
+        for sources, priority in (([], "primary"), (["another/results/qsgw_iterations.dat"], "primary"),
+                                  ([self.iterations["path"]], None), ([self.iterations["path"]], "secondary")):
+            with self.subTest(sources=sources, priority=priority):
+                self.svg["source_paths"] = sources
+                self.svg["display_priority"] = priority
+                self.assertTrue(any("same-record source_paths" in issue for issue in self._convergence_issues()))
+        self.svg["source_paths"] = [self.iterations["path"]]
+        self.svg["display_priority"] = "primary"
+        self.sidecar["source_paths"] = []
+        self.assertTrue(any("qsgw_gap_convergence.json" in issue for issue in self._convergence_issues()))
+
+    def test_empty_corrupt_and_nonconvergence_figures_are_rejected(self):
+        for data in (b"", b"not an svg",
+                     b'<svg xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>'):
+            with self.subTest(data=data[:20]):
+                self._rewrite(self.svg, data)
+                self.assertTrue(any("empty, unreadable" in issue for issue in self._convergence_issues()))
+
+    def test_audit_sidecar_must_bind_the_real_iteration_bytes(self):
+        for field, value in (("iterations_sha256", "0" * 64), ("calculation_id", "other-record"),
+                             ("iterations", []), ("iterations", [{"gap_ev": 1.0}])):
+            with self.subTest(field=field, value=value):
+                audit = dict(self.audit)
+                audit[field] = value
+                self._rewrite(self.sidecar, json.dumps(audit).encode())
+                self.assertTrue(any("iteration rows and the" in issue for issue in self._convergence_issues()))
+        self._rewrite(self.sidecar, b"not json")
+        self.assertTrue(any("iteration rows and the" in issue for issue in self._convergence_issues()))
+
+    def test_non_qsgw_records_need_no_convergence_figure(self):
+        self.case.pop("workflow")
+        self.case["files"]["results"] = [item for item in self.case["files"]["results"]
+                                         if item is not self.iterations]
+        self.case["files"]["figures"] = self.case["files"]["figures"][:1]
+        self.assertEqual(self.issues(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

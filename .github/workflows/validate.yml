@@ -29,7 +29,11 @@ jobs:
           path: .external-cache
           key: external-cache-${{ hashFiles('database/data.json') }}
           restore-keys: external-cache-
-      - name: 检查归档完整性（仅接受固定历史基线：软件身份与 delta-Sternheimer 程序输出）
+      # 归档门禁同时校验 QSGW 迭代收敛图（qsgw_gap_convergence.svg + JSON 审计
+      # sidecar 必须绑定到本记录的 qsgw_iterations.dat）；规则单测见
+      # tests/test_library.py::QSGWConvergenceTests。新增缺项一律阻断，
+      # 仅接受固定历史基线（软件身份与 delta-Sternheimer 程序输出）。
+      - name: 检查归档完整性（含 QSGW 迭代收敛图；仅接受固定历史基线）
         run: python scripts/library.py --check-completeness --completeness-report "${{ runner.temp }}/archive-completeness.json"
       - name: 保留原始缺项、历史接受项与CI阻断结果
         if: always()

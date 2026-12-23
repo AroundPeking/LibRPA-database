@@ -1071,6 +1071,80 @@ def _finite_property(case: dict, *, key: str, methods: set[str], unit: str, evid
     return matches
 
 
+def _qsgw_convergence_issues(root: Path, case: dict, owned: dict,
+                             declared_paths: set[str]) -> list[str]:
+    """QSGW 记录必须像其他 QSGW 一样带可追溯的迭代收敛图。
+
+    标准的 ``scripts/plot_qsgw_convergence.py`` 产物是
+    ``qsgw_gap_convergence.svg`` 加同名 JSON 审计 sidecar：两者都要用
+    ``source_paths`` 绑定到本记录的 ``qsgw_iterations.dat``，图的字节要能
+    读出迭代收敛语义，sidecar 里的源哈希要与迭代数据一致。只放一张没有
+    溯源的图片不算归档了收敛证据。
+    """
+    workflow = case.get("workflow") or {}
+    iteration_items = [item for item in owned["results"]
+                       if PurePosixPath(item.get("path", "")).name == "qsgw_iterations.dat"]
+    if workflow.get("task") != "qsgw" and not iteration_items:
+        return []
+    issues = []
+    if not iteration_items:
+        return ["qsgw_convergence: QSGW records require results/qsgw_iterations.dat as iteration evidence"]
+    iteration_paths = {item["path"] for item in iteration_items}
+    iteration_sha = iteration_items[0].get("sha256")
+
+    def traced(item: dict) -> bool:
+        sources = item.get("source_paths")
+        return (isinstance(sources, list) and bool(sources)
+                and all(isinstance(path, str) and path in declared_paths for path in sources)
+                and bool(iteration_paths.intersection(sources)))
+
+    figures = owned["figures"]
+    svg = next((item for item in figures
+                if PurePosixPath(item.get("path", "")).name == "qsgw_gap_convergence.svg"), None)
+    if svg is None:
+        issues.append("qsgw_convergence: qsgw_gap_convergence.svg is required "
+                      "(generate it with scripts/plot_qsgw_convergence.py)")
+    else:
+        if not traced(svg) or svg.get("display_priority") != "primary":
+            issues.append("qsgw_convergence: qsgw_gap_convergence.svg needs same-record source_paths "
+                          "including qsgw_iterations.dat and display_priority=primary")
+        data = _payload_bytes(root, svg)
+        text = data.decode("utf-8", errors="replace")
+        readable = False
+        if data:
+            try:
+                root_node = ET.fromstring(data)
+                readable = root_node.tag.rsplit("}", 1)[-1] == "svg"
+            except ET.ParseError:
+                pass
+        if not (readable and re.search(r"Iter", text, re.I)
+                and re.search(r"convergence|residual|gap", text, re.I)):
+            issues.append("qsgw_convergence: qsgw_gap_convergence.svg is empty, unreadable, "
+                          "or does not show iteration convergence")
+
+    sidecar = next((item for item in figures
+                    if PurePosixPath(item.get("path", "")).name == "qsgw_gap_convergence.json"), None)
+    if sidecar is None:
+        issues.append("qsgw_convergence: qsgw_gap_convergence.json audit sidecar is required")
+    elif not traced(sidecar):
+        issues.append("qsgw_convergence: qsgw_gap_convergence.json needs same-record source_paths "
+                      "including qsgw_iterations.dat")
+    else:
+        audit = None
+        try:
+            audit = json.loads(_payload_bytes(root, sidecar).decode("utf-8"))
+        except (UnicodeError, json.JSONDecodeError):
+            pass
+        iterations = audit.get("iterations") if isinstance(audit, dict) else None
+        if (not isinstance(audit, dict) or not isinstance(iterations, list) or not iterations
+                or any(not isinstance(row, dict) or "iter" not in row for row in iterations)
+                or (audit.get("calculation_id") is not None and audit["calculation_id"] != case.get("id"))
+                or audit.get("iterations_sha256") != iteration_sha):
+            issues.append("qsgw_convergence: qsgw_gap_convergence.json audit sidecar must declare "
+                          "the iteration rows and the qsgw_iterations.dat SHA-256")
+    return issues
+
+
 def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
     """完整上传门槛；历史记录、科学诊断状态和missing注释均不构成豁免。"""
     issues = []
@@ -1484,6 +1558,7 @@ def completeness_issues(root: Path, sets: list[dict], case: dict) -> list[str]:
                     break
             if not valid:
                 issues.append(f"properties: {method} requires a nonfailed finite eV band_gap or explicitly restricted/path gap observable with valid same-method band evidence")
+    issues.extend(_qsgw_convergence_issues(root, case, owned, evidence_paths | referenced_paths))
     return issues
 
 
