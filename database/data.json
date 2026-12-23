@@ -87917,8 +87917,8 @@
         "frontend": "abacus",
         "task": "qsgw",
         "qsgw_iterations_completed": 7,
-        "qsgw_max_iter_requested": 10,
-        "qsgw_converged": true,
+        "qsgw_max_iter_requested": 7,
+        "qsgw_converged": false,
         "sampling": "regular_grid_6x6x4_ibz_32k_with_native_band_kpath_111k"
       },
       "species": [
@@ -88128,15 +88128,12 @@
           {
             "role": "results",
             "path": "data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/results/qsgw_iterations.dat",
-            "sha256": "8f137667de4b8694d52f63805c91cf1f76a177fdcfcea87ac1d84d166eb89bc4",
+            "sha256": "3fe4207327740e8c644ecec535af30e27c39f5aba8af4103a24a3a4d65167158",
             "size_bytes": 1474,
-            "original_sha256": "8f137667de4b8694d52f63805c91cf1f76a177fdcfcea87ac1d84d166eb89bc4",
+            "original_sha256": "3fe4207327740e8c644ecec535af30e27c39f5aba8af4103a24a3a4d65167158",
             "original_name": "qsgw_iterations.dat",
-            "label": "QSGW iteration convergence log (Iter 0-7)",
-            "transformation": "none",
-            "tier": "referenced",
-            "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d01e401f5c2285119354e50b65b19ed046a87718/data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/results/qsgw_iterations.dat",
-            "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d01e401f5c2285119354e50b65b19ed046a87718/data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/results/qsgw_iterations.dat"
+            "label": "QSGW iteration convergence log (Iter 0-7; gap_eV = native band-k indirect gap)",
+            "transformation": "gap_eV column rebuilt from per-iteration native band-k QSGW bands (Iter 0-7); all residual and Fermi columns unchanged"
           },
           {
             "role": "results",
@@ -88376,36 +88373,30 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/figures/qsgw_gap_convergence.svg",
-            "sha256": "6f9034ed3956270b0ccfff5bf94aa96553983b636481c099d06d29f916692112",
-            "size_bytes": 14455,
-            "original_sha256": "6f9034ed3956270b0ccfff5bf94aa96553983b636481c099d06d29f916692112",
+            "sha256": "a274ab29ce65e6afcb05c3bbfdddbe49105ebae987c07772b3f6f6f4dad54c69",
+            "size_bytes": 16006,
+            "original_sha256": "a274ab29ce65e6afcb05c3bbfdddbe49105ebae987c07772b3f6f6f4dad54c69",
             "original_name": "qsgw_gap_convergence.svg",
-            "label": "α-MnTe | QSGW band gap & residual convergence (Iter 0-7)",
-            "transformation": "derived via scripts/plot_qsgw_convergence.py from archived Iter 0-7 qsgw_iterations.dat",
+            "label": "α-MnTe | QSGW band gap & residual convergence (Iter 0-7, 1e-3 eV tolerance)",
+            "transformation": "derived via scripts/plot_qsgw_convergence.py --tol-ev 0.001 from Iter 0-7 qsgw_iterations.dat (gap_eV from native band-k indirect gaps)",
             "source_paths": [
               "data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/results/qsgw_iterations.dat",
               "data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/inputs/librpa.in"
             ],
-            "display_priority": "primary",
-            "tier": "referenced",
-            "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d01e401f5c2285119354e50b65b19ed046a87718/data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/figures/qsgw_gap_convergence.svg",
-            "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d01e401f5c2285119354e50b65b19ed046a87718/data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/figures/qsgw_gap_convergence.svg"
+            "display_priority": "primary"
           },
           {
             "role": "figures",
             "path": "data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/figures/qsgw_gap_convergence.json",
-            "sha256": "b71d1aa1b7b6bdc94ed1ed38d631ca0b46d57a01b44ee63766a48f7769e7f216",
-            "size_bytes": 2924,
-            "original_sha256": "b71d1aa1b7b6bdc94ed1ed38d631ca0b46d57a01b44ee63766a48f7769e7f216",
+            "sha256": "4df6c1f8195db04fcf172e7a44d0bd98557a723aa3cf81c1c6ab9996aef78425",
+            "size_bytes": 3048,
+            "original_sha256": "4df6c1f8195db04fcf172e7a44d0bd98557a723aa3cf81c1c6ab9996aef78425",
             "original_name": "qsgw_gap_convergence.json",
-            "label": "QSGW iteration convergence figure audit sidecar (Iter 0-7)",
-            "transformation": "generated via scripts/plot_qsgw_convergence.py from archived Iter 0-7 qsgw_iterations.dat",
+            "label": "QSGW iteration convergence figure audit sidecar (Iter 0-7, 1e-3 eV tolerance)",
+            "transformation": "generated via scripts/plot_qsgw_convergence.py --tol-ev 0.001 from Iter 0-7 qsgw_iterations.dat",
             "source_paths": [
               "data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/results/qsgw_iterations.dat"
-            ],
-            "tier": "referenced",
-            "external_url": "https://huggingface.co/datasets/AroundPeking/LibRPA-database/resolve/d01e401f5c2285119354e50b65b19ed046a87718/data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/figures/qsgw_gap_convergence.json",
-            "external_url_backup": "https://hf-mirror.com/datasets/AroundPeking/LibRPA-database/resolve/d01e401f5c2285119354e50b65b19ed046a87718/data/calculations/3d/MnTe/mnte-qsgw-k664-20261221/figures/qsgw_gap_convergence.json"
+            ]
           }
         ]
       },
