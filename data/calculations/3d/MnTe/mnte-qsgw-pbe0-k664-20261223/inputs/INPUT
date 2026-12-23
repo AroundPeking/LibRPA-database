@@ -1,0 +1,46 @@
+INPUT_PARAMETERS
+suffix                      ABACUS
+calculation                 scf
+init_chg                    atomic
+ntype                       2
+nbands                      170
+stru_file                   STRU
+kpoint_file                 KPT
+pseudo_dir                  /work1/ghj/altermagnet_qsgw_20261215/pp_orb_dojo_sr
+orbital_dir                 /work1/ghj/altermagnet_qsgw_20261215/pp_orb_dojo_sr
+basis_type                  lcao
+ecutwfc                     120
+ks_solver                   scalapack_gvx
+kpar                        1
+nspin                       2
+dft_functional              pbe0
+smearing_method             gaussian
+smearing_sigma              0.001
+mixing_type                 broyden
+mixing_beta                 0.15
+mixing_beta_mag             0.30
+mixing_ndim                 12
+scf_thr                     1e-8
+scf_nmax                    200
+symmetry                    1
+exx_symmetry_realspace      1
+out_chg                     1
+out_band                    1
+out_wfc_lcao                1
+out_mat_xc                  1
+out_mat_xc2                 1 16
+out_mat_hs2                 1 16
+out_mat_r                   1 16
+out_mul                     1
+out_level                   ie
+rpa                         0
+exx_separate_loop           1
+exx_hybrid_step             100
+exx_abfs_mode               otf_2c_lri
+exx_otf_eps_cut             1e-5
+exx_otf_lcap                0
+exx_ccp_rmesh_times         4
+exx_real_number             1
+exx_cs_inv_thr              1e-5
+exx_singularity_correction  massidda
+exx_ewald_lambda            1.0

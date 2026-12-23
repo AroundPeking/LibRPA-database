@@ -9905,7 +9905,9 @@
       ],
       "used_by": [
         "mnf2-qsgw-k669-20261215",
-        "mnte-qsgw-k664-20261221"
+        "mnte-qsgw-hse06-k664-20261223",
+        "mnte-qsgw-k664-20261221",
+        "mnte-qsgw-pbe0-k664-20261223"
       ],
       "generation_provenance": {
         "commit": null,
@@ -9935,16 +9937,30 @@
             "result": "GW gap 5.28 eV"
           },
           {
+            "record_id": "mnte-qsgw-hse06-k664-20261223",
+            "material": "MnTe",
+            "formula": "MnTe",
+            "dimension": "3d",
+            "result": "GW gap 2.13 eV"
+          },
+          {
             "record_id": "mnte-qsgw-k664-20261221",
             "material": "MnTe",
             "formula": "MnTe",
             "dimension": "3d",
             "result": "GW gap 1.35 eV"
+          },
+          {
+            "record_id": "mnte-qsgw-pbe0-k664-20261223",
+            "material": "MnTe",
+            "formula": "MnTe",
+            "dimension": "3d",
+            "result": "GW gap 2.33 eV"
           }
         ],
         "size_basis": "per atom",
         "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
-        "sentence": "Mn: 15 valence electrons, 6s3p3d2f, 44 functions per atom, no auxiliary basis. 2 calculations: MnF2 GW gap 5.28 eV; MnTe GW gap 1.35 eV."
+        "sentence": "Mn: 15 valence electrons, 6s3p3d2f, 44 functions per atom, no auxiliary basis. 4 calculations: MnF2 GW gap 5.28 eV; MnTe GW gap 2.13 eV; MnTe GW gap 1.35 eV."
       }
     },
     {
@@ -23190,7 +23206,9 @@
         "status": "historical inputs if attached; generation-time provenance is not inferred from filenames"
       },
       "used_by": [
-        "mnte-qsgw-k664-20261221"
+        "mnte-qsgw-hse06-k664-20261223",
+        "mnte-qsgw-k664-20261221",
+        "mnte-qsgw-pbe0-k664-20261223"
       ],
       "previous_id": "Te-Dojo-NC-SR-6a1ccd56018e",
       "label": {
@@ -23210,16 +23228,30 @@
         "auxiliary": null,
         "uses": [
           {
+            "record_id": "mnte-qsgw-hse06-k664-20261223",
+            "material": "MnTe",
+            "formula": "MnTe",
+            "dimension": "3d",
+            "result": "GW gap 2.13 eV"
+          },
+          {
             "record_id": "mnte-qsgw-k664-20261221",
             "material": "MnTe",
             "formula": "MnTe",
             "dimension": "3d",
             "result": "GW gap 1.35 eV"
+          },
+          {
+            "record_id": "mnte-qsgw-pbe0-k664-20261223",
+            "material": "MnTe",
+            "formula": "MnTe",
+            "dimension": "3d",
+            "result": "GW gap 2.33 eV"
           }
         ],
         "size_basis": "per atom",
         "size_definition": "sum over angular momenta of (number of radial functions) x (2l + 1), read from each payload header; one .orb or .abfs describes a single atom, so the structure total is this times the atom count",
-        "sentence": "Te: 16 valence electrons, 3s3p3d2f, 41 functions per atom, no auxiliary basis. 1 calculation: MnTe GW gap 1.35 eV."
+        "sentence": "Te: 16 valence electrons, 3s3p3d2f, 41 functions per atom, no auxiliary basis. 3 calculations: MnTe GW gap 2.13 eV; MnTe GW gap 1.35 eV; MnTe GW gap 2.33 eV."
       }
     },
     {
@@ -87834,6 +87866,426 @@
     },
     {
       "schema_version": 1,
+      "id": "mnte-qsgw-hse06-k664-20261223",
+      "record_type": "band",
+      "material_class": "altermagnet",
+      "experimental_gap": null,
+      "dimension": "3d",
+      "material": "MnTe",
+      "formula": "MnTe",
+      "workflow": {
+        "frontend": "abacus",
+        "task": "qsgw",
+        "qsgw_iterations_completed": 7,
+        "qsgw_max_iter_requested": 7,
+        "qsgw_converged": true,
+        "sampling": "regular_grid_6x6x4_ibz_32k_with_native_band_kpath_111k"
+      },
+      "species": [
+        {
+          "element": "Mn",
+          "set_id": "Mn-ONCV-15e-6s3p3d2f-44-noabf",
+          "asset_aliases": {
+            "pp": "Mn.upf",
+            "nao": "Mn_gga_10au_100Ry_6s3p3d2f.orb"
+          },
+          "missing_roles": [],
+          "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+        },
+        {
+          "element": "Te",
+          "set_id": "Te-DojoNCSR-16e-3s3p3d2f-41-noabf",
+          "asset_aliases": {
+            "pp": "Te.upf",
+            "nao": "Te_gga_10au_100Ry_3s3p3d2f.orb"
+          },
+          "missing_roles": [],
+          "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+        }
+      ],
+      "auxiliary_basis": {
+        "mode": "otf_2c_lri_generated",
+        "threshold": 1e-05,
+        "evidence": [
+          "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/INPUT"
+        ],
+        "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, exx_otf_eps_cut=1e-5, exx_otf_lcap=0, n_aux=1244)."
+      },
+      "structure_identity": {
+        "algorithm": "cell-sites-v1",
+        "sha256": "60a5ef760e6aceb6440d57cc48ea4332d2fa92b0a5c9ff92ef08cb527c703c13",
+        "evidence": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/STRU"
+      },
+      "computational_scale": {
+        "atom_count": 4,
+        "ao_count": 170,
+        "aux_count": 1244,
+        "state_count": 170,
+        "k_grid": [
+          6,
+          6,
+          4
+        ],
+        "ibz_k_points": 32,
+        "nfreq": 16
+      },
+      "performance": {
+        "wall_time_seconds": 6600,
+        "nodes": 2,
+        "mpi_ranks": 8,
+        "omp_threads_per_rank": 7,
+        "cluster_label": "DCU compute nodes (2x4 DCU, 8 MPI x 7 OMP, native band-k QSGW@HSE06 Iter 1-7)",
+        "evidence": [
+          "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/librpa.out"
+        ]
+      },
+      "software": {
+        "abacus": {
+          "source_url": "https://github.com/AroundPeking/abacus-develop",
+          "commit": null,
+          "executable_sha256": "5575eee7afb69639e39ce5022d7f439c25c8d9ddd41ff5dac4ebe10bdf644213",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/running_scf.log",
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/software_identity.txt"
+          ],
+          "identity_note": "ABACUS v3.11.0-beta10 with LibXC (HSE06), OTF 2c-LRI ABF generator, and LibRPA reader v1 output."
+        },
+        "librpa": {
+          "source_url": "https://github.com/AESM-Group/LibRPA",
+          "commit": null,
+          "executable_sha256": "6f79f7abef7351e0dbdad6b4fc61d2abfe1b11ed0d94cf40a08bdba6dd0b9947",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/librpa.out",
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/software_identity.txt"
+          ],
+          "identity_note": "LibRPA QSGW DCU/LibGDLA/LibRI_GPU build (master_ghj, native band-k QSGW + qsgw_output_qp=t; GreenX c90d131, LibRI a92734eb01f9)."
+        }
+      },
+      "summary": {
+        "observable": "QSGW@HSE06 gap (Iter 7, native band-k)",
+        "value": 2.61545,
+        "unit": "eV",
+        "gw_gap_ev": 2.13277,
+        "qsgw_gap_ev": 2.61545,
+        "dft_gap_ev": 1.60483,
+        "gap_definition": "Hexagonal NiAs-type alpha-MnTe (P6_3/mmc altermagnet) native 111-point band-k (L'-Gamma-L-A-H-K-Gamma-M) indirect bandgap (HSE06 starting point): HSE06 = 1.605 eV (direct 2.372 eV), G0W0@HSE06 (Iter 1) = 2.133 eV (direct 3.184 eV), QSGW@HSE06 (Iter 7) = 2.615 eV (direct 3.723 eV), one-shot GW@QSGW = 2.614 eV.",
+        "notes": "Collinear spin-polarized (nspin=2) g-wave altermagnet alpha-MnTe from HSE06 hybrid-functional starting point, computed directly on the 111-point high-symmetry band-k path (L'-Gamma-L-A-H-K-Gamma-M) using LibRPA native band-k QSGW with qsgw_output_qp=t on 2 DCU nodes (8 MPI x 7 OMP, LibGDLA/DDLA). Converged at Iter 7 (residual L2 ~0.07 Ha) and matches QSGW@HSE06/QSGW@PBE0 within ~40 meV."
+      },
+      "properties": [
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap (HSE06, native band-k)",
+          "method": "HSE06",
+          "value": 1.60483,
+          "unit": "eV",
+          "status": "reported",
+          "definition": "Native 111-point high-symmetry band-k Kohn-Sham HSE06 bandgap (direct gap 2.372 eV)",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/KS_band_spin_1.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/KS_band_spin_2.dat"
+          ]
+        },
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap (G0W0@HSE06 Iter 1, native band-k)",
+          "method": "G0W0",
+          "value": 2.13277,
+          "unit": "eV",
+          "status": "reported",
+          "definition": "Native 111-point high-symmetry band-k one-shot G0W0@HSE06 bandgap from QSGW Iter 1 (direct gap 3.184 eV)",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/GW_band_spin_1.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/GW_band_spin_2.dat"
+          ]
+        },
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap (QSGW@HSE06 Iter 7, native band-k)",
+          "method": "QSGW",
+          "value": 2.61545,
+          "unit": "eV",
+          "status": "reported",
+          "definition": "Native 111-point high-symmetry band-k QSGW@HSE06 quasiparticle bandgap at Iter 7 (direct gap 3.723 eV; one-shot GW@QSGW = 2.614 eV)",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/QSGW_band_spin_1.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/QSGW_band_spin_2.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/qsgw_iterations.dat"
+          ]
+        }
+      ],
+      "files": {
+        "inputs": [
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/INPUT",
+            "sha256": "acd347764bdf9f5139dcb27d4501ad91f462278a5c974ff4594c873b4a98b609",
+            "size_bytes": 1428,
+            "original_sha256": "acd347764bdf9f5139dcb27d4501ad91f462278a5c974ff4594c873b4a98b609",
+            "original_name": "INPUT",
+            "label": "INPUT (ABACUS HSE06 SCF + OTF 2c-LRI)",
+            "transformation": "redacted cluster paths/identifiers"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/KPT",
+            "sha256": "7fc30f167d9e386d2a6bf8571d97848de53d841386aab3e6bcaad87738f6d1b1",
+            "size_bytes": 29,
+            "original_sha256": "7fc30f167d9e386d2a6bf8571d97848de53d841386aab3e6bcaad87738f6d1b1",
+            "original_name": "KPT",
+            "label": "KPT (6x6x4 Gamma-centered)",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/STRU",
+            "sha256": "6b8d4379640caab5d68e07f237764859e5c7f60287cc4ee61da4091bacf52427",
+            "size_bytes": 568,
+            "original_sha256": "6b8d4379640caab5d68e07f237764859e5c7f60287cc4ee61da4091bacf52427",
+            "original_name": "STRU",
+            "label": "STRU (NiAs-type hexagonal alpha-MnTe, P6_3/mmc)",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/librpa.in",
+            "sha256": "991daef0ce776696f3612157ef76dc9147d6115d5925594862606b37d59d7449",
+            "size_bytes": 2002,
+            "original_sha256": "991daef0ce776696f3612157ef76dc9147d6115d5925594862606b37d59d7449",
+            "original_name": "librpa.in",
+            "label": "librpa.in (QSGW@HSE06 + native band-k, DCU LibGDLA/DDLA)",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/inputs/run.slurm",
+            "sha256": "9a9aa36cce81d1b4cf8f72da881b811af5cf39bc1d1370b2058a9c52651bf4ef",
+            "size_bytes": 1309,
+            "original_sha256": "9a9aa36cce81d1b4cf8f72da881b811af5cf39bc1d1370b2058a9c52651bf4ef",
+            "original_name": "run.slurm",
+            "label": "Slurm submission script (redacted)",
+            "transformation": "redacted cluster paths/identifiers"
+          }
+        ],
+        "results": [
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/qsgw_iterations.dat",
+            "sha256": "b97087cc17aedffb739ce0acecf6a25b80f4e5f71e9e3d7e3958e022dfdc1fb6",
+            "size_bytes": 1474,
+            "original_sha256": "b97087cc17aedffb739ce0acecf6a25b80f4e5f71e9e3d7e3958e022dfdc1fb6",
+            "original_name": "qsgw_iterations.dat",
+            "label": "QSGW iteration convergence log (Iter 0-7)",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/band_kpath_info",
+            "sha256": "9492119852e4504155f5e66b4d253db164ec7b751003aa5bab79067bb006f30a",
+            "size_bytes": 6130,
+            "original_sha256": "9492119852e4504155f5e66b4d253db164ec7b751003aa5bab79067bb006f30a",
+            "original_name": "band_kpath_info",
+            "label": "Native 111-point high-symmetry band k-path metadata",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/KS_band_spin_1.dat",
+            "sha256": "b1179fcb9fa2da3ece5d2823a8f3c9e5ebefa2f9d6f4117b649690b7d37d9b7a",
+            "size_bytes": 571761,
+            "original_sha256": "b1179fcb9fa2da3ece5d2823a8f3c9e5ebefa2f9d6f4117b649690b7d37d9b7a",
+            "original_name": "KS_band_spin_1.dat",
+            "label": "Native 111-pt HSE06 (KS) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/KS_band_spin_2.dat",
+            "sha256": "148e5335773c0c6f380dc6173e5bec17d4cc6a7ce0c989e6811e2dd3d5819250",
+            "size_bytes": 571761,
+            "original_sha256": "148e5335773c0c6f380dc6173e5bec17d4cc6a7ce0c989e6811e2dd3d5819250",
+            "original_name": "KS_band_spin_2.dat",
+            "label": "Native 111-pt HSE06 (KS) band eigenvalues, spin 2",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/GW_band_spin_1.dat",
+            "sha256": "927863c9c257187fb16a2713ff859e28087367b09aaf7cc10f6f6c6ecc5131d7",
+            "size_bytes": 571761,
+            "original_sha256": "927863c9c257187fb16a2713ff859e28087367b09aaf7cc10f6f6c6ecc5131d7",
+            "original_name": "GW_band_spin_1.dat",
+            "label": "Native 111-pt G0W0@HSE06 (Iter 1) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/GW_band_spin_2.dat",
+            "sha256": "bfa80d7153b7fee528e4ee7dda4450cb287a278f875d3f78e80af7988d313802",
+            "size_bytes": 571761,
+            "original_sha256": "bfa80d7153b7fee528e4ee7dda4450cb287a278f875d3f78e80af7988d313802",
+            "original_name": "GW_band_spin_2.dat",
+            "label": "Native 111-pt G0W0@HSE06 (Iter 1) band eigenvalues, spin 2",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/QSGW_band_spin_1.dat",
+            "sha256": "9cc3296d1eb728904910d304a7ba76b7ab03e354574e819eaa8f0d2517e9a1b6",
+            "size_bytes": 571761,
+            "original_sha256": "9cc3296d1eb728904910d304a7ba76b7ab03e354574e819eaa8f0d2517e9a1b6",
+            "original_name": "QSGW_band_spin_1.dat",
+            "label": "Native 111-pt QSGW@HSE06 (Iter 7) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/QSGW_band_spin_2.dat",
+            "sha256": "7da1b2303449cfa71fe38ee1c768c8fa46992c630ec992a4213a741cd188ca69",
+            "size_bytes": 571761,
+            "original_sha256": "7da1b2303449cfa71fe38ee1c768c8fa46992c630ec992a4213a741cd188ca69",
+            "original_name": "QSGW_band_spin_2.dat",
+            "label": "Native 111-pt QSGW@HSE06 (Iter 7) band eigenvalues, spin 2",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/GW_at_QSGW_band_spin_1.dat",
+            "sha256": "14a014b7fab1a912a8116ca6c1b295459bbb623ccc2f63bd7cdac81ace280ecd",
+            "size_bytes": 571761,
+            "original_sha256": "14a014b7fab1a912a8116ca6c1b295459bbb623ccc2f63bd7cdac81ace280ecd",
+            "original_name": "GW_at_QSGW_band_spin_1.dat",
+            "label": "Native 111-pt GW@QSGW@HSE06 (Iter 7) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/results/GW_at_QSGW_band_spin_2.dat",
+            "sha256": "8c8778b9502114dae7a1e2cc4cc8a20bb6987988f0c23f33e157c3f28b2b0ce2",
+            "size_bytes": 571761,
+            "original_sha256": "8c8778b9502114dae7a1e2cc4cc8a20bb6987988f0c23f33e157c3f28b2b0ce2",
+            "original_name": "GW_at_QSGW_band_spin_2.dat",
+            "label": "Native 111-pt GW@QSGW@HSE06 (Iter 7) band eigenvalues, spin 2",
+            "transformation": "none"
+          }
+        ],
+        "logs": [
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/running_scf.log",
+            "sha256": "c4cf2c3ec0e8a2e8363ca6f3b3849b20f19bdd78ce14ba200cf3ea0dc30c5684",
+            "size_bytes": 136188,
+            "original_sha256": "c4cf2c3ec0e8a2e8363ca6f3b3849b20f19bdd78ce14ba200cf3ea0dc30c5684",
+            "original_name": "running_scf.log",
+            "label": "ABACUS HSE06 SCF log (redacted)",
+            "transformation": "redacted cluster paths/identifiers"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/librpa.out",
+            "sha256": "6f0e9e60bb82c8100a2573494853d65d3f16faae7b51b6340618a81544af4348",
+            "size_bytes": 299502,
+            "original_sha256": "6f0e9e60bb82c8100a2573494853d65d3f16faae7b51b6340618a81544af4348",
+            "original_name": "librpa.out",
+            "label": "LibRPA QSGW@HSE06 output log (redacted)",
+            "transformation": "redacted cluster paths/identifiers"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/logs/software_identity.txt",
+            "sha256": "c30e15acee0342998e722d72e729399b3bf79965e9487e3e75467818df3e6fca",
+            "size_bytes": 334,
+            "original_sha256": "c30e15acee0342998e722d72e729399b3bf79965e9487e3e75467818df3e6fca",
+            "original_name": "software_identity.txt",
+            "label": "ABACUS & LibRPA executable identity",
+            "transformation": "none"
+          }
+        ],
+        "figures": [
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/figures/ks_frontier.svg",
+            "sha256": "b66037b657eb43226eccc58ceedde73ffe7407dbd2a95aeca2b14dffc2b38c85",
+            "size_bytes": 36150,
+            "original_sha256": "b66037b657eb43226eccc58ceedde73ffe7407dbd2a95aeca2b14dffc2b38c85",
+            "original_name": "ks_frontier.svg",
+            "label": "HSE06 (KS) spin-polarized frontier bands",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/figures/gw_frontier.svg",
+            "sha256": "a3fe83f38f233b6879d148c3640c415b12e60cac4e75b5cdd73817ca5d4f2fbc",
+            "size_bytes": 36150,
+            "original_sha256": "a3fe83f38f233b6879d148c3640c415b12e60cac4e75b5cdd73817ca5d4f2fbc",
+            "original_name": "gw_frontier.svg",
+            "label": "G0W0@HSE06 spin-polarized frontier bands",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/figures/qsgw_frontier.svg",
+            "sha256": "c7868dd55b8635dd513f8a18a43cf850e0865bd0a7825aee56458ca91b348693",
+            "size_bytes": 36196,
+            "original_sha256": "c7868dd55b8635dd513f8a18a43cf850e0865bd0a7825aee56458ca91b348693",
+            "original_name": "qsgw_frontier.svg",
+            "label": "QSGW@HSE06 (Iter 7) spin-polarized frontier bands",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/figures/qsgw_gap_convergence.svg",
+            "sha256": "8955ae3dcf9764a509c61ff386b99cbac7d41e29ec13c6585fcb6f51fe85cad6",
+            "size_bytes": 15976,
+            "original_sha256": "8955ae3dcf9764a509c61ff386b99cbac7d41e29ec13c6585fcb6f51fe85cad6",
+            "original_name": "qsgw_gap_convergence.svg",
+            "label": "QSGW@HSE06 bandgap convergence (Iter 0-7)",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/figures/qsgw_gap_convergence.json",
+            "sha256": "456bb039ebba77ca9316e2e11e4db7226255f01f563f73c70f455c5648040ddb",
+            "size_bytes": 2987,
+            "original_sha256": "456bb039ebba77ca9316e2e11e4db7226255f01f563f73c70f455c5648040ddb",
+            "original_name": "qsgw_gap_convergence.json",
+            "label": "QSGW@HSE06 convergence plot metadata",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-hse06-k664-20261223/figures/spin_band_frontier_metadata.json",
+            "sha256": "2e7a7cbb5b210af4736a3f8023eb0353670e4b6d04432fe71ca9ca6c95ddf96a",
+            "size_bytes": 1554,
+            "original_sha256": "2e7a7cbb5b210af4736a3f8023eb0353670e4b6d04432fe71ca9ca6c95ddf96a",
+            "original_name": "spin_band_frontier_metadata.json",
+            "label": "Spin-polarized frontier band metadata",
+            "transformation": "none"
+          }
+        ]
+      },
+      "missing": [
+        "OTF 2c-LRI auxiliary basis functions were generated in-memory at runtime (exx_otf_out_abfs=0) rather than archived as static .abfs files."
+      ],
+      "source": {
+        "collection": "Altermagnet QSGW native band-k benchmark (2026-12-21)",
+        "repository": "https://github.com/AroundPeking/LibRPA-database"
+      },
+      "spin_orbit": false,
+      "spin_polarized": true,
+      "functional": "HSE",
+      "archive_completeness": {
+        "status": "incomplete",
+        "issues": [
+          "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required",
+          "properties: PBE requires a nonfailed finite eV band_gap or explicitly restricted/path gap observable with valid same-method band evidence"
+        ]
+      }
+    },
+    {
+      "schema_version": 1,
       "id": "mnte-qsgw-k664-20261221",
       "record_type": "band",
       "material_class": "altermagnet",
@@ -88278,6 +88730,426 @@
       "archive_completeness": {
         "status": "complete",
         "issues": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "mnte-qsgw-pbe0-k664-20261223",
+      "record_type": "band",
+      "material_class": "altermagnet",
+      "experimental_gap": null,
+      "dimension": "3d",
+      "material": "MnTe",
+      "formula": "MnTe",
+      "workflow": {
+        "frontend": "abacus",
+        "task": "qsgw",
+        "qsgw_iterations_completed": 7,
+        "qsgw_max_iter_requested": 7,
+        "qsgw_converged": true,
+        "sampling": "regular_grid_6x6x4_ibz_32k_with_native_band_kpath_111k"
+      },
+      "species": [
+        {
+          "element": "Mn",
+          "set_id": "Mn-ONCV-15e-6s3p3d2f-44-noabf",
+          "asset_aliases": {
+            "pp": "Mn.upf",
+            "nao": "Mn_gga_10au_100Ry_6s3p3d2f.orb"
+          },
+          "missing_roles": [],
+          "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+        },
+        {
+          "element": "Te",
+          "set_id": "Te-DojoNCSR-16e-3s3p3d2f-41-noabf",
+          "asset_aliases": {
+            "pp": "Te.upf",
+            "nao": "Te_gga_10au_100Ry_3s3p3d2f.orb"
+          },
+          "missing_roles": [],
+          "linkage": "matched PP and physical NAO; auxiliary basis generated on-the-fly via OTF 2c-LRI"
+        }
+      ],
+      "auxiliary_basis": {
+        "mode": "otf_2c_lri_generated",
+        "threshold": 1e-05,
+        "evidence": [
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/INPUT"
+        ],
+        "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, exx_otf_eps_cut=1e-5, exx_otf_lcap=0, n_aux=1244)."
+      },
+      "structure_identity": {
+        "algorithm": "cell-sites-v1",
+        "sha256": "60a5ef760e6aceb6440d57cc48ea4332d2fa92b0a5c9ff92ef08cb527c703c13",
+        "evidence": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/STRU"
+      },
+      "computational_scale": {
+        "atom_count": 4,
+        "ao_count": 170,
+        "aux_count": 1244,
+        "state_count": 170,
+        "k_grid": [
+          6,
+          6,
+          4
+        ],
+        "ibz_k_points": 32,
+        "nfreq": 16
+      },
+      "performance": {
+        "wall_time_seconds": 6600,
+        "nodes": 2,
+        "mpi_ranks": 8,
+        "omp_threads_per_rank": 7,
+        "cluster_label": "DCU compute nodes (2x4 DCU, 8 MPI x 7 OMP, native band-k QSGW@PBE0 Iter 1-7)",
+        "evidence": [
+          "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/librpa.out"
+        ]
+      },
+      "software": {
+        "abacus": {
+          "source_url": "https://github.com/AroundPeking/abacus-develop",
+          "commit": null,
+          "executable_sha256": "5575eee7afb69639e39ce5022d7f439c25c8d9ddd41ff5dac4ebe10bdf644213",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/running_scf.log",
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/software_identity.txt"
+          ],
+          "identity_note": "ABACUS v3.11.0-beta10 with LibXC (PBE0), OTF 2c-LRI ABF generator, and LibRPA reader v1 output."
+        },
+        "librpa": {
+          "source_url": "https://github.com/AESM-Group/LibRPA",
+          "commit": null,
+          "executable_sha256": "6f79f7abef7351e0dbdad6b4fc61d2abfe1b11ed0d94cf40a08bdba6dd0b9947",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/librpa.out",
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/software_identity.txt"
+          ],
+          "identity_note": "LibRPA QSGW DCU/LibGDLA/LibRI_GPU build (master_ghj, native band-k QSGW + qsgw_output_qp=t; GreenX c90d131, LibRI a92734eb01f9)."
+        }
+      },
+      "summary": {
+        "observable": "QSGW@PBE0 gap (Iter 7, native band-k)",
+        "value": 2.57609,
+        "unit": "eV",
+        "gw_gap_ev": 2.33123,
+        "qsgw_gap_ev": 2.57609,
+        "dft_gap_ev": 2.28343,
+        "gap_definition": "Hexagonal NiAs-type alpha-MnTe (P6_3/mmc altermagnet) native 111-point band-k (L'-Gamma-L-A-H-K-Gamma-M) indirect bandgap (PBE0 starting point): PBE0 = 2.283 eV (direct 3.049 eV), G0W0@PBE0 (Iter 1) = 2.331 eV (direct 3.427 eV), QSGW@PBE0 (Iter 7) = 2.576 eV (direct 3.679 eV), one-shot GW@QSGW = 2.575 eV.",
+        "notes": "Collinear spin-polarized (nspin=2) g-wave altermagnet alpha-MnTe from PBE0 hybrid-functional starting point, computed directly on the 111-point high-symmetry band-k path (L'-Gamma-L-A-H-K-Gamma-M) using LibRPA native band-k QSGW with qsgw_output_qp=t on 2 DCU nodes (8 MPI x 7 OMP, LibGDLA/DDLA). Converged at Iter 7 (residual L2 ~0.07 Ha) and matches QSGW@HSE06/QSGW@PBE0 within ~40 meV."
+      },
+      "properties": [
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap (PBE0, native band-k)",
+          "method": "PBE0",
+          "value": 2.28343,
+          "unit": "eV",
+          "status": "reported",
+          "definition": "Native 111-point high-symmetry band-k Kohn-Sham PBE0 bandgap (direct gap 3.049 eV)",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/KS_band_spin_1.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/KS_band_spin_2.dat"
+          ]
+        },
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap (G0W0@PBE0 Iter 1, native band-k)",
+          "method": "G0W0",
+          "value": 2.33123,
+          "unit": "eV",
+          "status": "reported",
+          "definition": "Native 111-point high-symmetry band-k one-shot G0W0@PBE0 bandgap from QSGW Iter 1 (direct gap 3.427 eV)",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_band_spin_1.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_band_spin_2.dat"
+          ]
+        },
+        {
+          "key": "band_gap",
+          "category": "electronic",
+          "label": "Band gap (QSGW@PBE0 Iter 7, native band-k)",
+          "method": "QSGW",
+          "value": 2.57609,
+          "unit": "eV",
+          "status": "reported",
+          "definition": "Native 111-point high-symmetry band-k QSGW@PBE0 quasiparticle bandgap at Iter 7 (direct gap 3.679 eV; one-shot GW@QSGW = 2.575 eV)",
+          "evidence": [
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/QSGW_band_spin_1.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/QSGW_band_spin_2.dat",
+            "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/qsgw_iterations.dat"
+          ]
+        }
+      ],
+      "files": {
+        "inputs": [
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/INPUT",
+            "sha256": "64157880aaaecff8d406d0e3b5d824a5fed95ba00cd38d3a05f5a21052da0909",
+            "size_bytes": 1571,
+            "original_sha256": "64157880aaaecff8d406d0e3b5d824a5fed95ba00cd38d3a05f5a21052da0909",
+            "original_name": "INPUT",
+            "label": "INPUT (ABACUS PBE0 SCF + OTF 2c-LRI)",
+            "transformation": "redacted cluster paths/identifiers"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/KPT",
+            "sha256": "7fc30f167d9e386d2a6bf8571d97848de53d841386aab3e6bcaad87738f6d1b1",
+            "size_bytes": 29,
+            "original_sha256": "7fc30f167d9e386d2a6bf8571d97848de53d841386aab3e6bcaad87738f6d1b1",
+            "original_name": "KPT",
+            "label": "KPT (6x6x4 Gamma-centered)",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/STRU",
+            "sha256": "6b8d4379640caab5d68e07f237764859e5c7f60287cc4ee61da4091bacf52427",
+            "size_bytes": 568,
+            "original_sha256": "6b8d4379640caab5d68e07f237764859e5c7f60287cc4ee61da4091bacf52427",
+            "original_name": "STRU",
+            "label": "STRU (NiAs-type hexagonal alpha-MnTe, P6_3/mmc)",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/librpa.in",
+            "sha256": "991daef0ce776696f3612157ef76dc9147d6115d5925594862606b37d59d7449",
+            "size_bytes": 2002,
+            "original_sha256": "991daef0ce776696f3612157ef76dc9147d6115d5925594862606b37d59d7449",
+            "original_name": "librpa.in",
+            "label": "librpa.in (QSGW@PBE0 + native band-k, DCU LibGDLA/DDLA)",
+            "transformation": "none"
+          },
+          {
+            "role": "inputs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/inputs/run.slurm",
+            "sha256": "a7334b780c49e7f497428e324b4c932ffb4e716ffe53d057fe1e40f3787a87a4",
+            "size_bytes": 1868,
+            "original_sha256": "a7334b780c49e7f497428e324b4c932ffb4e716ffe53d057fe1e40f3787a87a4",
+            "original_name": "run.slurm",
+            "label": "Slurm submission script (redacted)",
+            "transformation": "redacted cluster paths/identifiers"
+          }
+        ],
+        "results": [
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/qsgw_iterations.dat",
+            "sha256": "093b36c83694da3059bde61cd4624914118969e898043329225f6c71671f6626",
+            "size_bytes": 1474,
+            "original_sha256": "093b36c83694da3059bde61cd4624914118969e898043329225f6c71671f6626",
+            "original_name": "qsgw_iterations.dat",
+            "label": "QSGW iteration convergence log (Iter 0-7)",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/band_kpath_info",
+            "sha256": "9492119852e4504155f5e66b4d253db164ec7b751003aa5bab79067bb006f30a",
+            "size_bytes": 6130,
+            "original_sha256": "9492119852e4504155f5e66b4d253db164ec7b751003aa5bab79067bb006f30a",
+            "original_name": "band_kpath_info",
+            "label": "Native 111-point high-symmetry band k-path metadata",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/KS_band_spin_1.dat",
+            "sha256": "4c70f16fde3114b98df4210f4cd083d08c2d96ce2edfea34c9d9f1420582894e",
+            "size_bytes": 571761,
+            "original_sha256": "4c70f16fde3114b98df4210f4cd083d08c2d96ce2edfea34c9d9f1420582894e",
+            "original_name": "KS_band_spin_1.dat",
+            "label": "Native 111-pt PBE0 (KS) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/KS_band_spin_2.dat",
+            "sha256": "b4205c5d42cd8a824fd74838ac8e070c7375c2e9c56ee1a0380e1f2d6e12ac61",
+            "size_bytes": 571761,
+            "original_sha256": "b4205c5d42cd8a824fd74838ac8e070c7375c2e9c56ee1a0380e1f2d6e12ac61",
+            "original_name": "KS_band_spin_2.dat",
+            "label": "Native 111-pt PBE0 (KS) band eigenvalues, spin 2",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_band_spin_1.dat",
+            "sha256": "a114c64a14f9b9fad129cd90975382883af9104dfba65c99d816ab9381601837",
+            "size_bytes": 571761,
+            "original_sha256": "a114c64a14f9b9fad129cd90975382883af9104dfba65c99d816ab9381601837",
+            "original_name": "GW_band_spin_1.dat",
+            "label": "Native 111-pt G0W0@PBE0 (Iter 1) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_band_spin_2.dat",
+            "sha256": "628adbcec13935e57806f904311129b8bc8160880324eadf1af2dc45f3a9d7e1",
+            "size_bytes": 571761,
+            "original_sha256": "628adbcec13935e57806f904311129b8bc8160880324eadf1af2dc45f3a9d7e1",
+            "original_name": "GW_band_spin_2.dat",
+            "label": "Native 111-pt G0W0@PBE0 (Iter 1) band eigenvalues, spin 2",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/QSGW_band_spin_1.dat",
+            "sha256": "2158a2084f7b3a92e543410413791fd1a71acfb1bd88b720eccdd03e3c00a1a6",
+            "size_bytes": 571761,
+            "original_sha256": "2158a2084f7b3a92e543410413791fd1a71acfb1bd88b720eccdd03e3c00a1a6",
+            "original_name": "QSGW_band_spin_1.dat",
+            "label": "Native 111-pt QSGW@PBE0 (Iter 7) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/QSGW_band_spin_2.dat",
+            "sha256": "15ed0d8b0c05f3fee059bc97baed823f98dbbe3fd754296096b9dc1674da70d1",
+            "size_bytes": 571761,
+            "original_sha256": "15ed0d8b0c05f3fee059bc97baed823f98dbbe3fd754296096b9dc1674da70d1",
+            "original_name": "QSGW_band_spin_2.dat",
+            "label": "Native 111-pt QSGW@PBE0 (Iter 7) band eigenvalues, spin 2",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_at_QSGW_band_spin_1.dat",
+            "sha256": "80471139f50a35307aaf2f8d896b37f414c17eb6a92c8ce4c9f00a3413b3fc70",
+            "size_bytes": 571761,
+            "original_sha256": "80471139f50a35307aaf2f8d896b37f414c17eb6a92c8ce4c9f00a3413b3fc70",
+            "original_name": "GW_at_QSGW_band_spin_1.dat",
+            "label": "Native 111-pt GW@QSGW@PBE0 (Iter 7) band eigenvalues, spin 1",
+            "transformation": "none"
+          },
+          {
+            "role": "results",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/results/GW_at_QSGW_band_spin_2.dat",
+            "sha256": "5c9b9639c033e719eaaa88b9a3519d9bd545093ace262945075831df527bcdbd",
+            "size_bytes": 571761,
+            "original_sha256": "5c9b9639c033e719eaaa88b9a3519d9bd545093ace262945075831df527bcdbd",
+            "original_name": "GW_at_QSGW_band_spin_2.dat",
+            "label": "Native 111-pt GW@QSGW@PBE0 (Iter 7) band eigenvalues, spin 2",
+            "transformation": "none"
+          }
+        ],
+        "logs": [
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/running_scf.log",
+            "sha256": "e4379677104c76147ea93a6b373d34627edc7580ceaaaddd4efca8254c593250",
+            "size_bytes": 151043,
+            "original_sha256": "e4379677104c76147ea93a6b373d34627edc7580ceaaaddd4efca8254c593250",
+            "original_name": "running_scf.log",
+            "label": "ABACUS PBE0 SCF log (redacted)",
+            "transformation": "redacted cluster paths/identifiers"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/librpa.out",
+            "sha256": "eca7348756395669e1168fc49781fc1e849d665ee6f20644859f2308edfa408b",
+            "size_bytes": 300014,
+            "original_sha256": "eca7348756395669e1168fc49781fc1e849d665ee6f20644859f2308edfa408b",
+            "original_name": "librpa.out",
+            "label": "LibRPA QSGW@PBE0 output log (redacted)",
+            "transformation": "redacted cluster paths/identifiers"
+          },
+          {
+            "role": "logs",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/logs/software_identity.txt",
+            "sha256": "c30e15acee0342998e722d72e729399b3bf79965e9487e3e75467818df3e6fca",
+            "size_bytes": 334,
+            "original_sha256": "c30e15acee0342998e722d72e729399b3bf79965e9487e3e75467818df3e6fca",
+            "original_name": "software_identity.txt",
+            "label": "ABACUS & LibRPA executable identity",
+            "transformation": "none"
+          }
+        ],
+        "figures": [
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/figures/ks_frontier.svg",
+            "sha256": "1f474805c92ee83f04623af80799ffd77b12eafac60d3d2e0104a3cfff902752",
+            "size_bytes": 36148,
+            "original_sha256": "1f474805c92ee83f04623af80799ffd77b12eafac60d3d2e0104a3cfff902752",
+            "original_name": "ks_frontier.svg",
+            "label": "PBE0 (KS) spin-polarized frontier bands",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/figures/gw_frontier.svg",
+            "sha256": "420de5ffc1910f58ef6054bb67dfb79705eed839df6f5b4d629fca6a333d7df1",
+            "size_bytes": 36148,
+            "original_sha256": "420de5ffc1910f58ef6054bb67dfb79705eed839df6f5b4d629fca6a333d7df1",
+            "original_name": "gw_frontier.svg",
+            "label": "G0W0@PBE0 spin-polarized frontier bands",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/figures/qsgw_frontier.svg",
+            "sha256": "3b672948818a03e2f34afe174395ab19f32d2a23a9add77b298f9dba6869b4a2",
+            "size_bytes": 36194,
+            "original_sha256": "3b672948818a03e2f34afe174395ab19f32d2a23a9add77b298f9dba6869b4a2",
+            "original_name": "qsgw_frontier.svg",
+            "label": "QSGW@PBE0 (Iter 7) spin-polarized frontier bands",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/figures/qsgw_gap_convergence.svg",
+            "sha256": "6c25afc71644a85b91d3dc56099228a0d29e36da9ff12a147b1228c6dda4f531",
+            "size_bytes": 15421,
+            "original_sha256": "6c25afc71644a85b91d3dc56099228a0d29e36da9ff12a147b1228c6dda4f531",
+            "original_name": "qsgw_gap_convergence.svg",
+            "label": "QSGW@PBE0 bandgap convergence (Iter 0-7)",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/figures/qsgw_gap_convergence.json",
+            "sha256": "18ebda6a64fc67429b863bbfabec7622d740cd733dec9b20f763a7082e3949d4",
+            "size_bytes": 2992,
+            "original_sha256": "18ebda6a64fc67429b863bbfabec7622d740cd733dec9b20f763a7082e3949d4",
+            "original_name": "qsgw_gap_convergence.json",
+            "label": "QSGW@PBE0 convergence plot metadata",
+            "transformation": "none"
+          },
+          {
+            "role": "figures",
+            "path": "data/calculations/3d/MnTe/mnte-qsgw-pbe0-k664-20261223/figures/spin_band_frontier_metadata.json",
+            "sha256": "3fd0c607f60161c11f2a1ecb9295dfb6b2de6a3d4d799366dcc46ebbbc48b835",
+            "size_bytes": 1549,
+            "original_sha256": "3fd0c607f60161c11f2a1ecb9295dfb6b2de6a3d4d799366dcc46ebbbc48b835",
+            "original_name": "spin_band_frontier_metadata.json",
+            "label": "Spin-polarized frontier band metadata",
+            "transformation": "none"
+          }
+        ]
+      },
+      "missing": [
+        "OTF 2c-LRI auxiliary basis functions were generated in-memory at runtime (exx_otf_out_abfs=0) rather than archived as static .abfs files."
+      ],
+      "source": {
+        "collection": "Altermagnet QSGW native band-k benchmark (2026-12-21)",
+        "repository": "https://github.com/AroundPeking/LibRPA-database"
+      },
+      "spin_orbit": false,
+      "spin_polarized": true,
+      "functional": null,
+      "archive_completeness": {
+        "status": "incomplete",
+        "issues": [
+          "figures: a readable nonempty band figure (SVG/PNG/PDF) with valid same-record band provenance is required",
+          "properties: PBE requires a nonfailed finite eV band_gap or explicitly restricted/path gap observable with valid same-method band evidence"
+        ]
       }
     },
     {
