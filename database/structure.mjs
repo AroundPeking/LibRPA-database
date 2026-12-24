@@ -211,39 +211,70 @@ export function brillouinZone(cell) {
 }
 
 const PALETTE = ["#468bd7", "#f4ad49", "#a88bd5", "#53b5b0", "#dc78a5", "#8bab4b"];
-const ELEMENT_COLORS = { O: "#e66b67", Mg: "#6fb78d", C: "#6b829b", H: "#c4d0df", N: "#608cf0", Si: "#c29972", S: "#dbb94c" };
+const ELEMENT_COLORS = { O: "#e66b67", Mg: "#6fb78d", C: "#6b829b", H: "#c4d0df", N: "#608cf0", Si: "#c29972", S: "#dbb94c", Mo: "#468bd7" };
+const LAYER_COLORS = {
+  top: { Mo: "#0f766e", S: "#f59e0b", W: "#0284c7", Se: "#ea580c", _default: "#0f766e" },
+  bottom: { Mo: "#64748b", S: "#cbd5e1", W: "#64748b", Se: "#cbd5e1", _default: "#64748b" },
+};
 const vectorColors = ["#d97967", "#58aa83", "#6a9fe0"];
 const defaultCamera = () => ({ yaw: -0.55, pitch: 0.38, zoom: 1.2 });
+export const CAMERA_PRESETS = {
+  top: () => ({ yaw: 0, pitch: 0, zoom: 1.22 }),
+  side: () => ({ yaw: 0, pitch: -Math.PI / 2, zoom: 1.45 }),
+  iso: () => defaultCamera(),
+};
 
-export function structureScene(structure) {
+export function structureScene(structure, options = {}) {
   const { cell, sites } = structure, reciprocal = reciprocalCell(cell);
-  const center = combine([.5,.5,.5], cell);
+  const repeat = Array.isArray(options.repeat) && options.repeat.length === 3 ? options.repeat.map(n => Math.max(1, Math.min(3, Math.round(n)))) : [1, 1, 1];
+  const tiled = repeat[0] > 1 || repeat[1] > 1 || repeat[2] > 1;
+  const center = combine([repeat[0] * 0.5, repeat[1] * 0.5, repeat[2] * 0.5], cell);
   const colors = Object.fromEntries([...new Set(sites.map(s => s.element))].map((e, i) => [e, ELEMENT_COLORS[e] || PALETTE[i % PALETTE.length]]));
-  const atoms = [];
-  for (const site of sites) {
+  const layerMode = Boolean(options.layerColors);
+  const fracSites = sites.map(site => {
     const f = reciprocal.map(b => dot(site.position, b)/(2*Math.PI)).map(x => {
       const wrapped = x - Math.floor(x);
       return wrapped < 1e-8 || wrapped > 1 - 1e-8 ? 0 : wrapped;
     });
-    const images = f.map(x => x === 0 ? [0,1] : [x]);
-    for (const x of images[0]) for (const y of images[1]) for (const z of images[2]) atoms.push({ position: sub(combine([x, y, z], cell), center), element: site.element, color: colors[site.element] });
+    return { element: site.element, f };
+  });
+  const meanZ = fracSites.reduce((s, x) => s + x.f[2], 0) / Math.max(1, fracSites.length);
+  const legendMap = new Map();
+  const atoms = [];
+  for (const { element, f } of fracSites) {
+    const layer = layerMode ? (f[2] >= meanZ ? "top" : "bottom") : null;
+    const color = layer ? (LAYER_COLORS[layer][element] || LAYER_COLORS[layer]._default) : colors[element];
+    const legendKey = layer ? `${layer === "top" ? "Top" : "Bottom"} ${element}` : element;
+    if (!legendMap.has(legendKey)) legendMap.set(legendKey, color);
+    if (tiled) {
+      for (let ix = 0; ix < repeat[0]; ix++) for (let iy = 0; iy < repeat[1]; iy++) for (let iz = 0; iz < repeat[2]; iz++) {
+        atoms.push({ position: sub(combine([f[0] + ix, f[1] + iy, f[2] + iz], cell), center), element: legendKey, color, layer });
+      }
+    } else {
+      const images = f.map(x => x === 0 ? [0,1] : [x]);
+      for (const x of images[0]) for (const y of images[1]) for (const z of images[2]) {
+        atoms.push({ position: sub(combine([x, y, z], cell), center), element: legendKey, color, layer });
+      }
+    }
   }
-  const vertices = Array.from({ length: 8 }, (_, m) => sub(combine([0, 1, 2].map(i => (m >> i) & 1), cell), center));
+  const vertices = Array.from({ length: 8 }, (_, m) => sub(combine([0, 1, 2].map(i => ((m >> i) & 1) * repeat[i]), cell), center));
+  const unitVertices = Array.from({ length: 8 }, (_, m) => sub(combine([0, 1, 2].map(i => (m >> i) & 1), cell), center));
   const edges = [];
-  for (let m = 0; m < 8; m++) for (let i = 0; i < 3; i++) if (!(m & (1 << i))) edges.push([vertices[m], vertices[m | (1 << i)]]);
-  return { vertices, edges, atoms, colors, axes: cell.map((a, i) => ({ vector: a, label: `a${"₁₂₃"[i]}`, color: vectorColors[i] })) };
+  for (let m = 0; m < 8; m++) for (let i = 0; i < 3; i++) if (!(m & (1 << i))) edges.push([unitVertices[m], unitVertices[m | (1 << i)]]);
+  return { vertices, edges, atoms, colors, legend: [...legendMap.entries()].map(([label, color]) => ({ label, color })), axes: cell.map((a, i) => ({ vector: a, label: `a${"₁₂₃"[i]}`, color: vectorColors[i] })) };
 }
 
-function zoneScene(zone) {
+export function zoneScene(zone) {
   return { vertices: zone.vertices, faces: zone.faces, points: zone.specialPoints, atoms: [], axes: zone.reciprocal.map((b, i) => ({ vector: b, label: `b${"₁₂₃"[i]}`, color: vectorColors[i] })) };
 }
 
-export function sceneSvg(scene, camera = defaultCamera(), label = "Crystal structure") {
+export function sceneSvg(scene, camera = defaultCamera(), label = "Crystal structure", options = {}) {
   const rotate = v => {
     const x = v[0]*Math.cos(camera.yaw) + v[2]*Math.sin(camera.yaw), z = -v[0]*Math.sin(camera.yaw) + v[2]*Math.cos(camera.yaw);
     return [x, v[1]*Math.cos(camera.pitch) - z*Math.sin(camera.pitch), v[1]*Math.sin(camera.pitch) + z*Math.cos(camera.pitch)];
   };
   const radius = Math.max(...scene.vertices.map(norm)), factor = 118/radius * camera.zoom;
+  const atomScale = Number.isFinite(options.atomScale) ? options.atomScale : 1;
   const project = v => { const r = rotate(v); return [210+r[0]*factor, 160-r[1]*factor, r[2]]; };
   const path = points => points.map((p, i) => `${i ? "L" : "M"}${project(p).slice(0,2).map(x => x.toFixed(2)).join(",")}`).join(" ");
   const faces = (scene.faces || []).map(f => ({ face: f, depth: f.reduce((s, p) => s+rotate(p)[2], 0)/f.length })).sort((a,b) => a.depth-b.depth).map(({face}) => `<path d="${path(face)}Z" fill="var(--accent)" fill-opacity=".09" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round"/>`).join("");
@@ -257,8 +288,8 @@ export function sceneSvg(scene, camera = defaultCamera(), label = "Crystal struc
   }).join("");
   const orientation = `<g class="structure-orientation" transform="translate(62 266)">${axes}<circle r="2" fill="var(--subtle)"/></g>`;
   const atoms = scene.atoms.map(a => ({...a, p: project(a.position)})).sort((a,b) => a.p[2]-b.p[2]).map(a => {
-    const r = Math.min(13, Math.max(3, 0.25*factor));
-    return `<g><title>${esc(a.element)}</title><circle cx="${a.p[0]}" cy="${a.p[1]}" r="${r}" fill="${a.color}" stroke="var(--panel)" stroke-width="1"/><circle cx="${a.p[0]-r*.26}" cy="${a.p[1]-r*.3}" r="${r*.28}" fill="white" fill-opacity=".4"/></g>`;
+    const r = Math.min(13, Math.max(2.4, 0.25*factor*atomScale));
+    return `<g><title>${esc(a.element)}</title><circle cx="${a.p[0].toFixed(2)}" cy="${a.p[1].toFixed(2)}" r="${r.toFixed(2)}" fill="${a.color}" stroke="var(--panel)" stroke-width="${r < 4 ? 0.6 : 1}"/><circle cx="${(a.p[0]-r*.26).toFixed(2)}" cy="${(a.p[1]-r*.3).toFixed(2)}" r="${(r*.28).toFixed(2)}" fill="white" fill-opacity=".4"/></g>`;
   }).join("");
   const projected = (scene.points || []).map(p => ({ ...p, screen: project(p.position) }));
   const labels = [];

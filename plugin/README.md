@@ -90,6 +90,9 @@ Every tool is annotated `readOnlyHint: true`.
 | `compare_gaps` | KS, EXX, and GW gaps side by side, each with its scope and definition |
 | `list_basis_sets` | pseudopotential / NAO / auxiliary basis sets per element, with size labels |
 | `get_basis_set` | one basis set: payloads with SHA-256, provenance, and the calculations that used it |
+| `list_ml_gw_cases` | list frozen ML-GW models and twisted moiré supercell predictions, filterable by material, twist angle, stacking, or model |
+| `get_ml_gw_case` | one ML-GW case with model provenance, PBE vs ML-GW gap/valley metrics, and SHA-256-anchored `STRU`/`bands.json`/figure URLs |
+| `get_ml_gw_bands` | verified dense PBE and ML-GW band curves along the high-symmetry path, filterable by method and energy window |
 | `contribution_guide` | the pull-request workflow, local gates, and prohibitions |
 
 Gap, method, element, and headline values come from Python ports of
@@ -98,8 +101,8 @@ checks that both give identical results for every record in the catalog.
 
 ### Resources and prompts
 
-- Resources: `librpa://overview`, `librpa://contributing`, and the templates
-  `librpa://record/{record_id}` and `librpa://basis/{set_id}`.
+- Resources: `librpa://overview`, `librpa://ml-gw`, `librpa://contributing`, and the templates
+  `librpa://record/{record_id}`, `librpa://basis/{set_id}`, and `librpa://ml-gw/{case_id}`.
 - Prompts: `investigate-material` (survey one material with each value's scope)
   and `contribute-calculation` (prepare a finished run as a pull request).
 
@@ -113,13 +116,15 @@ printf '%s\n' \
 ```
 
 You should get an `initialize` result naming `librpa-database` and a
-`tools/list` result with ten tools.
+`tools/list` result with thirteen tools.
 
 ### Environment variables (all optional)
 
 - `LIBRPA_PYTHON` — interpreter the plugin uses to start the server (default `python3`)
 - `LIBRPA_DB_CATALOG_URL` — catalog location (default: the published
   `data.json`; a local file path works for offline use)
+- `LIBRPA_DB_ML_GW_URL` — standalone ML-GW catalog location (default: the published
+  `database/ml-gw/data.json`; a local file path works for offline use)
 - `LIBRPA_DB_SITE_ROOT` — root for repository-local file URLs
 - `LIBRPA_DB_CACHE_DIR` — payload cache (default: system temp directory;
   payloads are cached content-addressed after hash verification)

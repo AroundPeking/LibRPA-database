@@ -1,0 +1,71 @@
+{
+  "id": "mos2-2l-twist-21p79-2h",
+  "title": "Twisted 2L MoS2 (21.79°, 2H-like)",
+  "model_id": "hamgnngw-v8p1-ep386",
+  "material": "MoS2",
+  "formula": "MoS2",
+  "elements": [
+    "Mo",
+    "S"
+  ],
+  "dimension": "2d",
+  "layers": 2,
+  "twist_angle_deg": 21.79,
+  "stacking": "2H-like",
+  "commensurate_indices": [
+    2,
+    1
+  ],
+  "natoms": 42,
+  "norb": 1078,
+  "n_occ": 182,
+  "active_window": {
+    "buffered_bands": 82,
+    "plotted_bands": 34
+  },
+  "inference_time_s": 10.6,
+  "hardware": "1× DCU (single-device forward pass + subspace diagonalization)",
+  "status": "predicted",
+  "exact_gw_ref": null,
+  "metrics": {
+    "pbe": {
+      "ind_gap_ev": 1.2458,
+      "dir_gap_k_ev": 1.6701,
+      "vbm_gamma_k_mev": 424.29,
+      "cbm_k_gamma_mev": -315.63
+    },
+    "ml_gw": {
+      "ind_gap_ev": 1.9711,
+      "dir_gap_k_ev": 2.2628,
+      "vbm_gamma_k_mev": 291.68,
+      "cbm_k_gamma_mev": -218.54
+    }
+  },
+  "notes": "42-atom commensurate twisted bilayer MoS2 (2H-like stacking). Exhibits nearly identical indirect gap (1.971 eV) and direct K gap (2.263 eV) to 3R-like at 21.79°, with VBM(Γ−K) narrowed by 132.6 meV.",
+  "files": [
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-21p79-2h/STRU",
+      "role": "structure",
+      "label": "ABACUS STRU (twisted bilayer supercell)",
+      "name": "STRU",
+      "size_bytes": 1691,
+      "sha256": "82cdd88b84f6461878b6ce69cc77354e28452a75e239d3e9f1c18929be102431"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-21p79-2h/bands.json",
+      "role": "bands_json",
+      "label": "Dense k-path PBE & ML-GW band energies (JSON)",
+      "name": "bands.json",
+      "size_bytes": 44592,
+      "sha256": "bde702f1859bddb8aec1e7b6bee691a2e8f590d54e395a5d39799bb629204e0d"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-21p79-2h/figures/v8p1_twist21p8_pred_bands_smooth.png",
+      "role": "figure",
+      "label": "Zero-shot ML-GW vs PBE bands (21.79°, 3R-like & 2H-like)",
+      "name": "v8p1_twist21p8_pred_bands_smooth.png",
+      "size_bytes": 876578,
+      "sha256": "450c4fa0c78c4b7e9d52329fafd34d16c1e713e808b7b025e123269e0525dc68"
+    }
+  ]
+}

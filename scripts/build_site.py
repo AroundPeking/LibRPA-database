@@ -255,6 +255,21 @@ def collect_files(root: Path) -> dict[str, str | None]:
                 else:
                     raise ValueError(f"引用未发布的文件: {relative}: {target}")
 
+    # Standalone ML-GW section: collect database/ml-gw/data.json and its data/ml-gw/* files.
+    ml_gw_index = root / "database" / "ml-gw" / "data.json"
+    if ml_gw_index.is_file():
+        ml_gw_data = load_json(root, "database/ml-gw/data.json")
+        for group_key in ("models", "cases"):
+            for item in ml_gw_data.get(group_key, []):
+                entries = list(item.get("files") or [])
+                if isinstance(item.get("record_file"), dict):
+                    entries.append(item["record_file"])
+                for entry in entries:
+                    relative = repository_path(entry["path"])
+                    if relative.parts[:2] != ("data", "ml-gw"):
+                        raise ValueError(f"ML-GW 文件必须位于 data/ml-gw: {relative}")
+                    add(relative.as_posix(), entry.get("sha256"))
+
     for value in metadata:
         for relative, digest, referenced in json_references(value):
             if referenced:

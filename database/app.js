@@ -9,12 +9,14 @@ import { gapInventory, selectedGapRecords, readGapParams, writeGapParams, syncGa
 import { installCoverEffects, replayCoverEntrance, startCoverCanvas } from "./cover.mjs?v=20261027-review-v29";
 import { recordFacts, filterFacts, facetCounts, sortFacts, visibleColumns, renderHeader, renderMaterialRow, factsToCsv, factsToJson, readExplorerParams, writeExplorerParams, COLUMNS, DEFAULT_COLUMNS, DEFAULT_DIRECTION, PAGE_SIZES, RECORD_TYPES, METHOD_FACETS } from "./explorer.mjs";
 import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
+import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const DEFAULTS = { query: "", elements: [], elementMode: "all", dimension: "all", materialClass: "all", software: "all", type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all", sort: "material", dir: "asc", page: 1, size: PAGE_SIZES[0] };
-const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null };
+const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, mlGwData: null, mlGwUi: { caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map() } };
 let bySet = new Map();
+let mlGwController = null;
 let elements = [];
 let linked = new Map();
 let searchCorpus = new Map();
@@ -222,7 +224,7 @@ function listHash() {
 }
 
 function showView(name) {
-  for (const [view, id] of [["landing", "#landing-view"], ["home", "#home-view"], ["detail", "#detail-view"], ["agents", "#agents-view"]]) $(id).hidden = view !== name;
+  for (const [view, id] of [["landing", "#landing-view"], ["home", "#home-view"], ["detail", "#detail-view"], ["ml-gw", "#ml-gw-view"], ["agents", "#agents-view"]]) $(id).hidden = view !== name;
   document.body.classList.toggle("cover-mode", name === "landing");
 }
 
@@ -248,6 +250,35 @@ function renderAgents() {
   const heading = $("#agents-title");
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
+}
+
+async function renderMlGwView(target = null, { scrollTop = true } = {}) {
+  showView("ml-gw");
+  document.title = "ML-GW · LibRPA";
+  markNavigation("ml-gw");
+  if (!state.mlGwData) {
+    $("#ml-gw-view").innerHTML = '<div class="detail-loading"><p>Loading ML-GW catalog…</p></div>';
+    try {
+      const resp = await fetch("ml-gw/data.json", { cache: "no-cache" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      state.mlGwData = await resp.json();
+    } catch (error) {
+      $("#ml-gw-view").innerHTML = `<div class="notice warning" role="alert"><strong>ML-GW catalog unavailable.</strong><p>${esc(error.message)}</p></div>`;
+      return;
+    }
+  }
+  if (target) {
+    const found = (state.mlGwData.cases || []).find(c => c.id.toLowerCase() === target.toLowerCase());
+    if (found) state.mlGwUi.caseId = found.id;
+  }
+  if (!state.mlGwUi.caseId && state.mlGwData.cases?.length) state.mlGwUi.caseId = state.mlGwData.cases[0].id;
+  $("#ml-gw-view").innerHTML = renderMlGw(state.mlGwData, state.mlGwUi);
+  mlGwController?.hydrateActiveCase();
+  if (scrollTop) {
+    window.scrollTo(0, 0);
+    const heading = $("#ml-gw-title");
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  }
 }
 
 function renderHistory() {
@@ -408,6 +439,13 @@ async function route() {
   }
   if ((path === "#/" || path === "#" || path === "") && !params.size) { renderLanding(); return; }
   if (path === "#/agents") { renderAgents(); return; }
+  const mlGwMatch = path.match(/^#\/ml-gw(?:\/([^?]+))?$/);
+  if (mlGwMatch) {
+    let target = null;
+    try { target = mlGwMatch[1] ? decodeURIComponent(mlGwMatch[1]) : null; } catch { target = null; }
+    await renderMlGwView(target);
+    return;
+  }
   state.mode = path === "#/basis" ? "basis" : path === "#/gaps" ? "gaps" : "materials";
   Object.assign(state, readExplorerParams(params, elements));
   if (state.mode === "gaps") {
@@ -565,6 +603,24 @@ async function start() {
   installRadial($("#detail-view"));
   installStructurePreview($("#detail-view"), () => state.currentRecord);
   installDetailActions($("#detail-view"), () => state.currentRecord);
+  mlGwController = installMlGw($("#ml-gw-view"), {
+    getData: () => state.mlGwData,
+    getState: () => state.mlGwUi,
+    onChange: (patch, opts = {}) => {
+      Object.assign(state.mlGwUi, patch);
+      if (opts.rerenderBandsOnly && state.mlGwData) {
+        const entry = (state.mlGwData.cases || []).find(c => c.id === state.mlGwUi.caseId) || state.mlGwData.cases?.[0];
+        if (entry) {
+          const host = $("#ml-gw-view").querySelector(`[data-mlgw-bands-host="${CSS.escape(entry.id)}"]`);
+          if (host) host.outerHTML = renderMlGwBandPlot(entry, state.mlGwUi.bandsCache.get(entry.id) || null, state.mlGwUi);
+        }
+        return;
+      }
+      const nextHash = state.mlGwUi.caseId ? `#/ml-gw/${encodeURIComponent(state.mlGwUi.caseId)}` : "#/ml-gw";
+      if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
+      renderMlGwView(null, { scrollTop: false });
+    }
+  });
   const themeToggle = $("#theme-toggle");
   if (themeToggle) {
     themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));

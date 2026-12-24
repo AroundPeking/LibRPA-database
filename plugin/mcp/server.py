@@ -49,10 +49,15 @@ TEXT_LIMIT_DEFAULT = 65536
 TEXT_LIMIT_MAX = 4 * 1024 * 1024
 
 _catalog_cache = {"data": None, "fetched": 0.0}
+_ml_gw_cache = {"data": None, "fetched": 0.0, "url": None}
 
 
 def _catalog_url() -> str:
     return os.environ.get("LIBRPA_DB_CATALOG_URL", DEFAULT_CATALOG_URL)
+
+
+def _ml_gw_url() -> str:
+    return os.environ.get("LIBRPA_DB_ML_GW_URL", f"{_site_root()}/database/ml-gw/data.json")
 
 
 def _site_root() -> str:
@@ -91,6 +96,40 @@ def _load_catalog() -> dict:
     _catalog_cache["data"] = data
     _catalog_cache["fetched"] = now
     return data
+
+
+def _load_ml_gw() -> dict:
+    ttl = float(os.environ.get("LIBRPA_DB_TTL_SECONDS", "600"))
+    now = time.time()
+    location = _ml_gw_url()
+    if (_ml_gw_cache["data"] is not None
+            and _ml_gw_cache["url"] == location
+            and now - _ml_gw_cache["fetched"] < ttl):
+        return _ml_gw_cache["data"]
+    if location.startswith(("https://", "http://")):
+        data = json.loads(_fetch(location).decode("utf-8"))
+    else:
+        path = Path(location[7:] if location.startswith("file://") else location)
+        data = json.loads(path.read_text(encoding="utf-8"))
+    _ml_gw_cache["data"] = data
+    _ml_gw_cache["fetched"] = now
+    _ml_gw_cache["url"] = location
+    return data
+
+
+def _ml_gw_payload_path(file: dict) -> Path:
+    """Resolve an ML-GW file locally when LIBRPA_DB_ML_GW_URL is local, else via _payload_path."""
+    location = _ml_gw_url()
+    if not location.startswith(("https://", "http://")):
+        catalog_path = Path(location[7:] if location.startswith("file://") else location).resolve()
+        for base in (catalog_path.parent, catalog_path.parent.parent, catalog_path.parent.parent.parent):
+            candidate = base / str(file.get("path", ""))
+            if candidate.is_file():
+                expected = file.get("sha256")
+                if isinstance(expected, str) and _sha256_of(candidate) != expected:
+                    raise RuntimeError(f"SHA-256 mismatch at {candidate}")
+                return candidate
+    return _payload_path(file)
 
 
 def _records() -> list:
@@ -910,6 +949,157 @@ def tool_get_basis_set(arguments: dict) -> dict:
             "linked_calculations": linked}
 
 
+def _ml_gw_page_url(case_id: str) -> str:
+    return f"{_site_root()}/database/#/ml-gw/{quote(str(case_id), safe='')}"
+
+
+def _find_ml_gw_case(case_id: str) -> dict:
+    cases = _load_ml_gw().get("cases", [])
+    for entry in cases:
+        if entry.get("id") == case_id:
+            return entry
+    known = ", ".join(entry.get("id", "?") for entry in cases[:8])
+    raise KeyError(f"unknown ML-GW case id {case_id!r} (available: {known}); "
+                   "use list_ml_gw_cases to find ids")
+
+
+def tool_list_ml_gw_cases(arguments: dict) -> dict:
+    data = _load_ml_gw()
+    material = str(arguments.get("material") or "").strip().lower()
+    stacking = str(arguments.get("stacking") or "").strip().lower()
+    model_id = str(arguments.get("model_id") or "").strip()
+    angle_min = _optional_number(arguments, "twist_angle_min")
+    angle_max = _optional_number(arguments, "twist_angle_max")
+
+    models = [
+        {
+            "id": m.get("id"),
+            "name": m.get("name"),
+            "version": m.get("version"),
+            "target": m.get("target"),
+            "solver": m.get("solver"),
+            "validation_metrics": m.get("validation_metrics"),
+            "repository_url": m.get("repository_url"),
+        }
+        for m in data.get("models", [])
+    ]
+    cases = []
+    for entry in data.get("cases", []):
+        if material and material not in str(entry.get("material") or "").lower() and material not in str(entry.get("formula") or "").lower():
+            continue
+        if stacking and stacking not in str(entry.get("stacking") or "").lower():
+            continue
+        if model_id and entry.get("model_id") != model_id:
+            continue
+        angle = entry.get("twist_angle_deg")
+        if angle_min is not None and (not _number(angle) or angle < angle_min):
+            continue
+        if angle_max is not None and (not _number(angle) or angle > angle_max):
+            continue
+        cases.append({
+            "id": entry.get("id"),
+            "title": entry.get("title"),
+            "material": entry.get("material"),
+            "formula": entry.get("formula"),
+            "dimension": entry.get("dimension"),
+            "twist_angle_deg": angle,
+            "stacking": entry.get("stacking"),
+            "natoms": entry.get("natoms"),
+            "norb": entry.get("norb"),
+            "inference_time_s": entry.get("inference_time_s"),
+            "model_id": entry.get("model_id"),
+            "metrics": entry.get("metrics"),
+            "exact_gw_ref": entry.get("exact_gw_ref"),
+            "page_url": _ml_gw_page_url(entry.get("id", "")),
+        })
+    return {
+        "section": "ML-GW",
+        "note": "Machine-learned quasiparticle GW predictions kept separate from the first-principles catalog.",
+        "models": models,
+        "count": len(cases),
+        "cases": cases,
+    }
+
+
+def tool_get_ml_gw_case(arguments: dict) -> dict:
+    data = _load_ml_gw()
+    entry = _find_ml_gw_case(str(arguments.get("case_id", "")))
+    model = next((m for m in data.get("models", []) if m.get("id") == entry.get("model_id")), None)
+    files = [
+        {
+            "role": f.get("role"),
+            "path": f.get("path"),
+            "name": f.get("name"),
+            "label": f.get("label"),
+            "size_bytes": f.get("size_bytes"),
+            "sha256": f.get("sha256"),
+            "url": _file_url(f),
+        }
+        for f in entry.get("files", [])
+    ]
+    out = dict(entry)
+    out["files"] = files
+    if isinstance(entry.get("record_file"), dict):
+        rf = dict(entry["record_file"])
+        rf["url"] = _file_url(rf)
+        out["record_file"] = rf
+    out["model"] = model
+    out["page_url"] = _ml_gw_page_url(entry.get("id", ""))
+    return out
+
+
+def tool_get_ml_gw_bands(arguments: dict) -> dict:
+    entry = _find_ml_gw_case(str(arguments.get("case_id", "")))
+    method = str(arguments.get("method") or "both").lower()
+    if method not in {"both", "ml_gw", "pbe"}:
+        raise ValueError("method must be one of 'both', 'ml_gw', 'pbe'")
+    emin = _optional_number(arguments, "emin_ev")
+    emax = _optional_number(arguments, "emax_ev")
+    bands_file = next((f for f in entry.get("files", []) if f.get("role") == "bands_json"), None)
+    if bands_file is None:
+        raise ValueError(f"no bands_json file declared for ML-GW case {entry.get('id')!r}")
+    payload = json.loads(_ml_gw_payload_path(bands_file).read_text(encoding="utf-8"))
+    s_path = payload.get("s_path", [])
+    bands_pbe = payload.get("bands_pbe", [])
+    bands_gw = payload.get("bands_ml_gw", [])
+    n_bands = len(bands_gw[0]) if bands_gw else (len(bands_pbe[0]) if bands_pbe else 0)
+    keep = []
+    for b in range(n_bands):
+        vals = []
+        if method in ("both", "pbe") and bands_pbe:
+            vals.extend(row[b] for row in bands_pbe)
+        if method in ("both", "ml_gw") and bands_gw:
+            vals.extend(row[b] for row in bands_gw)
+        if not vals:
+            continue
+        if emin is not None and max(vals) < emin:
+            continue
+        if emax is not None and min(vals) > emax:
+            continue
+        keep.append(b)
+    result = {
+        "case_id": entry.get("id"),
+        "method": method,
+        "source_path": bands_file.get("path"),
+        "sha256_verified": True,
+        "solver": payload.get("solver"),
+        "sigma_d_ev": payload.get("sigma_d_ev"),
+        "energy_reference": payload.get("energy_reference"),
+        "n_kpoints": len(s_path),
+        "n_bands_total": n_bands,
+        "n_bands_returned": len(keep),
+        "band_indices": keep,
+        "s_path": s_path,
+        "ticks": payload.get("ticks", []),
+        "labels": payload.get("labels", []),
+    }
+    if method in ("both", "pbe"):
+        result["bands_pbe"] = [[row[b] for b in keep] for row in bands_pbe]
+    if method in ("both", "ml_gw"):
+        result["bands_ml_gw"] = [[row[b] for b in keep] for row in bands_gw]
+    return result
+
+
 CONTRIBUTION_GUIDE = {
     "principle": "The database has no write API. A new calculation is a GitHub pull request: CI runs the "
                  "repository gates on it, a maintainer reviews it, and merging publishes it.",
@@ -1078,6 +1268,42 @@ TOOLS = [
         }, "required": ["set_id"]},
     },
     {
+        "name": "list_ml_gw_cases",
+        "title": "List ML-GW predictions",
+        "description": "List frozen ML-GW models and twisted 2D moire supercell predictions from the standalone "
+                       "ML-GW section (separate from first-principles calculations). Filter by material, stacking, "
+                       "model_id, or twist-angle range.",
+        "inputSchema": {"type": "object", "properties": {
+            "material": {"type": "string", "description": "e.g. 'MoS2'"},
+            "stacking": {"type": "string", "description": "e.g. '3R' or '2H'"},
+            "model_id": {"type": "string", "description": "e.g. 'hamgnngw-v8p1-ep386'"},
+            "twist_angle_min": {"type": "number", "description": "minimum twist angle in degrees"},
+            "twist_angle_max": {"type": "number", "description": "maximum twist angle in degrees"},
+        }},
+    },
+    {
+        "name": "get_ml_gw_case",
+        "title": "Get one ML-GW case",
+        "description": "Return one ML-GW twisted supercell case by id, including model provenance, PBE vs ML-GW "
+                       "gap and valley metrics, and SHA-256-anchored STRU, bands.json, and figure URLs.",
+        "inputSchema": {"type": "object", "properties": {
+            "case_id": {"type": "string", "description": "e.g. 'mos2-2l-twist-21p79-3r'"},
+        }, "required": ["case_id"]},
+    },
+    {
+        "name": "get_ml_gw_bands",
+        "title": "Get ML-GW band curves",
+        "description": "Fetch and SHA-256-verify dense PBE and ML-GW band curves along the high-symmetry path "
+                       "for one ML-GW case. Optionally select method ('both', 'ml_gw', 'pbe') and an energy "
+                       "window (emin_ev, emax_ev relative to VBM = 0 eV).",
+        "inputSchema": {"type": "object", "properties": {
+            "case_id": {"type": "string", "description": "e.g. 'mos2-2l-twist-13p17-3r'"},
+            "method": {"type": "string", "enum": ["both", "ml_gw", "pbe"], "default": "both"},
+            "emin_ev": {"type": "number", "description": "lower energy bound relative to VBM (eV)"},
+            "emax_ev": {"type": "number", "description": "upper energy bound relative to VBM (eV)"},
+        }, "required": ["case_id"]},
+    },
+    {
         "name": "contribution_guide",
         "title": "How to contribute data",
         "description": "The pull-request workflow for adding a calculation: steps, gates to run locally, "
@@ -1099,12 +1325,17 @@ TOOL_FUNCTIONS = {
     "compare_gaps": tool_compare_gaps,
     "list_basis_sets": tool_list_basis_sets,
     "get_basis_set": tool_get_basis_set,
+    "list_ml_gw_cases": tool_list_ml_gw_cases,
+    "get_ml_gw_case": tool_get_ml_gw_case,
+    "get_ml_gw_bands": tool_get_ml_gw_bands,
     "contribution_guide": tool_contribution_guide,
 }
 
 RESOURCES = [
     {"uri": "librpa://overview", "name": "Database overview", "mimeType": "application/json",
      "description": "Counts per element, record type, front end, and method."},
+    {"uri": "librpa://ml-gw", "name": "ML-GW catalog", "mimeType": "application/json",
+     "description": "Standalone machine-learned GW models and twisted 2D moire supercell predictions."},
     {"uri": "librpa://contributing", "name": "Contribution guide", "mimeType": "application/json",
      "description": "The pull-request workflow for adding a calculation."},
 ]
@@ -1113,6 +1344,8 @@ RESOURCE_TEMPLATES = [
      "description": "One complete calculation record with derived values and file URLs."},
     {"uriTemplate": "librpa://basis/{set_id}", "name": "Basis set", "mimeType": "application/json",
      "description": "One basis set with payloads and linked calculations."},
+    {"uriTemplate": "librpa://ml-gw/{case_id}", "name": "ML-GW case", "mimeType": "application/json",
+     "description": "One ML-GW twisted supercell prediction with model provenance and verified file URLs."},
 ]
 
 PROMPTS = [
@@ -1132,6 +1365,10 @@ def _read_resource(uri: str) -> dict:
         value = CONTRIBUTION_GUIDE
     elif uri.startswith("librpa://record/"):
         value = tool_get_material({"record_id": uri[len("librpa://record/"):]})
+    elif uri == "librpa://ml-gw":
+        value = tool_list_ml_gw_cases({})
+    elif uri.startswith("librpa://ml-gw/"):
+        value = tool_get_ml_gw_case({"case_id": uri[len("librpa://ml-gw/"):]})
     elif uri.startswith("librpa://basis/"):
         value = tool_get_basis_set({"set_id": uri[len("librpa://basis/"):]})
     else:

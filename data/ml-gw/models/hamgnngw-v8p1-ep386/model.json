@@ -1,0 +1,50 @@
+{
+  "id": "hamgnngw-v8p1-ep386",
+  "name": "HamGNNGW V8.1 (Ep 386)",
+  "version": "V8.1-Ep386",
+  "architecture": "E(3)-equivariant GNN (11.53M parameters, R_cut = 12.0 Å, symmetric edge pruning)",
+  "target": "Static effective quasiparticle correction Hamiltonian ΔH_eff^QP(R) in native ABACUS NAO basis (Route B)",
+  "repository_url": "https://github.com/AroundPeking/HamGNNGW",
+  "dft_gw_backend": {
+    "frontend": "ABACUS (PBE, ecutwfc = 120 Ry, 2D Ewald truncation, 26 Å vacuum)",
+    "gw_engine": "LibRPA SOS-G0W0",
+    "basis_mo": "Mo_14e-4s2p2d1f-27-abf256.orb (SG15 Mo.upf)",
+    "basis_s": "S_6e-2s2p2d1f-25-abf298.orb (SG15 S.upf)"
+  },
+  "training_set": {
+    "total_configs": 122,
+    "split": {
+      "train": 117,
+      "val": 3,
+      "test": 2
+    },
+    "composition": "Untwisted 1L (3 atoms, 12×12×1 MP) and 2L (6 atoms, 9×9×1 MP) MoS2 across strains, 2H/3R sliding surfaces, interlayer corrugations, and atomic perturbations",
+    "zero_shot_twist": true
+  },
+  "solver": {
+    "id": "Sub_damp_0.05",
+    "name": "Buffered energy-damped frontier subspace projection",
+    "sigma_d_ev": 0.05,
+    "ghost_states": 0,
+    "notes": "Projects H_KS + ΔH_eff^QP onto an S-orthonormal buffered frontier PBE window with Gaussian off-diagonal damping g_mn = exp(-(e_m - e_n)^2 / (2 sigma_d^2)), preserving unitary invariance at moiré band crossings while eliminating virtual-space ghost states."
+  },
+  "validation_metrics": {
+    "val_mae_mev": 1.39,
+    "val_2l_mae_mev": 0.76,
+    "test_1l_mae_mev": 2.5,
+    "test_2l_mae_mev": 1.92,
+    "test_1l_sub_damp_mae_mev": 2.52,
+    "test_2l_sub_damp_mae_mev": 2.89,
+    "frontier_window": "VBM-3..CBM+3 (8 bands)"
+  },
+  "files": [
+    {
+      "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/figures/v8_mos2_test_bands.png",
+      "role": "figure",
+      "label": "Held-out 1L/2L MoS2 test-set quasiparticle band benchmark",
+      "name": "v8_mos2_test_bands.png",
+      "size_bytes": 619677,
+      "sha256": "dceeaa9eb13b78684dad37826b579800b1ce5d84bc9d4d4995d5d22bc7da516b"
+    }
+  ]
+}
