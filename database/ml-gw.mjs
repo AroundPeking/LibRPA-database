@@ -11,7 +11,7 @@ import {
   sceneSvg,
   structureScene,
   zoneScene,
-} from "./structure.mjs?v=20261224-ml-gw-v41";
+} from "./structure.mjs?v=20261224-ml-gw-v42";
 
 const BAND_WINDOWS = {
   full: { label: "Full (−1.5..3.0 eV)", emin: -1.5, emax: 3.0, step: 0.5 },
@@ -255,8 +255,8 @@ export function renderMlGw(data, uiState = {}) {
     const pbe = c.metrics?.pbe || {};
     const gw = c.metrics?.ml_gw || {};
     const active = activeCase && c.id === activeCase.id;
-    return `<tr class="material-row${active ? " nao-row-active" : ""}" data-mlgw-case="${esc(c.id)}">
-      <th scope="row"><strong class="material-link">${formatFormula(c.formula)} · ${c.twist_angle_deg}° (${esc(c.stacking)})</strong><span class="table-description"><code>${esc(c.id)}</code></span></th>
+    return `<tr class="material-row mlgw-case-row${active ? " is-selected" : ""}" data-mlgw-case="${esc(c.id)}" tabindex="0" aria-selected="${active ? "true" : "false"}">
+      <th scope="row"><span class="mlgw-row-title"><strong class="material-link">${formatFormula(c.formula)} · ${c.twist_angle_deg}° (${esc(c.stacking)})</strong>${active ? '<span class="mlgw-selected-pill">Selected</span>' : ""}</span><span class="table-description"><code>${esc(c.id)}</code></span></th>
       <td class="numeric">${c.natoms} / ${c.norb}</td>
       <td class="numeric">${Number.isFinite(c.inference_time_s) ? `${c.inference_time_s.toFixed(1)} s` : "—"}</td>
       <td class="numeric">${fmtNum(pbe.ind_gap_ev)} → <strong class="gw-value">${fmtNum(gw.ind_gap_ev)}</strong></td>
@@ -447,6 +447,15 @@ export function installMlGw(container, { getData, getState, onChange }) {
       if (status) status.textContent = `Structure preview unavailable: ${error.message}`;
     }
   }
+
+  container.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const row = event.target.closest("[data-mlgw-case]");
+    if (row && !event.target.closest("a,button")) {
+      event.preventDefault();
+      onChange({ caseId: row.dataset.mlgwCase });
+    }
+  });
 
   container.addEventListener("click", event => {
     const row = event.target.closest("[data-mlgw-case]");

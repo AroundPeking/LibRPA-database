@@ -90,6 +90,9 @@ test("renderMlGw and renderMlGwBandPlot produce valid interactive markup", () =>
   });
   assert.match(html, /id="ml-gw-title"/);
   assert.match(html, /ML-Predicted GW/);
+  assert.match(html, /class="material-row mlgw-case-row is-selected"/);
+  assert.match(html, /aria-selected="true"/);
+  assert.match(html, /mlgw-selected-pill/);
   assert.match(html, /data-mlgw-preset="top"/);
   assert.match(html, /data-mlgw-tile/);
   assert.match(html, /<polyline /);
@@ -115,5 +118,7 @@ test("SPA wiring in index.html, app.js, and style.css", () => {
   assert.match(appJs, /installMlGw/);
 
   assert.match(styleCss, /\.ml-gw-view/);
+  assert.match(styleCss, /\.mlgw-case-row\{cursor:pointer\}/);
+  assert.match(styleCss, /\.mlgw-case-row\.is-selected/);
   assert.doesNotMatch(styleCss, /font(?:-size)?:\s*(?:[6-9]|10|11)px/);
 });
