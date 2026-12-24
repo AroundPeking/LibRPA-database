@@ -110,7 +110,7 @@ test("SPA wiring in index.html, app.js, and style.css", () => {
   assert.match(indexHtml, /<code>get_ml_gw_case<\/code>/);
   assert.match(indexHtml, /<code>get_ml_gw_bands<\/code>/);
 
-  assert.match(appJs, /from "\.\/ml-gw\.mjs"/);
+  assert.match(appJs, /from "\.\/ml-gw\.mjs(?:\?[^"]+)?"/);
   assert.match(appJs, /renderMlGwView/);
   assert.match(appJs, /installMlGw/);
 

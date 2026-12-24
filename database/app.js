@@ -2,14 +2,14 @@ import { matchesSearch, materialSearchText, basisSearchText, normalizeSearchText
 import { esc, recordElements, MATERIAL_CLASS_LABELS } from "./records.mjs";
 import { installPreview, installBlobDownloads } from "./files.mjs";
 import { installRadial } from "./radial.mjs";
-import { installStructurePreview } from "./structure.mjs";
+import { installStructurePreview } from "./structure.mjs?v=20261224-ml-gw-v41";
 import { renderMaterial, renderBasis, installDetailActions } from "./details.mjs";
 import { buildGapComparison, renderGapOverview, renderGapChart, installGapChartTooltip } from "./gaps.mjs";
 import { gapInventory, selectedGapRecords, readGapParams, writeGapParams, syncGapControls, installGapControls } from "./gap-controls.mjs";
 import { installCoverEffects, replayCoverEntrance, startCoverCanvas } from "./cover.mjs?v=20261027-review-v29";
 import { recordFacts, filterFacts, facetCounts, sortFacts, visibleColumns, renderHeader, renderMaterialRow, factsToCsv, factsToJson, readExplorerParams, writeExplorerParams, COLUMNS, DEFAULT_COLUMNS, DEFAULT_DIRECTION, PAGE_SIZES, RECORD_TYPES, METHOD_FACETS } from "./explorer.mjs";
 import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
-import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs";
+import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs?v=20261224-ml-gw-v41";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
