@@ -53,12 +53,12 @@
           "sha256": "dceeaa9eb13b78684dad37826b579800b1ce5d84bc9d4d4995d5d22bc7da516b"
         },
         {
-          "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/figures/v8p1_twist_4angle_evolution.png",
+          "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/figures/v8p1_twist_6angle_evolution.png",
           "role": "figure",
-          "label": "Unified 4-angle twisted 2L MoS2 moiré miniband evolution (21.79° to 7.34°, 42–366 atoms)",
-          "name": "v8p1_twist_4angle_evolution.png",
-          "size_bytes": 3914083,
-          "sha256": "6cc56dc77117d648b0a3ea11f34b9648478321ae5336785181b19d1f71f6a4a2"
+          "label": "Unified 6-angle twisted 2L MoS2 moiré miniband evolution (21.79° to 5.09°, 42–762 atoms)",
+          "name": "v8p1_twist_6angle_evolution.png",
+          "size_bytes": 1976498,
+          "sha256": "33ff4d8f9fb5a10bf21d62bafec33b4e5618b491c2f4fcef65abbbc06489f9ff"
         }
       ],
       "record_path": "data/ml-gw/models/hamgnngw-v8p1-ep386/model.json"
@@ -615,6 +615,100 @@
         "role": "metadata",
         "size_bytes": 2381,
         "sha256": "f0666dd415d4d4891491617a74804ad67b48a6f569ee3c99c43ba90eaed3741a"
+      },
+      "band_summary": {
+        "n_kpoints": 16,
+        "n_bands": 50,
+        "labels": [
+          "Γ",
+          "M",
+          "K",
+          "Γ"
+        ],
+        "emin_ev": -1.5,
+        "emax_ev": 3.0
+      }
+    },
+    {
+      "id": "mos2-2l-twist-5p09-3r",
+      "title": "Twisted 2L MoS2 (5.09°, 3R-like)",
+      "model_id": "hamgnngw-v8p1-ep386",
+      "material": "MoS2",
+      "formula": "MoS2",
+      "elements": [
+        "Mo",
+        "S"
+      ],
+      "dimension": "2d",
+      "layers": 2,
+      "twist_angle_deg": 5.09,
+      "stacking": "3R-like",
+      "commensurate_indices": [
+        7,
+        6
+      ],
+      "natoms": 762,
+      "norb": 19558,
+      "n_occ": 3302,
+      "active_window": {
+        "buffered_bands": 102,
+        "plotted_bands": 50
+      },
+      "inference_time_s": 358.6,
+      "hardware": "28-core CPU (358.6 s GNN forward pass + LAPACK zhegvx frontier subspace diagonalization)",
+      "status": "predicted",
+      "exact_gw_ref": null,
+      "metrics": {
+        "pbe": {
+          "ind_gap_ev": 1.2414,
+          "dir_gap_k_ev": 1.2623,
+          "vbm_gamma_k_mev": 20.89,
+          "cbm_k_gamma_mev": -96.36,
+          "vbm_bandwidth_mev": 20.89,
+          "cbm_bandwidth_mev": 96.36
+        },
+        "ml_gw": {
+          "ind_gap_ev": 1.9618,
+          "dir_gap_k_ev": 1.9915,
+          "vbm_gamma_k_mev": 24.55,
+          "cbm_k_gamma_mev": -15.93,
+          "vbm_bandwidth_mev": 24.55,
+          "cbm_bandwidth_mev": 21.08
+        }
+      },
+      "notes": "762-atom commensurate twisted bilayer MoS2 (3R-like stacking, 19,558 NAOs). Zero-shot HamGNNGW V8.1 opens the indirect gap from 1.2414 eV (PBE) to 1.9618 eV; W_VBM is 24.6 meV (PBE 20.9 meV), while valley-dependent self-energy compresses W_CBM from 96.4 meV (PBE) down to 21.1 meV.",
+      "files": [
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-5p09-3r/STRU",
+          "role": "structure",
+          "label": "ABACUS STRU (twisted bilayer supercell)",
+          "name": "STRU",
+          "size_bytes": 25457,
+          "sha256": "c5c7a5ceaa88178d8803a7abf787be66dfcaad64b5df6efa36d17edcdd6577f8"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-5p09-3r/bands.json",
+          "role": "bands_json",
+          "label": "Dense k-path PBE & ML-GW band energies (JSON)",
+          "name": "bands.json",
+          "size_bytes": 27280,
+          "sha256": "1d896ac2e16a8a099fe31aafa4cc6c4d0620bbd99c956fdf0c7a1804c7661c0d"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-5p09-3r/figures/v8p1_twist5p1_pred_bands_smooth.png",
+          "role": "figure",
+          "label": "Zero-shot ML-GW vs PBE moiré minibands (5.09°, 3R-like)",
+          "name": "v8p1_twist5p1_pred_bands_smooth.png",
+          "size_bytes": 307666,
+          "sha256": "83c1711742b1274c1f9ad2f6a1902f3486a7349d56e9859c383846570f1f0e19"
+        }
+      ],
+      "record_file": {
+        "path": "data/ml-gw/cases/mos2-2l-twist-5p09-3r/record.json",
+        "name": "record.json",
+        "role": "metadata",
+        "size_bytes": 2381,
+        "sha256": "7ec9ef88e9455fb758c1961263bc52778add2cc8c1334654b828ca95c86d0875"
       },
       "band_summary": {
         "n_kpoints": 16,
