@@ -1,0 +1,71 @@
+{
+  "id": "mos2-2l-twist-7p34-3r",
+  "title": "Twisted 2L MoS2 (7.34°, 3R-like)",
+  "model_id": "hamgnngw-v8p1-ep386",
+  "material": "MoS2",
+  "formula": "MoS2",
+  "elements": [
+    "Mo",
+    "S"
+  ],
+  "dimension": "2d",
+  "layers": 2,
+  "twist_angle_deg": 7.34,
+  "stacking": "3R-like",
+  "commensurate_indices": [
+    5,
+    4
+  ],
+  "natoms": 366,
+  "norb": 9394,
+  "n_occ": 1586,
+  "active_window": {
+    "buffered_bands": 122,
+    "plotted_bands": 50
+  },
+  "inference_time_s": 168.0,
+  "hardware": "1× DCU (GNN forward pass) + 28-core CPU LAPACK zhegvx frontier subspace diagonalization",
+  "status": "predicted",
+  "exact_gw_ref": null,
+  "metrics": {
+    "pbe": {
+      "ind_gap_ev": 1.2444,
+      "dir_gap_k_ev": 1.309,
+      "vbm_gamma_k_mev": 64.65,
+      "cbm_k_gamma_mev": -183.84
+    },
+    "ml_gw": {
+      "ind_gap_ev": 1.9686,
+      "dir_gap_k_ev": 2.0416,
+      "vbm_gamma_k_mev": 72.24,
+      "cbm_k_gamma_mev": -34.65
+    }
+  },
+  "notes": "366-atom commensurate twisted bilayer MoS2 (3R-like stacking, 9,394 NAOs). Zero-shot HamGNNGW V8.1 opens the indirect gap from 1.2444 eV (PBE) to 1.9686 eV and compresses CBM(K-Gamma) by 149.2 meV (from -183.8 meV in PBE to -34.6 meV in ML-GW), resolving dense flat moire minibands (max CB step 25.7 meV along Gamma->M) without ghost states.",
+  "files": [
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-7p34-3r/STRU",
+      "role": "structure",
+      "label": "ABACUS STRU (twisted bilayer supercell)",
+      "name": "STRU",
+      "size_bytes": 12389,
+      "sha256": "1bc8b51f45726bcad4370615644c241312436883d4db54c9d9c1f290a3e2477f"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-7p34-3r/bands.json",
+      "role": "bands_json",
+      "label": "Dense k-path PBE & ML-GW band energies (JSON)",
+      "name": "bands.json",
+      "size_bytes": 49310,
+      "sha256": "fa8a8a155c42c31c6842f39a2f480d790d52312b7f1889d2c54dcc556b024c64"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-7p34-3r/figures/v8p1_twist7p3_pred_bands_smooth.png",
+      "role": "figure",
+      "label": "Zero-shot ML-GW vs PBE moiré minibands (7.34°, 3R-like)",
+      "name": "v8p1_twist7p3_pred_bands_smooth.png",
+      "size_bytes": 583732,
+      "sha256": "7b9f104064be52acc54b475badea6e1e5da08aec629a4717ee27cc787db8f881"
+    }
+  ]
+}

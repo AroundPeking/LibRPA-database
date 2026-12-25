@@ -25,7 +25,7 @@ test("database/ml-gw/data.json schema and SHA-256 integrity", () => {
   const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   assert.equal(data.schema_version, "1.0");
   assert.equal(data.models.length, 1);
-  assert.equal(data.cases.length, 3);
+  assert.equal(data.cases.length, 5);
 
   for (const model of data.models) {
     assert.ok(model.id && model.name);
