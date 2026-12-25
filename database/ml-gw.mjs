@@ -162,10 +162,8 @@ export function renderMlGwBandPlot(entry, bandsData, uiState = {}) {
     <div class="mlgw-band-metrics">
       <span><strong>E<sub>g</sub><sup>ind</sup>:</strong> ${fmtNum(pbe.ind_gap_ev)} → <b>${fmtNum(gw.ind_gap_ev)} eV</b></span>
       <span><strong>E<sub>g</sub><sup>K</sup>:</strong> ${fmtNum(pbe.dir_gap_k_ev)} → <b>${fmtNum(gw.dir_gap_k_ev)} eV</b></span>
-      <span><strong>VBM(Γ−K):</strong> ${fmtSignedMev(pbe.vbm_gamma_k_mev)} → <b>${fmtSignedMev(gw.vbm_gamma_k_mev)} meV</b></span>
-      <span><strong>CBM(K−Γ):</strong> ${fmtSignedMev(pbe.cbm_k_gamma_mev)} → <b>${fmtSignedMev(gw.cbm_k_gamma_mev)} meV</b></span>
-      <span><strong>W<sub>VBM</sub>:</strong> ${fmtNum(pbe.vbm_bandwidth_mev, 1)} → <b>${fmtNum(gw.vbm_bandwidth_mev, 1)} meV</b></span>
-      <span><strong>W<sub>CBM</sub>:</strong> ${fmtNum(pbe.cbm_bandwidth_mev, 1)} → <b>${fmtNum(gw.cbm_bandwidth_mev, 1)} meV</b></span>
+      <span title="Topmost valence moiré miniband bandwidth W_VBM = max_k E_VBM(k) − min_k E_VBM(k) along Γ→M→K→Γ (Γ-valley interlayer-hybridized flat band)"><strong>W<sub>VBM</sub>:</strong> ${fmtNum(pbe.vbm_bandwidth_mev, 1)} → <b>${fmtNum(gw.vbm_bandwidth_mev, 1)} meV</b></span>
+      <span title="Lowest conduction moiré miniband bandwidth W_CBM = max_k E_CBM(k) − min_k E_CBM(k) along Γ→M→K→Γ (K/Q-valley folded miniband)"><strong>W<sub>CBM</sub>:</strong> ${fmtNum(pbe.cbm_bandwidth_mev, 1)} → <b>${fmtNum(gw.cbm_bandwidth_mev, 1)} meV</b></span>
     </div>
     <div class="mlgw-card-links">
       ${bandsFile ? `<a href="${esc(fileUrl(bandsFile))}" download="${esc(bandsFile.name || "bands.json")}">Download bands.json ↓</a>` : ""}
@@ -263,8 +261,6 @@ export function renderMlGw(data, uiState = {}) {
       <td class="numeric">${Number.isFinite(c.inference_time_s) ? `${c.inference_time_s.toFixed(1)} s` : "—"}</td>
       <td class="numeric">${fmtNum(pbe.ind_gap_ev)} → <strong class="gw-value">${fmtNum(gw.ind_gap_ev)}</strong></td>
       <td class="numeric">${fmtNum(pbe.dir_gap_k_ev)} → <strong class="gw-value">${fmtNum(gw.dir_gap_k_ev)}</strong></td>
-      <td class="numeric">${fmtSignedMev(pbe.vbm_gamma_k_mev)} → ${fmtSignedMev(gw.vbm_gamma_k_mev)}</td>
-      <td class="numeric">${fmtSignedMev(pbe.cbm_k_gamma_mev)} → ${fmtSignedMev(gw.cbm_k_gamma_mev)}</td>
       <td class="numeric">${fmtNum(pbe.vbm_bandwidth_mev, 1)} → <strong class="gw-value">${fmtNum(gw.vbm_bandwidth_mev, 1)}</strong></td>
       <td class="numeric">${fmtNum(pbe.cbm_bandwidth_mev, 1)} → <strong class="gw-value">${fmtNum(gw.cbm_bandwidth_mev, 1)}</strong></td>
       <td>${c.exact_gw_ref ? `<a href="#/material/${encodeURIComponent(c.exact_gw_ref)}">Linked ↗</a>` : '<span class="nao-badge nao-badge-pending">Pending</span>'}</td>
@@ -296,7 +292,7 @@ export function renderMlGw(data, uiState = {}) {
       <div class="catalog-toolbar">
         <div>
           <h2 id="mlgw-cases-title">Twisted 2L MoS₂ predictions</h2>
-          <p>Select any row to inspect its interactive PBE vs ML-GW band structure and crystal structure. All gaps in eV; valley offsets in meV.</p>
+          <p>Select any row to inspect its interactive PBE vs ML-GW band structure and crystal structure. Gaps in eV; moiré miniband bandwidths in meV, evaluated along Γ→M→K→Γ as <code>W = max<sub>k</sub> E<sub>n</sub>(k) − min<sub>k</sub> E<sub>n</sub>(k)</code> for the topmost valence band (<strong>W<sub>VBM</sub></strong>, the Γ-valley interlayer-hybridized band standardly quoted as the flat-band bandwidth in twisted MoS₂) and the lowest conduction band (<strong>W<sub>CBM</sub></strong>, K/Q-valley folded miniband).</p>
         </div>
       </div>
       <div class="catalog">
@@ -309,10 +305,8 @@ export function renderMlGw(data, uiState = {}) {
                 <th scope="col" class="numeric">Time (1 DCU)</th>
                 <th scope="col" class="numeric">E<sub>g</sub><sup>ind</sup> PBE → ML-GW (eV)</th>
                 <th scope="col" class="numeric">E<sub>g</sub><sup>K</sup> PBE → ML-GW (eV)</th>
-                <th scope="col" class="numeric">VBM(Γ−K) (meV)</th>
-                <th scope="col" class="numeric">CBM(K−Γ) (meV)</th>
-                <th scope="col" class="numeric">W<sub>VBM</sub> (meV)</th>
-                <th scope="col" class="numeric">W<sub>CBM</sub> (meV)</th>
+                <th scope="col" class="numeric" title="Topmost valence moiré band bandwidth: max_k E_VBM(k) − min_k E_VBM(k) along Γ→M→K→Γ">W<sub>VBM</sub> PBE → ML-GW (meV)</th>
+                <th scope="col" class="numeric" title="Lowest conduction moiré band bandwidth: max_k E_CBM(k) − min_k E_CBM(k) along Γ→M→K→Γ">W<sub>CBM</sub> PBE → ML-GW (meV)</th>
                 <th scope="col">Exact GW</th>
               </tr>
             </thead>
