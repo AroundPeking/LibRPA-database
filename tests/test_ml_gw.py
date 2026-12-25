@@ -48,7 +48,7 @@ class MlGwMcpToolsTests(unittest.TestCase):
         all_cases = server.tool_list_ml_gw_cases({})
         self.assertEqual(all_cases["section"], "ML-GW")
         self.assertEqual(len(all_cases["models"]), 1)
-        self.assertEqual(all_cases["count"], 7)
+        self.assertEqual(all_cases["count"], 8)
         ids = {c["id"] for c in all_cases["cases"]}
         self.assertEqual(
             ids,
@@ -60,6 +60,7 @@ class MlGwMcpToolsTests(unittest.TestCase):
                 "mos2-2l-twist-7p34-3r",
                 "mos2-2l-twist-6p01-3r",
                 "mos2-2l-twist-5p09-3r",
+                "mos2-2l-twist-4p41-3r",
             },
         )
 
@@ -68,7 +69,7 @@ class MlGwMcpToolsTests(unittest.TestCase):
         self.assertEqual(only_2h["cases"][0]["id"], "mos2-2l-twist-21p79-2h")
 
         small_angle = server.tool_list_ml_gw_cases({"twist_angle_max": 15.0})
-        self.assertEqual(small_angle["count"], 5)
+        self.assertEqual(small_angle["count"], 6)
         self.assertEqual(
             {c["id"] for c in small_angle["cases"]},
             {
@@ -77,6 +78,7 @@ class MlGwMcpToolsTests(unittest.TestCase):
                 "mos2-2l-twist-7p34-3r",
                 "mos2-2l-twist-6p01-3r",
                 "mos2-2l-twist-5p09-3r",
+                "mos2-2l-twist-4p41-3r",
             },
         )
 
@@ -118,7 +120,7 @@ class MlGwMcpToolsTests(unittest.TestCase):
     def test_ml_gw_resources(self) -> None:
         res_all = server._read_resource("librpa://ml-gw")
         parsed_all = json.loads(res_all["contents"][0]["text"])
-        self.assertEqual(parsed_all["count"], 7)
+        self.assertEqual(parsed_all["count"], 8)
 
         res_one = server._read_resource("librpa://ml-gw/mos2-2l-twist-21p79-2h")
         parsed_one = json.loads(res_one["contents"][0]["text"])

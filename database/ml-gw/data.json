@@ -53,12 +53,12 @@
           "sha256": "dceeaa9eb13b78684dad37826b579800b1ce5d84bc9d4d4995d5d22bc7da516b"
         },
         {
-          "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/figures/v8p1_twist_6angle_evolution.png",
+          "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/figures/v8p1_twist_7angle_evolution.png",
           "role": "figure",
-          "label": "Unified 6-angle twisted 2L MoS2 moiré miniband evolution (21.79° to 5.09°, 42–762 atoms)",
-          "name": "v8p1_twist_6angle_evolution.png",
-          "size_bytes": 1976498,
-          "sha256": "33ff4d8f9fb5a10bf21d62bafec33b4e5618b491c2f4fcef65abbbc06489f9ff"
+          "label": "Unified 7-angle twisted 2L MoS2 moiré miniband evolution (21.79° to 4.41° relaxed, 42–1,014 atoms)",
+          "name": "v8p1_twist_7angle_evolution.png",
+          "size_bytes": 2138964,
+          "sha256": "9754904d32f8baa8187e3ce60fd5bd3312ce0ae2e5be37a8491122ab801ee195"
         }
       ],
       "record_path": "data/ml-gw/models/hamgnngw-v8p1-ep386/model.json"
@@ -709,6 +709,100 @@
         "role": "metadata",
         "size_bytes": 2381,
         "sha256": "7ec9ef88e9455fb758c1961263bc52778add2cc8c1334654b828ca95c86d0875"
+      },
+      "band_summary": {
+        "n_kpoints": 16,
+        "n_bands": 50,
+        "labels": [
+          "Γ",
+          "M",
+          "K",
+          "Γ"
+        ],
+        "emin_ev": -1.5,
+        "emax_ev": 3.0
+      }
+    },
+    {
+      "id": "mos2-2l-twist-4p41-3r",
+      "title": "Twisted 2L MoS2 (4.41°, 3R-like, Relaxed)",
+      "model_id": "hamgnngw-v8p1-ep386",
+      "material": "MoS2",
+      "formula": "MoS2",
+      "elements": [
+        "Mo",
+        "S"
+      ],
+      "dimension": "2d",
+      "layers": 2,
+      "twist_angle_deg": 4.41,
+      "stacking": "3R-like",
+      "commensurate_indices": [
+        8,
+        7
+      ],
+      "natoms": 1014,
+      "norb": 26026,
+      "n_occ": 4394,
+      "active_window": {
+        "buffered_bands": 102,
+        "plotted_bands": 50
+      },
+      "inference_time_s": 465.7,
+      "hardware": "15 × 28-core CPU nodes in parallel (465.7 s GNN forward pass + per-k LAPACK zhegvx frontier subspace diagonalization)",
+      "status": "predicted",
+      "exact_gw_ref": null,
+      "metrics": {
+        "pbe": {
+          "ind_gap_ev": 1.2573,
+          "dir_gap_k_ev": 1.2783,
+          "vbm_gamma_k_mev": 21.03,
+          "cbm_k_gamma_mev": -63.57,
+          "vbm_bandwidth_mev": 21.03,
+          "cbm_bandwidth_mev": 63.57
+        },
+        "ml_gw": {
+          "ind_gap_ev": 1.9863,
+          "dir_gap_k_ev": 2.0085,
+          "vbm_gamma_k_mev": 22.25,
+          "cbm_k_gamma_mev": -56.07,
+          "vbm_bandwidth_mev": 22.25,
+          "cbm_bandwidth_mev": 56.07
+        }
+      },
+      "notes": "1,014-atom LAMMPS SW+ILP relaxed commensurate twisted bilayer MoS2 (4.41°, 3R-like stacking, 26,026 NAOs, out-of-plane corrugation Δz_Mo = 0.27 Å). Zero-shot HamGNNGW V8.1 opens the indirect gap from 1.2573 eV (PBE) to 1.9863 eV; W_VBM is 22.2 meV (PBE 21.0 meV), while valley-dependent self-energy compresses W_CBM from 63.6 meV (PBE) down to 56.1 meV.",
+      "files": [
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-4p41-3r/STRU",
+          "role": "structure",
+          "label": "ABACUS STRU (LAMMPS-relaxed twisted bilayer supercell)",
+          "name": "STRU",
+          "size_bytes": 45941,
+          "sha256": "5291bbf85d157c7ed68573120da9fa1f231e1e0c9dd1cd7e1d34bc67c00f8c10"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-4p41-3r/bands.json",
+          "role": "bands_json",
+          "label": "Dense k-path PBE & ML-GW band energies (JSON)",
+          "name": "bands.json",
+          "size_bytes": 27273,
+          "sha256": "03bb080d9c429f61d4e58bae65520fbc85354e0a603287eab2fec541c0f53fba"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-4p41-3r/figures/v8p1_twist4p4_pred_bands_smooth.png",
+          "role": "figure",
+          "label": "Zero-shot ML-GW vs PBE moiré minibands (4.41°, 3R-like relaxed)",
+          "name": "v8p1_twist4p4_pred_bands_smooth.png",
+          "size_bytes": 291088,
+          "sha256": "f660eecd43341d04a381de7d0c9bd911549887d1e029b517fed1904d0635a297"
+        }
+      ],
+      "record_file": {
+        "path": "data/ml-gw/cases/mos2-2l-twist-4p41-3r/record.json",
+        "name": "record.json",
+        "role": "metadata",
+        "size_bytes": 2519,
+        "sha256": "66c816e8bd309cece7fc42e534e1659255424141b1157c6235c3fb569de0de20"
       },
       "band_summary": {
         "n_kpoints": 16,
