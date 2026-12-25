@@ -534,6 +534,100 @@
         "emin_ev": -1.5,
         "emax_ev": 3.0
       }
+    },
+    {
+      "id": "mos2-2l-twist-6p01-3r",
+      "title": "Twisted 2L MoS2 (6.01°, 3R-like)",
+      "model_id": "hamgnngw-v8p1-ep386",
+      "material": "MoS2",
+      "formula": "MoS2",
+      "elements": [
+        "Mo",
+        "S"
+      ],
+      "dimension": "2d",
+      "layers": 2,
+      "twist_angle_deg": 6.01,
+      "stacking": "3R-like",
+      "commensurate_indices": [
+        6,
+        5
+      ],
+      "natoms": 546,
+      "norb": 14014,
+      "n_occ": 2366,
+      "active_window": {
+        "buffered_bands": 102,
+        "plotted_bands": 50
+      },
+      "inference_time_s": 265.5,
+      "hardware": "28-core CPU (265.5 s GNN forward pass + LAPACK zhegvx frontier subspace diagonalization)",
+      "status": "predicted",
+      "exact_gw_ref": null,
+      "metrics": {
+        "pbe": {
+          "ind_gap_ev": 1.2431,
+          "dir_gap_k_ev": 1.2793,
+          "vbm_gamma_k_mev": 36.25,
+          "cbm_k_gamma_mev": -130.53,
+          "vbm_bandwidth_mev": 36.25,
+          "cbm_bandwidth_mev": 130.53
+        },
+        "ml_gw": {
+          "ind_gap_ev": 1.9649,
+          "dir_gap_k_ev": 2.0099,
+          "vbm_gamma_k_mev": 41.5,
+          "cbm_k_gamma_mev": -6.35,
+          "vbm_bandwidth_mev": 41.5,
+          "cbm_bandwidth_mev": 27.68
+        }
+      },
+      "notes": "546-atom commensurate twisted bilayer MoS2 (3R-like stacking, 14,014 NAOs). Zero-shot HamGNNGW V8.1 opens the indirect gap from 1.2431 eV (PBE) to 1.9649 eV; W_VBM is 41.5 meV (PBE 36.2 meV), while valley-dependent self-energy compresses W_CBM from 130.5 meV (PBE) down to 27.7 meV.",
+      "files": [
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-6p01-3r/STRU",
+          "role": "structure",
+          "label": "ABACUS STRU (twisted bilayer supercell)",
+          "name": "STRU",
+          "size_bytes": 18329,
+          "sha256": "3a4da72411f1b4ca8f91acd437786da263115e21894941621bcaaac04473f2b0"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-6p01-3r/bands.json",
+          "role": "bands_json",
+          "label": "Dense k-path PBE & ML-GW band energies (JSON)",
+          "name": "bands.json",
+          "size_bytes": 25671,
+          "sha256": "c71c395d316d377973ec7fb500858c34585f72bdc98bc0d319d5831d044386d8"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-6p01-3r/figures/v8p1_twist6p0_pred_bands_smooth.png",
+          "role": "figure",
+          "label": "Zero-shot ML-GW vs PBE moiré minibands (6.01°, 3R-like)",
+          "name": "v8p1_twist6p0_pred_bands_smooth.png",
+          "size_bytes": 518328,
+          "sha256": "d3f314fdb4aa598215bbd3fdbf0cedecedf4fdbfa5941e28f5793d60169c3150"
+        }
+      ],
+      "record_file": {
+        "path": "data/ml-gw/cases/mos2-2l-twist-6p01-3r/record.json",
+        "name": "record.json",
+        "role": "metadata",
+        "size_bytes": 2381,
+        "sha256": "f0666dd415d4d4891491617a74804ad67b48a6f569ee3c99c43ba90eaed3741a"
+      },
+      "band_summary": {
+        "n_kpoints": 16,
+        "n_bands": 50,
+        "labels": [
+          "Γ",
+          "M",
+          "K",
+          "Γ"
+        ],
+        "emin_ev": -1.5,
+        "emax_ev": 3.0
+      }
     }
   ]
 }
