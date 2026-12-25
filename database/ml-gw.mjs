@@ -11,7 +11,7 @@ import {
   sceneSvg,
   structureScene,
   zoneScene,
-} from "./structure.mjs?v=20261224-ml-gw-v42";
+} from "./structure.mjs?v=20261225-ml-gw-v43";
 
 const BAND_WINDOWS = {
   full: { label: "Full (−1.5..3.0 eV)", emin: -1.5, emax: 3.0, step: 0.5 },
