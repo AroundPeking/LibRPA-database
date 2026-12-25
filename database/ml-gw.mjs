@@ -164,6 +164,8 @@ export function renderMlGwBandPlot(entry, bandsData, uiState = {}) {
       <span><strong>E<sub>g</sub><sup>K</sup>:</strong> ${fmtNum(pbe.dir_gap_k_ev)} → <b>${fmtNum(gw.dir_gap_k_ev)} eV</b></span>
       <span><strong>VBM(Γ−K):</strong> ${fmtSignedMev(pbe.vbm_gamma_k_mev)} → <b>${fmtSignedMev(gw.vbm_gamma_k_mev)} meV</b></span>
       <span><strong>CBM(K−Γ):</strong> ${fmtSignedMev(pbe.cbm_k_gamma_mev)} → <b>${fmtSignedMev(gw.cbm_k_gamma_mev)} meV</b></span>
+      <span><strong>W<sub>VBM</sub>:</strong> ${fmtNum(pbe.vbm_bandwidth_mev, 1)} → <b>${fmtNum(gw.vbm_bandwidth_mev, 1)} meV</b></span>
+      <span><strong>W<sub>CBM</sub>:</strong> ${fmtNum(pbe.cbm_bandwidth_mev, 1)} → <b>${fmtNum(gw.cbm_bandwidth_mev, 1)} meV</b></span>
     </div>
     <div class="mlgw-card-links">
       ${bandsFile ? `<a href="${esc(fileUrl(bandsFile))}" download="${esc(bandsFile.name || "bands.json")}">Download bands.json ↓</a>` : ""}
@@ -263,6 +265,8 @@ export function renderMlGw(data, uiState = {}) {
       <td class="numeric">${fmtNum(pbe.dir_gap_k_ev)} → <strong class="gw-value">${fmtNum(gw.dir_gap_k_ev)}</strong></td>
       <td class="numeric">${fmtSignedMev(pbe.vbm_gamma_k_mev)} → ${fmtSignedMev(gw.vbm_gamma_k_mev)}</td>
       <td class="numeric">${fmtSignedMev(pbe.cbm_k_gamma_mev)} → ${fmtSignedMev(gw.cbm_k_gamma_mev)}</td>
+      <td class="numeric">${fmtNum(pbe.vbm_bandwidth_mev, 1)} → <strong class="gw-value">${fmtNum(gw.vbm_bandwidth_mev, 1)}</strong></td>
+      <td class="numeric">${fmtNum(pbe.cbm_bandwidth_mev, 1)} → <strong class="gw-value">${fmtNum(gw.cbm_bandwidth_mev, 1)}</strong></td>
       <td>${c.exact_gw_ref ? `<a href="#/material/${encodeURIComponent(c.exact_gw_ref)}">Linked ↗</a>` : '<span class="nao-badge nao-badge-pending">Pending</span>'}</td>
     </tr>`;
   }).join("");
@@ -307,6 +311,8 @@ export function renderMlGw(data, uiState = {}) {
                 <th scope="col" class="numeric">E<sub>g</sub><sup>K</sup> PBE → ML-GW (eV)</th>
                 <th scope="col" class="numeric">VBM(Γ−K) (meV)</th>
                 <th scope="col" class="numeric">CBM(K−Γ) (meV)</th>
+                <th scope="col" class="numeric">W<sub>VBM</sub> (meV)</th>
+                <th scope="col" class="numeric">W<sub>CBM</sub> (meV)</th>
                 <th scope="col">Exact GW</th>
               </tr>
             </thead>
