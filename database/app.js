@@ -9,12 +9,13 @@ import { gapInventory, selectedGapRecords, readGapParams, writeGapParams, syncGa
 import { installCoverEffects, replayCoverEntrance, startCoverCanvas } from "./cover.mjs?v=20261027-review-v29";
 import { recordFacts, filterFacts, facetCounts, sortFacts, visibleColumns, renderHeader, renderMaterialRow, factsToCsv, factsToJson, readExplorerParams, writeExplorerParams, COLUMNS, DEFAULT_COLUMNS, DEFAULT_DIRECTION, PAGE_SIZES, RECORD_TYPES, METHOD_FACETS } from "./explorer.mjs";
 import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
+import { renderNaoBenchmark, installNaoBenchmark } from "./nao-benchmark.mjs?v=20261226-nao-v1";
 import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs?v=20261226-ml-gw-v47";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const DEFAULTS = { query: "", elements: [], elementMode: "all", dimension: "all", materialClass: "all", software: "all", type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all", sort: "material", dir: "asc", page: 1, size: PAGE_SIZES[0] };
-const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, mlGwData: null, mlGwUi: { caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map() } };
+const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, naoData: null, naoUi: { element: null, systemId: null, bandMode: "gw", bandMethods: null }, mlGwData: null, mlGwUi: { caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map() } };
 let bySet = new Map();
 let mlGwController = null;
 let elements = [];
@@ -224,7 +225,7 @@ function listHash() {
 }
 
 function showView(name) {
-  for (const [view, id] of [["landing", "#landing-view"], ["home", "#home-view"], ["detail", "#detail-view"], ["ml-gw", "#ml-gw-view"], ["agents", "#agents-view"]]) $(id).hidden = view !== name;
+  for (const [view, id] of [["landing", "#landing-view"], ["home", "#home-view"], ["detail", "#detail-view"], ["nao-benchmark", "#nao-benchmark-view"], ["ml-gw", "#ml-gw-view"], ["agents", "#agents-view"]]) $(id).hidden = view !== name;
   document.body.classList.toggle("cover-mode", name === "landing");
 }
 
@@ -250,6 +251,41 @@ function renderAgents() {
   const heading = $("#agents-title");
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
+}
+
+async function renderNaoBenchmarkView(target = null, { scrollTop = true } = {}) {
+  showView("nao-benchmark");
+  document.title = "NAO benchmark · LibRPA";
+  markNavigation("nao-benchmark");
+  if (!state.naoData) {
+    $("#nao-benchmark-view").innerHTML = '<div class="detail-loading"><p>Loading NAO benchmark…</p></div>';
+    try {
+      const resp = await fetch("nao-benchmark/data.json?v=20261226-nao-v1", { cache: "no-cache" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      state.naoData = await resp.json();
+    } catch (error) {
+      $("#nao-benchmark-view").innerHTML = `<div class="notice warning" role="alert"><strong>NAO benchmark unavailable.</strong><p>${esc(error.message)}</p></div>`;
+      return;
+    }
+  }
+  if (target) {
+    const sys = (state.naoData.systems || []).find(s => s.id.toLowerCase() === target.toLowerCase());
+    if (sys) {
+      state.naoUi.systemId = sys.id;
+      state.naoUi.element = sys.elements?.[0] || null;
+    } else if (ELEMENT_BY_SYMBOL.has(target)) {
+      state.naoUi.element = target;
+      const linked = (state.naoData.systems || []).find(s => (s.elements || []).includes(target));
+      state.naoUi.systemId = linked?.id || null;
+    }
+  }
+  $("#nao-benchmark-view").innerHTML = renderNaoBenchmark(state.naoData, state.naoUi);
+  $("#nao-benchmark-view .radial-file[open] [data-radial-load]")?.click();
+  if (scrollTop) {
+    window.scrollTo(0, 0);
+    const heading = $("#nao-benchmark-title");
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  }
 }
 
 async function renderMlGwView(target = null, { scrollTop = true } = {}) {
@@ -439,6 +475,13 @@ async function route() {
   }
   if ((path === "#/" || path === "#" || path === "") && !params.size) { renderLanding(); return; }
   if (path === "#/agents") { renderAgents(); return; }
+  const naoMatch = path.match(/^#\/nao-benchmark(?:\/([^?]+))?$/);
+  if (naoMatch) {
+    let target = null;
+    try { target = naoMatch[1] ? decodeURIComponent(naoMatch[1]) : null; } catch { target = null; }
+    await renderNaoBenchmarkView(target);
+    return;
+  }
   const mlGwMatch = path.match(/^#\/ml-gw(?:\/([^?]+))?$/);
   if (mlGwMatch) {
     let target = null;
@@ -601,8 +644,20 @@ async function start() {
   installPreview($("#file-preview"));
   installBlobDownloads();
   installRadial($("#detail-view"));
+  installRadial($("#nao-benchmark-view"));
   installStructurePreview($("#detail-view"), () => state.currentRecord);
   installDetailActions($("#detail-view"), () => state.currentRecord);
+  installNaoBenchmark($("#nao-benchmark-view"), {
+    getData: () => state.naoData,
+    getState: () => state.naoUi,
+    onChange: patch => {
+      Object.assign(state.naoUi, patch);
+      const nextSlug = state.naoUi.systemId || state.naoUi.element;
+      const nextHash = nextSlug ? `#/nao-benchmark/${encodeURIComponent(nextSlug)}` : "#/nao-benchmark";
+      if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
+      renderNaoBenchmarkView(null, { scrollTop: false });
+    }
+  });
   mlGwController = installMlGw($("#ml-gw-view"), {
     getData: () => state.mlGwData,
     getState: () => state.mlGwUi,
