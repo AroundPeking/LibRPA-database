@@ -160,6 +160,9 @@ test("renderBandComparison renders awaiting dense-band state and dense interacti
   assert.match(realSvg, /<polyline /);
   assert.match(realSvg, /name="naoBandMode" value="both" checked/);
   assert.match(realSvg, /data-nao-band-method="gw_tzdp" checked/);
+  const customWin = renderBandComparison(denseMock, realData.methods, { bandMode: "gw", bandEmin: -2, bandEmax: 5 });
+  assert.match(customWin, /data-nao-band-emin value="-2"/);
+  assert.match(customWin, /data-nao-band-emax value="5"/);
 });
 
 test("renderRadialSmoothnessSection and renderArchivedFilesSection cover binary systems cleanly", () => {

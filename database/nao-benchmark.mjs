@@ -232,8 +232,11 @@ export function renderBandComparison(system, methods, uiState) {
     const kDist = bands.k_dist;
     const xMin = kDist[0] ?? 0;
     const xMax = kDist[kDist.length - 1] ?? 1;
-    const yMin = Number.isFinite(bands.emin_ev) ? bands.emin_ev : -6;
-    const yMax = Number.isFinite(bands.emax_ev) ? bands.emax_ev : 8;
+    const defaultYMin = Number.isFinite(bands.emin_ev) ? bands.emin_ev : -6;
+    const defaultYMax = Number.isFinite(bands.emax_ev) ? bands.emax_ev : 8;
+    let yMin = Number.isFinite(uiState.bandEmin) ? uiState.bandEmin : defaultYMin;
+    let yMax = Number.isFinite(uiState.bandEmax) ? uiState.bandEmax : defaultYMax;
+    if (yMax <= yMin + 0.5) { yMin = defaultYMin; yMax = defaultYMax; }
 
     const W = 680, H = 340;
     const pad = { top: 20, right: 20, bottom: 42, left: 54 };
@@ -242,8 +245,10 @@ export function renderBandComparison(system, methods, uiState) {
     const xOf = x => pad.left + (xMax > xMin ? ((x - xMin) / (xMax - xMin)) * plotW : 0);
     const yOf = y => pad.top + plotH * (1 - (y - yMin) / (yMax - yMin));
 
+    const ySpan = yMax - yMin;
+    const yStep = ySpan <= 6 ? 1 : ySpan <= 16 ? 2 : ySpan <= 30 ? 4 : 5;
     const yTicks = [];
-    for (let y = Math.ceil(yMin / 2) * 2; y <= yMax; y += 2) yTicks.push(y);
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-9; y += yStep) yTicks.push(Number(y.toFixed(2)));
     const yGrid = yTicks.map(y => {
       const py = yOf(y);
       const cls = y === 0 ? "chart-parity" : "chart-grid";
@@ -292,6 +297,11 @@ export function renderBandComparison(system, methods, uiState) {
             ${[["gw", "GW"], ["ks", "KS"], ["both", "KS + GW"]].map(([val, label]) =>
               `<label><input type="radio" name="naoBandMode" value="${val}"${mode === val ? " checked" : ""}><span>${label}</span></label>`
             ).join("")}
+          </div>
+          <div class="nao-ewin-controls" role="group" aria-label="Energy window (eV)">
+            <label><span>E<sub>min</sub></span><input type="number" step="0.5" data-nao-band-emin value="${yMin}" aria-label="Minimum energy (eV)"></label>
+            <label><span>E<sub>max</sub></span><input type="number" step="0.5" data-nao-band-emax value="${yMax}" aria-label="Maximum energy (eV)"></label>
+            <button type="button" class="text-button nao-ewin-reset" data-nao-band-ereset title="Reset energy window">Reset</button>
           </div>
         </div>
       </div>
@@ -596,7 +606,12 @@ export function installNaoBenchmark(container, { getData, getState, onChange }) 
       const data = getData();
       const index = buildBenchmarkIndex(data);
       const linked = index.byElement.get(symbol) || [];
-      onChange({ element: symbol, systemId: linked[0]?.id || null });
+      onChange({ element: symbol, systemId: linked[0]?.id || null, bandEmin: null, bandEmax: null });
+      return;
+    }
+    const resetBtn = event.target.closest("[data-nao-band-ereset]");
+    if (resetBtn) {
+      onChange({ bandEmin: null, bandEmax: null });
       return;
     }
     const sysTarget = event.target.closest("[data-nao-system]");
@@ -604,13 +619,23 @@ export function installNaoBenchmark(container, { getData, getState, onChange }) 
       const sysId = sysTarget.dataset.naoSystem;
       const data = getData();
       const sys = (data?.systems || []).find(s => s.id === sysId);
-      onChange({ systemId: sysId, element: sys?.elements?.[0] || null });
+      onChange({ systemId: sysId, element: sys?.elements?.[0] || null, bandEmin: null, bandEmax: null });
     }
   });
 
   container.addEventListener("change", event => {
     if (event.target.name === "naoBandMode") {
       onChange({ bandMode: event.target.value });
+      return;
+    }
+    if (event.target.matches("[data-nao-band-emin]")) {
+      const v = Number.parseFloat(event.target.value);
+      if (Number.isFinite(v)) onChange({ bandEmin: v });
+      return;
+    }
+    if (event.target.matches("[data-nao-band-emax]")) {
+      const v = Number.parseFloat(event.target.value);
+      if (Number.isFinite(v)) onChange({ bandEmax: v });
       return;
     }
     const methodBox = event.target.closest("[data-nao-band-method]");

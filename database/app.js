@@ -9,13 +9,13 @@ import { gapInventory, selectedGapRecords, readGapParams, writeGapParams, syncGa
 import { installCoverEffects, replayCoverEntrance, startCoverCanvas } from "./cover.mjs?v=20261027-review-v29";
 import { recordFacts, filterFacts, facetCounts, sortFacts, visibleColumns, renderHeader, renderMaterialRow, factsToCsv, factsToJson, readExplorerParams, writeExplorerParams, COLUMNS, DEFAULT_COLUMNS, DEFAULT_DIRECTION, PAGE_SIZES, RECORD_TYPES, METHOD_FACETS } from "./explorer.mjs";
 import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
-import { renderNaoBenchmark, installNaoBenchmark } from "./nao-benchmark.mjs?v=20261226-nao-v1";
+import { renderNaoBenchmark, installNaoBenchmark } from "./nao-benchmark.mjs?v=20261226-nao-v2";
 import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs?v=20261226-ml-gw-v47";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const DEFAULTS = { query: "", elements: [], elementMode: "all", dimension: "all", materialClass: "all", software: "all", type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all", sort: "material", dir: "asc", page: 1, size: PAGE_SIZES[0] };
-const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, naoData: null, naoUi: { element: null, systemId: null, bandMode: "gw", bandMethods: null }, mlGwData: null, mlGwUi: { caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map() } };
+const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, naoData: null, naoUi: { element: null, systemId: null, bandMode: "gw", bandMethods: null, bandEmin: null, bandEmax: null }, mlGwData: null, mlGwUi: { caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map() } };
 let bySet = new Map();
 let mlGwController = null;
 let elements = [];
@@ -260,7 +260,7 @@ async function renderNaoBenchmarkView(target = null, { scrollTop = true } = {}) 
   if (!state.naoData) {
     $("#nao-benchmark-view").innerHTML = '<div class="detail-loading"><p>Loading NAO benchmark…</p></div>';
     try {
-      const resp = await fetch("nao-benchmark/data.json?v=20261226-nao-v1", { cache: "no-cache" });
+      const resp = await fetch("nao-benchmark/data.json?v=20261226-nao-v2", { cache: "no-cache" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.naoData = await resp.json();
     } catch (error) {
