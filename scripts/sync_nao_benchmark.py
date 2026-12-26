@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Sync verified k=8x8x8 LibRPA G0W0 results, archived inputs/orbitals/outputs,
 and real dense band-structure outputs from server 66 into database/nao-benchmark/.
@@ -8,7 +9,7 @@ Rules enforced:
 - Coarse regular-grid k-points are NEVER connected as band structures; system.bands
   is populated strictly from real dense LibRPA band outputs
   (KS_band_spin_1.dat / GW_band_spin_1.dat + dense k-path coordinates).
-- Private server paths (/home/...) are sanitized before archiving into
+- Private server paths (cluster paths) are sanitized before archiving into
   database/nao-benchmark/files/<system>/<method>/.
 - Exact raw .orb bytes and SHA-256 hashes are preserved for radial.mjs plots.
 """
@@ -35,7 +36,7 @@ REMOTE_HOST = "ghj@159.226.208.66"
 REMOTE_EXTRACTOR = r'''
 import base64, json, math, os, re
 
-base = "/home/ghj/work/gw_tzdp_opt_20261218"
+base = os.environ.get("NAO_BENCH_BASE", "./nao_bench_work")
 cases = [
     ("Si",   "dojo_dzp",  f"{base}/val_k888_dzp/Si_dzp"),
     ("Si",   "dojo_tzdp", f"{base}/val_k888_tzdp/Si_tzdp_dojo"),

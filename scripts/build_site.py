@@ -270,6 +270,20 @@ def collect_files(root: Path) -> dict[str, str | None]:
                         raise ValueError(f"ML-GW 文件必须位于 data/ml-gw: {relative}")
                     add(relative.as_posix(), entry.get("sha256"))
 
+    # Standalone NAO benchmark section: collect database/nao-benchmark/data.json and its files.
+    nao_index = root / "database" / "nao-benchmark" / "data.json"
+    if nao_index.is_file():
+        nao_data = load_json(root, "database/nao-benchmark/data.json")
+        for sys in nao_data.get("systems", []):
+            for method in (sys.get("methods") or {}).values():
+                if not isinstance(method, dict):
+                    continue
+                for entry in method.get("files") or []:
+                    relative = repository_path(entry["path"])
+                    if relative.parts[:3] != ("database", "nao-benchmark", "files"):
+                        raise ValueError(f"NAO benchmark 文件必须位于 database/nao-benchmark/files: {relative}")
+                    add(relative.as_posix(), entry.get("sha256"))
+
     for value in metadata:
         for relative, digest, referenced in json_references(value):
             if referenced:
