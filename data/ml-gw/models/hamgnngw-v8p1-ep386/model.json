@@ -9,7 +9,8 @@
     "frontend": "ABACUS (PBE, ecutwfc = 120 Ry, 2D Ewald truncation, 26 Å vacuum)",
     "gw_engine": "LibRPA SOS-G0W0",
     "basis_mo": "Mo_14e-4s2p2d1f-27-abf256.orb (SG15 Mo.upf)",
-    "basis_s": "S_6e-2s2p2d1f-25-abf298.orb (SG15 S.upf)"
+    "basis_s": "S_6e-2s2p2d1f-25-abf298.orb (SG15 S.upf)",
+    "abf_mode": "otf_2c_lri (exx_otf_eps_cut = 1e-5, 2D Ewald truncation, exx_ewald_lambda = 0.25)"
   },
   "training_set": {
     "total_configs": 122,
@@ -53,6 +54,38 @@
       "name": "v8p1_twist_7angle_evolution.png",
       "size_bytes": 2138964,
       "sha256": "9754904d32f8baa8187e3ce60fd5bd3312ce0ae2e5be37a8491122ab801ee195"
+    },
+    {
+      "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/basis/Mo.upf",
+      "role": "pseudopotential",
+      "label": "ABACUS SG15 ONCV-PBE norm-conserving pseudopotential for Mo (14 valence e-)",
+      "name": "Mo.upf",
+      "size_bytes": 118292,
+      "sha256": "f8d99b6265c66b570a1da1bdf23f0f3c9ef7328819b250c5795c87208d24ba9a"
+    },
+    {
+      "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/basis/S.upf",
+      "role": "pseudopotential",
+      "label": "ABACUS SG15 ONCV-PBE norm-conserving pseudopotential for S (6 valence e-)",
+      "name": "S.upf",
+      "size_bytes": 75841,
+      "sha256": "22ac946e64017b53d570c23378d6c367804c5da015cf83c8bce4648490ca1815"
+    },
+    {
+      "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/basis/Mo_14e-4s2p2d1f-27-abf256.orb",
+      "role": "nao_basis",
+      "label": "ABACUS NAO basis for Mo (14e, 4s2p2d1f, 27 orbitals/atom, rcut = 10 au)",
+      "name": "Mo_14e-4s2p2d1f-27-abf256.orb",
+      "size_bytes": 207297,
+      "sha256": "84542972564084dd3257ab17c0a8ba6c9d04e72829a0dabae705ffa7fbee2161"
+    },
+    {
+      "path": "data/ml-gw/models/hamgnngw-v8p1-ep386/basis/S_6e-2s2p2d1f-25-abf298.orb",
+      "role": "nao_basis",
+      "label": "ABACUS NAO basis for S (6e, 2s2p2d1f, 25 orbitals/atom, rcut = 10 au)",
+      "name": "S_6e-2s2p2d1f-25-abf298.orb",
+      "size_bytes": 161358,
+      "sha256": "ea1f551bc6571657953e49fc477a7482f9b94c8eafa86cce1596f5359afb352b"
     }
   ]
 }

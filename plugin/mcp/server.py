@@ -1037,8 +1037,22 @@ def tool_get_ml_gw_case(arguments: dict) -> dict:
         }
         for f in entry.get("files", [])
     ]
+    shared_basis_files = [
+        {
+            "role": f.get("role"),
+            "path": f.get("path"),
+            "name": f.get("name"),
+            "label": f.get("label"),
+            "size_bytes": f.get("size_bytes"),
+            "sha256": f.get("sha256"),
+            "url": _file_url(f),
+        }
+        for f in (model or {}).get("files", [])
+        if f.get("role") in {"pseudopotential", "nao_basis"}
+    ]
     out = dict(entry)
     out["files"] = files
+    out["shared_basis_files"] = shared_basis_files
     if isinstance(entry.get("record_file"), dict):
         rf = dict(entry["record_file"])
         rf["url"] = _file_url(rf)

@@ -56,6 +56,30 @@
       "sha256": "a1233c8c7b7218db101ad14551d537c9509326f3728544b0a841440d5c6f15af"
     },
     {
+      "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/INPUT",
+      "role": "dft_input",
+      "label": "ABACUS PBE+LibRPA producer INPUT",
+      "name": "INPUT",
+      "size_bytes": 1074,
+      "sha256": "8a76858a59f9f9211a765cba37594b4027d90096ffa9885a32bcd0accf68e1e6"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/KPT",
+      "role": "kpoints",
+      "label": "ABACUS SCF k-point mesh (3×3×1 Gamma)",
+      "name": "KPT",
+      "size_bytes": 29,
+      "sha256": "7c4d8f39b40d5f59ae29a3cb71dc3ea66201610f8230e38bb59c54639ca8a0e5"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/librpa.in",
+      "role": "gw_input",
+      "label": "LibRPA exact G0W0 input (minimax nfreq=16, 2D dielectric)",
+      "name": "librpa.in",
+      "size_bytes": 1230,
+      "sha256": "c97f2bc43e4dbe1e86b075890ce2283d8604c5ed8f15ba0934b84387af90d468"
+    },
+    {
       "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/bands.json",
       "role": "bands_json",
       "label": "Dense k-path PBE & ML-GW band energies (JSON)",
@@ -71,5 +95,27 @@
       "size_bytes": 876578,
       "sha256": "450c4fa0c78c4b7e9d52329fafd34d16c1e713e808b7b025e123269e0525dc68"
     }
-  ]
+  ],
+  "ab_initio_setup": {
+    "frontend": "ABACUS",
+    "functional": "PBE",
+    "basis_type": "lcao",
+    "ecutwfc_ry": 120,
+    "kmesh": "3×3×1 Gamma",
+    "nbands": 1078,
+    "ks_solver": "scalapack_gvx",
+    "scf_thr": "1e-7",
+    "smearing": "gaussian (1e-4 Ry)",
+    "symmetry": -1,
+    "pseudopotentials": {
+      "Mo": "Mo.upf (SG15 ONCV-PBE)",
+      "S": "S.upf (SG15 ONCV-PBE)"
+    },
+    "nao_basis": {
+      "Mo": "Mo_14e-4s2p2d1f-27-abf256.orb (4s2p2d1f, 27 NAOs/atom)",
+      "S": "S_6e-2s2p2d1f-25-abf298.orb (2s2p2d1f, 25 NAOs/atom)"
+    },
+    "abf_mode": "otf_2c_lri (exx_otf_eps_cut = 1e-5, 2D Ewald truncation)",
+    "gw_engine": "LibRPA SOS-G0W0 (minimax nfreq = 16, 2D Ewald)"
+  }
 }

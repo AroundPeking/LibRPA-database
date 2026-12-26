@@ -56,6 +56,22 @@
       "sha256": "bd4b89364f9dbea728ff04e906ae5b5eea22705cd3149f798ff6370efe2aee09"
     },
     {
+      "path": "data/ml-gw/cases/mos2-2l-twist-13p17-3r/INPUT",
+      "role": "dft_input",
+      "label": "ABACUS PBE SCF INPUT (out_mat_hs2 for H_KS / S_R)",
+      "name": "INPUT",
+      "size_bytes": 562,
+      "sha256": "b0503d6294b888189b331cd004d4f3a62b9f5b935376c7cf7c4075a478ecb567"
+    },
+    {
+      "path": "data/ml-gw/cases/mos2-2l-twist-13p17-3r/KPT",
+      "role": "kpoints",
+      "label": "ABACUS SCF k-point mesh (2×2×1 Gamma)",
+      "name": "KPT",
+      "size_bytes": 29,
+      "sha256": "94dff0a3186b3ccc26f70f8d91d51966475b0177b8d2a039803b16ee43c51b54"
+    },
+    {
       "path": "data/ml-gw/cases/mos2-2l-twist-13p17-3r/bands.json",
       "role": "bands_json",
       "label": "Dense k-path PBE & ML-GW band energies (JSON)",
@@ -71,5 +87,27 @@
       "size_bytes": 991974,
       "sha256": "b2e095aaec92a931f41ec54e67bee99d0ab39e75d996bb1b5ccf60ed5cc8bd6f"
     }
-  ]
+  ],
+  "ab_initio_setup": {
+    "frontend": "ABACUS",
+    "functional": "PBE",
+    "basis_type": "lcao",
+    "ecutwfc_ry": 120,
+    "kmesh": "2×2×1 Gamma",
+    "nbands": 600,
+    "ks_solver": "scalapack_gvx",
+    "scf_thr": "1e-7",
+    "smearing": "gaussian (1e-4 Ry)",
+    "symmetry": -1,
+    "pseudopotentials": {
+      "Mo": "Mo.upf (SG15 ONCV-PBE)",
+      "S": "S.upf (SG15 ONCV-PBE)"
+    },
+    "nao_basis": {
+      "Mo": "Mo_14e-4s2p2d1f-27-abf256.orb (4s2p2d1f, 27 NAOs/atom)",
+      "S": "S_6e-2s2p2d1f-25-abf298.orb (2s2p2d1f, 25 NAOs/atom)"
+    },
+    "abf_mode": "otf_2c_lri (exx_otf_eps_cut = 1e-5, 2D Ewald truncation)",
+    "gw_engine": "HamGNNGW V8.1 trained on LibRPA SOS-G0W0 (ab-initio PBE SCF H_KS/S_R via ABACUS)"
+  }
 }

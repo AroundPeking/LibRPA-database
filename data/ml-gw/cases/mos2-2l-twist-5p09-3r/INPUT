@@ -1,0 +1,18 @@
+INPUT_PARAMETERS
+pseudo_dir                  ./
+orbital_dir                 ./
+out_mat_hs2                 1 16
+
+calculation                 scf
+ntype                       2
+nbands                      3552
+ecutwfc                     120
+scf_thr                     1e-7
+scf_nmax                    100
+
+smearing_method             gaussian
+smearing_sigma              1e-4
+basis_type                  lcao
+ks_solver                   genelpa
+dft_functional              pbe
+symmetry                    0

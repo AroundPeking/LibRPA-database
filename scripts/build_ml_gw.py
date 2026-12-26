@@ -231,7 +231,7 @@ def build_payload(*, write_mode: bool) -> tuple[dict, list[str]]:
             "Δ-learning (HamGNNGW) from untwisted ABACUS+LibRPA G0W0 training data. Maintained "
             "separately from the first-principles ab-initio catalog."
         ),
-        "updated_at": "2026-12-23",
+        "updated_at": "2026-12-26",
         "models": models,
         "cases": cases,
     }

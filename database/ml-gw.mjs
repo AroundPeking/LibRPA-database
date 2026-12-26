@@ -11,7 +11,7 @@ import {
   sceneSvg,
   structureScene,
   zoneScene,
-} from "./structure.mjs?v=20261225-ml-gw-v46";
+} from "./structure.mjs?v=20261226-ml-gw-v47";
 
 const BAND_WINDOWS = {
   full: { label: "Full (−1.5..3.0 eV)", emin: -1.5, emax: 3.0, step: 0.5 },
@@ -237,7 +237,7 @@ export function renderModelProvenance(model) {
       <div><span>Training set</span><strong>${ts.total_configs || "—"} untwisted configs</strong><small>${ts.split ? `${ts.split.train} train / ${ts.split.val} val / ${ts.split.test} test` : ""}</small></div>
       <div><span>Held-out test MAE</span><strong>${vm.test_2l_mae_mev ?? "—"}–${vm.test_1l_mae_mev ?? "—"} meV</strong><small>${esc(vm.frontier_window || "8 frontier bands")}</small></div>
       <div><span>Inference solver</span><strong>${esc(model.solver?.id || "Sub_damp_0.05")}</strong><small>σ<sub>d</sub> = ${model.solver?.sigma_d_ev ?? 0.05} eV · ${model.solver?.ghost_states ?? 0} ghosts</small></div>
-      <div><span>DFT / GW backend</span><strong>ABACUS + LibRPA</strong><small>${esc(backend.gw_engine || "SOS-G0W0")}</small></div>
+      <div><span>DFT / GW backend</span><strong>ABACUS + LibRPA</strong><small>${esc(backend.gw_engine || "SOS-G0W0")} · ${esc(backend.basis_mo || "4s2p2d1f")}</small></div>
     </div>
     ${fig ? `<details class="mlgw-model-fig"><summary>Inspect held-out 1L/2L MoS₂ test-set benchmark figure</summary><figure><img src="${esc(fileUrl(fig))}" alt="${esc(fig.label || model.name)}" loading="lazy"><figcaption><span>${esc(fig.label || "")}</span><a href="${esc(fileUrl(fig))}" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure></details>` : ""}
   </section>`;
@@ -267,7 +267,9 @@ export function renderMlGw(data, uiState = {}) {
     </tr>`;
   }).join("");
 
-  const caseFiles = activeCase ? [activeCase.record_file, ...(activeCase.files || [])].filter(Boolean) : [];
+  const sharedBasisFiles = (activeModel?.files || []).filter(f => f.role === "pseudopotential" || f.role === "nao_basis");
+  const caseFiles = activeCase ? [activeCase.record_file, ...(activeCase.files || []), ...sharedBasisFiles].filter(Boolean) : [];
+  const abInitio = activeCase?.ab_initio_setup || null;
   const figFile = activeCase ? caseFileByRole(activeCase, "figure") : null;
   const bandsData = activeCase ? uiState.bandsCache?.get(activeCase.id) || null : null;
 
@@ -346,10 +348,25 @@ export function renderMlGw(data, uiState = {}) {
         </figure>
       </details>` : ""}
 
+      ${abInitio ? `
+      <section class="nao-sub-section" aria-labelledby="mlgw-abinitio-title">
+        <div class="nao-sub-head">
+          <h3 id="mlgw-abinitio-title">Ab-initio calculation setup (ABACUS + LibRPA)</h3>
+          <p>Complete DFT input, k-mesh, SG15 pseudopotentials, and NAO basis set required to reproduce the ABACUS PBE SCF / LibRPA setup from scratch. Download <code>STRU</code>, <code>INPUT</code>, <code>KPT</code>, <code>Mo.upf</code>, <code>S.upf</code>, and both <code>.orb</code> files below into one directory to run ABACUS directly.</p>
+        </div>
+        <div class="metric-grid mlgw-model-grid">
+          <div><span>DFT functional &amp; cutoff</span><strong>${esc(abInitio.functional || "PBE")} · ${abInitio.ecutwfc_ry ?? 120} Ry</strong><small>${esc(abInitio.frontend || "ABACUS")} ${esc((abInitio.basis_type || "lcao").toUpperCase())} · ${esc(abInitio.smearing || "gaussian")}</small></div>
+          <div><span>k-mesh &amp; solver</span><strong>${esc(abInitio.kmesh || "Gamma")}</strong><small>${abInitio.nbands ? `nbands = ${abInitio.nbands} · ` : ""}${esc(abInitio.ks_solver || "genelpa")}</small></div>
+          <div><span>Mo NAO basis &amp; PP</span><strong>4s2p2d1f (27 NAOs)</strong><small><code>${esc(abInitio.nao_basis?.Mo?.split(" ")[0] || "Mo_14e-4s2p2d1f-27-abf256.orb")}</code> · <code>Mo.upf</code></small></div>
+          <div><span>S NAO basis &amp; PP</span><strong>2s2p2d1f (25 NAOs)</strong><small><code>${esc(abInitio.nao_basis?.S?.split(" ")[0] || "S_6e-2s2p2d1f-25-abf298.orb")}</code> · <code>S.upf</code></small></div>
+        </div>
+        <p class="nao-sys-note"><strong>Auxiliary basis &amp; 2D Coulomb:</strong> ${esc(abInitio.abf_mode || "otf_2c_lri (exx_otf_eps_cut = 1e-5, 2D Ewald truncation)")} — no external <code>.abfs</code> file required.</p>
+      </section>` : ""}
+
       <section class="nao-sub-section" aria-labelledby="mlgw-files-title">
         <div class="nao-sub-head">
           <h3 id="mlgw-files-title">Archived files &amp; AI access</h3>
-          <p>Every file is SHA-256 anchored. AI agents can query this case over HTTP (<code>database/ml-gw/data.json</code>) or via MCP tools <code>list_ml_gw_cases</code>, <code>get_ml_gw_case</code>, and <code>get_ml_gw_bands</code>.</p>
+          <p>Every file (including ABACUS <code>INPUT</code>, <code>KPT</code>, <code>STRU</code>, SG15 pseudopotentials, and NAO <code>.orb</code> basis sets) is SHA-256 anchored. AI agents can query this case over HTTP (<code>database/ml-gw/data.json</code>) or via MCP tools <code>list_ml_gw_cases</code>, <code>get_ml_gw_case</code>, and <code>get_ml_gw_bands</code>.</p>
         </div>
         ${renderFiles(caseFiles)}
         <div class="code-block mlgw-api-snippet"><button type="button" class="copy-button" data-copy>Copy</button><pre><code># MCP tool calls for ${esc(activeCase.id)}

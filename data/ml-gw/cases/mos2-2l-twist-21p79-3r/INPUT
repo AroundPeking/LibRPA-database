@@ -1,0 +1,36 @@
+INPUT_PARAMETERS
+pseudo_dir                  ./
+orbital_dir                 ./
+out_mat_xc                  1
+out_librpa_reader_version   1
+out_chg                     1
+out_mat_hs2                 1 16
+out_mat_r                   1 16
+
+calculation                 scf
+ntype                       2
+nbands                      1078
+ecutwfc                     120
+
+smearing_method             gaussian
+smearing_sigma              1e-4
+basis_type                  lcao
+latname                     user_defined_lattice
+ks_solver                   scalapack_gvx
+dft_functional              pbe
+rpa                         1
+symmetry                    -1
+exx_separate_loop           1
+exx_pca_threshold           10
+
+exx_abfs_mode               otf_2c_lri
+exx_otf_eps_cut             1e-5
+exx_singularity_correction  massidda
+exx_ccp_rmesh_times         3
+rpa_ccp_rmesh_times         4
+exx_real_number             1
+exx_cs_inv_thr              1e-5
+exx_ewald_dimension         2
+out_librpa_2d_coulomb_method ewald
+exx_ewald_lambda            0.25
+rpa_outdir                  ./

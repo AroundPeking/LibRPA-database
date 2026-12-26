@@ -93,6 +93,11 @@ test("renderMlGw and renderMlGwBandPlot produce valid interactive markup", () =>
   assert.match(html, /class="material-row mlgw-case-row is-selected"/);
   assert.match(html, /aria-selected="true"/);
   assert.match(html, /mlgw-selected-pill/);
+  assert.match(html, /id="mlgw-abinitio-title"/);
+  assert.match(html, /Mo_14e-4s2p2d1f-27-abf256\.orb/);
+  assert.match(html, /S_6e-2s2p2d1f-25-abf298\.orb/);
+  assert.match(html, /Mo\.upf/);
+  assert.match(html, /S\.upf/);
   assert.match(html, /data-mlgw-preset="top"/);
   assert.match(html, /data-mlgw-tile/);
   assert.match(html, /<polyline /);
