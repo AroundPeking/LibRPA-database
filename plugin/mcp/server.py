@@ -50,6 +50,7 @@ TEXT_LIMIT_MAX = 4 * 1024 * 1024
 
 _catalog_cache = {"data": None, "fetched": 0.0}
 _ml_gw_cache = {"data": None, "fetched": 0.0, "url": None}
+_ml_gw_dataset_cache = {"data": None, "fetched": 0.0, "url": None}
 
 
 def _catalog_url() -> str:
@@ -58,6 +59,10 @@ def _catalog_url() -> str:
 
 def _ml_gw_url() -> str:
     return os.environ.get("LIBRPA_DB_ML_GW_URL", f"{_site_root()}/database/ml-gw/data.json")
+
+
+def _ml_gw_dataset_url() -> str:
+    return os.environ.get("LIBRPA_DB_ML_GW_DATASET_URL", f"{_site_root()}/database/ml-gw/dataset.json")
 
 
 def _site_root() -> str:
@@ -115,6 +120,40 @@ def _load_ml_gw() -> dict:
     _ml_gw_cache["fetched"] = now
     _ml_gw_cache["url"] = location
     return data
+
+
+def _load_ml_gw_dataset() -> dict:
+    ttl = float(os.environ.get("LIBRPA_DB_TTL_SECONDS", "600"))
+    now = time.time()
+    location = _ml_gw_dataset_url()
+    if (_ml_gw_dataset_cache["data"] is not None
+            and _ml_gw_dataset_cache["url"] == location
+            and now - _ml_gw_dataset_cache["fetched"] < ttl):
+        return _ml_gw_dataset_cache["data"]
+    if location.startswith(("https://", "http://")):
+        data = json.loads(_fetch(location).decode("utf-8"))
+    else:
+        path = Path(location[7:] if location.startswith("file://") else location)
+        data = json.loads(path.read_text(encoding="utf-8"))
+    _ml_gw_dataset_cache["data"] = data
+    _ml_gw_dataset_cache["fetched"] = now
+    _ml_gw_dataset_cache["url"] = location
+    return data
+
+
+def _ml_gw_dataset_payload_path(file: dict) -> Path:
+    """Resolve a dataset payload locally when the dataset catalog URL is local."""
+    location = _ml_gw_dataset_url()
+    if not location.startswith(("https://", "http://")):
+        catalog_path = Path(location[7:] if location.startswith("file://") else location).resolve()
+        for base in (catalog_path.parent, catalog_path.parent.parent, catalog_path.parent.parent.parent):
+            candidate = base / str(file.get("path", ""))
+            if candidate.is_file():
+                expected = file.get("sha256")
+                if isinstance(expected, str) and _sha256_of(candidate) != expected:
+                    raise RuntimeError(f"SHA-256 mismatch at {candidate}")
+                return candidate
+    return _payload_path(file)
 
 
 def _ml_gw_payload_path(file: dict) -> Path:
@@ -1114,6 +1153,117 @@ def tool_get_ml_gw_bands(arguments: dict) -> dict:
     return result
 
 
+def _ml_gw_dataset_page_url(config_id: str) -> str:
+    return f"{_site_root()}/database/#/ml-gw/dataset/{quote(str(config_id), safe='')}"
+
+
+def _find_ml_gw_dataset_config(config_id: str) -> dict:
+    configs = _load_ml_gw_dataset().get("configs", [])
+    for entry in configs:
+        if entry.get("id") == config_id:
+            return entry
+    known = ", ".join(entry.get("id", "?") for entry in configs[:8])
+    raise KeyError(f"unknown ML-GW dataset config id {config_id!r} (available: {known}); "
+                   "use list_ml_gw_dataset_configs to find ids")
+
+
+def tool_list_ml_gw_dataset_configs(arguments: dict) -> dict:
+    data = _load_ml_gw_dataset()
+    split = str(arguments.get("split") or "").strip().lower()
+    layers = arguments.get("layers")
+    transition = str(arguments.get("g0w0_transition") or "").strip()
+    configs = []
+    for entry in data.get("configs", []):
+        if split and split != "all" and entry.get("split") != split:
+            continue
+        if layers is not None and entry.get("layers") != int(layers):
+            continue
+        gw = (entry.get("metrics") or {}).get("g0w0") or {}
+        if transition and gw.get("transition") != transition:
+            continue
+        pbe = (entry.get("metrics") or {}).get("pbe") or {}
+        configs.append({
+            "id": entry.get("id"), "title": entry.get("title"), "formula": entry.get("formula"),
+            "layers": entry.get("layers"), "stacking": entry.get("stacking"),
+            "twist_angle_deg": entry.get("twist_angle_deg"), "split": entry.get("split"),
+            "k_mesh": entry.get("k_mesh"), "n_occ": entry.get("n_occ"),
+            "pbe_gap_ev": pbe.get("gap_ev"), "pbe_transition": pbe.get("transition"),
+            "g0w0_gap_ev": gw.get("gap_ev"), "g0w0_transition": gw.get("transition"),
+            "g0w0_direct_k_gap_ev": gw.get("direct_k_gap_ev"),
+            "reconstruction_diag_mae_mev": entry.get("reconstruction_diag_mae_mev"),
+            "page_url": _ml_gw_dataset_page_url(entry.get("id", "")),
+        })
+    return {
+        "section": "ML-GW dataset",
+        "note": "First-principles untwisted MoS2 training configurations for HamGNNGW; separate from "
+                "the Materials catalog and from the ML-predicted twisted moire cases.",
+        "catalog_path": "database/ml-gw/dataset.json",
+        "counts": data.get("counts"),
+        "source": data.get("source"),
+        "g0w0_transitions": data.get("g0w0_transitions"),
+        "count": len(configs),
+        "configs": configs,
+    }
+
+
+def tool_get_ml_gw_dataset_config(arguments: dict) -> dict:
+    entry = _find_ml_gw_dataset_config(str(arguments.get("config_id", "")))
+    out = dict(entry)
+    out["files"] = [{**f, "url": _file_url(f)} for f in entry.get("files", [])]
+    if isinstance(entry.get("record_file"), dict):
+        rf = dict(entry["record_file"])
+        rf["url"] = _file_url(rf)
+        out["record_file"] = rf
+    out["page_url"] = _ml_gw_dataset_page_url(entry.get("id", ""))
+    return out
+
+
+def tool_get_ml_gw_dataset_bands(arguments: dict) -> dict:
+    entry = _find_ml_gw_dataset_config(str(arguments.get("config_id", "")))
+    method = str(arguments.get("method") or "both").lower()
+    if method not in {"both", "g0w0", "pbe"}:
+        raise ValueError("method must be one of 'both', 'g0w0', 'pbe'")
+    emin = _optional_number(arguments, "emin_ev")
+    emax = _optional_number(arguments, "emax_ev")
+    bands_file = next((f for f in entry.get("files", []) if f.get("role") == "bands_json"), None)
+    if bands_file is None:
+        raise ValueError(f"no bands_json file declared for ML-GW dataset config {entry.get('id')!r}")
+    payload = json.loads(_ml_gw_dataset_payload_path(bands_file).read_text(encoding="utf-8"))
+    s_path = payload.get("s_path", [])
+    bands_pbe = payload.get("bands_pbe", [])
+    bands_gw = payload.get("bands_gw", [])
+    n_bands = len(bands_gw[0]) if bands_gw else (len(bands_pbe[0]) if bands_pbe else 0)
+    keep = []
+    for b in range(n_bands):
+        vals = []
+        if method in ("both", "pbe") and bands_pbe:
+            vals.extend(row[b] for row in bands_pbe)
+        if method in ("both", "g0w0") and bands_gw:
+            vals.extend(row[b] for row in bands_gw)
+        if not vals:
+            continue
+        if emin is not None and max(vals) < emin:
+            continue
+        if emax is not None and min(vals) > emax:
+            continue
+        keep.append(b)
+    result = {
+        "config_id": entry.get("id"), "method": method,
+        "source_path": bands_file.get("path"), "sha256_verified": True,
+        "note": payload.get("note"), "alignment": payload.get("alignment"),
+        "band_indices": payload.get("band_indices"),
+        "n_kpoints": len(s_path), "n_bands_total": n_bands, "n_bands_returned": len(keep),
+        "kept_columns": keep, "s_path": s_path,
+        "ticks": payload.get("ticks", []), "labels": payload.get("labels", []),
+        "k_fractional": payload.get("k_fractional", []),
+    }
+    if method in ("both", "pbe"):
+        result["bands_pbe"] = [[row[b] for b in keep] for row in bands_pbe]
+    if method in ("both", "g0w0"):
+        result["bands_g0w0"] = [[row[b] for b in keep] for row in bands_gw]
+    return result
+
+
 CONTRIBUTION_GUIDE = {
     "principle": "The database has no write API. A new calculation is a GitHub pull request: CI runs the "
                  "repository gates on it, a maintainer reviews it, and merging publishes it.",
@@ -1318,6 +1468,41 @@ TOOLS = [
         }, "required": ["case_id"]},
     },
     {
+        "name": "list_ml_gw_dataset_configs",
+        "title": "List ML-GW training dataset configs",
+        "description": "List the untwisted MoS2 ABACUS + LibRPA G0W0 training configurations of the ML-GW "
+                       "dataset section, with PBE/G0W0 frontier gaps and their VBM-to-CBM k-point "
+                       "transitions. Filter by split, layers, or G0W0 transition (e.g. 'G-K').",
+        "inputSchema": {"type": "object", "properties": {
+            "split": {"type": "string", "enum": ["all", "train", "val", "test"], "default": "all"},
+            "layers": {"type": "integer", "enum": [1, 2], "description": "1L or 2L untwisted MoS2"},
+            "g0w0_transition": {"type": "string", "description": "e.g. 'G-K', 'K-K'"},
+        }},
+    },
+    {
+        "name": "get_ml_gw_dataset_config",
+        "title": "Get one ML-GW training config",
+        "description": "One training configuration by id: gap definitions, k-resolved VBM/CBM values, "
+                       "delta-learning reconstruction MAE, df_dcu provenance (raw energy_qp SHA-256), "
+                       "and SHA-256-anchored STRU / bands.json URLs.",
+        "inputSchema": {"type": "object", "properties": {
+            "config_id": {"type": "string", "description": "e.g. 'case_00_1l_eq'"},
+        }, "required": ["config_id"]},
+    },
+    {
+        "name": "get_ml_gw_dataset_bands",
+        "title": "Get ML-GW training frontier energies",
+        "description": "Fetch and SHA-256-verify the frontier PBE vs G0W0 QP energies sampled on the SCF "
+                       "k-mesh along Gamma-M-K-Gamma for one training configuration. Optionally select "
+                       "method ('both', 'g0w0', 'pbe') and an energy window relative to VBM = 0 eV.",
+        "inputSchema": {"type": "object", "properties": {
+            "config_id": {"type": "string", "description": "e.g. 'case_00_1l_eq'"},
+            "method": {"type": "string", "enum": ["both", "g0w0", "pbe"], "default": "both"},
+            "emin_ev": {"type": "number", "description": "lower energy bound relative to VBM (eV)"},
+            "emax_ev": {"type": "number", "description": "upper energy bound relative to VBM (eV)"},
+        }, "required": ["config_id"]},
+    },
+    {
         "name": "contribution_guide",
         "title": "How to contribute data",
         "description": "The pull-request workflow for adding a calculation: steps, gates to run locally, "
@@ -1342,6 +1527,9 @@ TOOL_FUNCTIONS = {
     "list_ml_gw_cases": tool_list_ml_gw_cases,
     "get_ml_gw_case": tool_get_ml_gw_case,
     "get_ml_gw_bands": tool_get_ml_gw_bands,
+    "list_ml_gw_dataset_configs": tool_list_ml_gw_dataset_configs,
+    "get_ml_gw_dataset_config": tool_get_ml_gw_dataset_config,
+    "get_ml_gw_dataset_bands": tool_get_ml_gw_dataset_bands,
     "contribution_guide": tool_contribution_guide,
 }
 
@@ -1350,6 +1538,8 @@ RESOURCES = [
      "description": "Counts per element, record type, front end, and method."},
     {"uri": "librpa://ml-gw", "name": "ML-GW catalog", "mimeType": "application/json",
      "description": "Standalone machine-learned GW models and twisted 2D moire supercell predictions."},
+    {"uri": "librpa://ml-gw-dataset", "name": "ML-GW training dataset", "mimeType": "application/json",
+     "description": "Untwisted MoS2 first-principles training configurations with PBE/G0W0 gap transitions."},
     {"uri": "librpa://contributing", "name": "Contribution guide", "mimeType": "application/json",
      "description": "The pull-request workflow for adding a calculation."},
 ]
@@ -1360,6 +1550,8 @@ RESOURCE_TEMPLATES = [
      "description": "One basis set with payloads and linked calculations."},
     {"uriTemplate": "librpa://ml-gw/{case_id}", "name": "ML-GW case", "mimeType": "application/json",
      "description": "One ML-GW twisted supercell prediction with model provenance and verified file URLs."},
+    {"uriTemplate": "librpa://ml-gw-dataset/{config_id}", "name": "ML-GW training config", "mimeType": "application/json",
+     "description": "One untwisted MoS2 training configuration with gap definitions and provenance."},
 ]
 
 PROMPTS = [
@@ -1383,6 +1575,10 @@ def _read_resource(uri: str) -> dict:
         value = tool_list_ml_gw_cases({})
     elif uri.startswith("librpa://ml-gw/"):
         value = tool_get_ml_gw_case({"case_id": uri[len("librpa://ml-gw/"):]})
+    elif uri == "librpa://ml-gw-dataset":
+        value = tool_list_ml_gw_dataset_configs({})
+    elif uri.startswith("librpa://ml-gw-dataset/"):
+        value = tool_get_ml_gw_dataset_config({"config_id": uri[len("librpa://ml-gw-dataset/"):]})
     elif uri.startswith("librpa://basis/"):
         value = tool_get_basis_set({"set_id": uri[len("librpa://basis/"):]})
     else:

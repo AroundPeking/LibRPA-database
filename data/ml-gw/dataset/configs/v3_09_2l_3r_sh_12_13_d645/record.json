@@ -1,0 +1,103 @@
+{
+  "id": "v3_09_2l_3r_sh_12_13_d645",
+  "name": "v3_09_2l_3r_sh_12_13_d645",
+  "title": "Untwisted 2L MoS2 \u00b7 v3_09_2l_3r_sh_12_13_d645",
+  "material": "MoS2",
+  "formula": "MoS2",
+  "elements": [
+    "Mo",
+    "S"
+  ],
+  "dimension": "2d",
+  "layers": 2,
+  "stacking": "3R",
+  "twist_angle_deg": 0,
+  "split": "train",
+  "natoms": 6,
+  "norb": 154,
+  "n_occ": 26,
+  "k_mesh": [
+    9,
+    9,
+    1
+  ],
+  "n_mesh_kpoints": 81,
+  "frontier_window": [
+    23,
+    30
+  ],
+  "metrics": {
+    "pbe": {
+      "gap_ev": 1.30173,
+      "vbm_k": [
+        0.0,
+        0.0
+      ],
+      "cbm_k": [
+        0.3333,
+        0.3333
+      ],
+      "vbm_label": "G",
+      "cbm_label": "K",
+      "transition": "G-K",
+      "vbm_ev": 2.0199,
+      "cbm_ev": 3.3216,
+      "direct_k_gap_ev": 1.64727,
+      "vbm_band": 26,
+      "cbm_band": 27
+    },
+    "g0w0": {
+      "gap_ev": 2.02579,
+      "vbm_k": [
+        0.0,
+        0.0
+      ],
+      "cbm_k": [
+        0.3333,
+        0.3333
+      ],
+      "vbm_label": "G",
+      "cbm_label": "K",
+      "transition": "G-K",
+      "vbm_ev": 2.0964,
+      "cbm_ev": 4.1222,
+      "direct_k_gap_ev": 2.24475,
+      "vbm_band": 26,
+      "cbm_band": 27
+    }
+  },
+  "reconstruction_diag_mae_mev": 5.636281697687555,
+  "status": "training_config",
+  "provenance": {
+    "cluster": "df_dcu",
+    "project": "ml_2d_gw_20261214 (AITP ML-GW)",
+    "case_dir": "<CLUSTER_PATH>/ml_2d_gw_20261214/datasets/mos2_v3_all_122/v3_09_2l_3r_sh_12_13_d645",
+    "energy_qp_path": "<CLUSTER_PATH>/ml_2d_gw_20261214/datasets/mos2_v3_all_122/v3_09_2l_3r_sh_12_13_d645/gw/energy_qp",
+    "energy_qp_sha256": "3d38caef5ea131f2858b2b0b7f4c6c83e612e233a31ff06bcb023dbe8eb419fb",
+    "energy_qp_size_bytes": 757745,
+    "stru_path": "<CLUSTER_PATH>/ml_2d_gw_20261214/datasets/mos2_v3_all_122/v3_09_2l_3r_sh_12_13_d645/producer/STRU",
+    "stru_sha256": "9a0b043f0da5dbca9f70e08243c2af6be609c0292a3f54e26cf10877b91a4751",
+    "summary_path": "<CLUSTER_PATH>/ml_2d_gw_20261214/runs/mos2_v8p1_122cfg/dataset_summary.json"
+  },
+  "notes": "Untwisted ABACUS PBE + LibRPA SOS-G0W0 (strict 2D) training configuration. Frontier-window gaps computed from energy_qp QP energies on the SCF k-mesh; high-energy analytic-continuation outliers outside the frontier window excluded.",
+  "files": [
+    {
+      "role": "structure",
+      "path": "data/ml-gw/dataset/configs/v3_09_2l_3r_sh_12_13_d645/STRU",
+      "sha256": "9a0b043f0da5dbca9f70e08243c2af6be609c0292a3f54e26cf10877b91a4751",
+      "size_bytes": 501,
+      "name": "STRU",
+      "label": "ABACUS STRU (2L untwisted MoS2)",
+      "transformation": "none"
+    },
+    {
+      "role": "bands_json",
+      "path": "data/ml-gw/dataset/configs/v3_09_2l_3r_sh_12_13_d645/bands.json",
+      "sha256": "c68c5df2564d8badfaf63ca786556e8181f6142d2768cdf6d65ecef650dbf64a",
+      "size_bytes": 2325,
+      "name": "bands.json",
+      "label": "Frontier PBE / G0W0 QP energies on SCF k-mesh (G-M-K-G)",
+      "transformation": "Ha to eV; aligned to VBM; frontier bands only"
+    }
+  ]
+}

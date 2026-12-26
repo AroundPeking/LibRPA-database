@@ -288,6 +288,11 @@ export function renderMlGw(data, uiState = {}) {
       </div>
     </div>
 
+    <div class="mlgw-dataset-tabs" role="group" aria-label="ML-GW sections">
+      <a href="#/ml-gw" data-nav="ml-gw-cases" class="is-active" aria-current="page">Twisted predictions</a>
+      <a href="#/ml-gw/dataset" data-nav="ml-gw-dataset">Dataset (${activeModel?.training_set?.total_configs || "122"})</a>
+    </div>
+
     ${renderModelProvenance(activeModel)}
 
     <section class="mlgw-table-section" aria-labelledby="mlgw-cases-title">
