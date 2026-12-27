@@ -1018,7 +1018,9 @@ test("catalog spin-setting flags mark exactly the records with explicit input sw
   assert.deepEqual(spinIds, [
     "c-delta-st-rpa-20260824", "h2-delta-st-rpa-20260906", "li2-delta-st-rpa-20260913",
     "lih-molecule-delta-st-rpa-20260913", "lih-solid-delta-st-rpa-20260831", "mgo-delta-st-rpa-20260829",
-    "mnf2-qsgw-k669-20261215", "mnte-qsgw-hse06-k664-20261223", "mnte-qsgw-k664-20261221", "mnte-qsgw-pbe0-k664-20261223", "n2-delta-st-rpa-20260913", "nio-aims-gw-int", "si-delta-st-rpa-20260824", "sic-delta-st-rpa-20260829",
+    "mnf2-qsgw-hse06-k669-20261227", "mnf2-qsgw-k669-20261215", "mnf2-qsgw-pbe0-k669-20261227",
+    "mnte-qsgw-hse06-k664-20261223", "mnte-qsgw-k664-20261221", "mnte-qsgw-pbe0-k664-20261223",
+    "n2-delta-st-rpa-20260913", "nio-aims-gw-int", "si-delta-st-rpa-20260824", "sic-delta-st-rpa-20260829",
   ]);
   for (const record of catalog.calculations) {
     const html = renderMaterial(record, catalog.basis_sets);
@@ -1071,7 +1073,7 @@ test("catalog search is field-scoped with whole-word method keywords", async () 
   const hits = query => catalog.calculations.filter(record => matchesSearch(texts.get(record.id), query));
   assert.equal(hits("soc").length, 15);
   assert.ok(hits("soc").some(record => record.material === "GaAs"));
-  assert.equal(hits("spin").length, 14);
+  assert.equal(hits("spin").length, 16);
   assert.ok(hits("spin").some(record => record.material === "NiO"), "the NiO spin record is still found");
   assert.equal(hits("GW SOC").length, 15);
   assert.equal(hits("gw").length, catalog.calculations.filter(record => methodNames(record).includes("GW")).length);
