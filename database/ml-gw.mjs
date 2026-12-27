@@ -263,7 +263,7 @@ export function renderMlGw(data, uiState = {}) {
       <td class="numeric">${fmtNum(pbe.dir_gap_k_ev)} → <strong class="gw-value">${fmtNum(gw.dir_gap_k_ev)}</strong></td>
       <td class="numeric">${fmtNum(pbe.vbm_bandwidth_mev, 1)} → <strong class="gw-value">${fmtNum(gw.vbm_bandwidth_mev, 1)}</strong></td>
       <td class="numeric">${fmtNum(pbe.cbm_bandwidth_mev, 1)} → <strong class="gw-value">${fmtNum(gw.cbm_bandwidth_mev, 1)}</strong></td>
-      <td>${c.exact_gw_ref ? `<a href="#/material/${encodeURIComponent(c.exact_gw_ref)}">Linked ↗</a>` : '<span class="nao-badge nao-badge-pending">Pending</span>'}</td>
+      <td>${c.exact_gw_ref ? `<a href="#/material/${encodeURIComponent(c.exact_gw_ref)}">Linked ↗</a>` : c.metrics?.exact_gw ? `<span class="nao-badge nao-badge-verified" title="Exact LibRPA G0W0 (${esc(c.metrics.exact_gw.kmesh || '3×3×1')}): E_g^ind = ${fmtNum(c.metrics.exact_gw.ind_gap_ev)} eV (Δ ${fmtSignedMev(c.metrics.exact_gw.ind_gap_err_mev)} meV), VBM MAE ${fmtNum(c.metrics.exact_gw.vbm_mae_mev, 1)} meV">Verified (${fmtNum(c.metrics.exact_gw.mae_28band_1st_mev, 1)} meV)</span>` : '<span class="nao-badge nao-badge-pending">Pending</span>'}</td>
     </tr>`;
   }).join("");
 
@@ -345,7 +345,7 @@ export function renderMlGw(data, uiState = {}) {
       </div>
 
       ${figFile ? `
-      <details class="mlgw-pub-figure">
+      <details class="mlgw-pub-figure"${activeCase.metrics?.exact_gw ? " open" : ""}>
         <summary>Publication-grade band figure (${esc(figFile.name || "bands.png")})</summary>
         <figure>
           <img src="${esc(fileUrl(figFile))}" alt="${esc(figFile.label || activeCase.title)}" loading="lazy">

@@ -265,7 +265,7 @@
       },
       "inference_time_s": 13.6,
       "hardware": "1× DCU (single-device forward pass + subspace diagonalization)",
-      "status": "predicted",
+      "status": "verified",
       "exact_gw_ref": null,
       "metrics": {
         "pbe": {
@@ -283,9 +283,24 @@
           "cbm_k_gamma_mev": -225.34,
           "vbm_bandwidth_mev": 572.96,
           "cbm_bandwidth_mev": 225.34
+        },
+        "exact_gw": {
+          "ind_gap_ev": 1.9482,
+          "dir_gap_gamma_ev": 2.1674,
+          "dir_gap_k_ev": 2.2469,
+          "vbm_gamma_k_mev": 298.7,
+          "cbm_k_gamma_mev": -219.2,
+          "mae_28band_1st_mev": 13.3,
+          "mae_8band_sub_mev": 15.2,
+          "vbm_mae_mev": 2.6,
+          "ind_gap_err_mev": 21.9,
+          "dir_gap_k_err_mev": 16.1,
+          "kmesh": "3×3×1 Gamma (63 primitive k-points)",
+          "wall_time_s": 7427.6,
+          "hardware": "9 nodes / 36 DCUs (GPU cal_wing + LibDDLA Wc)"
         }
       },
-      "notes": "42-atom commensurate twisted bilayer MoS2 (3R-like stacking). Quasiparticle self-energy opens the indirect Γ→K gap by +0.724 eV and narrows VBM(Γ−K) by 132.3 meV due to orbital-selective Mo d_xy/d_x2-y2 vs d_z2 renormalization.",
+      "notes": "42-atom commensurate twisted bilayer MoS2 (3R-like stacking), directly verified against exact ABACUS + LibRPA SOS-G0W0 (3×3×1 Gamma mesh, 9 nodes / 36 DCUs, 2h 04m): indirect Γ→K gap 1.9700 eV vs exact 1.9482 eV (+21.9 meV, 3.1% of the +0.702 eV GW opening), direct K gap 2.2630 vs 2.2469 eV (+16.1 meV), 9-k weighted MAE 13.3 meV across all 28 frontier bands (15.2 meV near-gap 8-band Sub_damp_0.05; valence bands −1.4 to +7.6 meV, VBM MAE 2.6 meV).",
       "files": [
         {
           "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/STRU",
@@ -328,8 +343,16 @@
           "sha256": "adfa309fdfe4027341ed1d12ec26a178f5c7934c01eb29d911eb710bbef44122"
         },
         {
-          "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/figures/v8p1_twist21p8_pred_bands_smooth.png",
+          "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/figures/v8p1_twist21p8_3r_exact_gw_comparison.png",
           "role": "figure",
+          "label": "Direct zero-shot verification: HamGNNGW V8.1 vs Exact LibRPA G0W0 (42-atom 21.79° 3R, 13.3 meV 28-band MAE)",
+          "name": "v8p1_twist21p8_3r_exact_gw_comparison.png",
+          "size_bytes": 756916,
+          "sha256": "e016655fb94890580185f3dd8111143f2f9de3e8af4360997ce56395af32fb8d"
+        },
+        {
+          "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/figures/v8p1_twist21p8_pred_bands_smooth.png",
+          "role": "figure_stacking",
           "label": "Zero-shot ML-GW vs PBE bands (21.79°, 3R-like & 2H-like)",
           "name": "v8p1_twist21p8_pred_bands_smooth.png",
           "size_bytes": 876578,
@@ -362,8 +385,8 @@
         "path": "data/ml-gw/cases/mos2-2l-twist-21p79-3r/record.json",
         "name": "record.json",
         "role": "metadata",
-        "size_bytes": 3906,
-        "sha256": "6a06d821e22e92c96815c42c01cad9fc8cf0410d4a7249948c552d5c6d3940d4"
+        "size_bytes": 5069,
+        "sha256": "a8c7ec250ef161f120c2d639d7173b72662a62ee6d5e478b65f70f06cd43e078"
       },
       "band_summary": {
         "n_kpoints": 76,
