@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Sync verified k=8x8x8 LibRPA G0W0 results, archived inputs/orbitals/outputs,
 and real dense band-structure outputs from server 66 into database/nao-benchmark/.
@@ -30,6 +29,14 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = REPO_ROOT / "database" / "nao-benchmark" / "data.json"
 FILES_ROOT = REPO_ROOT / "database" / "nao-benchmark" / "files"
+
+# "gw_tzdp" is a historical method id / archive directory name kept for
+# SHA-256-verified URLs. The user-facing label comes from data.json methods
+# (currently "GW-Tier1"); never derive display text from the directory name.
+SYSTEM_BASIS_FAMILY = {
+    ("MgO", "dojo_tzdp"): "SG15-matched TZDP",
+    ("ZnO", "dojo_tzdp"): "SG15-matched TZDP",
+}
 
 REMOTE_HOST = "ghj@159.226.208.66"
 
@@ -413,6 +420,7 @@ def fetch_remote() -> dict:
 def merge_into_data(data: dict, remote: dict, dry_run: bool = False) -> list[str]:
     changes: list[str] = []
     method_ids = [m["id"] for m in data.get("methods", [])]
+    family_map = {m["id"]: m["basis_family"] for m in data.get("methods", []) if m.get("basis_family")}
     for sys_entry in data.get("systems", []):
         sid = sys_entry["id"]
         # Always drop any legacy coarse regular-grid bands; only real dense LibRPA bands allowed.
@@ -428,6 +436,10 @@ def merge_into_data(data: dict, remote: dict, dry_run: bool = False) -> list[str
             new_m = dict(payload["method"])
             if prev.get("basis_spec") and ":" not in new_m.get("basis_spec", ""):
                 new_m["basis_spec"] = prev["basis_spec"]
+            # Keep the uniformly formatted "<Element>: <shells> (NN AO)" spec
+            # and carry the basis family in its own field.
+            new_m["basis_spec"] = re.sub(r" \((\d+ AO), [^)]+\)$", r" (\1)", new_m.get("basis_spec", ""))
+            new_m["basis_family"] = SYSTEM_BASIS_FAMILY.get((sid, mid), family_map.get(mid, mid))
             archived = archive_files(sid, mid, payload.get("raw_files") or [], dry_run=dry_run)
             if archived:
                 new_m["files"] = archived
@@ -488,7 +500,7 @@ def merge_into_data(data: dict, remote: dict, dry_run: bool = False) -> list[str
             )
         else:
             sys_entry["notes"] = (
-                f"All 4 methods verified at k=8×8×8 ({', '.join(done_labels)}). {band_note}"
+                f"All {len(method_ids)} methods verified at k=8×8×8 ({', '.join(done_labels)}). {band_note}"
             )
 
     if changes:

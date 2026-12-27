@@ -9,7 +9,7 @@ import { gapInventory, selectedGapRecords, readGapParams, writeGapParams, syncGa
 import { installCoverEffects, replayCoverEntrance, startCoverCanvas } from "./cover.mjs?v=20261027-review-v29";
 import { recordFacts, filterFacts, facetCounts, sortFacts, visibleColumns, renderHeader, renderMaterialRow, factsToCsv, factsToJson, readExplorerParams, writeExplorerParams, COLUMNS, DEFAULT_COLUMNS, DEFAULT_DIRECTION, PAGE_SIZES, RECORD_TYPES, METHOD_FACETS } from "./explorer.mjs";
 import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
-import { renderNaoBenchmark, installNaoBenchmark } from "./nao-benchmark.mjs?v=20261226-nao-v3";
+import { renderNaoBenchmark, installNaoBenchmark } from "./nao-benchmark.mjs?v=20261227-nao-v4";
 import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs?v=20261226-ml-gw-v47";
 import { renderMlGwDataset, installMlGwDataset } from "./ml-gw-dataset.mjs?v=20261227-ml-gw-dataset-v49";
 
@@ -262,7 +262,7 @@ async function renderNaoBenchmarkView(target = null, { scrollTop = true } = {}) 
   if (!state.naoData) {
     $("#nao-benchmark-view").innerHTML = '<div class="detail-loading"><p>Loading NAO benchmark…</p></div>';
     try {
-      const resp = await fetch("nao-benchmark/data.json?v=20261226-nao-v3", { cache: "no-cache" });
+      const resp = await fetch("nao-benchmark/data.json?v=20261227-nao-v4", { cache: "no-cache" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.naoData = await resp.json();
     } catch (error) {

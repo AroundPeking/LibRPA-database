@@ -60,11 +60,15 @@ export function buildBenchmarkIndex(data) {
     }
   }
 
-  // Compute GW-Tier1 MAE vs Full Delta-ST across systems that have both verified.
+  // Compute target-basis MAE vs the complete-basis-set reference across systems
+  // that have both verified. The target is resolved by role, not by a hardcoded
+  // label, so renaming the basis cannot leave the stats behind.
+  const targetDef = methods.find(d => d.role === "target") || methods[methods.length - 1];
+  const referenceDef = methods.find(d => d.role === "reference") || methods[0];
   const errs = [];
   for (const sys of systems) {
-    const ref = sys.methods?.delta_st;
-    const gw = sys.methods?.gw_tzdp;
+    const ref = sys.methods?.[referenceDef.id];
+    const gw = sys.methods?.[targetDef.id];
     if (isVerifiedMethod(ref) && isVerifiedMethod(gw)) {
       errs.push(Math.abs(gw.gw_gap_gamma - ref.gw_gap_gamma));
     }
@@ -77,12 +81,17 @@ export function buildBenchmarkIndex(data) {
     systems,
     byElement,
     elementStatus,
+    targetMethod: targetDef,
+    referenceMethod: referenceDef,
     stats: {
       totalElements: ELEMENTS.length,
       verifiedElements,
       inProgressElements,
       totalSystems: systems.length,
       verifiedSystems,
+      targetMae: mae,
+      targetMaeCount: errs.length,
+      // Legacy aliases kept for external consumers of the old field names.
       gwTzdpMae: mae,
       gwTzdpMaeCount: errs.length,
     },
@@ -372,6 +381,7 @@ export function renderArchivedFilesSection(system, methods) {
     .map(def => ({ def, entry: m[def.id], files: Array.isArray(m[def.id]?.files) ? m[def.id].files : [] }))
     .filter(g => g.files.length > 0);
   if (!groups.length) return "";
+  const archiveNote = methods.find(d => d.archive_note)?.archive_note || "";
 
   const panels = groups.map(({ def, entry, files }) => `
     <details class="nao-method-files" open>
@@ -379,6 +389,7 @@ export function renderArchivedFilesSection(system, methods) {
         <span class="nao-dot" style="background:${def.color}"></span>
         <strong>${esc(def.label)}</strong>
         ${entry?.basis_spec ? `<code>${esc(entry.basis_spec)}</code>` : ""}
+        ${entry?.basis_family ? `<span class="nao-basis-family">${esc(entry.basis_family)}</span>` : ""}
         <span class="nao-file-count">${files.length} file${files.length === 1 ? "" : "s"}</span>
       </summary>
       <div class="nao-method-files-body">
@@ -391,6 +402,7 @@ export function renderArchivedFilesSection(system, methods) {
     <div class="nao-sub-head">
       <h3 id="nao-files-title">Archived inputs, orbitals &amp; outputs</h3>
       <p>Sanitized ABACUS / LibRPA inputs, numerical atomic orbitals (<code>.orb</code>), and quasiparticle / band outputs — preview read-only in browser or download directly.</p>
+      ${archiveNote ? `<p class="nao-archive-note">${esc(archiveNote)}</p>` : ""}
     </div>
     <div class="nao-files-groups">${panels}</div>
   </section>`;
@@ -413,7 +425,7 @@ function renderSystemPanel(system, index, targetEv, uiState) {
         : '<span class="not-reported">—</span>';
     return `<tr class="${def.id === "gw_tzdp" ? "nao-row-target" : ""}">
       <th scope="row"><span class="nao-dot" style="background:${def.color}"></span><strong>${esc(def.label)}</strong></th>
-      <td>${entry?.basis_spec ? `<code>${esc(entry.basis_spec)}</code>` : '<span class="not-reported">—</span>'}</td>
+      <td>${entry?.basis_spec ? `<code>${esc(entry.basis_spec)}</code>` : '<span class="not-reported">—</span>'}${entry?.basis_family ? `<span class="nao-basis-family">${esc(entry.basis_family)}</span>` : ""}</td>
       <td class="numeric">${fmtEv(entry?.ks_gap_gamma)}</td>
       <td class="numeric">${fmtEv(entry?.ks_gap_fund)}</td>
       <td class="numeric gw-value">${fmtEv(entry?.gw_gap_gamma)}</td>
@@ -434,6 +446,7 @@ function renderSystemPanel(system, index, targetEv, uiState) {
         </div>
         <h2 id="nao-sys-title">${formatFormula(system.formula)} <small>${esc(system.name || "")}</small></h2>
         ${system.notes ? `<p class="nao-sys-note">${esc(system.notes)}</p>` : ""}
+        ${system.setup_note ? `<p class="nao-sys-setup">${esc(system.setup_note)}</p>` : ""}
       </div>
     </div>
     <div class="nao-compare-wrap">
@@ -446,7 +459,7 @@ function renderSystemPanel(system, index, targetEv, uiState) {
               <th scope="col" class="numeric">KS gap Γ (eV)</th>
               <th scope="col" class="numeric">KS gap fund (eV)</th>
               <th scope="col" class="numeric">GW gap Γ (eV)</th>
-              <th scope="col" class="numeric">ΔGW vs Δ-ST</th>
+              <th scope="col" class="numeric">GW gap − Δ-ST</th>
               <th scope="col" class="numeric">GW gap fund (eV)</th>
               <th scope="col">Status</th>
             </tr>
@@ -480,12 +493,15 @@ function renderPendingElementPanel(symbol) {
 
 function renderAllSystemsTable(index, activeSystemId, targetEv) {
   const methods = index.methods;
+  const labelOf = id => esc(methods.find(d => d.id === id)?.label || id);
+  const targetLabel = esc(index.targetMethod.label);
+  const refShort = esc(index.referenceMethod.short_label);
   const rows = index.systems.map(sys => {
     const m = sys.methods || {};
     const status = systemStatus(sys, methods);
-    const ref = isVerifiedMethod(m.delta_st) ? m.delta_st.gw_gap_gamma : null;
-    const gwTzdp = isVerifiedMethod(m.gw_tzdp) ? m.gw_tzdp.gw_gap_gamma : null;
-    const diff = Number.isFinite(ref) && Number.isFinite(gwTzdp) ? gwTzdp - ref : null;
+    const ref = isVerifiedMethod(m[index.referenceMethod.id]) ? m[index.referenceMethod.id].gw_gap_gamma : null;
+    const targetGap = isVerifiedMethod(m[index.targetMethod.id]) ? m[index.targetMethod.id].gw_gap_gamma : null;
+    const diff = Number.isFinite(ref) && Number.isFinite(targetGap) ? targetGap - ref : null;
     return `<tr class="material-row${sys.id === activeSystemId ? " nao-row-active" : ""}" data-nao-system="${esc(sys.id)}">
       <th scope="row"><strong class="material-link">${formatFormula(sys.formula)}</strong><span class="table-description">${esc(sys.structure || "")}</span></th>
       <td>${(sys.elements || []).map(el => `<span class="element-chip">${esc(el)}</span>`).join(" ")}</td>
@@ -493,7 +509,7 @@ function renderAllSystemsTable(index, activeSystemId, targetEv) {
       <td class="numeric gw-value">${fmtEv(m.delta_st?.gw_gap_gamma)}</td>
       <td class="numeric">${fmtEv(m.dojo_dzp?.gw_gap_gamma)}</td>
       <td class="numeric">${fmtEv(m.dojo_tzdp?.gw_gap_gamma)}</td>
-      <td class="numeric gw-value">${fmtEv(m.gw_tzdp?.gw_gap_gamma)}</td>
+      <td class="numeric gw-value">${fmtEv(m[index.targetMethod.id]?.gw_gap_gamma)}</td>
       <td class="numeric">${Number.isFinite(diff) ? `<span class="nao-err-pill ${errorClass(diff, targetEv)}">${fmtSignedEv(diff)} eV</span>` : '<span class="not-reported">—</span>'}</td>
       <td>${statusBadge(status)}</td>
     </tr>`;
@@ -514,11 +530,11 @@ function renderAllSystemsTable(index, activeSystemId, targetEv) {
               <th scope="col">System</th>
               <th scope="col">Elements</th>
               <th scope="col" class="numeric">KS Γ (eV)</th>
-              <th scope="col" class="numeric">Full Δ-ST (eV)</th>
-              <th scope="col" class="numeric">Dojo DZP (eV)</th>
-              <th scope="col" class="numeric">Dojo TZDP (eV)</th>
-              <th scope="col" class="numeric">GW-Tier1 (eV)</th>
-              <th scope="col" class="numeric">GW-Tier1 − Δ-ST</th>
+              <th scope="col" class="numeric">${labelOf("delta_st")} (eV)</th>
+              <th scope="col" class="numeric">${labelOf("dojo_dzp")} (eV)</th>
+              <th scope="col" class="numeric">${labelOf("dojo_tzdp")} (eV)</th>
+              <th scope="col" class="numeric">${targetLabel} (eV)</th>
+              <th scope="col" class="numeric">${targetLabel} − ${refShort}</th>
               <th scope="col">Status</th>
             </tr>
           </thead>
@@ -533,6 +549,12 @@ export function renderNaoBenchmark(data, uiState = {}) {
   const index = buildBenchmarkIndex(data);
   const targetEv = Number.isFinite(data?.target_accuracy_ev) ? data.target_accuracy_ev : 0.1;
   const s = index.stats;
+  const names = index.methods.map(d => `<strong>${esc(d.label)}</strong>`);
+  const methodPhrase = names.length > 1
+    ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`
+    : (names[0] || "");
+  const targetLabel = esc(index.targetMethod.label);
+  const refShort = esc(index.referenceMethod.short_label);
 
   // Determine active element and active system
   let activeSystem = index.systems.find(sys => sys.id === uiState.systemId) || null;
@@ -563,13 +585,13 @@ export function renderNaoBenchmark(data, uiState = {}) {
       <div class="intro-text">
         <p class="kicker">NAO BENCHMARK · PERIODIC TABLE</p>
         <h1 id="nao-benchmark-title">GW-ready NAO basis benchmark.</h1>
-        <p>Periodic-table benchmark comparing <strong>Full Δ-ST</strong>, <strong>Dojo DZP</strong>, <strong>Dojo TZDP</strong>, and <strong>GW-Tier1</strong> on Kohn–Sham gaps, G<sub>0</sub>W<sub>0</sub> gaps, and band structures — maintained independently from the main materials library, publishing verified results only.</p>
+        <p>Periodic-table benchmark comparing ${methodPhrase} on Kohn–Sham gaps, G<sub>0</sub>W<sub>0</sub> gaps, and band structures — maintained independently from the main materials library, publishing verified results only.</p>
       </div>
       <div class="stats" aria-label="NAO benchmark progress">
         <div><strong>${s.verifiedElements}<small>/${s.totalElements}</small></strong><span>Verified elements</span></div>
         <div><strong>${s.inProgressElements}</strong><span>In progress</span></div>
         <div><strong>${s.totalSystems}</strong><span>Benchmark systems</span></div>
-        <div><strong>${Number.isFinite(s.gwTzdpMae) ? `${s.gwTzdpMae.toFixed(2)} eV` : "—"}</strong><span>GW-Tier1 MAE vs Δ-ST</span></div>
+        <div><strong>${Number.isFinite(s.targetMae) ? `${s.targetMae.toFixed(2)} eV` : "—"}</strong><span>${targetLabel} MAE vs ${refShort}</span></div>
       </div>
     </div>
 
@@ -580,7 +602,7 @@ export function renderNaoBenchmark(data, uiState = {}) {
           <p class="ptable-hint">Select any element to inspect its benchmark system. Updated as converged k=8×8×8 calculations pass verification.</p>
         </div>
         <ul class="nao-legend" aria-label="Coverage legend">
-          <li><span class="nao-legend-box nao-pt-verified"></span>Verified (all 4 methods)</li>
+          <li><span class="nao-legend-box nao-pt-verified"></span>Verified (all ${index.methods.length} methods)</li>
           <li><span class="nao-legend-box nao-pt-in_progress"></span>In progress (partial k=8×8×8)</li>
           <li><span class="nao-legend-box nao-pt-pending"></span>Pending</li>
         </ul>

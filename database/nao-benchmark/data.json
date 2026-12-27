@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27T01:23:54Z",
+  "updated_at": "2026-12-27",
   "target_accuracy_ev": 0.1,
   "methods": [
     {
@@ -9,7 +9,8 @@
       "short_label": "Δ-ST",
       "role": "reference",
       "color": "#0f766e",
-      "description": "k-decoupled short-range Δ-Sternheimer G0W0 complete-basis-set reference."
+      "description": "k-decoupled short-range Δ-Sternheimer G0W0 complete-basis-set reference.",
+      "basis_family": "CBS Δ-ST reference"
     },
     {
       "id": "dojo_dzp",
@@ -17,7 +18,8 @@
       "short_label": "DZP",
       "role": "baseline",
       "color": "#64748b",
-      "description": "PseudoDojo standard DZP NAO basis with on-the-fly 2c-LRI auxiliary basis."
+      "description": "PseudoDojo standard DZP NAO basis with on-the-fly 2c-LRI auxiliary basis.",
+      "basis_family": "PseudoDojo DZP"
     },
     {
       "id": "dojo_tzdp",
@@ -25,7 +27,8 @@
       "short_label": "TZDP",
       "role": "baseline",
       "color": "#d97706",
-      "description": "PseudoDojo standard TZDP NAO basis with on-the-fly 2c-LRI auxiliary basis."
+      "description": "PseudoDojo standard TZDP NAO basis with on-the-fly 2c-LRI auxiliary basis.",
+      "basis_family": "PseudoDojo TZDP"
     },
     {
       "id": "gw_tzdp",
@@ -33,7 +36,10 @@
       "short_label": "GW-Tier1",
       "role": "target",
       "color": "#2563eb",
-      "description": "Two-stage optimized GW-ready NAO basis (GW-Tier1) with on-the-fly 2c-LRI auxiliary basis."
+      "description": "Two-stage optimized GW-ready NAO basis with on-the-fly 2c-LRI auxiliary basis.",
+      "legacy_label": "GW-TZDP",
+      "archive_note": "Archived files keep the historical gw_tzdp/ directory and *_gw_tzdp_*.orb filenames so published SHA-256-verified URLs stay stable; these files are the GW-Tier1 basis.",
+      "basis_family": "GW-Tier1"
     }
   ],
   "systems": [
@@ -48,7 +54,7 @@
       "k_mesh": "8×8×8",
       "pseudopotential": "PseudoDojo PBE",
       "status": "verified",
-      "notes": "All 4 methods verified at k=8×8×8 (Full Δ-ST, Dojo DZP, Dojo TZDP, GW-TZDP). Dense LibRPA band outputs included.",
+      "notes": "All 4 methods verified at k=8×8×8 (Full Δ-ST, Dojo DZP, Dojo TZDP, GW-Tier1). Dense LibRPA band outputs included.",
       "methods": {
         "delta_st": {
           "status": "verified",
@@ -57,7 +63,8 @@
           "ks_gap_fund": 0.625,
           "gw_gap_gamma": 3.265,
           "gw_gap_fund": null,
-          "note": "k-decoupled: k888 DZP SOS (3.324 eV) + head888 NL-QP BSIE (−0.060 eV)."
+          "note": "k-decoupled: k888 DZP SOS (3.324 eV) + head888 NL-QP BSIE (−0.060 eV).",
+          "basis_family": "CBS Δ-ST reference"
         },
         "dojo_dzp": {
           "status": "verified",
@@ -133,7 +140,8 @@
               "size_bytes": 214,
               "sha256": "e01289a94cbceb11d46c025cfa14b5efb0e8e50d9c9e988a60ce1099d825f454"
             }
-          ]
+          ],
+          "basis_family": "PseudoDojo DZP"
         },
         "dojo_tzdp": {
           "status": "verified",
@@ -209,7 +217,8 @@
               "size_bytes": 214,
               "sha256": "e01289a94cbceb11d46c025cfa14b5efb0e8e50d9c9e988a60ce1099d825f454"
             }
-          ]
+          ],
+          "basis_family": "PseudoDojo TZDP"
         },
         "gw_tzdp": {
           "status": "verified",
@@ -285,7 +294,8 @@
               "size_bytes": 214,
               "sha256": "e01289a94cbceb11d46c025cfa14b5efb0e8e50d9c9e988a60ce1099d825f454"
             }
-          ]
+          ],
+          "basis_family": "GW-Tier1"
         }
       },
       "bands": {
@@ -5109,8 +5119,8 @@
       ],
       "k_mesh": "8×8×8",
       "pseudopotential": "SG15 v1.0 PBE",
-      "status": "in_progress",
-      "notes": "Unified SG15 v1.0 PBE at k=8×8×8 (L–Γ–X–W–K–Γ). Verified: Full Δ-ST (7.477 eV) and GW-TZDP (7.394 eV, Δ = −0.083 eV). Matched SG15 TZDP baseline dense band run in progress.",
+      "status": "verified",
+      "notes": "All 4 methods verified at k=8×8×8 (Full Δ-ST, Dojo DZP, Dojo TZDP, GW-Tier1). Dense LibRPA band outputs included.",
       "methods": {
         "delta_st": {
           "status": "verified",
@@ -5119,7 +5129,8 @@
           "ks_gap_fund": 4.721,
           "gw_gap_gamma": 7.477,
           "gw_gap_fund": 7.477,
-          "note": "Full Δ-Sternheimer (Wc + G) CBS G0W0 at k=8×8×8 with SG15 v1.0 PBE."
+          "note": "Full Δ-Sternheimer (Wc + G) CBS G0W0 at k=8×8×8 with SG15 v1.0 PBE.",
+          "basis_family": "CBS Δ-ST reference"
         },
         "dojo_dzp": {
           "status": "verified",
@@ -5182,15 +5193,17 @@
               "sha256": "fe959c403435e62304f3c74bc461be11791535a9045b86fefae04db078504420",
               "element": "O"
             }
-          ]
+          ],
+          "basis_family": "PseudoDojo DZP"
         },
         "dojo_tzdp": {
           "status": "verified",
-          "basis_spec": "Mg: 6s3p2d, O: 3s3p2d (47 AO, SG15 TZDP)",
+          "basis_spec": "Mg: 6s3p2d, O: 3s3p2d (47 AO)",
           "ks_gap_gamma": 4.721,
           "ks_gap_fund": 4.721,
           "gw_gap_gamma": 7.197,
-          "gw_gap_fund": 7.197
+          "gw_gap_fund": 7.197,
+          "basis_family": "SG15-matched TZDP"
         },
         "gw_tzdp": {
           "status": "verified",
@@ -5272,7 +5285,8 @@
               "size_bytes": 214,
               "sha256": "e01289a94cbceb11d46c025cfa14b5efb0e8e50d9c9e988a60ce1099d825f454"
             }
-          ]
+          ],
+          "basis_family": "GW-Tier1"
         }
       },
       "bands": {
@@ -10083,7 +10097,8 @@
             ]
           }
         }
-      }
+      },
+      "setup_note": "Unified SG15 v1.0 PBE at k=8×8×8 (L–Γ–X–W–K–Γ); Full Δ-ST 7.477 eV vs GW-Tier1 7.394 eV (Δ = −0.083 eV)."
     },
     {
       "id": "CuCl",
@@ -10097,7 +10112,7 @@
       "k_mesh": "8×8×8",
       "pseudopotential": "PseudoDojo PBE",
       "status": "in_progress",
-      "notes": "k=8×8×8 verified: Dojo DZP, Dojo TZDP. In progress: Full Δ-ST, GW-TZDP. Dense k-path band runs queued/pending.",
+      "notes": "k=8×8×8 verified: Dojo DZP, Dojo TZDP. In progress: Full Δ-ST, GW-Tier1. Dense k-path band runs queued/pending.",
       "methods": {
         "delta_st": null,
         "dojo_dzp": {
@@ -10161,7 +10176,8 @@
               "sha256": "20a48252e643bf4c05d6bc4f24f9a3f63a158afa178a18cb6d830f74d7e6cb76",
               "element": "Cl"
             }
-          ]
+          ],
+          "basis_family": "PseudoDojo DZP"
         },
         "dojo_tzdp": {
           "status": "verified",
@@ -10224,7 +10240,8 @@
               "sha256": "99a58d731444193acffa9a16cd78daf63378ef61ebfc632b5c66705416e25dac",
               "element": "Cl"
             }
-          ]
+          ],
+          "basis_family": "PseudoDojo TZDP"
         },
         "gw_tzdp": null
       },
@@ -10242,7 +10259,7 @@
       "k_mesh": "8×8×8",
       "pseudopotential": "PseudoDojo PBE",
       "status": "in_progress",
-      "notes": "k=8×8×8 verified: Dojo DZP. In progress: Full Δ-ST, Dojo TZDP, GW-TZDP. Dense k-path band runs queued/pending.",
+      "notes": "k=8×8×8 verified: Dojo DZP, Dojo TZDP, GW-Tier1. In progress: Full Δ-ST. Dense LibRPA band outputs included.",
       "methods": {
         "delta_st": null,
         "dojo_dzp": {
@@ -10306,23 +10323,26 @@
               "sha256": "fe959c403435e62304f3c74bc461be11791535a9045b86fefae04db078504420",
               "element": "O"
             }
-          ]
+          ],
+          "basis_family": "PseudoDojo DZP"
         },
         "dojo_tzdp": {
           "status": "verified",
-          "basis_spec": "Zn: 6s3p3d2f, O: 3s3p2d (66 AO, SG15 TZDP)",
+          "basis_spec": "Zn: 6s3p3d2f, O: 3s3p2d (66 AO)",
           "ks_gap_gamma": 0.751,
           "ks_gap_fund": 0.751,
           "gw_gap_gamma": 2.011,
-          "gw_gap_fund": 2.011
+          "gw_gap_fund": 2.011,
+          "basis_family": "SG15-matched TZDP"
         },
         "gw_tzdp": {
           "status": "verified",
-          "basis_spec": "Zn: 4s5p2d2f1g, O: 2s2p2d1f1g (86 AO, GW-Tier1)",
+          "basis_spec": "Zn: 4s5p2d2f1g, O: 2s2p2d1f1g (86 AO)",
           "ks_gap_gamma": 0.731,
           "ks_gap_fund": 0.731,
           "gw_gap_gamma": 2.103,
-          "gw_gap_fund": 2.103
+          "gw_gap_fund": 2.103,
+          "basis_family": "GW-Tier1"
         }
       },
       "bands": {

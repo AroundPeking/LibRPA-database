@@ -54,16 +54,18 @@ test("nao-benchmark data.json enforces verified-only entries, real dense bands o
   }
 });
 
-test("buildBenchmarkIndex maps all 118 elements and computes GW-TZDP MAE", () => {
+test("buildBenchmarkIndex maps all 118 elements and computes target-basis MAE", () => {
   const index = buildBenchmarkIndex(realData);
   assert.equal(index.stats.totalElements, 118);
+  assert.equal(index.targetMethod.label, "GW-Tier1");
+  assert.equal(index.referenceMethod.short_label, "Δ-ST");
   assert.equal(index.elementStatus.get("Si"), "verified");
-  assert.equal(index.elementStatus.get("Mg"), "in_progress");
-  assert.equal(index.elementStatus.get("O"), "in_progress");
+  assert.equal(index.elementStatus.get("Mg"), "verified");
+  assert.equal(index.elementStatus.get("O"), "verified");
   assert.equal(index.elementStatus.get("Fe"), "pending");
-  assert.equal(index.stats.verifiedElements, 1);
-  assert.ok(index.stats.gwTzdpMaeCount >= 2);
-  assert.ok(Number.isFinite(index.stats.gwTzdpMae) && index.stats.gwTzdpMae < 0.1);
+  assert.equal(index.stats.verifiedElements, 3);
+  assert.ok(index.stats.targetMaeCount >= 2);
+  assert.ok(Number.isFinite(index.stats.targetMae) && index.stats.targetMae < 0.1);
 
   const synthetic = {
     target_accuracy_ev: 0.1,
@@ -88,8 +90,8 @@ test("buildBenchmarkIndex maps all 118 elements and computes GW-TZDP MAE", () =>
   assert.equal(systemStatus(synthetic.systems[0], synIdx.methods), "verified");
   assert.equal(synIdx.elementStatus.get("Si"), "verified");
   assert.equal(synIdx.stats.verifiedElements, 1);
-  assert.equal(synIdx.stats.gwTzdpMaeCount, 1);
-  assert.ok(Math.abs(synIdx.stats.gwTzdpMae - 0.02) < 1e-9);
+  assert.equal(synIdx.stats.targetMaeCount, 1);
+  assert.ok(Math.abs(synIdx.stats.targetMae - 0.02) < 1e-9);
 });
 
 test("renderNaoBenchmark renders 118 cells, radial smoothness section, and downloadable files", () => {
@@ -187,4 +189,85 @@ test("NAO benchmark route, navigation, radial wiring, and styling are wired into
   assert.match(app, /nao-benchmark\/data\.json/);
   assert.match(css, /\.nao-benchmark-view/);
   assert.doesNotMatch(css, /font(?:-size)?:\s*(?:[6-9]|10|11)px/);
+});
+
+test("NAO catalog uses one basis label, consistent prose and uniform basis specs", () => {
+  const ids = realData.methods.map(m => m.id);
+  const labels = new Map(realData.methods.map(m => [m.id, m.label]));
+  const target = realData.methods.find(m => m.role === "target");
+  assert.equal(target.label, "GW-Tier1");
+  assert.equal(target.short_label, "GW-Tier1");
+  assert.equal(target.legacy_label, "GW-TZDP");
+  assert.match(target.archive_note, /gw_tzdp\//);
+
+  const visible = [];
+  for (const m of realData.methods) {
+    visible.push(m.label, m.short_label, m.description, m.basis_family || "", m.archive_note || "");
+    assert.ok(m.basis_family, `${m.id} needs a basis_family`);
+  }
+  for (const sys of realData.systems) {
+    visible.push(sys.notes || "", sys.setup_note || "");
+    const verified = ids.filter(id => sys.methods?.[id]?.status === "verified");
+    const pending = ids.filter(id => !verified.includes(id));
+    const bandNote = sys.bands
+      ? "Dense LibRPA band outputs included."
+      : "Dense k-path band runs queued/pending.";
+    const expected = pending.length
+      ? `k=8×8×8 verified: ${verified.map(id => labels.get(id)).join(", ")}. In progress: ${pending.map(id => labels.get(id)).join(", ")}. ${bandNote}`
+      : `All ${ids.length} methods verified at k=8×8×8 (${verified.map(id => labels.get(id)).join(", ")}). ${bandNote}`;
+    assert.equal(sys.notes, expected, `${sys.id} notes must match verified methods and current labels`);
+    assert.equal(sys.status, pending.length ? (verified.length ? "in_progress" : "pending") : "verified");
+
+    for (const [mid, entry] of Object.entries(sys.methods || {})) {
+      if (!entry) continue;
+      visible.push(entry.basis_spec || "", entry.basis_family || "", entry.note || "");
+      assert.ok(entry.basis_family, `${sys.id}.${mid} needs a basis_family`);
+      assert.doesNotMatch(entry.basis_spec || "", /, (?:SG15 TZDP|GW-Tier1)\)$/, `${sys.id}.${mid} basis_spec must be uniformly formatted`);
+      assert.equal(entry.status, "verified");
+    }
+  }
+  for (const text of visible) {
+    assert.doesNotMatch(text, /GW[-_ ]?TZDP/, `retired basis name leaked into page text: ${text}`);
+  }
+});
+
+test("rendered NAO pages never show the retired name and derive headers from method labels", () => {
+  const plain = html => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  for (const id of ["Si", "MgO", "CuCl", "ZnO"]) {
+    const text = plain(renderNaoBenchmark(realData, { systemId: id, element: null }));
+    assert.doesNotMatch(text, /GW[-_ ]?TZDP/, `${id} page must use GW-Tier1 everywhere`);
+    assert.match(text, /GW-Tier1 MAE vs Δ-ST/);
+    assert.match(text, /GW-Tier1 \(eV\)/);
+    assert.match(text, /GW-Tier1 − Δ-ST/);
+    assert.match(text, /GW gap − Δ-ST/);
+    assert.match(text, /these files are the GW-Tier1 basis/);
+  }
+  const html = renderNaoBenchmark(realData, { systemId: "Si" });
+  assert.match(html, /nao-basis-family">GW-Tier1</);
+  assert.match(html, /nao-archive-note/);
+  const mgoHtml = renderNaoBenchmark(realData, { systemId: "MgO" });
+  assert.match(mgoHtml, /nao-sys-setup/);
+  assert.match(mgoHtml, /Full Δ-ST 7\.477 eV vs GW-Tier1 7\.394 eV/);
+});
+
+test("method labels drive the whole page, so a future rename cannot leave headers behind", () => {
+  const renamed = {
+    ...realData,
+    methods: realData.methods.map(m => m.role === "target" ? { ...m, label: "GW-Tier2", short_label: "GW-Tier2" } : m),
+  };
+  const html = renderNaoBenchmark(renamed, { systemId: "Si" });
+  assert.match(html, /GW-Tier2 \(eV\)/);
+  assert.match(html, /GW-Tier2 − Δ-ST/);
+  assert.match(html, /GW-Tier2 MAE vs Δ-ST/);
+  assert.doesNotMatch(html, /GW-Tier1 \(eV\)/);
+  assert.equal(buildBenchmarkIndex(renamed).targetMethod.label, "GW-Tier2");
+});
+
+test("sync_nao_benchmark.py keeps the naming template and basis families in sync", () => {
+  const script = readFileSync(new URL("../scripts/sync_nao_benchmark.py", import.meta.url), "utf8");
+  assert.doesNotMatch(script, /All 4 methods verified/);
+  assert.match(script, /All \{len\(method_ids\)\} methods verified/);
+  assert.match(script, /SYSTEM_BASIS_FAMILY/);
+  assert.match(script, /basis_family/);
+  assert.match(script, /user-facing label comes from data\.json methods/);
 });
