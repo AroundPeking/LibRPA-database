@@ -30,14 +30,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = REPO_ROOT / "database" / "nao-benchmark" / "data.json"
 FILES_ROOT = REPO_ROOT / "database" / "nao-benchmark" / "files"
 
-# "gw_tzdp" is a historical method id / archive directory name kept for
-# SHA-256-verified URLs. The user-facing label comes from data.json methods
-# (currently "GW-Tier1"); never derive display text from the directory name.
-SYSTEM_BASIS_FAMILY = {
-    ("MgO", "dojo_tzdp"): "SG15-matched TZDP",
-    ("ZnO", "dojo_tzdp"): "SG15-matched TZDP",
-}
-
+# Method ids are stable archive keys kept for SHA-256-verified URLs. The
+# user-facing label and basis family come from data.json methods only, and
+# the pseudopotential name comes from each system's pseudopotential field.
 REMOTE_HOST = "ghj@159.226.208.66"
 
 REMOTE_EXTRACTOR = r'''
@@ -439,7 +434,7 @@ def merge_into_data(data: dict, remote: dict, dry_run: bool = False) -> list[str
             # Keep the uniformly formatted "<Element>: <shells> (NN AO)" spec
             # and carry the basis family in its own field.
             new_m["basis_spec"] = re.sub(r" \((\d+ AO), [^)]+\)$", r" (\1)", new_m.get("basis_spec", ""))
-            new_m["basis_family"] = SYSTEM_BASIS_FAMILY.get((sid, mid), family_map.get(mid, mid))
+            new_m["basis_family"] = family_map.get(mid, mid)
             archived = archive_files(sid, mid, payload.get("raw_files") or [], dry_run=dry_run)
             if archived:
                 new_m["files"] = archived

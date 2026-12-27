@@ -197,12 +197,15 @@ test("NAO catalog uses one basis label, consistent prose and uniform basis specs
   const target = realData.methods.find(m => m.role === "target");
   assert.equal(target.label, "GW-Tier1");
   assert.equal(target.short_label, "GW-Tier1");
-  assert.equal(target.legacy_label, "GW-TZDP");
-  assert.match(target.archive_note, /gw_tzdp\//);
+  assert.equal(target.basis_family, "GW-Tier1");
+  for (const key of ["legacy_label", "archive_note"]) {
+    assert.ok(!(key in target), `retired ${key} field must not come back`);
+  }
+  const families = new Map(realData.methods.map(m => [m.id, m.basis_family]));
 
   const visible = [];
   for (const m of realData.methods) {
-    visible.push(m.label, m.short_label, m.description, m.basis_family || "", m.archive_note || "");
+    visible.push(m.label, m.short_label, m.description, m.basis_family || "");
     assert.ok(m.basis_family, `${m.id} needs a basis_family`);
   }
   for (const sys of realData.systems) {
@@ -221,14 +224,41 @@ test("NAO catalog uses one basis label, consistent prose and uniform basis specs
     for (const [mid, entry] of Object.entries(sys.methods || {})) {
       if (!entry) continue;
       visible.push(entry.basis_spec || "", entry.basis_family || "", entry.note || "");
-      assert.ok(entry.basis_family, `${sys.id}.${mid} needs a basis_family`);
+      assert.equal(entry.basis_family, families.get(mid), `${sys.id}.${mid} must use the method's basis family`);
       assert.doesNotMatch(entry.basis_spec || "", /, (?:SG15 TZDP|GW-Tier1)\)$/, `${sys.id}.${mid} basis_spec must be uniformly formatted`);
       assert.equal(entry.status, "verified");
     }
   }
   for (const text of visible) {
     assert.doesNotMatch(text, /GW[-_ ]?TZDP/, `retired basis name leaked into page text: ${text}`);
+    assert.doesNotMatch(text, /SG15[- ]matched/, `invented pseudopotential-sounding basis label: ${text}`);
   }
+});
+
+test("pseudopotential names come only from the system header field", () => {
+  const expected = { Si: "PseudoDojo PBE", MgO: "SG15 v1.0 PBE", CuCl: "PseudoDojo PBE", ZnO: "PseudoDojo PBE" };
+  for (const [id, name] of Object.entries(expected)) {
+    const sys = realData.systems.find(s => s.id === id);
+    assert.equal(sys.pseudopotential, name, `${id} pseudopotential must match its header tag`);
+    const html = renderNaoBenchmark(realData, { systemId: id, element: null });
+    assert.ok(html.includes(`<span class="type-tag">${name}</span>`), `${id} page must show ${name} in the header`);
+    assert.doesNotMatch(html, /SG15[- ]matched|SG15 TZDP/);
+  }
+  assert.equal(buildBenchmarkIndex(realData).stats.gwTzdpMae, undefined);
+  assert.equal(buildBenchmarkIndex(realData).stats.gwTzdpMaeCount, undefined);
+});
+
+test("NAO/ML-GW styles are not duplicated and carry no retired note class", () => {
+  const css = readFileSync(new URL("../database/style.css", import.meta.url), "utf8");
+  const rules = css.split("\n").map(l => l.trim()).filter(l => l.includes("{") && l.endsWith("}") && !l.startsWith("/*"));
+  const seen = new Set();
+  for (const rule of rules) {
+    assert.ok(!seen.has(rule), `duplicate CSS rule: ${rule.slice(0, 90)}`);
+    seen.add(rule);
+  }
+  assert.doesNotMatch(css, /\.nao-archive-note/);
+  assert.equal((css.match(/---------- NAO benchmark page ----------/g) || []).length, 1);
+  assert.equal((css.match(/---------- ML-GW page ----------/g) || []).length, 1);
 });
 
 test("rendered NAO pages never show the retired name and derive headers from method labels", () => {
@@ -240,11 +270,11 @@ test("rendered NAO pages never show the retired name and derive headers from met
     assert.match(text, /GW-Tier1 \(eV\)/);
     assert.match(text, /GW-Tier1 − Δ-ST/);
     assert.match(text, /GW gap − Δ-ST/);
-    assert.match(text, /these files are the GW-Tier1 basis/);
+    assert.doesNotMatch(text, /historical gw_tzdp|these files are the GW-Tier1 basis/);
   }
   const html = renderNaoBenchmark(realData, { systemId: "Si" });
   assert.match(html, /nao-basis-family">GW-Tier1</);
-  assert.match(html, /nao-archive-note/);
+  assert.doesNotMatch(html, /nao-archive-note/);
   const mgoHtml = renderNaoBenchmark(realData, { systemId: "MgO" });
   assert.match(mgoHtml, /nao-sys-setup/);
   assert.match(mgoHtml, /Full Δ-ST 7\.477 eV vs GW-Tier1 7\.394 eV/);
@@ -267,7 +297,7 @@ test("sync_nao_benchmark.py keeps the naming template and basis families in sync
   const script = readFileSync(new URL("../scripts/sync_nao_benchmark.py", import.meta.url), "utf8");
   assert.doesNotMatch(script, /All 4 methods verified/);
   assert.match(script, /All \{len\(method_ids\)\} methods verified/);
-  assert.match(script, /SYSTEM_BASIS_FAMILY/);
-  assert.match(script, /basis_family/);
-  assert.match(script, /user-facing label comes from data\.json methods/);
+  assert.doesNotMatch(script, /SYSTEM_BASIS_FAMILY/);
+  assert.match(script, /family_map\.get\(mid, mid\)/);
+  assert.match(script, /user-facing label and basis family come from data\.json methods/);
 });

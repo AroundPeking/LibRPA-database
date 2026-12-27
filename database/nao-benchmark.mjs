@@ -91,9 +91,6 @@ export function buildBenchmarkIndex(data) {
       verifiedSystems,
       targetMae: mae,
       targetMaeCount: errs.length,
-      // Legacy aliases kept for external consumers of the old field names.
-      gwTzdpMae: mae,
-      gwTzdpMaeCount: errs.length,
     },
   };
 }
@@ -381,7 +378,6 @@ export function renderArchivedFilesSection(system, methods) {
     .map(def => ({ def, entry: m[def.id], files: Array.isArray(m[def.id]?.files) ? m[def.id].files : [] }))
     .filter(g => g.files.length > 0);
   if (!groups.length) return "";
-  const archiveNote = methods.find(d => d.archive_note)?.archive_note || "";
 
   const panels = groups.map(({ def, entry, files }) => `
     <details class="nao-method-files" open>
@@ -402,7 +398,6 @@ export function renderArchivedFilesSection(system, methods) {
     <div class="nao-sub-head">
       <h3 id="nao-files-title">Archived inputs, orbitals &amp; outputs</h3>
       <p>Sanitized ABACUS / LibRPA inputs, numerical atomic orbitals (<code>.orb</code>), and quasiparticle / band outputs — preview read-only in browser or download directly.</p>
-      ${archiveNote ? `<p class="nao-archive-note">${esc(archiveNote)}</p>` : ""}
     </div>
     <div class="nao-files-groups">${panels}</div>
   </section>`;
@@ -442,7 +437,7 @@ function renderSystemPanel(system, index, targetEv, uiState) {
           ${statusBadge(status)}
           <span class="dimension-tag">${esc(system.k_mesh || "8×8×8")}</span>
           <span class="type-tag">${esc(system.structure || "")}</span>
-          <span class="type-tag">${esc(system.pseudopotential || "PseudoDojo PBE")}</span>
+          ${system.pseudopotential ? `<span class="type-tag">${esc(system.pseudopotential)}</span>` : ""}
         </div>
         <h2 id="nao-sys-title">${formatFormula(system.formula)} <small>${esc(system.name || "")}</small></h2>
         ${system.notes ? `<p class="nao-sys-note">${esc(system.notes)}</p>` : ""}
