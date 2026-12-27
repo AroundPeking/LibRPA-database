@@ -270,6 +270,29 @@ class SiteBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "https"):
             SITE.build_site(self.root, self.output, "d" * 40)
 
+    def test_publishes_ml_gw_training_dataset_payloads(self):
+        paths = ["data/ml-gw/dataset/configs/case_00_1l_eq/STRU",
+                 "data/ml-gw/dataset/configs/case_00_1l_eq/bands.json",
+                 "data/ml-gw/dataset/configs/case_00_1l_eq/record.json"]
+        self.write(paths[0], b"ATOMIC_SPECIES\n")
+        self.write(paths[1], b"{}")
+        self.write(paths[2], b"{}")
+        config = {"id": "case_00_1l_eq", "files": [self.payload(paths[0]), self.payload(paths[1])],
+                  "record_file": self.payload(paths[2])}
+        self.write_json("database/ml-gw/dataset.json", {"schema_version": "1.0", "configs": [config]})
+        SITE.build_site(self.root, self.output)
+        for relative in [*paths, "database/ml-gw/dataset.json"]:
+            with self.subTest(path=relative):
+                self.assertTrue((self.output / relative).is_file())
+
+    def test_rejects_ml_gw_dataset_payload_outside_dataset_tree(self):
+        outside = "data/ml-gw/cases/unlisted/STRU"
+        self.write(outside, b"unlisted")
+        config = {"id": "case_00_1l_eq", "files": [self.payload(outside)]}
+        self.write_json("database/ml-gw/dataset.json", {"schema_version": "1.0", "configs": [config]})
+        with self.assertRaisesRegex(ValueError, "data/ml-gw/dataset"):
+            SITE.build_site(self.root, self.output)
+
 
 if __name__ == "__main__":
     unittest.main()

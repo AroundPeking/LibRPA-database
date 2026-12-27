@@ -270,6 +270,21 @@ def collect_files(root: Path) -> dict[str, str | None]:
                         raise ValueError(f"ML-GW 文件必须位于 data/ml-gw: {relative}")
                     add(relative.as_posix(), entry.get("sha256"))
 
+    # ML-GW training dataset section: collect database/ml-gw/dataset.json and
+    # its exact STRU / record.json / bands.json payloads under data/ml-gw/dataset.
+    ml_gw_dataset_index = root / "database" / "ml-gw" / "dataset.json"
+    if ml_gw_dataset_index.is_file():
+        ml_gw_dataset_data = load_json(root, "database/ml-gw/dataset.json")
+        for item in ml_gw_dataset_data.get("configs", []):
+            entries = list(item.get("files") or [])
+            if isinstance(item.get("record_file"), dict):
+                entries.append(item["record_file"])
+            for entry in entries:
+                relative = repository_path(entry["path"])
+                if relative.parts[:3] != ("data", "ml-gw", "dataset"):
+                    raise ValueError(f"ML-GW 数据集文件必须位于 data/ml-gw/dataset: {relative}")
+                add(relative.as_posix(), entry.get("sha256"))
+
     # Standalone NAO benchmark section: collect database/nao-benchmark/data.json and its files.
     nao_index = root / "database" / "nao-benchmark" / "data.json"
     if nao_index.is_file():
