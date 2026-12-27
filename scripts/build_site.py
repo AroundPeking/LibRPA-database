@@ -284,6 +284,15 @@ def collect_files(root: Path) -> dict[str, str | None]:
                 if relative.parts[:3] != ("data", "ml-gw", "dataset"):
                     raise ValueError(f"ML-GW 数据集文件必须位于 data/ml-gw/dataset: {relative}")
                 add(relative.as_posix(), entry.get("sha256"))
+        repro = ml_gw_dataset_data.get("reproducibility") or {}
+        shared_entries = list(repro.get("shared_inputs") or [])
+        if isinstance(repro.get("input_manifest"), dict):
+            shared_entries.append(repro["input_manifest"])
+        for entry in shared_entries:
+            relative = repository_path(entry["path"])
+            if relative.parts[:3] != ("data", "ml-gw", "dataset"):
+                raise ValueError(f"ML-GW 数据集共享输入必须位于 data/ml-gw/dataset: {relative}")
+            add(relative.as_posix(), entry.get("sha256"))
 
     # Standalone NAO benchmark section: collect database/nao-benchmark/data.json and its files.
     nao_index = root / "database" / "nao-benchmark" / "data.json"

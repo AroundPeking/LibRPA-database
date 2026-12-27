@@ -9,7 +9,7 @@
 - [Basis library](https://aroundpeking.github.io/LibRPA-database/database/catalog/basis-sets.json): pseudopotential, numerical-orbital, and auxiliary-basis sets with size labels
 - [Complete catalog](https://aroundpeking.github.io/LibRPA-database/database/data.json): every record with every declared file (size, SHA-256, primary and mirror URLs)
 - [ML-GW catalog](https://aroundpeking.github.io/LibRPA-database/database/ml-gw/data.json): standalone machine-learned GW predictions for twisted 2D moiré supercells (frozen models, gap/valley metrics, verified `STRU`, dense `bands.json`, and figures)
-- [ML-GW training dataset](https://aroundpeking.github.io/LibRPA-database/database/ml-gw/dataset.json): 122 untwisted MoS₂ ABACUS PBE + LibRPA G₀W₀ training configurations, split labels, PBE/G₀W₀ gap transitions with k-resolved VBM/CBM values, df_dcu provenance, and SHA-256-verified `STRU`/frontier-energy files; separate from the Materials catalog
+- [ML-GW training dataset](https://aroundpeking.github.io/LibRPA-database/database/ml-gw/dataset.json): 122 untwisted MoS₂ ABACUS PBE + LibRPA G₀W₀ training configurations, split labels, PBE/G₀W₀ gap transitions with k-resolved VBM/CBM values, df_dcu provenance, and SHA-256-verified `STRU`/frontier-energy files plus the exact ABACUS `INPUT`/`KPT`, SG15 pseudopotentials, NAO basis sets and `librpa.in` for reproducibility; separate from the Materials catalog
 - One record: `https://aroundpeking.github.io/LibRPA-database/data/calculations/<2d|3d>/<Material>/<id>/record.json`
 
 ## Before quoting a value

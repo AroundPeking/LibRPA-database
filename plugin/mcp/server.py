@@ -1191,6 +1191,9 @@ def tool_list_ml_gw_dataset_configs(arguments: dict) -> dict:
             "g0w0_gap_ev": gw.get("gap_ev"), "g0w0_transition": gw.get("transition"),
             "g0w0_direct_k_gap_ev": gw.get("direct_k_gap_ev"),
             "reconstruction_diag_mae_mev": entry.get("reconstruction_diag_mae_mev"),
+            "input_files": sorted({str(f.get("name") or "") for f in entry.get("files", [])
+                                   if f.get("role") in {"dft_input", "kpoints", "gw_input",
+                                                        "pseudopotential", "nao_basis", "structure"}}),
             "page_url": _ml_gw_dataset_page_url(entry.get("id", "")),
         })
     return {
@@ -1201,6 +1204,7 @@ def tool_list_ml_gw_dataset_configs(arguments: dict) -> dict:
         "counts": data.get("counts"),
         "source": data.get("source"),
         "g0w0_transitions": data.get("g0w0_transitions"),
+        "reproducibility": data.get("reproducibility"),
         "count": len(configs),
         "configs": configs,
     }
@@ -1215,6 +1219,12 @@ def tool_get_ml_gw_dataset_config(arguments: dict) -> dict:
         rf["url"] = _file_url(rf)
         out["record_file"] = rf
     out["page_url"] = _ml_gw_dataset_page_url(entry.get("id", ""))
+    repro = _load_ml_gw_dataset().get("reproducibility")
+    if repro:
+        out["reproducibility"] = {
+            "shared_inputs": [{**f, "url": _file_url(f)} for f in repro.get("shared_inputs", [])],
+            "recipe": repro.get("recipe", []),
+        }
     return out
 
 
@@ -1484,7 +1494,8 @@ TOOLS = [
         "title": "Get one ML-GW training config",
         "description": "One training configuration by id: gap definitions, k-resolved VBM/CBM values, "
                        "delta-learning reconstruction MAE, df_dcu provenance (raw energy_qp SHA-256), "
-                       "and SHA-256-anchored STRU / bands.json URLs.",
+                       "ABACUS INPUT/KPT, SG15 pseudopotentials, NAO basis, librpa.in, and a reproduction "
+                       "recipe, all with SHA-256-anchored STRU / bands.json / input URLs.",
         "inputSchema": {"type": "object", "properties": {
             "config_id": {"type": "string", "description": "e.g. 'case_00_1l_eq'"},
         }, "required": ["config_id"]},

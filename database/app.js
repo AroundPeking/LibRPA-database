@@ -11,12 +11,12 @@ import { recordFacts, filterFacts, facetCounts, sortFacts, visibleColumns, rende
 import { renderPeriodicTable, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
 import { renderNaoBenchmark, installNaoBenchmark } from "./nao-benchmark.mjs?v=20261226-nao-v3";
 import { renderMlGw, renderMlGwBandPlot, installMlGw } from "./ml-gw.mjs?v=20261226-ml-gw-v47";
-import { renderMlGwDataset, installMlGwDataset } from "./ml-gw-dataset.mjs?v=20261226-ml-gw-dataset-v48";
+import { renderMlGwDataset, installMlGwDataset } from "./ml-gw-dataset.mjs?v=20261227-ml-gw-dataset-v49";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const DEFAULTS = { query: "", elements: [], elementMode: "all", dimension: "all", materialClass: "all", software: "all", type: "all", methods: [], gapMin: null, gapMax: null, inputs: "all", sort: "material", dir: "asc", page: 1, size: PAGE_SIZES[0] };
-const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, naoData: null, naoUi: { element: null, systemId: null, bandMode: "gw", bandMethods: null, bandEmin: null, bandEmax: null }, mlGwData: null, mlGwDatasetData: null, mlGwUi: { tab: "cases", caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map(), datasetId: null, datasetSplit: "all", datasetLayers: "all", datasetBandMode: "both", datasetBandWindow: "full", datasetViewPreset: "top", datasetTile2x2: false, datasetBandsCache: new Map() } };
+const state = { mode: "materials", calculations: [], sets: [], facts: [], ...structuredClone(DEFAULTS), columns: storedColumns(), currentRecord: null, returnHash: "#/materials", savedScroll: null, naoData: null, naoUi: { element: null, systemId: null, bandMode: "gw", bandMethods: null, bandEmin: null, bandEmax: null }, mlGwData: null, mlGwDatasetData: null, mlGwUi: { tab: "cases", caseId: null, bandMode: "both", bandWindow: "full", viewPreset: "top", tile2x2: false, layerColors: true, bandsCache: new Map(), datasetId: null, datasetSplit: "all", datasetLayers: "all", datasetQuery: "", datasetBandMode: "both", datasetBandWindow: "full", datasetViewPreset: "top", datasetTile2x2: false, datasetBandsCache: new Map() } };
 let bySet = new Map();
 let mlGwController = null;
 let mlGwDatasetController = null;
@@ -298,12 +298,14 @@ async function renderMlGwView(target = null, { scrollTop = true } = {}) {
     || (target === null && /^#\/ml-gw\/dataset(?:\/|$)/.test(location.hash));
   if (datasetRoute) {
     state.mlGwUi.tab = "dataset";
-    const id = target === "dataset" ? null : target.slice("dataset/".length);
+    const slug = typeof target === "string" && target.startsWith("dataset")
+      ? target : (location.hash.match(/^#\/ml-gw\/(dataset(?:\/[^?]+)?)/)?.[1] || "dataset");
+    const id = slug.startsWith("dataset/") ? slug.slice("dataset/".length) : null;
     if (id) state.mlGwUi.datasetId = id;
     if (!state.mlGwDatasetData) {
       $("#ml-gw-view").innerHTML = '<div class="detail-loading"><p>Loading ML-GW training dataset…</p></div>';
       try {
-        const resp = await fetch("ml-gw/dataset.json?v=20261226-ml-gw-dataset-v48", { cache: "no-cache" });
+        const resp = await fetch("ml-gw/dataset.json?v=20261227-ml-gw-dataset-v49", { cache: "no-cache" });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         state.mlGwDatasetData = await resp.json();
       } catch (error) {
@@ -312,7 +314,13 @@ async function renderMlGwView(target = null, { scrollTop = true } = {}) {
       }
     }
     const configs = state.mlGwDatasetData.configs || [];
-    if (!configs.some(c => c.id === state.mlGwUi.datasetId)) state.mlGwUi.datasetId = configs[0]?.id || null;
+    const split = state.mlGwUi.datasetSplit || "all";
+    const layers = state.mlGwUi.datasetLayers || "all";
+    const query = String(state.mlGwUi.datasetQuery || "").trim().toLowerCase();
+    const visible = configs.filter(c => (split === "all" || c.split === split)
+      && (layers === "all" || String(c.layers) === layers)
+      && (!query || `${c.id} ${c.title || ""} ${c.formula || ""}`.toLowerCase().includes(query)));
+    if (!visible.some(c => c.id === state.mlGwUi.datasetId)) state.mlGwUi.datasetId = visible[0]?.id || null;
     $("#ml-gw-view").innerHTML = renderMlGwDataset(state.mlGwDatasetData, state.mlGwUi);
     mlGwDatasetController?.hydrateActiveConfig();
     if (scrollTop) {

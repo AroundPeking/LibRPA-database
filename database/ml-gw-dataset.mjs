@@ -156,6 +156,7 @@ function renderDetail(entry, uiState) {
   const bands = uiState.datasetBandsCache?.get(entry.id) || null;
   const files = [entry.record_file, ...(entry.files || [])].filter(Boolean);
   const prov = entry.provenance || {};
+  const setup = entry.ab_initio_setup || null;
   return `<section class="mlgw-detail-panel" aria-labelledby="mlgw-dataset-config-heading">
     <div class="breadcrumb"><a href="#/materials">Materials</a><span>/</span><a href="#/ml-gw">ML-GW</a><span>/</span><a href="#/ml-gw/dataset">Dataset</a><span>/</span><span>${esc(entry.id)}</span></div>
     <div class="mlgw-case-header"><div>
@@ -198,9 +199,29 @@ function renderDetail(entry, uiState) {
       ${renderStructureCard(entry, uiState)}
     </div>
 
+    ${setup ? `<section class="nao-sub-section" aria-labelledby="mlgw-dataset-setup-title">
+      <div class="nao-sub-head"><h3 id="mlgw-dataset-setup-title">Reproducibility: ABACUS + LibRPA inputs</h3>
+      <p>The exact <code>INPUT</code>, <code>KPT</code>, <code>STRU</code>, SG15 pseudopotentials, NAO <code>.orb</code> basis sets and <code>librpa.in</code> of the producer run are archived below. Put them in one directory as the ABACUS producer folder to rerun the PBE SCF; the auxiliary basis is generated on the fly, so no <code>.abfs</code> file is needed.</p></div>
+      <div class="metric-grid mlgw-model-grid">
+        <div><span>DFT functional &amp; cutoff</span><strong>${esc(setup.functional || "PBE")} · ${setup.ecutwfc_ry ?? "—"} Ry</strong><small>${esc(setup.frontend || "ABACUS")} ${esc(String(setup.basis_type || "lcao").toUpperCase())} · ${esc(setup.smearing || "")}</small></div>
+        <div><span>k-mesh &amp; solver</span><strong>${esc(setup.kmesh || "—")}</strong><small>nbands = ${setup.nbands ?? "—"} · ${esc(setup.ks_solver || "")}</small></div>
+        <div><span>Mo NAO basis &amp; PP</span><strong>4s2p2d1f (27 NAOs)</strong><small><code>${esc(String(setup.nao_basis?.Mo || "").split(" ")[0] || "Mo_14e-4s2p2d1f-27-abf256.orb")}</code> · <code>Mo.upf</code></small></div>
+        <div><span>S NAO basis &amp; PP</span><strong>2s2p2d1f (25 NAOs)</strong><small><code>${esc(String(setup.nao_basis?.S || "").split(" ")[0] || "S_6e-2s2p2d1f-25-abf298.orb")}</code> · <code>S.upf</code></small></div>
+      </div>
+      <p class="nao-sys-note"><strong>Auxiliary basis &amp; 2D Coulomb:</strong> ${esc(setup.abf_mode || "")} · ${esc(setup.gw_engine || "")}.</p>
+      <div class="code-block mlgw-api-snippet"><button type="button" class="copy-button" data-copy>Copy</button><pre><code># Reproduce ${esc(entry.id)} from the archived inputs
+mkdir -p producer gw &amp;&amp; cd producer
+# download STRU, INPUT, KPT, Mo.upf, S.upf, and both .orb files here
+abacus &gt; abacus.out        # PBE SCF, writes OUT.ABACUS/*.csr
+cd ../gw &amp;&amp; cp ../dataset/inputs/librpa.in ./
+# librpa.in: input_dir = ../producer, nfreq = 16, use_2d_dielectric = t
+librpa &gt; librpa.out        # SOS-G0W0, writes energy_qp
+sha256sum energy_qp          # compare with the archived hash below</code></pre></div>
+    </section>` : ""}
+
     <section class="nao-sub-section" aria-labelledby="mlgw-dataset-files-title">
       <div class="nao-sub-head"><h3 id="mlgw-dataset-files-title">Archived files &amp; AI access</h3>
-      <p>Same file-card format as a Materials record. Every file is SHA-256 anchored; the raw <code>energy_qp</code> stays on df_dcu with its hash recorded below for verification.</p></div>
+      <p>Same file-card format as a Materials record. Every file (including the ABACUS inputs, SG15 pseudopotentials and NAO basis sets needed to reproduce this configuration) is SHA-256 anchored; the raw <code>energy_qp</code> stays on df_dcu with its hash recorded below for verification.</p></div>
       ${renderFiles(files)}
       <div class="code-block mlgw-api-snippet"><button type="button" class="copy-button" data-copy>Copy</button><pre><code># MCP tool calls for ${esc(entry.id)}
 get_ml_gw_dataset_config({"config_id": "${esc(entry.id)}"})
@@ -218,7 +239,11 @@ export function renderMlGwDataset(data, uiState = {}) {
   const counts = data?.counts || {};
   const split = uiState.datasetSplit || "all";
   const layers = uiState.datasetLayers || "all";
-  const visible = configs.filter(c => (split === "all" || c.split === split) && (layers === "all" || String(c.layers) === layers));
+  const query = String(uiState.datasetQuery || "").trim().toLowerCase();
+  const matches = c => (split === "all" || c.split === split)
+    && (layers === "all" || String(c.layers) === layers)
+    && (!query || `${c.id} ${c.title || ""} ${c.formula || ""}`.toLowerCase().includes(query));
+  const visible = configs.filter(matches);
   const active = visible.find(c => c.id === uiState.datasetId) || visible[0] || null;
   const gwTransitions = data?.g0w0_transitions || {};
 
@@ -267,7 +292,8 @@ export function renderMlGwDataset(data, uiState = {}) {
           <label>Layers <select data-mlgw-dataset-filter="datasetLayers">
             ${[["all", "All"], ["1", "1L"], ["2", "2L"]].map(([v, l]) => `<option value="${v}"${layers === v ? " selected" : ""}>${l}</option>`).join("")}
           </select></label>
-          <label>Find <input type="search" data-mlgw-dataset-search placeholder="config id…" aria-label="Filter configurations by id"></label>
+          <label>Find <input type="search" data-mlgw-dataset-search placeholder="config id, title…" value="${esc(uiState.datasetQuery || "")}" aria-label="Filter configurations by id or title"></label>
+          <span class="mlgw-dataset-count" data-mlgw-dataset-count>${visible.length} / ${configs.length} shown</span>
         </div>
       </div>
       <div class="catalog"><div class="table-wrap" tabindex="0" role="region" aria-label="ML-GW training configurations">
@@ -426,9 +452,16 @@ export function installMlGwDataset(container, { getData, getState, onChange }) {
   container.addEventListener("input", event => {
     if (!event.target.matches("[data-mlgw-dataset-search]")) return;
     const q = event.target.value.trim().toLowerCase();
-    container.querySelectorAll("[data-mlgw-dataset-config]").forEach(row => {
-      row.hidden = Boolean(q) && !row.dataset.mlgwDatasetConfig.toLowerCase().includes(q);
+    getState().datasetQuery = event.target.value;
+    const rows = [...container.querySelectorAll("[data-mlgw-dataset-config]")];
+    let shown = 0;
+    rows.forEach(row => {
+      const text = `${row.dataset.mlgwDatasetConfig} ${row.textContent || ""}`.toLowerCase();
+      row.hidden = Boolean(q) && !text.includes(q);
+      if (!row.hidden) shown += 1;
     });
+    const counter = container.querySelector("[data-mlgw-dataset-count]");
+    if (counter) counter.textContent = `${shown} / ${rows.length} shown`;
   });
 
   container.addEventListener("pointerdown", event => {

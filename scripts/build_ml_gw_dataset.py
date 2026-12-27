@@ -6,6 +6,10 @@ Source-of-truth files live under data/ml-gw/dataset/:
   configs/<config-id>/record.json     one untwisted MoS2 training configuration
   configs/<config-id>/STRU            exact ABACUS structure from the producer run
   configs/<config-id>/bands.json      frontier PBE / G0W0 QP energies on the SCF k-mesh
+  configs/<config-id>/INPUT           ABACUS PBE SCF input used by the producer run
+  configs/<config-id>/KPT             SCF Monkhorst-Pack k-mesh
+  inputs/                            shared SG15 pseudopotentials, NAO orbitals, librpa.in
+  inputs_manifest.json               hashes and parsed parameters of every input file
 
 The dataset is intentionally a separate catalog from both the first-principles
 materials catalog (database/data.json) and the ML-GW prediction cases
@@ -37,8 +41,21 @@ HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 REQUIRED_KEYS = (
     "id", "name", "title", "material", "formula", "dimension", "layers",
     "stacking", "twist_angle_deg", "split", "natoms", "norb", "n_occ",
-    "k_mesh", "frontier_window", "metrics", "files", "provenance",
+    "k_mesh", "frontier_window", "metrics", "files", "provenance", "ab_initio_setup",
 )
+REQUIRED_ROLES = ("structure", "bands_json", "dft_input", "kpoints", "gw_input",
+                  "pseudopotential", "nao_basis")
+
+
+def parse_dft_input(path: Path) -> dict:
+    """Read the key/value pairs of an ABACUS INPUT file."""
+    out = {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.split("#")[0].strip()
+        parts = line.split()
+        if len(parts) >= 2 and parts[0] != "INPUT_PARAMETERS":
+            out[parts[0]] = " ".join(parts[1:])
+    return out
 
 
 def sha256_file(path: Path) -> tuple[str, int]:
@@ -145,6 +162,33 @@ def build_payload(*, write_mode: bool) -> tuple[dict, list[str]]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest_by_id = {c["id"]: c for c in manifest.get("configs", [])}
 
+    inputs_manifest_path = DATA_DIR / "inputs_manifest.json"
+    inputs_manifest = None
+    if not inputs_manifest_path.is_file():
+        errors.append("data/ml-gw/dataset/inputs_manifest.json is missing")
+    else:
+        rel = inputs_manifest_path.relative_to(ROOT).as_posix()
+        validate_sanitized(inputs_manifest_path, rel, errors)
+        inputs_manifest = json.loads(inputs_manifest_path.read_text(encoding="utf-8"))
+        manifest_shared = {s["path"]: s for s in manifest.get("shared_inputs", [])}
+        for entry in inputs_manifest.get("shared_inputs", []):
+            src = manifest_shared.get(entry.get("path"))
+            if not src or src.get("sha256") != entry.get("sha256"):
+                errors.append(f"inputs_manifest.json: shared input {entry.get('path')!r} disagrees with source_manifest.json")
+            fpath = ROOT / str(entry.get("path", ""))
+            if not fpath.is_file():
+                errors.append(f"inputs_manifest.json: missing shared input {entry.get('path')}")
+            else:
+                digest, size = sha256_file(fpath)
+                if digest != entry.get("sha256") or size != entry.get("size_bytes"):
+                    errors.append(f"inputs_manifest.json: sha256/size mismatch for {entry.get('path')}")
+        by_cfg = {c["id"]: c for c in inputs_manifest.get("configs", [])}
+        for cid, src in manifest_by_id.items():
+            c = by_cfg.get(cid) or {}
+            if c.get("input_sha256") != src.get("input_sha256") or c.get("kpt_sha256") != src.get("kpt_sha256"):
+                errors.append(f"inputs_manifest.json: INPUT/KPT hashes disagree with source_manifest.json for {cid}")
+                break
+
     configs: list[dict] = []
     seen: set[str] = set()
     for record_path in sorted(configs_dir.glob("*/record.json")):
@@ -197,6 +241,38 @@ def build_payload(*, write_mode: bool) -> tuple[dict, list[str]]:
         elif (ROOT / bands["path"]).is_file():
             band_summary = validate_bands(ROOT / bands["path"], bands["path"], errors)
 
+        roles = Counter(f.get("role") for f in resolved)
+        for role in REQUIRED_ROLES:
+            if not roles.get(role):
+                errors.append(f"{rel}: missing reproducibility input with role={role!r}")
+        if roles.get("pseudopotential", 0) != 2 or roles.get("nao_basis", 0) != 2:
+            errors.append(f"{rel}: expected 2 pseudopotentials and 2 NAO basis files")
+        setup = raw.get("ab_initio_setup") or {}
+        for key in ("frontend", "functional", "basis_type", "ecutwfc_ry", "kmesh", "nbands",
+                    "ks_solver", "pseudopotentials", "nao_basis", "gw_engine", "input_files"):
+            if key not in setup:
+                errors.append(f"{rel}: ab_initio_setup missing {key!r}")
+        dft = next((f for f in resolved if f.get("role") == "dft_input"), None)
+        kpt = next((f for f in resolved if f.get("role") == "kpoints"), None)
+        if dft and (ROOT / dft["path"]).is_file():
+            validate_sanitized(ROOT / dft["path"], dft["path"], errors)
+            params = parse_dft_input(ROOT / dft["path"])
+            for key, expected in (("dft_functional", str(setup.get("functional", "")).lower()),
+                                  ("basis_type", setup.get("basis_type")),
+                                  ("ks_solver", setup.get("ks_solver"))):
+                if params.get(key) != expected:
+                    errors.append(f"{dft['path']}: {key}={params.get(key)!r} disagrees with ab_initio_setup {expected!r}")
+            if float(params.get("ecutwfc", -1)) != setup.get("ecutwfc_ry") or int(params.get("nbands", -1)) != setup.get("nbands"):
+                errors.append(f"{dft['path']}: ecutwfc/nbands disagree with ab_initio_setup")
+        if kpt and (ROOT / kpt["path"]).is_file():
+            lines = [ln.strip() for ln in (ROOT / kpt["path"]).read_text(encoding="utf-8").splitlines() if ln.strip()]
+            try:
+                mesh = [int(x) for x in lines[-1].split()[:3]]
+            except (ValueError, IndexError):
+                mesh = []
+            if mesh != list(raw.get("k_mesh") or []):
+                errors.append(f"{kpt['path']}: k-mesh {mesh} disagrees with record k_mesh {raw.get('k_mesh')}")
+
         if write_mode and resolved != files_in:
             updated = dict(raw)
             updated["files"] = resolved
@@ -229,7 +305,7 @@ def build_payload(*, write_mode: bool) -> tuple[dict, list[str]]:
             "window are excluded. Kept separate from the first-principles materials catalog and "
             "from the ML-predicted twisted moiré cases."
         ),
-        "updated_at": "2026-12-26",
+        "updated_at": "2026-12-27",
         "model_id": "hamgnngw-v8p1-ep386",
         "source": {
             "cluster": "df_dcu",
@@ -238,6 +314,25 @@ def build_payload(*, write_mode: bool) -> tuple[dict, list[str]]:
             "summary": "runs/mos2_v8p1_122cfg/dataset_summary.json",
             "manifest_path": "data/ml-gw/dataset/source_manifest.json",
             "raw_energy_qp_note": "Raw energy_qp files stay on df_dcu; each config records its SHA-256 and path for verification.",
+            "inputs_manifest_path": "data/ml-gw/dataset/inputs_manifest.json",
+        },
+        "reproducibility": {
+            "shared_inputs": inputs_manifest.get("shared_inputs", []) if inputs_manifest else [],
+            "input_manifest": {
+                "path": "data/ml-gw/dataset/inputs_manifest.json",
+                "name": "inputs_manifest.json", "role": "input_manifest",
+                "label": "SHA-256 manifest and parsed ABACUS INPUT parameters for every config",
+                **({"sha256": sha256_file(inputs_manifest_path)[0],
+                    "size_bytes": sha256_file(inputs_manifest_path)[1]} if inputs_manifest_path.is_file() else {}),
+            },
+            "per_config_inputs": ["INPUT", "KPT"],
+            "required_roles": list(REQUIRED_ROLES),
+            "recipe": [
+                "Download STRU, INPUT, KPT, Mo.upf, S.upf and both .orb files for one config into an ABACUS producer directory.",
+                "Run ABACUS PBE SCF with INPUT/KPT to produce OUT.ABACUS/*.csr and the LibrPA reader outputs.",
+                "Place librpa.in in a sibling gw/ directory (input_dir = ../producer) and run LibRPA SOS-G0W0 to obtain energy_qp.",
+                "Compare energy_qp with the SHA-256 and the frontier PBE/G0W0 values archived for that config.",
+            ],
         },
         "counts": {
             "total": len(configs), "train": splits.get("train", 0), "val": splits.get("val", 0),

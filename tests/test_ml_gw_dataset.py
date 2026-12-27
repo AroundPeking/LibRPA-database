@@ -38,7 +38,32 @@ class MlGwDatasetCatalogTests(unittest.TestCase):
             self.assertEqual(config["twist_angle_deg"], 0)
             self.assertEqual(config["provenance"]["cluster"], "df_dcu")
             self.assertEqual(len(config["provenance"]["energy_qp_sha256"]), 64)
-            self.assertEqual({f["role"] for f in config["files"]}, {"structure", "bands_json"})
+            self.assertEqual({f["role"] for f in config["files"]},
+                             {"structure", "bands_json", "dft_input", "kpoints", "gw_input",
+                              "pseudopotential", "nao_basis"})
+            setup = config["ab_initio_setup"]
+            self.assertEqual(setup["functional"], "PBE")
+            self.assertEqual(setup["ecutwfc_ry"], 120)
+            self.assertEqual(setup["nbands"], config["norb"])
+            self.assertTrue(setup["kmesh"].startswith("×".join(str(x) for x in config["k_mesh"])))
+
+    def test_reproducibility_manifest(self) -> None:
+        data = json.loads((ROOT / "database" / "ml-gw" / "dataset.json").read_text(encoding="utf-8"))
+        repro = data["reproducibility"]
+        self.assertEqual(len(repro["shared_inputs"]), 5)
+        names = {Path(item["path"]).name for item in repro["shared_inputs"]}
+        self.assertEqual(names, {"Mo.upf", "S.upf", "Mo_14e-4s2p2d1f-27-abf256.orb",
+                                 "S_6e-2s2p2d1f-25-abf298.orb", "librpa.in"})
+        for item in [*repro["shared_inputs"], repro["input_manifest"]]:
+            path = ROOT / item["path"]
+            self.assertTrue(path.is_file(), item["path"])
+            self.assertEqual(len(item["sha256"]), 64)
+        self.assertEqual(len(repro["recipe"]), 4)
+        manifest = json.loads((ROOT / "data" / "ml-gw" / "dataset" / "inputs_manifest.json").read_text())
+        self.assertEqual(len(manifest["configs"]), 122)
+        for cfg in manifest["configs"]:
+            self.assertEqual(cfg["input_parameters"]["ecutwfc"], "120")
+            self.assertEqual(int(cfg["input_parameters"]["nbands"]), 77 if cfg["kpt_mesh"][0] == 12 else 154)
 
 
 class MlGwDatasetMcpToolsTests(unittest.TestCase):
@@ -62,6 +87,9 @@ class MlGwDatasetMcpToolsTests(unittest.TestCase):
         self.assertEqual(all_configs["section"], "ML-GW dataset")
         self.assertEqual(all_configs["count"], 122)
         self.assertGreaterEqual(all_configs["g0w0_transitions"]["G-K"], 90)
+        self.assertEqual(len(all_configs["reproducibility"]["shared_inputs"]), 5)
+        self.assertTrue(all("INPUT" in c["input_files"] and "KPT" in c["input_files"]
+                            for c in all_configs["configs"]))
         only_1l = server.tool_list_ml_gw_dataset_configs({"layers": 1})
         self.assertEqual(only_1l["count"], 10)
         only_test = server.tool_list_ml_gw_dataset_configs({"split": "test"})
@@ -79,6 +107,10 @@ class MlGwDatasetMcpToolsTests(unittest.TestCase):
         self.assertAlmostEqual(config["metrics"]["g0w0"]["gap_ev"], 2.40809, places=4)
         self.assertEqual(config["metrics"]["g0w0"]["transition"], "K-K")
         self.assertIn("#/ml-gw/dataset/case_00_1l_eq", config["page_url"])
+        self.assertEqual(config["ab_initio_setup"]["nbands"], 77)
+        self.assertEqual(len(config["reproducibility"]["shared_inputs"]), 5)
+        self.assertTrue(all(f["url"] for f in config["reproducibility"]["shared_inputs"]))
+        self.assertIn("librpa.in", {f["name"] for f in config["files"]})
         with self.assertRaises(KeyError):
             server.tool_get_ml_gw_dataset_config({"config_id": "does-not-exist"})
 

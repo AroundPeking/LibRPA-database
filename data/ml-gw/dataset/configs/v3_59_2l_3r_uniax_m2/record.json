@@ -1,7 +1,7 @@
 {
   "id": "v3_59_2l_3r_uniax_m2",
   "name": "v3_59_2l_3r_uniax_m2",
-  "title": "Untwisted 2L MoS2 \u00b7 v3_59_2l_3r_uniax_m2",
+  "title": "Untwisted 2L MoS2 · v3_59_2l_3r_uniax_m2",
   "material": "MoS2",
   "formula": "MoS2",
   "elements": [
@@ -77,7 +77,11 @@
     "energy_qp_size_bytes": 757745,
     "stru_path": "<CLUSTER_PATH>/ml_2d_gw_20261214/datasets/mos2_v3_all_122/v3_59_2l_3r_uniax_m2/producer/STRU",
     "stru_sha256": "ecff90f1430496f243532300915e5e110d176195dcd823847d9b8f7fe0dc4b47",
-    "summary_path": "<CLUSTER_PATH>/ml_2d_gw_20261214/runs/mos2_v8p1_122cfg/dataset_summary.json"
+    "summary_path": "<CLUSTER_PATH>/ml_2d_gw_20261214/runs/mos2_v8p1_122cfg/dataset_summary.json",
+    "input_sha256": "d1fd3ea3bbf5d8ac3650f3c47b96990aff19f2b87a31299c8610a7eabbc71b5b",
+    "kpt_sha256": "dd6828fdab7ca8037f82daea9ded8205df68a114be7762f9d495a241c712e38a",
+    "librpa_in_sha256": "ab7a318e395d43801ff71dd7ce4ad9dc7dc3f6e94d5abcdd43dc029a6e0183c2",
+    "input_dir": "<CLUSTER_PATH>/ml_2d_gw_20261214/datasets/mos2_v3_all_122/v3_59_2l_3r_uniax_m2/producer"
   },
   "notes": "Untwisted ABACUS PBE + LibRPA SOS-G0W0 (strict 2D) training configuration. Frontier-window gaps computed from energy_qp QP energies on the SCF k-mesh; high-energy analytic-continuation outliers outside the frontier window excluded.",
   "files": [
@@ -98,6 +102,101 @@
       "name": "bands.json",
       "label": "Frontier PBE / G0W0 QP energies on SCF k-mesh (G-M-K-G)",
       "transformation": "Ha to eV; aligned to VBM; frontier bands only"
+    },
+    {
+      "role": "dft_input",
+      "path": "data/ml-gw/dataset/configs/v3_59_2l_3r_uniax_m2/INPUT",
+      "sha256": "d1fd3ea3bbf5d8ac3650f3c47b96990aff19f2b87a31299c8610a7eabbc71b5b",
+      "size_bytes": 1073,
+      "name": "INPUT",
+      "label": "ABACUS PBE SCF INPUT (LCAO, 120 Ry, 2D Ewald EXX/RPA)",
+      "transformation": "none"
+    },
+    {
+      "role": "kpoints",
+      "path": "data/ml-gw/dataset/configs/v3_59_2l_3r_uniax_m2/KPT",
+      "sha256": "dd6828fdab7ca8037f82daea9ded8205df68a114be7762f9d495a241c712e38a",
+      "size_bytes": 29,
+      "name": "KPT",
+      "label": "ABACUS SCF k-point mesh (9×9×1 Gamma)",
+      "transformation": "none"
+    },
+    {
+      "role": "pseudopotential",
+      "path": "data/ml-gw/dataset/inputs/Mo.upf",
+      "sha256": "f8d99b6265c66b570a1da1bdf23f0f3c9ef7328819b250c5795c87208d24ba9a",
+      "size_bytes": 118292,
+      "name": "Mo.upf",
+      "label": "ABACUS SG15 ONCV-PBE norm-conserving pseudopotential for Mo (14 valence e-)",
+      "transformation": "none"
+    },
+    {
+      "role": "pseudopotential",
+      "path": "data/ml-gw/dataset/inputs/S.upf",
+      "sha256": "22ac946e64017b53d570c23378d6c367804c5da015cf83c8bce4648490ca1815",
+      "size_bytes": 75841,
+      "name": "S.upf",
+      "label": "ABACUS SG15 ONCV-PBE norm-conserving pseudopotential for S (6 valence e-)",
+      "transformation": "none"
+    },
+    {
+      "role": "nao_basis",
+      "path": "data/ml-gw/dataset/inputs/Mo_14e-4s2p2d1f-27-abf256.orb",
+      "sha256": "84542972564084dd3257ab17c0a8ba6c9d04e72829a0dabae705ffa7fbee2161",
+      "size_bytes": 207297,
+      "name": "Mo_14e-4s2p2d1f-27-abf256.orb",
+      "label": "ABACUS NAO basis for Mo (14e, 4s2p2d1f, 27 NAOs/atom)",
+      "transformation": "none"
+    },
+    {
+      "role": "nao_basis",
+      "path": "data/ml-gw/dataset/inputs/S_6e-2s2p2d1f-25-abf298.orb",
+      "sha256": "ea1f551bc6571657953e49fc477a7482f9b94c8eafa86cce1596f5359afb352b",
+      "size_bytes": 161358,
+      "name": "S_6e-2s2p2d1f-25-abf298.orb",
+      "label": "ABACUS NAO basis for S (6e, 2s2p2d1f, 25 NAOs/atom)",
+      "transformation": "none"
+    },
+    {
+      "role": "gw_input",
+      "path": "data/ml-gw/dataset/inputs/librpa.in",
+      "sha256": "ab7a318e395d43801ff71dd7ce4ad9dc7dc3f6e94d5abcdd43dc029a6e0183c2",
+      "size_bytes": 1225,
+      "name": "librpa.in",
+      "label": "LibRPA SOS-G0W0 input (minimax nfreq=16, strict 2D dielectric)",
+      "transformation": "none"
     }
-  ]
+  ],
+  "ab_initio_setup": {
+    "frontend": "ABACUS",
+    "functional": "PBE",
+    "basis_type": "lcao",
+    "ecutwfc_ry": 120.0,
+    "kmesh": "9×9×1 Gamma",
+    "nbands": 154,
+    "ks_solver": "scalapack_gvx",
+    "smearing": "gaussian (1e-4 Ry)",
+    "symmetry": -1,
+    "calculation": "scf",
+    "pseudopotentials": {
+      "Mo": "Mo.upf (SG15 ONCV-PBE)",
+      "S": "S.upf (SG15 ONCV-PBE)"
+    },
+    "nao_basis": {
+      "Mo": "Mo_14e-4s2p2d1f-27-abf256.orb (4s2p2d1f, 27 NAOs/atom)",
+      "S": "S_6e-2s2p2d1f-25-abf298.orb (2s2p2d1f, 25 NAOs/atom)"
+    },
+    "abf_mode": "otf_2c_lri (exx_otf_eps_cut = 1e-5, exx_ewald_dimension = 2, 2D Ewald truncation)",
+    "gw_engine": "LibRPA SOS-G0W0 (minimax nfreq = 16, 2D Ewald dielectric)",
+    "input_files": [
+      "STRU",
+      "INPUT",
+      "KPT",
+      "Mo.upf",
+      "S.upf",
+      "Mo_14e-4s2p2d1f-27-abf256.orb",
+      "S_6e-2s2p2d1f-25-abf298.orb",
+      "librpa.in"
+    ]
+  }
 }

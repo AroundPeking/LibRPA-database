@@ -285,6 +285,21 @@ class SiteBuildTests(unittest.TestCase):
             with self.subTest(path=relative):
                 self.assertTrue((self.output / relative).is_file())
 
+    def test_publishes_ml_gw_dataset_shared_inputs_and_manifest(self):
+        shared = ["data/ml-gw/dataset/inputs/Mo.upf", "data/ml-gw/dataset/inputs/librpa.in",
+                  "data/ml-gw/dataset/inputs_manifest.json"]
+        for relative in shared:
+            self.write(relative, b"shared input")
+        repro = {"shared_inputs": [self.payload(shared[0]), self.payload(shared[1])],
+                 "input_manifest": self.payload(shared[2])}
+        config = {"id": "case_00_1l_eq", "files": []}
+        self.write_json("database/ml-gw/dataset.json",
+                        {"schema_version": "1.0", "configs": [config], "reproducibility": repro})
+        SITE.build_site(self.root, self.output)
+        for relative in shared:
+            with self.subTest(path=relative):
+                self.assertTrue((self.output / relative).is_file())
+
     def test_rejects_ml_gw_dataset_payload_outside_dataset_tree(self):
         outside = "data/ml-gw/cases/unlisted/STRU"
         self.write(outside, b"unlisted")

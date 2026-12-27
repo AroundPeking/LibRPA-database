@@ -93,8 +93,8 @@ Every tool is annotated `readOnlyHint: true`.
 | `list_ml_gw_cases` | list frozen ML-GW models and twisted moiré supercell predictions, filterable by material, twist angle, stacking, or model |
 | `get_ml_gw_case` | one ML-GW case with model provenance, PBE vs ML-GW gap/valley metrics, and SHA-256-anchored `STRU`/`bands.json`/figure URLs |
 | `get_ml_gw_bands` | verified dense PBE and ML-GW band curves along the high-symmetry path, filterable by method and energy window |
-| `list_ml_gw_dataset_configs` | 122 untwisted MoS₂ training configurations with PBE/G₀W₀ gap transitions, filterable by split, layers, or transition |
-| `get_ml_gw_dataset_config` | one training config: k-resolved VBM/CBM values, reconstruction MAE, df_dcu provenance, and SHA-256-anchored files |
+| `list_ml_gw_dataset_configs` | 122 untwisted MoS₂ training configurations with PBE/G₀W₀ gap transitions, filterable by split, layers, or transition; lists the archived reproduction inputs |
+| `get_ml_gw_dataset_config` | one training config: k-resolved VBM/CBM values, reconstruction MAE, df_dcu provenance, ABACUS INPUT/KPT, SG15 pseudopotentials, NAO basis, librpa.in, a reproduction recipe, and SHA-256-anchored URLs |
 | `get_ml_gw_dataset_bands` | verified frontier PBE vs G₀W₀ QP energies sampled on the SCF k-mesh along Γ–M–K–Γ |
 | `contribution_guide` | the pull-request workflow, local gates, and prohibitions |
 

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import { renderMlGwDataset, renderMlGwDatasetBandPlot } from "../database/ml-gw-dataset.mjs";
+import { renderMlGwDataset, renderMlGwDatasetBandPlot, installMlGwDataset } from "../database/ml-gw-dataset.mjs";
 import { parseStructure } from "../database/structure.mjs";
 import { renderMlGw } from "../database/ml-gw.mjs";
 
@@ -17,7 +17,7 @@ function sha256(filePath) {
 
 function uiState(overrides = {}) {
   return {
-    tab: "dataset", datasetId: null, datasetSplit: "all", datasetLayers: "all",
+    tab: "dataset", datasetId: null, datasetSplit: "all", datasetLayers: "all", datasetQuery: "",
     datasetBandMode: "both", datasetBandWindow: "full", datasetBandsCache: new Map(), ...overrides,
   };
 }
@@ -39,6 +39,13 @@ test("database/ml-gw/dataset.json schema and SHA-256 integrity", () => {
       assert.equal(fs.statSync(abs).size, file.size_bytes, `size mismatch ${file.path}`);
       assert.equal(sha256(abs), file.sha256, `sha256 mismatch ${file.path}`);
     }
+    for (const role of ["dft_input", "kpoints", "gw_input", "pseudopotential", "nao_basis"]) {
+      assert.ok(entry.files.some(f => f.role === role), `${entry.id} missing ${role}`);
+    }
+    assert.ok(entry.ab_initio_setup, `${entry.id} missing ab_initio_setup`);
+    assert.equal(entry.ab_initio_setup.functional, "PBE");
+    assert.equal(entry.ab_initio_setup.ecutwfc_ry, 120);
+    assert.equal(entry.ab_initio_setup.nbands, entry.norb);
     const stru = entry.files.find(f => f.role === "structure");
     const structure = parseStructure(fs.readFileSync(path.join(ROOT, stru.path), "utf8"), "stru");
     assert.equal(structure.sites.length, entry.natoms);
@@ -65,6 +72,58 @@ test("renderMlGwDataset keeps a dataset tab, filters and a Materials-style detai
   assert.equal((filtered.match(/data-mlgw-dataset-config=/g) || []).length, 2);
   const bilayer = renderMlGwDataset(data, uiState({ datasetLayers: "2" }));
   assert.equal((bilayer.match(/data-mlgw-dataset-config=/g) || []).length, 112);
+  const combined = renderMlGwDataset(data, uiState({ datasetSplit: "test", datasetLayers: "2" }));
+  assert.equal((combined.match(/data-mlgw-dataset-config=/g) || []).length, 1);
+  assert.match(combined, /case_20_2l_3r_biax_p2/);
+  const found = renderMlGwDataset(data, uiState({ datasetQuery: "case_10_2l" }));
+  assert.ok((found.match(/data-mlgw-dataset-config=/g) || []).length < 122);
+  assert.match(found, /value="case_10_2l"/);
+  assert.match(found, /data-mlgw-dataset-count/);
+  assert.match(html, /Reproducibility: ABACUS \+ LibRPA inputs/);
+  assert.match(html, /id="mlgw-dataset-setup-title"/);
+  assert.match(html, /Mo_14e-4s2p2d1f-27-abf256\.orb/);
+  assert.match(html, /librpa\.in/);
+});
+
+test("dataset filter and find controls dispatch state changes", () => {
+  const handlers = {};
+  const rows = ["case_00_1l_eq", "case_10_2l_2h_eq", "v3_00_2l_aa_eq"].map(id => ({
+    dataset: { mlgwDatasetConfig: id }, textContent: id, hidden: false,
+  }));
+  const counter = { textContent: "" };
+  const container = {
+    addEventListener: (type, fn) => { (handlers[type] ||= []).push(fn); },
+    querySelectorAll: sel => sel.includes("data-mlgw-dataset-config") ? rows : [],
+    querySelector: sel => sel.includes("data-mlgw-dataset-count") ? counter : null,
+  };
+  const state = uiState();
+  const changes = [];
+  installMlGwDataset(container, {
+    getData: () => ({ configs: [] }), getState: () => state,
+    onChange: patch => changes.push(patch),
+  });
+  const fire = (type, target) => (handlers[type] || []).forEach(fn => fn({ target, preventDefault() {} }));
+
+  const split = { dataset: { mlgwDatasetFilter: "datasetSplit" }, value: "test",
+                  closest: sel => sel.includes("data-mlgw-dataset-filter") ? split : null };
+  fire("change", split);
+  assert.deepEqual(changes.at(-1), { datasetSplit: "test", datasetId: null });
+  const layers = { dataset: { mlgwDatasetFilter: "datasetLayers" }, value: "2",
+                   closest: sel => sel.includes("data-mlgw-dataset-filter") ? layers : null };
+  fire("change", layers);
+  assert.deepEqual(changes.at(-1), { datasetLayers: "2", datasetId: null });
+
+  const search = { value: "case_10", matches: sel => sel.includes("data-mlgw-dataset-search") };
+  fire("input", search);
+  assert.equal(state.datasetQuery, "case_10");
+  assert.deepEqual(rows.map(r => r.hidden), [true, false, true]);
+  assert.equal(counter.textContent, "1 / 3 shown");
+});
+
+test("app.js dataset route is null-safe and cannot crash on filter re-render", () => {
+  const app = fs.readFileSync(path.join(ROOT, "database", "app.js"), "utf8");
+  assert.doesNotMatch(app, /target\.slice\("dataset\/"\.length\)/);
+  assert.match(app, /location\.hash\.match\(\/\^#\\\/ml-gw\\\/\(dataset/);
 });
 
 test("renderMlGwDatasetBandPlot renders both methods with verified data", () => {
