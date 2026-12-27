@@ -1,5 +1,5 @@
 // Standalone NAO benchmark view: periodic-table progress tracker comparing
-// Full Delta-ST, Dojo DZP, Dojo TZDP, and GW-TZDP on KS gaps, GW gaps, and
+// Full Delta-ST, Dojo DZP, Dojo TZDP, and GW-Tier1 on KS gaps, GW gaps, and
 // band structures. Kept separate from the main materials catalog.
 import { esc, formulaHtml as formatFormula } from "./records.mjs";
 import { ELEMENTS, ELEMENT_BY_SYMBOL } from "./ptable.mjs";
@@ -9,7 +9,7 @@ const DEFAULT_METHODS = [
   { id: "delta_st", label: "Full Δ-ST", short_label: "Δ-ST", role: "reference", color: "#0f766e" },
   { id: "dojo_dzp", label: "Dojo DZP", short_label: "DZP", role: "baseline", color: "#64748b" },
   { id: "dojo_tzdp", label: "Dojo TZDP", short_label: "TZDP", role: "baseline", color: "#d97706" },
-  { id: "gw_tzdp", label: "GW-TZDP", short_label: "GW-TZDP", role: "target", color: "#2563eb" },
+  { id: "gw_tzdp", label: "GW-Tier1", short_label: "GW-Tier1", role: "target", color: "#2563eb" },
 ];
 
 export function methodList(data) {
@@ -60,7 +60,7 @@ export function buildBenchmarkIndex(data) {
     }
   }
 
-  // Compute GW-TZDP MAE vs Full Delta-ST across systems that have both verified.
+  // Compute GW-Tier1 MAE vs Full Delta-ST across systems that have both verified.
   const errs = [];
   for (const sys of systems) {
     const ref = sys.methods?.delta_st;
@@ -517,8 +517,8 @@ function renderAllSystemsTable(index, activeSystemId, targetEv) {
               <th scope="col" class="numeric">Full Δ-ST (eV)</th>
               <th scope="col" class="numeric">Dojo DZP (eV)</th>
               <th scope="col" class="numeric">Dojo TZDP (eV)</th>
-              <th scope="col" class="numeric">GW-TZDP (eV)</th>
-              <th scope="col" class="numeric">GW-TZDP − Δ-ST</th>
+              <th scope="col" class="numeric">GW-Tier1 (eV)</th>
+              <th scope="col" class="numeric">GW-Tier1 − Δ-ST</th>
               <th scope="col">Status</th>
             </tr>
           </thead>
@@ -563,13 +563,13 @@ export function renderNaoBenchmark(data, uiState = {}) {
       <div class="intro-text">
         <p class="kicker">NAO BENCHMARK · PERIODIC TABLE</p>
         <h1 id="nao-benchmark-title">GW-ready NAO basis benchmark.</h1>
-        <p>Periodic-table benchmark comparing <strong>Full Δ-ST</strong>, <strong>Dojo DZP</strong>, <strong>Dojo TZDP</strong>, and <strong>GW-TZDP</strong> on Kohn–Sham gaps, G<sub>0</sub>W<sub>0</sub> gaps, and band structures — maintained independently from the main materials library, publishing verified results only.</p>
+        <p>Periodic-table benchmark comparing <strong>Full Δ-ST</strong>, <strong>Dojo DZP</strong>, <strong>Dojo TZDP</strong>, and <strong>GW-Tier1</strong> on Kohn–Sham gaps, G<sub>0</sub>W<sub>0</sub> gaps, and band structures — maintained independently from the main materials library, publishing verified results only.</p>
       </div>
       <div class="stats" aria-label="NAO benchmark progress">
         <div><strong>${s.verifiedElements}<small>/${s.totalElements}</small></strong><span>Verified elements</span></div>
         <div><strong>${s.inProgressElements}</strong><span>In progress</span></div>
         <div><strong>${s.totalSystems}</strong><span>Benchmark systems</span></div>
-        <div><strong>${Number.isFinite(s.gwTzdpMae) ? `${s.gwTzdpMae.toFixed(2)} eV` : "—"}</strong><span>GW-TZDP MAE vs Δ-ST</span></div>
+        <div><strong>${Number.isFinite(s.gwTzdpMae) ? `${s.gwTzdpMae.toFixed(2)} eV` : "—"}</strong><span>GW-Tier1 MAE vs Δ-ST</span></div>
       </div>
     </div>
 
