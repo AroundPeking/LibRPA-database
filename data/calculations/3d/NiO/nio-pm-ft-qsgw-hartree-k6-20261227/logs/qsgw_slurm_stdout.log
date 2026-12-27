@@ -1,0 +1,55 @@
+qsgw-inputs.tar.gz: OK
+qsgw-hartree.in: OK
+qsgw-fixed.in: OK
+stage.py: OK
+prefix/rpa/bin/chi0_main.exe: OK
+prefix/rpa/lib/librpa.so: OK
+prefix/gdla/lib/libgdla.so: OK
+prefix/ddla/lib/libddla.so: OK
+prefix/rpa/lib/libgx_minimax.so: OK
+prefix/rpa/lib/libGXCommon.so: OK
+/HPC/ai-runs/qsgw-soc-stages-r1/env.sh: OK
+dcu-node
+2026-12-27T09:43:40+0800
+	librpa.so.0.9.0 => /HPC/ai-runs/nio-pm-k666-qsgw-20261226-r1/build-24028476/prefix/rpa/lib/librpa.so.0.9.0 (0x00002b4b89b14000)
+	libgdla.so => /HPC/ai-runs/nio-pm-k666-qsgw-20261226-r1/build-24028476/prefix/gdla/lib/libgdla.so (0x00002b4b9715e000)
+	libddla.so.0 => /HPC/ai-runs/nio-pm-k666-qsgw-20261226-r1/build-24028476/prefix/ddla/lib/libddla.so.0 (0x00002b4b8cd5a000)
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/sda3                        202G   54G  138G  29% /
+ParaStor300S_01_ParaStor300S_01  300G  273G   28G  91% /public
+scf/OUT.NiO/chg.cube: OK
+basis_aux_out ['         2       326    abacus', '         1       205', '         2       121']
+basis_aux_shrink_out ['         2       326    abacus', '         1       205', '         2       121']
+{
+  "n_ibz": 16,
+  "nk_full": 216,
+  "nbands": 40,
+  "n_path": 136,
+  "mu_ha": 0.56917015563917,
+  "mu_ev": 15.487908944786557,
+  "charge": 23.999999999922466,
+  "fd_occ_max_err": 7.72715225139109e-14,
+  "is_metallic": true,
+  "n_partial_ibz_states": 4,
+  "eig_min_ev": -87.4124866429436,
+  "eig_max_ev": 247.07556221319342,
+  "span_ha": 12.292209071320407,
+  "n_hartree_coul_files": 1,
+  "n_hartree_cs_files": 1,
+  "basis_aux_exact_match": true,
+  "max_wf_eig_diff_ev": 6.732688007105025e-07
+}
+2026-12-27T09:43:56+0800
+2026-12-27T11:34:12+0800
+libRPA finished successfully
+LibGDLA periodic chi0 backend=HIP symmetry=transpose scalar=real
+LibGDLA periodic EXX backend=HIP (4 MPI ranks)
+Thermal LibGDLA periodic CWCG backend=HIP (scalar=real)
+QSGW completed iterations: 20
+/opt/gridview/slurm/spool_slurmd/job24030714/slurm_script: line 100: 26227 Terminated              ( while true; do
+    { date -Is; if [ -f "$work/librpa.d/qsgw_iterations.dat" ]; then
+        echo "--- qsgw_iterations.dat ---"; cat "$work/librpa.d/qsgw_iterations.dat";
+    fi; if [ -f "$work/run.log" ]; then
+        echo "--- progress ---"; grep -E "QSGW restored|Hamiltonian symmetry projection|QSGW Pulay/DIIS|QSGW iteration [0-9]+:|QSGW converged|QSGW reached|accepted=1|Time for Wc computation" "$work/run.log" | tail -n 20 || true; echo "--- tail ---"; tail -n 5 "$work/run.log" || true;
+    fi; } > "$out/live-progress.txt.tmp" 2> /dev/null && mv -f "$out/live-progress.txt.tmp" "$out/live-progress.txt" 2> /dev/null || true; sleep 30;
+done )  (wd: /HPC/tmp)

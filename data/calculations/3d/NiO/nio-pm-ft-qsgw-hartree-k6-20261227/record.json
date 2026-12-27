@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "id": "nio-pm-ft-qsgw-hartree-k6-20261227",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "NiO",
+  "formula": "NiO",
+  "material_class": "metal",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "qsgw",
+    "qsgw_iterations_completed": 20,
+    "qsgw_max_iter_requested": 20,
+    "qsgw_converged": false,
+    "sampling": "6x6x6_ibz_16k_full_bz_216k_finite_t_300K_qsgw_with_136pt_G-X-W-K-G-L-U-W-L-K_band_path"
+  },
+  "species": [
+    {
+      "element": "Ni",
+      "set_id": "Ni-SG15-18e-4s2p2d1f-27-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "Ni.upf",
+        "nao": "Ni_gga_8au_100Ry_4s2p2d1f.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched SG15 ONCVPSP 18e pseudopotential + 8 au 4s2p2d1f NAO; auxiliary basis generated on the fly by ABACUS exx_abfs_mode otf_2c_lri (no standalone .abfs payload)."
+    },
+    {
+      "element": "O",
+      "set_id": "O-SG15-6e-2s2p1d-13-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "O.upf",
+        "nao": "O_gga_8au_100Ry_2s2p1d.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched SG15 ONCVPSP 6e pseudopotential + 8 au 2s2p1d NAO; auxiliary basis generated on the fly by ABACUS exx_abfs_mode otf_2c_lri (no standalone .abfs payload)."
+    }
+  ],
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/bhjia-phys/abacus-topology",
+      "commit": "e5c45827c43f0c64c3ae1adbe653c92309e3019d",
+      "executable_sha256": "ed3ad76145ee6e3868c85fbb18bbb0acac952fa5993053c140e7cff61b593133",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/scf_stdout.log",
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/software_identity.txt"
+      ],
+      "identity_note": "ABACUS LCAO OTF 2c-LRI + Hartree-export build (bhjia-phys/abacus-topology master@e5c45827); identified by full commit and executable SHA-256."
+    },
+    "librpa": {
+      "source_url": "https://github.com/bhjia-phys/LibRPA",
+      "commit": "eab4dacf7197265cc3ac6aa9cbcd4ce587465525",
+      "executable_sha256": "a424a6f29af43c8b04a00b40513fdb607f965891d6698ff4ed54abb64b1e58a8",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_stdout.log",
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/software_identity.txt"
+      ],
+      "identity_note": "LibRPA finite-temperature metallic QSGW DCU/HIP build with LibGDLA@32203320, DDLA, packed HIP Hartree inner self-consistency, sparse-ir (T = 300 K), and Pade AC (n_params_anacon = -1)."
+    }
+  },
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-05,
+    "evidence": [
+      "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/INPUT"
+    ],
+    "note": "On-the-fly heteronuclear 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, exx_otf_eps_cut=1e-5, n_abf=326: Ni 205 + O 121; shrink_abfs_pca_thr=1e-4, shrink_lu_inv_thr=1e-3)."
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "54bf3d561f3d2634a1771a3fc5b9ae38c0cd640d1278f0c1e955abd9cf650c28",
+    "evidence": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/STRU"
+  },
+  "computational_scale": {
+    "atom_count": 2,
+    "ao_count": 40,
+    "aux_count": 326,
+    "state_count": 40,
+    "k_grid": [
+      6,
+      6,
+      6
+    ],
+    "ibz_k_points": 16,
+    "nfreq": 45
+  },
+  "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 7 OMP, LibGDLA/DDLA)",
+  "nodes": 1,
+  "cpus": 28,
+  "elapsed_seconds": 14027,
+  "performance": {
+    "wall_time_seconds": 14027,
+    "nodes": 1,
+    "mpi_ranks": 4,
+    "omp_threads_per_rank": 7,
+    "accelerators": 4,
+    "accelerator_label": "DCU",
+    "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 7 OMP, LibGDLA/DDLA, 2 chained 10-iter runs)",
+    "evidence": [
+      "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_stage1_slurm_stdout.log",
+      "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_slurm_stdout.log",
+      "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_stdout.log"
+    ]
+  },
+  "summary": {
+    "observable": "Metallic Ni 3d e_g band width (QSGW Iter 20)",
+    "value": 1.96619,
+    "unit": "eV",
+    "gap_definition": "Energy span along the sampled 136-point fcc Gamma-X-W-K-Gamma-L-U-W-L-K path of the Fermi-crossing Ni 3d e_g doublet (bands 12-13) in the spin-restricted paramagnetic rocksalt NiO model (nspin = 1, T = 300 K, self-consistent Hartree inner loop); this paramagnetic single-spin model is metallic and does not describe the antiferromagnetic Mott-insulating phase.",
+    "notes": "Spin-restricted paramagnetic (nspin = 1, 2-atom rocksalt cell, a = 4.1705 A, 24 valence electrons) finite-temperature (T = 300 K, sparse-ir) QSGW benchmark with self-consistent Hartree inner loop (qsgw_update_hartree = true, qsgw_hartree_inner = true, qsgw_cut_shift_ha = 0.25 Ha) across 20 iterations (chained 10 + 10 via checkpoint resume on 4x DCU, ~11.0 min/iter, peak node RSS 30.29 GiB). At Iter 20, the O 2p / Ni 3d / Ni 4s valence-conduction manifold is tightly converged (max |Delta E| = 0.726 meV overall; the formal converged flag remains 0 against 0.1 meV tolerance due to slow sub-meV tail drift in deep Ni 3p semicore states). The archived one-shot Iter 1 G0W0 table exhibits a high-energy Pade AC pole outlier on unoccupied band 40 (outside the plotted O 2p + Ni 3d + Ni 4s window) that disappears cleanly under QSGW self-consistency."
+  },
+  "properties": [
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "PBE",
+      "value": 2.82874,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled 136-point fcc Gamma-X-W-K-Gamma-L-U-W-L-K path of the Fermi-crossing Ni 3d e_g bands (bands 12-13; spin-restricted paramagnetic metal, no gap) in the PBE band table; relative to E_F(PBE) = 15.48791 eV the span runs from -1.49473 to +1.33401 eV",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "G0W0",
+      "value": 2.64007,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled 136-point fcc path of the Fermi-crossing Ni 3d e_g bands (bands 12-13; paramagnetic metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to E_F(Iter 1) = 15.72499 eV the span runs from -0.96816 to +1.67191 eV (high-energy unoccupied band 40 carries a one-shot Pade AC pole outlier excluded from the e_g manifold)",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/GW_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "QSGW",
+      "value": 1.96619,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled 136-point fcc path of the Fermi-crossing Ni 3d e_g bands (bands 12-13; paramagnetic metal, no gap) in the Iter 20 self-consistent Hartree QSGW band table; relative to E_F(QSGW) = 16.15871 eV the span runs from -0.91889 to +1.04730 eV (narrowed by 30.5% relative to PBE)",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/QSGW_band_spin_1.dat",
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/qsgw_iterations.dat"
+      ]
+    },
+    {
+      "key": "crystal_field_splitting_gamma",
+      "category": "electronic",
+      "label": "Ni 3d e_g - t_2g splitting at Gamma",
+      "method": "PBE",
+      "value": 0.1966,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy splitting E(e_g) - E(t_2g) between bands 12-13 and bands 9-11 at the Gamma point in the paramagnetic PBE band table",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "crystal_field_splitting_gamma",
+      "category": "electronic",
+      "label": "Ni 3d e_g - t_2g splitting at Gamma",
+      "method": "QSGW",
+      "value": 1.36043,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy splitting E(e_g) - E(t_2g) between bands 12-13 and bands 9-11 at the Gamma point in the Iter 20 SC-Hartree QSGW band table",
+      "evidence": [
+        "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/QSGW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/INPUT",
+        "sha256": "65f7a95929d49076e351c23aa8df5b3169cbca5ad6e8cf7aba157c272d30aff3",
+        "size_bytes": 1752,
+        "original_sha256": "65f7a95929d49076e351c23aa8df5b3169cbca5ad6e8cf7aba157c272d30aff3",
+        "original_name": "mesh/INPUT",
+        "label": "INPUT (ABACUS 6x6x6 NSCF + OTF 2c-LRI export)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/INPUT_scf",
+        "sha256": "2166725321b9eec64ceec89eaf899bc8e6e823e1885c87d0a1fb9613e85e45c4",
+        "size_bytes": 1023,
+        "original_sha256": "2166725321b9eec64ceec89eaf899bc8e6e823e1885c87d0a1fb9613e85e45c4",
+        "original_name": "scf/INPUT",
+        "label": "INPUT_scf (ABACUS paramagnetic PBE SCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/INPUT_band",
+        "sha256": "89a0b6d68111affe81494778df1f770427a2257aae74e66b8434baaae5ffc7e0",
+        "size_bytes": 1100,
+        "original_sha256": "89a0b6d68111affe81494778df1f770427a2257aae74e66b8434baaae5ffc7e0",
+        "original_name": "band/INPUT",
+        "label": "INPUT_band (136-kpt band-path NSCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/INPUT_hartree",
+        "sha256": "4decce7de712fae36bbbd2993f955875840246fbbd576a208244971eb292879f",
+        "size_bytes": 1610,
+        "original_sha256": "4decce7de712fae36bbbd2993f955875840246fbbd576a208244971eb292879f",
+        "original_name": "hartree/INPUT",
+        "label": "INPUT_hartree (ABACUS Gamma Hartree LRI export)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT",
+        "sha256": "46f064be04d876e9f591d83f9fb682114a328fbceacd780c99bdc19213c8f672",
+        "size_bytes": 29,
+        "original_sha256": "46f064be04d876e9f591d83f9fb682114a328fbceacd780c99bdc19213c8f672",
+        "original_name": "mesh/KPT",
+        "label": "KPT (6x6x6 Gamma-centered SCF/NSCF mesh)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+        "sha256": "26445a089e3402dc9d8c96a06ce935d1b05df4698c9e20ade8bb940b8eda7db5",
+        "size_bytes": 357,
+        "original_sha256": "26445a089e3402dc9d8c96a06ce935d1b05df4698c9e20ade8bb940b8eda7db5",
+        "original_name": "band/KPT (Line representation)",
+        "label": "KPT_band (136-kpt Gamma-X-W-K-Gamma-L-U-W-L-K Line path)",
+        "transformation": "derived Line-mode KPT whose 136 interpolated points exactly match the archived Direct band/KPT and band_kpath_info to < 1e-6"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band_direct",
+        "sha256": "41f68e73e5a3ea083803f4aa2bc14b1ce20ba427cfcf32e65932f8a36ae84211",
+        "size_bytes": 8180,
+        "original_sha256": "41f68e73e5a3ea083803f4aa2bc14b1ce20ba427cfcf32e65932f8a36ae84211",
+        "original_name": "band/KPT",
+        "label": "KPT_band_direct (verbatim 136-kpt Direct band path)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/STRU",
+        "sha256": "39028500564d56c50dbafd3e9838220a9a2ef705ac8c697560f995bfef03ea05",
+        "size_bytes": 541,
+        "original_sha256": "39028500564d56c50dbafd3e9838220a9a2ef705ac8c697560f995bfef03ea05",
+        "original_name": "mesh/STRU",
+        "label": "STRU (rocksalt NiO primitive cell, a = 4.1705 A)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/librpa.in",
+        "sha256": "768b52eb92443909313013e840b57ffd99574a22c69ae6b9527388187cada923",
+        "size_bytes": 2599,
+        "original_sha256": "7fdff7a7be3d8f5ac1d11d5c531bbe6559448da0ec9e3717951162bcfd918874",
+        "original_name": "librpa.in.resolved",
+        "label": "librpa.in (finite-T SC-Hartree QSGW, LibGDLA/DDLA on 4x DCU)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/thermal_occupation_v1.dat",
+        "sha256": "8a6a8de416e58ca34592dfc7c43107665b0c2846010c4b85d430c34a4a6355c3",
+        "size_bytes": 278,
+        "original_sha256": "8a6a8de416e58ca34592dfc7c43107665b0c2846010c4b85d430c34a4a6355c3",
+        "original_name": "thermal_occupation_v1.dat",
+        "label": "thermal_occupation_v1.dat (T = 300 K Fermi-Dirac occupation contract)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/thermal_response_ir.dat",
+        "sha256": "7794a063dffb0c8f6265bf1b5af9bd2bdf0cbfb66cf87909f56463d1b0cd384c",
+        "size_bytes": 199044,
+        "original_sha256": "7794a063dffb0c8f6265bf1b5af9bd2bdf0cbfb66cf87909f56463d1b0cd384c",
+        "original_name": "thermal_response_ir.dat",
+        "label": "thermal_response_ir.dat (sparse-ir response time/frequency grid, 300 K)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/thermal_gw_ir.dat",
+        "sha256": "81fffafa32b612bd1a011d22a35faffd3863cf2de3cee70649a24d4ce72b0ba8",
+        "size_bytes": 890427,
+        "original_sha256": "81fffafa32b612bd1a011d22a35faffd3863cf2de3cee70649a24d4ce72b0ba8",
+        "original_name": "thermal_gw_ir.dat",
+        "label": "thermal_gw_ir.dat (sparse-ir GW operators, 300 K)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/producer_slurm_script.sh",
+        "sha256": "7ab61b1804221f83d52a33e98398f60c2b1f7cdb8ca84db51d2e1c263d4f81c6",
+        "size_bytes": 4714,
+        "original_sha256": "347d8a940073094009dd236d6716df23ba89436fa6ae3148ca43b3b7e5d5c53e",
+        "original_name": "launch.sbatch",
+        "label": "Slurm script (ABACUS SCF + mesh/band/Hartree OTF 2c-LRI, CPU-only)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/qsgw_stage1_slurm_script.sh",
+        "sha256": "2f508325aa7733168a455671252db4e61cf1c06c4f2cf4aed08bf00b56595027",
+        "size_bytes": 5332,
+        "original_sha256": "f35f162617eeae2d8115818c56907d6c9c7d7f88cabc0a3ce482ba2227f62d5f",
+        "original_name": "launch.sbatch",
+        "label": "Slurm script (LibRPA QSGW Iters 1-10 on 4x DCU)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/qsgw_stage2_slurm_script.sh",
+        "sha256": "9984f2a2f57d6f40b3db1a36ceea32c09cdb9b3b8db36b589d0bc9e1352c1c20",
+        "size_bytes": 6739,
+        "original_sha256": "4723d4368d979d7dc7ba7388597d46e5645574c12a01dae8bb514aa906de769d",
+        "original_name": "launch.sbatch",
+        "label": "Slurm script (LibRPA QSGW checkpoint resume Iters 11-20 on 4x DCU)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/KS_band_spin_1.dat",
+        "sha256": "599bfe8e08be052112325074bfed34ba1952a8d647036590b84099a95f918ed6",
+        "size_bytes": 170136,
+        "original_sha256": "599bfe8e08be052112325074bfed34ba1952a8d647036590b84099a95f918ed6",
+        "original_name": "KS_band_spin_1_1.dat",
+        "label": "KS_band_spin_1.dat (136-pt PBE band eigenvalues)",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/GW_band_spin_1.dat",
+        "sha256": "128e6ca38f7213bbceaece609bad306ff9eff6983af516a169cd9517ab98e05a",
+        "size_bytes": 170136,
+        "original_sha256": "128e6ca38f7213bbceaece609bad306ff9eff6983af516a169cd9517ab98e05a",
+        "original_name": "GW_band_spin_1_1.dat",
+        "label": "GW_band_spin_1.dat (136-pt one-shot G0W0@PBE Iter 1 band eigenvalues)",
+        "transformation": "none",
+        "method": "G0W0"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/QSGW_band_spin_1.dat",
+        "sha256": "31af7af83a34ea5ca451493c014e82bcb9b44e30396e778999f5c7cd6b6959d8",
+        "size_bytes": 170136,
+        "original_sha256": "31af7af83a34ea5ca451493c014e82bcb9b44e30396e778999f5c7cd6b6959d8",
+        "original_name": "QSGW_band_spin_1_20.dat",
+        "label": "QSGW_band_spin_1.dat (136-pt SC-Hartree QSGW Iter 20 band eigenvalues)",
+        "transformation": "none",
+        "method": "QSGW"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info",
+        "sha256": "6e945ee133f05f64654ecbca9007a77014a9ca0454369bd975fed10334a5a244",
+        "size_bytes": 6132,
+        "original_sha256": "6e945ee133f05f64654ecbca9007a77014a9ca0454369bd975fed10334a5a244",
+        "original_name": "band_kpath_info",
+        "label": "band_kpath_info (136-pt native band k-path metadata)",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/qsgw_iterations.dat",
+        "sha256": "ee1712793e3717a94ec9ffcc249068771e00542f34c29d0c63bc4589f3d8a858",
+        "size_bytes": 3721,
+        "original_sha256": "ee1712793e3717a94ec9ffcc249068771e00542f34c29d0c63bc4589f3d8a858",
+        "original_name": "qsgw_iterations.dat (stage 1 + stage 2)",
+        "label": "qsgw_iterations.dat (continuous QSGW Iter 0-20 convergence log)",
+        "transformation": "concatenated verbatim Iter 0-10 from stage-1 run and Iter 11-20 from checkpoint-resumed stage-2 run after verifying byte-identical Iter 10 overlap"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/qp_energies_grid.dat",
+        "sha256": "12d61142360e77af2b69f6c03ccba7a7d49e74a22efadfe4a5f758805d16db73",
+        "size_bytes": 567584,
+        "original_sha256": "12d61142360e77af2b69f6c03ccba7a7d49e74a22efadfe4a5f758805d16db73",
+        "original_name": "energy_qp_20",
+        "label": "qp_energies_grid.dat (quasiparticle energies on 6x6x6 IBZ grid, Iter 20)",
+        "transformation": "none",
+        "method": "QSGW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/scf_stdout.log",
+        "sha256": "865f949c35607f68391388d636bc4794674882b3176f353f6f143a02fe5a8dd7",
+        "size_bytes": 35522,
+        "original_sha256": "865f949c35607f68391388d636bc4794674882b3176f353f6f143a02fe5a8dd7",
+        "original_name": "running_scf.log",
+        "label": "scf_stdout.log (ABACUS paramagnetic PBE SCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/nscf_grid_stdout.log",
+        "sha256": "8298ace81a3c15bf070056e26c4f46a528aad99afd33d01e8dd269b2e866d7fe",
+        "size_bytes": 27423,
+        "original_sha256": "8298ace81a3c15bf070056e26c4f46a528aad99afd33d01e8dd269b2e866d7fe",
+        "original_name": "running_nscf.log",
+        "label": "nscf_grid_stdout.log (ABACUS 6x6x6 NSCF + OTF 2c-LRI)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/nscf_band_stdout.log",
+        "sha256": "9d736bcd202daf8c544d37c914140f01d97b8d751b4f5f238cba9ab6e219f826",
+        "size_bytes": 293923,
+        "original_sha256": "9d736bcd202daf8c544d37c914140f01d97b8d751b4f5f238cba9ab6e219f826",
+        "original_name": "running_nscf.log",
+        "label": "nscf_band_stdout.log (ABACUS 136-kpt band NSCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_stdout.log",
+        "sha256": "1eb51a0a7b6e5f7367597e223ee39adf60f829551fd1eae2514117740bca777e",
+        "size_bytes": 3882217,
+        "original_sha256": "88cac1e9f5322f814f4e60828edc82c2c4830a98388ec18cb7b2b44661fbf54e",
+        "original_name": "run.log",
+        "label": "qsgw_stdout.log (LibRPA SC-Hartree QSGW Iters 11-20, completion verified)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_slurm_stdout.log",
+        "sha256": "b6ab40f3a4a23ba7b4cdc46afc1b83dd32e907ae534081d412e285d4e9a6bdb4",
+        "size_bytes": 2670,
+        "original_sha256": "9c1d7955003510a6b76b4cb4551e885f5250767c25ece3555b887510312416a1",
+        "original_name": "qsgw-res-24030714.log",
+        "label": "qsgw_slurm_stdout.log (Slurm output, stage 2 Iters 11-20)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/qsgw_stage1_slurm_stdout.log",
+        "sha256": "44c0ec37542970035ecdb0859c0dbd324c0d5aba677467517a625b82f0966d86",
+        "size_bytes": 1650,
+        "original_sha256": "3093050eda9530f78e7174a0097922cebe6702bfb6763fc48777de62a7226398",
+        "original_name": "qsgw-24028479.log",
+        "label": "qsgw_stage1_slurm_stdout.log (Slurm output, stage 1 Iters 1-10)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/logs/software_identity.txt",
+        "sha256": "2342743336462cc85d01788bacae5525d5ebfff1346eac6febc0557fd5fdbec6",
+        "size_bytes": 926,
+        "original_sha256": "2342743336462cc85d01788bacae5525d5ebfff1346eac6febc0557fd5fdbec6",
+        "original_name": "software_identity.txt",
+        "label": "software_identity.txt (verified ABACUS and LibRPA commits and binary SHA-256)",
+        "transformation": "none"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/ks_frontier.svg",
+        "sha256": "5a320c92fae3e319fd2d7fb4b7ff5b6cbaa2d4026dbda513769609af71991d9e",
+        "size_bytes": 35030,
+        "original_sha256": "5a320c92fae3e319fd2d7fb4b7ff5b6cbaa2d4026dbda513769609af71991d9e",
+        "original_name": "ks_frontier.svg",
+        "label": "NiO (paramagnetic) | KS metallic frontier bands",
+        "transformation": "derived database-standard metallic band figure over frozen O 2p + Ni 3d + Ni 4s manifold (bands 6-14); raw band tables unchanged",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/KS_band_spin_1.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/ks_frontier.json",
+        "sha256": "f47e056f4ee28e6d7152257f851b8ab84f6bc18595ba0fa184ce4fc1b34a94a9",
+        "size_bytes": 1027,
+        "original_sha256": "f47e056f4ee28e6d7152257f851b8ab84f6bc18595ba0fa184ce4fc1b34a94a9",
+        "original_name": "ks_frontier.json",
+        "label": "ks_frontier.json (metallic band figure metadata)",
+        "transformation": "derived figure sidecar metadata",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/KS_band_spin_1.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/gw_frontier.svg",
+        "sha256": "7dc69dc99548794064ef3b8114cffb48615bebddd5c8a6d941b81d8ec8fba1c3",
+        "size_bytes": 34774,
+        "original_sha256": "7dc69dc99548794064ef3b8114cffb48615bebddd5c8a6d941b81d8ec8fba1c3",
+        "original_name": "gw_frontier.svg",
+        "label": "NiO (paramagnetic) | GW metallic frontier bands",
+        "transformation": "derived database-standard metallic band figure over frozen O 2p + Ni 3d + Ni 4s manifold (bands 6-14); raw band tables unchanged",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/GW_band_spin_1.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/gw_frontier.json",
+        "sha256": "ec0ef2ab30fdc7675a7bb1b24a2f61905135cbf39cde4e82012ef23b2545c869",
+        "size_bytes": 1027,
+        "original_sha256": "ec0ef2ab30fdc7675a7bb1b24a2f61905135cbf39cde4e82012ef23b2545c869",
+        "original_name": "gw_frontier.json",
+        "label": "gw_frontier.json (metallic band figure metadata)",
+        "transformation": "derived figure sidecar metadata",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/GW_band_spin_1.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/qsgw_frontier.svg",
+        "sha256": "ae6fb5e1861c9e4295a226df23914256fc00502dee3b323aa6b2a7e205318a7b",
+        "size_bytes": 34825,
+        "original_sha256": "ae6fb5e1861c9e4295a226df23914256fc00502dee3b323aa6b2a7e205318a7b",
+        "original_name": "qsgw_frontier.svg",
+        "label": "NiO (paramagnetic) | QSGW metallic frontier bands",
+        "transformation": "derived database-standard metallic band figure over frozen O 2p + Ni 3d + Ni 4s manifold (bands 6-14); raw band tables unchanged",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/QSGW_band_spin_1.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/qsgw_frontier.json",
+        "sha256": "e08230439e0bdc27a3e01def03d421dc38ea819b613cf317bc337b30609c063c",
+        "size_bytes": 1029,
+        "original_sha256": "e08230439e0bdc27a3e01def03d421dc38ea819b613cf317bc337b30609c063c",
+        "original_name": "qsgw_frontier.json",
+        "label": "qsgw_frontier.json (metallic band figure metadata)",
+        "transformation": "derived figure sidecar metadata",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/QSGW_band_spin_1.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/KPT_band",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/band_kpath_info"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/qsgw_gap_convergence.svg",
+        "sha256": "8e7f4b738372d86e36742133116234b52163401bb455b793aa6ec7947417841a",
+        "size_bytes": 23238,
+        "original_sha256": "8e7f4b738372d86e36742133116234b52163401bb455b793aa6ec7947417841a",
+        "original_name": "qsgw_gap_convergence.svg",
+        "label": "NiO (PM) | QSGW convergence & residuals (Iter 0-20, 1e-4 eV tolerance)",
+        "transformation": "derived via scripts/plot_qsgw_convergence.py --tol-ev 0.0001 from continuous Iter 0-20 qsgw_iterations.dat",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/qsgw_iterations.dat",
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/inputs/librpa.in"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/qsgw_gap_convergence.json",
+        "sha256": "53f124f956e7ca08e50e9274a08a9c9ee332c3c56ee136a82785dd76b1827d97",
+        "size_bytes": 7083,
+        "original_sha256": "53f124f956e7ca08e50e9274a08a9c9ee332c3c56ee136a82785dd76b1827d97",
+        "original_name": "qsgw_gap_convergence.json",
+        "label": "QSGW iteration convergence audit sidecar (Iter 0-20)",
+        "transformation": "generated via scripts/plot_qsgw_convergence.py --tol-ev 0.0001 from qsgw_iterations.dat",
+        "source_paths": [
+          "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/qsgw_iterations.dat"
+        ]
+      }
+    ]
+  },
+  "missing": [
+    "OTF 2c-LRI auxiliary basis functions were generated by ABACUS at runtime (exx_abfs_mode=otf_2c_lri) rather than archived as static .abfs files in data/elements/.",
+    "Spin-restricted paramagnetic (nspin=1) benchmark only; does not represent the antiferromagnetic insulating NiO ground state."
+  ],
+  "source": {
+    "collection": "Finite-temperature self-consistent Hartree QSGW of 3D metals (ABACUS OTF 2c-LRI + LibRPA on DCU, 2026-12-27)"
+  }
+}
