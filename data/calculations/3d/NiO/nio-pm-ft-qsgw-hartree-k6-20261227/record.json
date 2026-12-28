@@ -129,10 +129,10 @@
       "category": "electronic",
       "label": "Metallic band width",
       "method": "G0W0",
-      "value": 2.64007,
+      "value": 2.16706,
       "unit": "eV",
       "status": "reported",
-      "definition": "Energy span along the sampled 136-point fcc path of the Fermi-crossing Ni 3d e_g bands (bands 12-13; paramagnetic metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to E_F(Iter 1) = 15.72499 eV the span runs from -0.96816 to +1.67191 eV (high-energy unoccupied band 40 carries a one-shot Pade AC pole outlier excluded from the e_g manifold)",
+      "definition": "Energy span along the sampled 136-point fcc path of the energy-ordered Fermi-crossing Ni 3d e_g bands (ranks 12-13 within physical bands 1-39; paramagnetic metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to the one-shot G0W0 Fermi level E_F(G0W0) = 16.23151 eV the span runs from -1.00167 to +1.16539 eV (narrowed by 23.4% relative to PBE; high-energy unoccupied band 40 carries a one-shot Pade AC pole outlier excluded from the e_g manifold)",
       "evidence": [
         "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/GW_band_spin_1.dat"
       ]
@@ -504,9 +504,9 @@
       {
         "role": "figures",
         "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/gw_frontier.svg",
-        "sha256": "7dc69dc99548794064ef3b8114cffb48615bebddd5c8a6d941b81d8ec8fba1c3",
-        "size_bytes": 34774,
-        "original_sha256": "7dc69dc99548794064ef3b8114cffb48615bebddd5c8a6d941b81d8ec8fba1c3",
+        "sha256": "0b189fae9ee0b21fe4ba2514959aa613529623056df1895fddb9cab3692111af",
+        "size_bytes": 34777,
+        "original_sha256": "0b189fae9ee0b21fe4ba2514959aa613529623056df1895fddb9cab3692111af",
         "original_name": "gw_frontier.svg",
         "label": "NiO (paramagnetic) | GW metallic frontier bands",
         "transformation": "derived database-standard metallic band figure over frozen O 2p + Ni 3d + Ni 4s manifold (bands 6-14); raw band tables unchanged",
@@ -520,9 +520,9 @@
       {
         "role": "figures",
         "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/gw_frontier.json",
-        "sha256": "ec0ef2ab30fdc7675a7bb1b24a2f61905135cbf39cde4e82012ef23b2545c869",
+        "sha256": "af4764a0906ae7e664669634607ab61edb24476f2f776e33882c9122d452d852",
         "size_bytes": 1027,
-        "original_sha256": "ec0ef2ab30fdc7675a7bb1b24a2f61905135cbf39cde4e82012ef23b2545c869",
+        "original_sha256": "af4764a0906ae7e664669634607ab61edb24476f2f776e33882c9122d452d852",
         "original_name": "gw_frontier.json",
         "label": "gw_frontier.json (metallic band figure metadata)",
         "transformation": "derived figure sidecar metadata",

@@ -90801,7 +90801,7 @@
           "value": 6.91981,
           "unit": "eV",
           "status": "reported",
-          "definition": "Energy span along the sampled 101-point bcc Gamma-H-N-Gamma-P-H path of the 3s band crossing the Fermi level (band 5; metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to E_F(Iter 1) = 1.53234 eV the span runs from -3.04411 to +3.87570 eV (high unoccupied bands 15-42 carry one-shot Pade AC pole outliers excluded from the 3s manifold)",
+          "definition": "Energy span along the sampled 101-point bcc Gamma-H-N-Gamma-P-H path of the 3s band crossing the Fermi level (band 5; metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to the one-shot G0W0 Fermi level E_F(G0W0) = 1.49932 eV the span runs from -3.01109 to +3.90872 eV (occupied 3s bandwidth W_occ = 3.0111 eV; high unoccupied bands 15-42 carry one-shot Pade AC pole outliers excluded from the 3s manifold)",
           "evidence": [
             "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/GW_band_spin_1.dat"
           ]
@@ -91126,9 +91126,9 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/ks_frontier.svg",
-            "sha256": "b76d8ae7d1b120e9f94c08ef55d06b167dd170e1d5455fe9a1c2c457be72d505",
-            "size_bytes": 22781,
-            "original_sha256": "b76d8ae7d1b120e9f94c08ef55d06b167dd170e1d5455fe9a1c2c457be72d505",
+            "sha256": "c2555aef471f22f6e25b19325ee21db17f4c40151b848f288b9446225304aaed",
+            "size_bytes": 20024,
+            "original_sha256": "c2555aef471f22f6e25b19325ee21db17f4c40151b848f288b9446225304aaed",
             "original_name": "ks_frontier.svg",
             "label": "Na | KS metallic frontier bands",
             "transformation": "derived database-standard metallic band figure over frozen valence/low-conduction manifold (bands 5-11); raw band tables unchanged",
@@ -91157,9 +91157,9 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/gw_frontier.svg",
-            "sha256": "53734048e7295cc7e0359cea22c7406ba435d3c89231ee675172c31217ae6733",
-            "size_bytes": 22729,
-            "original_sha256": "53734048e7295cc7e0359cea22c7406ba435d3c89231ee675172c31217ae6733",
+            "sha256": "c4695bf3967c20c5083b55318ca3c6e28faa99ecb2d205a9e6e9bda2c0bf358b",
+            "size_bytes": 20466,
+            "original_sha256": "c4695bf3967c20c5083b55318ca3c6e28faa99ecb2d205a9e6e9bda2c0bf358b",
             "original_name": "gw_frontier.svg",
             "label": "Na | GW metallic frontier bands",
             "transformation": "derived database-standard metallic band figure over frozen valence/low-conduction manifold (bands 5-11); raw band tables unchanged",
@@ -91173,9 +91173,9 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/gw_frontier.json",
-            "sha256": "84e5121dc11d504b1fa948ae094201b819f69d2adb66ed2e50eb23c9a1082030",
+            "sha256": "f1f2e5806bd7fd790375f5d141eb12bb998927730095262159ef4d2736a8e1b6",
             "size_bytes": 861,
-            "original_sha256": "84e5121dc11d504b1fa948ae094201b819f69d2adb66ed2e50eb23c9a1082030",
+            "original_sha256": "f1f2e5806bd7fd790375f5d141eb12bb998927730095262159ef4d2736a8e1b6",
             "original_name": "gw_frontier.json",
             "label": "gw_frontier.json (metallic band figure metadata)",
             "transformation": "derived figure sidecar metadata",
@@ -91188,9 +91188,9 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/qsgw_frontier.svg",
-            "sha256": "da6804bad453cbfc21cdab8658e92a089bd4c09f7c480247f47fce987e0a325b",
-            "size_bytes": 22671,
-            "original_sha256": "da6804bad453cbfc21cdab8658e92a089bd4c09f7c480247f47fce987e0a325b",
+            "sha256": "45fbfb0e428e63cf5ef7166747e2a1dbd9f2958ba98f4cee997066d296ee08dd",
+            "size_bytes": 20228,
+            "original_sha256": "45fbfb0e428e63cf5ef7166747e2a1dbd9f2958ba98f4cee997066d296ee08dd",
             "original_name": "qsgw_frontier.svg",
             "label": "Na | QSGW metallic frontier bands",
             "transformation": "derived database-standard metallic band figure over frozen valence/low-conduction manifold (bands 5-11); raw band tables unchanged",
@@ -94504,10 +94504,10 @@
           "category": "electronic",
           "label": "Metallic band width",
           "method": "G0W0",
-          "value": 2.64007,
+          "value": 2.16706,
           "unit": "eV",
           "status": "reported",
-          "definition": "Energy span along the sampled 136-point fcc path of the Fermi-crossing Ni 3d e_g bands (bands 12-13; paramagnetic metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to E_F(Iter 1) = 15.72499 eV the span runs from -0.96816 to +1.67191 eV (high-energy unoccupied band 40 carries a one-shot Pade AC pole outlier excluded from the e_g manifold)",
+          "definition": "Energy span along the sampled 136-point fcc path of the energy-ordered Fermi-crossing Ni 3d e_g bands (ranks 12-13 within physical bands 1-39; paramagnetic metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to the one-shot G0W0 Fermi level E_F(G0W0) = 16.23151 eV the span runs from -1.00167 to +1.16539 eV (narrowed by 23.4% relative to PBE; high-energy unoccupied band 40 carries a one-shot Pade AC pole outlier excluded from the e_g manifold)",
           "evidence": [
             "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/results/GW_band_spin_1.dat"
           ]
@@ -94879,9 +94879,9 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/gw_frontier.svg",
-            "sha256": "7dc69dc99548794064ef3b8114cffb48615bebddd5c8a6d941b81d8ec8fba1c3",
-            "size_bytes": 34774,
-            "original_sha256": "7dc69dc99548794064ef3b8114cffb48615bebddd5c8a6d941b81d8ec8fba1c3",
+            "sha256": "0b189fae9ee0b21fe4ba2514959aa613529623056df1895fddb9cab3692111af",
+            "size_bytes": 34777,
+            "original_sha256": "0b189fae9ee0b21fe4ba2514959aa613529623056df1895fddb9cab3692111af",
             "original_name": "gw_frontier.svg",
             "label": "NiO (paramagnetic) | GW metallic frontier bands",
             "transformation": "derived database-standard metallic band figure over frozen O 2p + Ni 3d + Ni 4s manifold (bands 6-14); raw band tables unchanged",
@@ -94895,9 +94895,9 @@
           {
             "role": "figures",
             "path": "data/calculations/3d/NiO/nio-pm-ft-qsgw-hartree-k6-20261227/figures/gw_frontier.json",
-            "sha256": "ec0ef2ab30fdc7675a7bb1b24a2f61905135cbf39cde4e82012ef23b2545c869",
+            "sha256": "af4764a0906ae7e664669634607ab61edb24476f2f776e33882c9122d452d852",
             "size_bytes": 1027,
-            "original_sha256": "ec0ef2ab30fdc7675a7bb1b24a2f61905135cbf39cde4e82012ef23b2545c869",
+            "original_sha256": "af4764a0906ae7e664669634607ab61edb24476f2f776e33882c9122d452d852",
             "original_name": "gw_frontier.json",
             "label": "gw_frontier.json (metallic band figure metadata)",
             "transformation": "derived figure sidecar metadata",
