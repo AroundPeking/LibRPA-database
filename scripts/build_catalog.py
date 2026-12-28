@@ -27,7 +27,7 @@ LIGHTWEIGHT_CALC_KEYS = [
     "record_type", "functional", "spin_orbit", "spin_polarized",
     # Declared physics/numerics diffed on the "what differs" panel of a record
     # page; without it, peers from the lightweight catalog look identical.
-    "calculation_setup",
+    "calculation_setup", "calculation_setup_derived",
     "properties", "summary", "source", "species", "basis_candidates",
     "structure_identity", "paper_values", "performance",
     "archive_completeness", "scientific_scope", "schema_version",

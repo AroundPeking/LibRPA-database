@@ -2048,22 +2048,122 @@ def _declared_setup(root: Path, case: dict) -> dict:
             for key, values in sorted(found.items())}
 
 
+# A control file is not the only place a setting survives. Structured catalog
+# fields, provenance receipts and small stdout logs carry the same physics for
+# historical imports whose full inputs were not retained. Recover those here,
+# deterministically and separately from declarations, so the UI can say where
+# a value came from and never has to guess one.
+SETUP_NOTE_PAIRS = re.compile(r"\b(exx_abfs_mode|exx_otf_eps_cut|exx_otf_lcap|n_aux)\s*=\s*([A-Za-z0-9_.+-]+)")
+SETUP_LIBRPA_HASH = re.compile(r"Source code Git hash\s*:\s*([0-9a-f]{7,40})")
+SETUP_ABACUS_COMMIT = re.compile(r"Commit:\s*([0-9a-f]{7,40})")
+SETUP_SMALL_LOG_BYTES = 262144
+SETUP_DERIVED_KEYS = frozenset({
+    "k_mesh", "nfreq", "nspin", "use_soc", "aux_basis_mode",
+    "exx_abfs_mode", "exx_otf_eps_cut", "qsgw_iterations_completed",
+    "qsgw_max_iter", "pseudopotentials", "librpa_git_hash", "abacus_commit",
+})
+
+
+def _json_payload(root: Path, entry: dict):
+    try:
+        return json.loads(_payload_bytes(root, entry).decode("utf-8", "replace"))
+    except (OSError, ValueError):
+        return None
+
+
+def _mesh_label(value) -> str | None:
+    if isinstance(value, list) and len(value) == 3 and all(isinstance(v, int) for v in value):
+        return "×".join(str(v) for v in value)
+    return None
+
+
+def _derived_setup(root: Path, case: dict, declared: dict) -> dict:
+    """Settings recovered from published metadata, receipts and small logs."""
+    found: dict[str, str] = {}
+    scale = case.get("computational_scale") or {}
+    mesh = _mesh_label(scale.get("k_grid"))
+    if mesh:
+        found["k_mesh"] = mesh
+    if isinstance(scale.get("nfreq"), int):
+        found["nfreq"] = str(scale["nfreq"])
+    if case.get("spin_polarized") is True:
+        found["nspin"] = "2"
+    elif case.get("spin_polarized") is False:
+        found["nspin"] = "1"
+    if case.get("spin_orbit") is True:
+        found["use_soc"] = "t"
+    elif case.get("spin_orbit") is False:
+        found["use_soc"] = "f"
+    aux = case.get("auxiliary_basis") or {}
+    if isinstance(aux.get("mode"), str):
+        found["aux_basis_mode"] = aux["mode"]
+    if isinstance(aux.get("note"), str):
+        for key, value in SETUP_NOTE_PAIRS.findall(aux["note"]):
+            found.setdefault(key, value)
+    workflow = case.get("workflow") or {}
+    if isinstance(workflow.get("qsgw_iterations_completed"), int):
+        found["qsgw_iterations_completed"] = str(workflow["qsgw_iterations_completed"])
+    if isinstance(workflow.get("qsgw_max_iter_requested"), int):
+        found.setdefault("qsgw_max_iter", str(workflow["qsgw_max_iter_requested"]))
+
+    files = case.get("files") or {}
+    for entry in files.get("results", []):
+        name = PurePosixPath(str(entry.get("path", ""))).name
+        if name not in {"band_window_and_provenance.json", "producer_assets_receipt.json"}:
+            continue
+        data = _json_payload(root, entry)
+        if not isinstance(data, dict):
+            continue
+        if name == "band_window_and_provenance.json":
+            recovered = _mesh_label(data.get("scf_mesh"))
+            if recovered:
+                found.setdefault("k_mesh", recovered)
+        else:
+            names = set()
+            for ref in data.get("references") or []:
+                if isinstance(ref, dict) and ref.get("role") == "pp" and ref.get("declared_name"):
+                    names.add(PurePosixPath(str(ref["declared_name"])).name)
+            if names:
+                found.setdefault("pseudopotentials", ", ".join(sorted(names)))
+    for entry in files.get("logs", []):
+        if (entry.get("size_bytes") or 0) > SETUP_SMALL_LOG_BYTES:
+            continue
+        name = PurePosixPath(str(entry.get("path", ""))).name
+        if not name.endswith((".log", ".out", ".txt")):
+            continue
+        try:
+            text = _payload_bytes(root, entry).decode("utf-8", "replace")
+        except OSError:
+            continue
+        hash_match = SETUP_LIBRPA_HASH.search(text)
+        if hash_match:
+            found.setdefault("librpa_git_hash", hash_match.group(1)[:8])
+        commit_match = SETUP_ABACUS_COMMIT.search(text)
+        if commit_match:
+            found.setdefault("abacus_commit", commit_match.group(1)[:8])
+    # An explicit control-file declaration always wins over a derived value.
+    return {key: value for key, value in sorted(found.items())
+            if key in SETUP_DERIVED_KEYS and key not in declared}
+
+
 def build_catalog(root: Path) -> dict:
     sets, cases = load_records(root)
     validate(root, sets, cases)
     catalog_cases = []
     for case in cases:
         issues = completeness_issues(root, sets, case)
-        catalog_cases.append({**case,
-                              "experimental_gap": case.get("experimental_gap"),
-                              "spin_orbit": _spin_orbit_enabled(root, case),
-                              "spin_polarized": _spin_polarized_enabled(root, case),
-                              "functional": _mean_field_functional(root, case),
-                              "calculation_setup": _declared_setup(root, case),
-                              "archive_completeness": {
+        entry = {**case,
+                 "experimental_gap": case.get("experimental_gap"),
+                 "spin_orbit": _spin_orbit_enabled(root, case),
+                 "spin_polarized": _spin_polarized_enabled(root, case),
+                 "functional": _mean_field_functional(root, case)}
+        entry["calculation_setup"] = _declared_setup(root, case)
+        entry["calculation_setup_derived"] = _derived_setup(root, entry, entry["calculation_setup"])
+        entry["archive_completeness"] = {
             "status": "incomplete" if issues else "complete",
             "issues": issues,
-        }})
+        }
+        catalog_cases.append(entry)
     catalog = {
         "schema_version": 1,
         "basis_sets": [_public_entry(item) for item in sets if not _is_aims_species_defaults(item)],

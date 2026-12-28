@@ -187,12 +187,23 @@ FHI-aims `control.in` — for example `dft_functional`, `qsgw_update_hartree`,
 `qsgw_max_iter`, `ecutwfc`, and `nspin`. Only whitelisted keys are published;
 paths and parallelization flags are excluded, and conflicting declarations keep
 every distinct value. Both the full and lightweight catalogs carry this field.
-The record page diffs it for same-structure and cross-frontend peers, showing
-only the settings that differ, the results of each run, and the important
-settings shared by all runs. These are declarations from archived inputs, not a
-causal claim about the numerical results; the structure digest decides whether
-the structures themselves differ. New intakes get this comparison
-automatically by archiving the real control files.
+Historical imports often did not retain every control file. `calculation_setup_derived`
+carries only settings recoverable, by deterministic rules, from published record
+metadata, provenance receipts (`band_window_and_provenance.json`,
+`producer_assets_receipt.json`) and small stdout logs — for example the SCF
+k-mesh, spin treatment, auxiliary-basis mode and program build hash. A declared
+value always wins over a derived one and the two never overlap, so the source of
+each value stays visible.
+
+The record page diffs both fields for same-structure and cross-frontend peers,
+using physical names (mean-field starting point, Hartree potential in QSGW,
+Brillouin-zone k-mesh). It separates the reported GW gap from the starting-point
+Kohn–Sham gap, shows only comparable differences, and keeps settings archived
+for only one run in a clearly labelled evidence-gap section rather than claiming
+a physical difference. These are declared or recovered settings, not a causal
+claim about the numerical results; the structure digest decides whether the
+structures themselves differ. New intakes get this comparison automatically by
+archiving the real control files.
 
 ### Referenced storage tier
 

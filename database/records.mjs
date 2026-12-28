@@ -109,11 +109,28 @@ export function gapFamily(method) {
   return "DFT";
 }
 
+// A QSGW chain declares both its one-shot G0W0 gap and its converged QSGW gap,
+// and both belong to the GW family. Refusing that ambiguity outright made the
+// explorer's primary result fall all the way back to the DFT (KS) gap, hiding
+// the actual GW result. The record's own headline is the tiebreaker: only a
+// single, usable QSGW property matching summary.value resolves the ambiguity.
+// Every other ambiguous combination stays null as before.
+function convergentGwGap(matches, record) {
+  const summary = record?.summary || {};
+  if (summary.unit && summary.unit !== "eV") return null;
+  if (typeof summary.value !== "number" || !Number.isFinite(summary.value)) return null;
+  const converged = matches.filter(p => /^QSGW$/i.test(String(p.method || "")) && p.unit === "eV" && p.status !== "failed" && typeof p.value === "number" && Number.isFinite(p.value));
+  if (converged.length !== 1) return null;
+  return Math.abs(converged[0].value - summary.value) < 1e-5 ? converged[0].value : null;
+}
+
 export function archivedBandGap(record, method = "GW") {
   const matches = (record.properties || []).filter(p => p.category === "electronic" && /^(?:band_gap|sampled_path_gap(?:_ev)?|path_gap(?:_ev)?)$/.test(p.key || "") && gapFamily(p.method) === method);
   // Do not silently replace an unvalidated or ambiguous contributed value with a legacy value.
   if (matches.length) {
-    return matches.length === 1 && matches[0].unit === "eV" && matches[0].status !== "failed" && typeof matches[0].value === "number" && Number.isFinite(matches[0].value) ? matches[0].value : null;
+    if (matches.length > 1) return method === "GW" ? convergentGwGap(matches, record) : null;
+    const only = matches[0];
+    return only.unit === "eV" && only.status !== "failed" && typeof only.value === "number" && Number.isFinite(only.value) ? only.value : null;
   }
   const summary = record.summary || {};
   const value = method === "DFT" ? summary.dft_gap_ev ?? summary.pbe_gap_ev : method === "EXX" ? summary.exx_gap_ev : summary.gw_gap_ev;

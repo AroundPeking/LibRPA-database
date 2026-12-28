@@ -3,7 +3,7 @@ import { esc, recordElements, MATERIAL_CLASS_LABELS } from "./records.mjs";
 import { installPreview, installBlobDownloads } from "./files.mjs";
 import { installRadial } from "./radial.mjs";
 import { installStructurePreview } from "./structure.mjs?v=20261226-ml-gw-v47";
-import { renderMaterial, renderBasis, installDetailActions } from "./details.mjs?v=20261228-setup-diff-v1";
+import { renderMaterial, renderBasis, installDetailActions } from "./details.mjs?v=20261228-setup-diff-v2";
 import { buildGapComparison, renderGapOverview, renderGapChart, installGapChartTooltip } from "./gaps.mjs";
 import { gapInventory, selectedGapRecords, readGapParams, writeGapParams, syncGapControls, installGapControls } from "./gap-controls.mjs";
 import { installCoverEffects, replayCoverEntrance, startCoverCanvas } from "./cover.mjs?v=20261027-review-v29";

@@ -5,7 +5,7 @@ import { renderPropertyPanel, renderPropertyTabs, getPropertyCategories } from "
 import { recordJsonUrl, recordPageUrl } from "./explorer.mjs";
 import { citationBox, installCitationActions, paperEvidenceUrl } from "./citation.mjs";
 import { structurePreview, groupStructureFiles } from "./structure.mjs";
-import { renderSetupComparison } from "./setup-compare.mjs";
+import { renderSetupComparison } from "./setup-compare.mjs?v=20261228-setup-diff-v2";
 
 const gapText = (value, precision = 3) => value === null ? "—" : `${value.toFixed(precision)} <small>eV</small>`;
 
@@ -64,7 +64,13 @@ const jsonLd = record => {
 };
 const compareTable = (record, peers) => {
   if (!peers.length) return "";
-  const val = r => { const p = primaryResult(r); return p && typeof p.value === "number" ? `${p.value.toFixed(5)} <small>${esc(p.unit)}</small>` : "—"; };
+  // Name the physical quantity beside each value: "GW gap" and "DFT gap" are
+  // different observables, and a bare number in a shared column hides that.
+  const val = r => {
+    const p = primaryResult(r);
+    return p && typeof p.value === "number"
+      ? `<strong>${p.value.toFixed(5)} <small>${esc(p.unit)}</small></strong><span class="table-description">${esc(p.label)}</span>` : "—";
+  };
   const rows = [record, ...peers].map(r => `<tr${r === record ? ' class="compare-self"' : ""}><th scope="row"><a href="${materialLink(r)}">${esc(r.material)}</a><span class="table-description">${esc(r.id)} · ${esc(recordTypeLabel(r))}</span></th><td>${esc(workflowLabel(r))}</td><td class="numeric">${val(r)}</td></tr>`).join("");
   return `<div class="compare-panel"><table class="compare-table"><caption class="sr-only">Comparison across related calculations</caption><thead><tr><th scope="col">Material</th><th scope="col">Software</th><th scope="col">Primary result</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 };
@@ -136,13 +142,13 @@ function basisBindings(record, sets) {
 function sameStructureNotice(record, allRecords) {
   const peers = sameStructureRecords(record, allRecords);
   if (!peers.length) return "";
-  return `<div class="notice same-structure"><strong>Same-structure calculations</strong><p>This structure has ${peers.length === 1 ? "1 other" : `${peers.length} other`} independent calculation${peers.length > 1 ? "s" : ""} in the database. See what was changed between runs, then compare gap values directly:</p>${renderSetupComparison([record, ...peers])}${compareTable(record, peers)}</div>`;
+  return `<div class="notice same-structure"><strong>Same-structure calculations</strong><p>This structure has ${peers.length === 1 ? "1 other" : `${peers.length} other`} independent calculation${peers.length > 1 ? "s" : ""} in the database. The matrix names the physical settings that changed; the table compares the resulting gaps:</p>${renderSetupComparison([record, ...peers])}${compareTable(record, peers)}</div>`;
 }
 
 function crossFrontendNotice(record, allRecords) {
   const peers = crossFrontendRecords(record, allRecords);
   if (!peers.length) return "";
-  return `<div class="notice cross-frontend"><strong>Same material across frontends</strong><p>This material is also covered by ${peers.length === 1 ? "1 other record from" : `${peers.length} other records from`} the ${esc(frontendLabel(peers[0]))} frontend. Those runs set their structures independently, so the values are cross-frontend reference points:</p>${renderSetupComparison([record, ...peers])}${compareTable(record, peers)}</div>`;
+  return `<div class="notice cross-frontend"><strong>Same material across frontends</strong><p>This material is also covered by ${peers.length === 1 ? "1 other record from" : `${peers.length} other records from`} the ${esc(frontendLabel(peers[0]))} frontend. Those runs set their structures independently, so the values are cross-frontend reference points; the matrix names the physical settings that differ:</p>${renderSetupComparison([record, ...peers])}${compareTable(record, peers)}</div>`;
 }
 
 // Upload provenance comes from the commit that first added the record. The
