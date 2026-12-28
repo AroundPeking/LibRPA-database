@@ -426,6 +426,25 @@ def _paper_gap(record: dict, method: str):
     return value
 
 
+def _convergent_gw_gap(record: dict, matches: list):
+    """Mirror ``convergentGwGap`` in database/records.mjs for reader parity.
+
+    A QSGW chain declares both its one-shot G0W0 gap and its converged QSGW
+    gap as GW-family properties. Ambiguity used to demote the primary result
+    to a DFT gap; the record's own headline identifies the converged one.
+    """
+    summary = record.get("summary") or {}
+    if (summary.get("unit") and summary["unit"] != "eV") or not _number(summary.get("value")):
+        return None
+    converged = [item for item in matches
+                 if re.fullmatch(r"QSGW", str(item.get("method") or ""), re.I)
+                 and item.get("unit") == "eV" and item.get("status") != "failed"
+                 and _number(item.get("value"))]
+    if len(converged) != 1:
+        return None
+    return converged[0]["value"] if abs(converged[0]["value"] - summary["value"]) < 1e-5 else None
+
+
 def _archived_band_gap(record: dict, method: str):
     matches = [item for item in record.get("properties") or []
                if item.get("category") == "electronic"
@@ -435,7 +454,9 @@ def _archived_band_gap(record: dict, method: str):
         only = matches[0]
         valid = (len(matches) == 1 and only.get("unit") == "eV" and only.get("status") != "failed"
                  and _number(only.get("value")))
-        return only["value"] if valid else None
+        if valid:
+            return only["value"]
+        return _convergent_gw_gap(record, matches) if method == "GW" else None
     summary = record.get("summary") or {}
     if method == "DFT":
         value = summary.get("dft_gap_ev") if summary.get("dft_gap_ev") is not None else summary.get("pbe_gap_ev")

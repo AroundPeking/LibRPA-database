@@ -360,6 +360,30 @@ process.stdout.write(JSON.stringify(catalog.calculations.map(record => {
 """
 
 
+class ConvergentGwGapTests(unittest.TestCase):
+    """The MCP reader must resolve QSGW ambiguity exactly like the website."""
+
+    def test_converged_qsgw_headline_wins_over_one_shot_gw_property(self):
+        record = {"summary": {"value": 7.15718, "unit": "eV", "observable": "QSGW@HSE06 gap"},
+                  "properties": [
+                      {"category": "electronic", "key": "band_gap", "method": "G0W0", "value": -358.19809, "unit": "eV"},
+                      {"category": "electronic", "key": "band_gap", "method": "QSGW", "value": 7.15718, "unit": "eV"},
+                      {"category": "electronic", "key": "band_gap", "method": "HSE06", "value": 4.83057, "unit": "eV"},
+                  ]}
+        self.assertEqual(server._archived_band_gap(record, "GW"), 7.15718)
+        self.assertEqual(server._archived_band_gap(record, "DFT"), 4.83057)
+        self.assertEqual(server._primary_result(record)["label"], "GW gap")
+
+    def test_other_ambiguities_stay_unresolved(self):
+        props = [{"category": "electronic", "key": "band_gap", "method": "G0W0", "value": 1.1, "unit": "eV"},
+                 {"category": "electronic", "key": "band_gap", "method": "GW", "value": 1.1, "unit": "eV"}]
+        self.assertIsNone(server._archived_band_gap({"properties": props, "summary": {"gw_gap_ev": 2}}, "GW"))
+        record = {"summary": {"value": 9.9, "unit": "eV"},
+                  "properties": [{"category": "electronic", "key": "band_gap", "method": "G0W0", "value": 1.1, "unit": "eV"},
+                                 {"category": "electronic", "key": "band_gap", "method": "QSGW", "value": 7.15, "unit": "eV"}]}
+        self.assertIsNone(server._archived_band_gap(record, "GW"), "a headline that disagrees with QSGW stays ambiguous")
+
+
 @unittest.skipUnless(shutil.which("node"), "node is needed to run the website's readers")
 class ReaderParityTests(unittest.TestCase):
     """The server's Python readers must agree with database/*.mjs on every record."""
