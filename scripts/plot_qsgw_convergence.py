@@ -15,6 +15,9 @@ Standard-library only. Visual language matches ``scripts/plot_bands.py``:
   * Multi-iteration (max_iter >= 2): stacked two-panel figure sharing an
     integer iteration axis (top: band gap E_g in eV; bottom: log10 residuals
     max |Delta eps| in eV and ||R||_2 in Ha with optional tolerance line).
+    Metallic runs (gap_eV = 0 throughout) get a padded gap window plus an
+    in-panel metallic note, so their constant curve never sits on the frame.
+- The final-gap label is right-anchored inside the frame, never over the legend.
 - Always emits a deterministic JSON audit sidecar with source SHA-256 and
   verbatim parsed iteration rows.
 """
@@ -117,6 +120,17 @@ def _nice_step(span: float, target_ticks: int = 5) -> float:
 
 def _gap_y_bounds(gaps: list[float], single_iter: bool) -> tuple[float, float, float]:
     gmin, gmax = min(gaps), max(gaps)
+    # Metallic runs archive gap_eV = 0 for every iteration. With the regular
+    # "clamp the lower bound to zero" rule the whole curve (and the KS
+    # baseline) lands exactly on the 2.5 px bottom frame: the clip path hides
+    # half of every marker and the top panel looks empty. Constant-gap series
+    # get a fixed window around the value instead, so the zero line sits well
+    # inside the panel and the flat curve reads as intentional.
+    if gmax - gmin <= 1e-6:
+        step = _nice_step(1.0, 5)
+        lower = math.floor((gmin - 0.3) / step) * step
+        upper = math.ceil((gmax + 0.7) / step) * step
+        return lower, upper, step
     span = max(gmax - gmin, 0.5)
     pad_low = max(0.45, 0.22 * span) if single_iter else max(0.35, 0.16 * span)
     pad_high = max(0.65, 0.28 * span) if single_iter else max(0.45, 0.20 * span)
@@ -355,13 +369,24 @@ def _render_multi_panel(rows: list[dict], title: str, subtitle: str,
         cx, cy = xmap(r["iter"]), ymap1(r["gap_ev"])
         color = KS_COLOR if r["iter"] == 0 else QSGW_COLOR
         parts.append(f'<circle id="qsgw-iter-{r["iter"]}" cx="{cx:.3f}" cy="{cy:.3f}" r="6.5" fill="{color}" stroke="black" stroke-width="1.3" clip-path="url(#qsgw-clip-top)"/>')
-    # Annotate first and final gap
+    # Annotate the first and final gap. Anchor the final label to the right
+    # inside the frame: centred on the last point it used to spill past the
+    # right spine (and, for flat metallic curves, over the legend box).
     last_row = rows[-1]
+    label_x = min(xmap(last_row["iter"]) + 6, right - 14)
+    label_y = ymap1(last_row["gap_ev"]) - 14
+    if label_y < top1 + 22:
+        label_y = ymap1(last_row["gap_ev"]) + 26
     parts.append(
-        f'<text x="{xmap(last_row["iter"]):.3f}" y="{ymap1(last_row["gap_ev"]) - 14:.3f}" '
-        f'text-anchor="middle" {FONT_ATTR} font-size="19" font-weight="bold" fill="{QSGW_COLOR}">'
+        f'<text x="{label_x:.3f}" y="{label_y:.3f}" '
+        f'text-anchor="end" {FONT_ATTR} font-size="19" font-weight="bold" fill="{QSGW_COLOR}">'
         f'{last_row["gap_ev"]:.3f} eV</text>'
     )
+    if all(abs(r["gap_ev"]) <= 1e-9 for r in rows):
+        parts.append(
+            f'<text x="{left + 16}" y="{top1 + 30}" {FONT_ATTR} font-size="19" fill="#555555">'
+            f'Metallic: E<tspan baseline-shift="sub" font-size="14">g</tspan> = 0 eV (no gap opens)</text>'
+        )
 
     # Bottom panel: tolerance line + max_delta_eV & residual_l2_Ha
     if tol_ev is not None and tol_ev > 0:

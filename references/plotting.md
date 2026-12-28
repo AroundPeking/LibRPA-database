@@ -487,7 +487,13 @@ Visual and provenance requirements enforced by `scripts/plot_qsgw_convergence.py
     stacked two-panel layout sharing an integer iteration axis — top panel
     displays `E_g (eV)` with the KS reference baseline, bottom panel displays
     `max |Δε| (eV)` and `‖R‖₂ (Ha)` on a `log10` axis with an optional dashed
-    convergence tolerance line (`--tol-ev`).
+    convergence tolerance line (`--tol-ev`). Metallic runs report
+    `gap_eV = 0` at every iteration, so the gap axis uses a padded window
+    around zero and the panel states `Metallic: E_g = 0 eV (no gap opens)`;
+    this keeps the constant curve, its markers and the KS baseline clear of
+    the frame and the legend.
+  - The final-gap label is right-anchored inside the top panel frame, so it
+    never spills past the right spine or covers a legend box.
 - **Deterministic audit sidecar**: `<output>.json` records `schema_version`,
   `calculation_id`, `input_sha256`, `iterations_sha256`, `layout`,
   `iteration_count`, `converged`, `ks_gap_ev`, `final_qsgw_gap_ev`,

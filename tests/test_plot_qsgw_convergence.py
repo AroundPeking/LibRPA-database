@@ -33,6 +33,16 @@ MULTI_ITER_DAT = """\
 4 0.0007 0.0012 0.0001 7.93 6.334 58 0.5 1
 """
 
+METALLIC_DAT = """\
+# iter max_delta_eV residual_l2_Ha residual_max_Ha efermi_eV gap_eV electron_count beta converged
+0 0 0 0 7.00 0 58 1.0 0
+1 7.654 13.492 0.280 7.84 0 58 1.0 0
+2 1.420 2.150 0.045 7.91 0 58 0.5 0
+3 0.280 0.340 0.008 7.93 0 58 0.5 0
+4 0.0007 0.0012 0.0001 7.93 0 58 0.5 1
+5 0.0005 0.0010 0.0001 7.93 0 58 0.5 1
+"""
+
 
 class TestPlotQSGWConvergence(unittest.TestCase):
     def test_parse_rejects_invalid_tables(self) -> None:
@@ -93,6 +103,27 @@ class TestPlotQSGWConvergence(unittest.TestCase):
                 self.assertEqual(meta["layout"], expected_layout)
                 self.assertEqual(meta["calculation_id"], f"test-{name}")
                 self.assertEqual(len(meta["iterations"]), 2 if name == "single" else 5)
+
+    def test_metallic_zero_gap_curve_stays_inside_panel(self) -> None:
+        """A gap_eV = 0 series must not sit on the bottom axis frame."""
+        with tempfile.TemporaryDirectory() as tmp:
+            dat = Path(tmp) / "metallic.dat"
+            dat.write_text(METALLIC_DAT, encoding="utf-8")
+            rows = pq.parse_qsgw_iterations(dat)
+        svg, layout = pq.render_qsgw_convergence_svg(rows, "Metal")
+        self.assertEqual(layout, "two_panel_convergence")
+        root = ET.fromstring(svg.encode("utf-8"))
+        curve = next(el for el in root.iter() if el.get("id") == "qsgw-gap-curve")
+        ys = [float(v.split(",")[1]) for v in (curve.get("d") or "").replace("M", " ").replace("L", " ").split()]
+        # Top panel spans y = 88 .. 396; demand comfortable interior padding.
+        self.assertTrue(all(150 < y < 360 for y in ys), ys)
+        markers = [el for el in root.iter() if (el.get("id") or "").startswith("qsgw-iter-")]
+        self.assertEqual(len(markers), len(rows))
+        self.assertTrue(all(88 < float(el.get("cy")) < 396 for el in markers))
+        self.assertIn("Metallic: E", svg)
+        self.assertIn('text-anchor="end"', svg)
+        # A regenerated figure is byte-identical on the second render.
+        self.assertEqual(svg, pq.render_qsgw_convergence_svg(rows, "Metal")[0])
 
     def test_spin_frontier_svg_breaks_at_discontinuity(self) -> None:
         xs = [float(i) for i in range(1, 7)]
