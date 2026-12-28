@@ -488,10 +488,13 @@ Visual and provenance requirements enforced by `scripts/plot_qsgw_convergence.py
     displays `E_g (eV)` with the KS reference baseline, bottom panel displays
     `max |Δε| (eV)` and `‖R‖₂ (Ha)` on a `log10` axis with an optional dashed
     convergence tolerance line (`--tol-ev`). Metallic runs report
-    `gap_eV = 0` at every iteration, so the gap axis uses a padded window
-    around zero and the panel states `Metallic: E_g = 0 eV (no gap opens)`;
-    this keeps the constant curve, its markers and the KS baseline clear of
-    the frame and the legend.
+    `gap_eV = 0` at every iteration (no gap opens), so plotting that constant
+    series would make a strongly converging calculation look frozen. For those
+    runs the top panel instead plots the per-iteration Fermi level
+    `E_F (eV)` from the same `qsgw_iterations.dat`, with the Iter 0 baseline,
+    the axis label and legend switched to `E_F`, and the in-panel note
+    `Metallic: E_g = 0 eV; Fermi level E_F shown`. The archived E_g = 0 fact
+    remains in the subtitle, the note and the audit sidecar.
   - The final-gap label is right-anchored inside the top panel frame, so it
     never spills past the right spine or covers a legend box.
 - **Deterministic audit sidecar**: `<output>.json` records `schema_version`,

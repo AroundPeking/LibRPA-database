@@ -104,8 +104,8 @@ class TestPlotQSGWConvergence(unittest.TestCase):
                 self.assertEqual(meta["calculation_id"], f"test-{name}")
                 self.assertEqual(len(meta["iterations"]), 2 if name == "single" else 5)
 
-    def test_metallic_zero_gap_curve_stays_inside_panel(self) -> None:
-        """A gap_eV = 0 series must not sit on the bottom axis frame."""
+    def test_metallic_zero_gap_uses_fermi_level_curve(self) -> None:
+        """A gap_eV = 0 series must plot the evolving E_F, not a dead-flat gap."""
         with tempfile.TemporaryDirectory() as tmp:
             dat = Path(tmp) / "metallic.dat"
             dat.write_text(METALLIC_DAT, encoding="utf-8")
@@ -117,10 +117,17 @@ class TestPlotQSGWConvergence(unittest.TestCase):
         ys = [float(v.split(",")[1]) for v in (curve.get("d") or "").replace("M", " ").replace("L", " ").split()]
         # Top panel spans y = 88 .. 396; demand comfortable interior padding.
         self.assertTrue(all(150 < y < 360 for y in ys), ys)
+        # The whole point: the curve must actually move with the iteration.
+        self.assertGreater(max(ys) - min(ys), 60, ys)
         markers = [el for el in root.iter() if (el.get("id") or "").startswith("qsgw-iter-")]
         self.assertEqual(len(markers), len(rows))
         self.assertTrue(all(88 < float(el.get("cy")) < 396 for el in markers))
+        # The panel must say what is plotted and why the gap is absent.
         self.assertIn("Metallic: E", svg)
+        self.assertIn("Fermi level E", svg)
+        self.assertIn("QSGW E<tspan", svg)
+        self.assertIn('baseline-shift="sub" font-size="16">F</tspan> (eV)', svg)
+        self.assertIn("7.930 eV", svg)
         self.assertIn('text-anchor="end"', svg)
         # A regenerated figure is byte-identical on the second render.
         self.assertEqual(svg, pq.render_qsgw_convergence_svg(rows, "Metal")[0])

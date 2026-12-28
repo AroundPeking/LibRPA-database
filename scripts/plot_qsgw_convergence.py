@@ -13,10 +13,11 @@ Standard-library only. Visual language matches ``scripts/plot_bands.py``:
   * Single completed QSGW iteration (max_iter == 1): clean single-panel
     gap-evolution figure with compact serif diagnostics box.
   * Multi-iteration (max_iter >= 2): stacked two-panel figure sharing an
-    integer iteration axis (top: band gap E_g in eV; bottom: log10 residuals
+    integer iteration axis (top: band gap E_g in eV, or Fermi level E_F for
+    metallic runs where E_g is identically zero; bottom: log10 residuals
     max |Delta eps| in eV and ||R||_2 in Ha with optional tolerance line).
-    Metallic runs (gap_eV = 0 throughout) get a padded gap window plus an
-    in-panel metallic note, so their constant curve never sits on the frame.
+    Metallic runs swap the flat gap panel for the E_F evolution so the panel
+    shows the same self-consistent change that the archived band tables do.
 - The final-gap label is right-anchored inside the frame, never over the legend.
 - Always emits a deterministic JSON audit sidecar with source SHA-256 and
   verbatim parsed iteration rows.
@@ -119,13 +120,13 @@ def _nice_step(span: float, target_ticks: int = 5) -> float:
 
 
 def _gap_y_bounds(gaps: list[float], single_iter: bool) -> tuple[float, float, float]:
+    """Bounds for the top-panel linear axis (E_g, or E_F for metallic runs)."""
     gmin, gmax = min(gaps), max(gaps)
-    # Metallic runs archive gap_eV = 0 for every iteration. With the regular
-    # "clamp the lower bound to zero" rule the whole curve (and the KS
-    # baseline) lands exactly on the 2.5 px bottom frame: the clip path hides
-    # half of every marker and the top panel looks empty. Constant-gap series
-    # get a fixed window around the value instead, so the zero line sits well
-    # inside the panel and the flat curve reads as intentional.
+    # A constant series (e.g. a metallic run whose E_g is identically zero)
+    # would otherwise land exactly on the 2.5 px bottom frame: the clip path
+    # hides half of every marker and the top panel looks empty. Constant
+    # series get a fixed window around the value instead, so the curve sits
+    # well inside the panel and reads as intentional.
     if gmax - gmin <= 1e-6:
         step = _nice_step(1.0, 5)
         lower = math.floor((gmin - 0.3) / step) * step
@@ -296,7 +297,15 @@ def _render_multi_panel(rows: list[dict], title: str, subtitle: str,
     xmap = lambda x: left + (x - xlow) / (xhigh - xlow) * (right - left)
 
     gaps = [r["gap_ev"] for r in rows]
-    g_low, g_high, g_step = _gap_y_bounds(gaps, single_iter=False)
+    # Metallic runs have no band gap: every gap_eV is exactly 0. Drawing that
+    # constant series as the headline quantity makes the whole self-consistent
+    # calculation look frozen even though the archived KS / G0W0 / QSGW band
+    # tables differ strongly. Use the Fermi level (also logged per iteration)
+    # as the top-panel observable instead and state explicitly that E_g = 0.
+    metallic = all(abs(g) <= 1e-9 for g in gaps)
+    top_key = "efermi_ev" if metallic else "gap_ev"
+    top_values = [r[top_key] for r in rows]
+    g_low, g_high, g_step = _gap_y_bounds(top_values, single_iter=False)
     ymap1 = lambda v: top1 + (g_high - v) / (g_high - g_low) * (bottom1 - top1)
 
     qsgw_rows = [r for r in rows if r["iter"] >= 1]
@@ -352,40 +361,43 @@ def _render_multi_panel(rows: list[dict], title: str, subtitle: str,
         label = f"0 ({ks_label})" if it == 0 else str(it)
         parts.append(f'<text x="{x:.3f}" y="{bottom2 + 30}" text-anchor="middle" {FONT_ATTR} font-size="22">{html.escape(label)}</text>')
 
-    # Top panel: KS baseline + QSGW gap polyline & dots
+    # Top panel: KS baseline + QSGW polyline & dots (E_g, or E_F for metals)
     row0 = next((r for r in rows if r["iter"] == 0), None)
     if row0 is not None:
-        y0 = ymap1(row0["gap_ev"])
+        y0 = ymap1(row0[top_key])
         parts.append(
             f'<line id="ks-baseline" x1="{left}" y1="{y0:.3f}" x2="{right}" y2="{y0:.3f}" '
             f'stroke="{KS_COLOR}" stroke-width="1.6" stroke-dasharray="9 5" clip-path="url(#qsgw-clip-top)"/>'
         )
+    # Keep the historical element id: it is the top-panel primary curve, which
+    # switches from the gap to E_F for metallic runs.
     gap_d = " ".join(
-        f'{"M" if idx == 0 else "L"}{xmap(r["iter"]):.3f},{ymap1(r["gap_ev"]):.3f}'
+        f'{"M" if idx == 0 else "L"}{xmap(r["iter"]):.3f},{ymap1(r[top_key]):.3f}'
         for idx, r in enumerate(rows)
     )
     parts.append(f'<path id="qsgw-gap-curve" d="{gap_d}" fill="none" stroke="{QSGW_COLOR}" stroke-width="2.6" clip-path="url(#qsgw-clip-top)"/>')
     for r in rows:
-        cx, cy = xmap(r["iter"]), ymap1(r["gap_ev"])
+        cx, cy = xmap(r["iter"]), ymap1(r[top_key])
         color = KS_COLOR if r["iter"] == 0 else QSGW_COLOR
         parts.append(f'<circle id="qsgw-iter-{r["iter"]}" cx="{cx:.3f}" cy="{cy:.3f}" r="6.5" fill="{color}" stroke="black" stroke-width="1.3" clip-path="url(#qsgw-clip-top)"/>')
-    # Annotate the first and final gap. Anchor the final label to the right
-    # inside the frame: centred on the last point it used to spill past the
-    # right spine (and, for flat metallic curves, over the legend box).
+    # Annotate the final value. Anchor the label to the right inside the frame:
+    # centred on the last point it used to spill past the right spine (and,
+    # for flat metallic curves, over the legend box).
     last_row = rows[-1]
     label_x = min(xmap(last_row["iter"]) + 6, right - 14)
-    label_y = ymap1(last_row["gap_ev"]) - 14
+    label_y = ymap1(last_row[top_key]) - 14
     if label_y < top1 + 22:
-        label_y = ymap1(last_row["gap_ev"]) + 26
+        label_y = ymap1(last_row[top_key]) + 26
     parts.append(
         f'<text x="{label_x:.3f}" y="{label_y:.3f}" '
         f'text-anchor="end" {FONT_ATTR} font-size="19" font-weight="bold" fill="{QSGW_COLOR}">'
-        f'{last_row["gap_ev"]:.3f} eV</text>'
+        f'{last_row[top_key]:.3f} eV</text>'
     )
-    if all(abs(r["gap_ev"]) <= 1e-9 for r in rows):
+    if metallic:
         parts.append(
             f'<text x="{left + 16}" y="{top1 + 30}" {FONT_ATTR} font-size="19" fill="#555555">'
-            f'Metallic: E<tspan baseline-shift="sub" font-size="14">g</tspan> = 0 eV (no gap opens)</text>'
+            f'Metallic: E<tspan baseline-shift="sub" font-size="14">g</tspan> = 0 eV; '
+            f'Fermi level E<tspan baseline-shift="sub" font-size="14">F</tspan> shown</text>'
         )
 
     # Bottom panel: tolerance line + max_delta_eV & residual_l2_Ha
@@ -417,10 +429,13 @@ def _render_multi_panel(rows: list[dict], title: str, subtitle: str,
 
     # Axis labels
     parts.append(f'<text x="{(left + right) / 2:.1f}" y="{bottom2 + 65}" text-anchor="middle" {FONT_ATTR} font-size="24">QSGW iteration</text>')
+    top_axis_label = ('E<tspan baseline-shift="sub" font-size="16">F</tspan> (eV)'
+                      if metallic else
+                      'E<tspan baseline-shift="sub" font-size="16">g</tspan> (eV)')
     parts.append(
         f'<text x="31" y="{(top1 + bottom1) / 2:.1f}" text-anchor="middle" '
         f'transform="rotate(-90 31 {(top1 + bottom1) / 2:.1f})" {FONT_ATTR} font-size="23">'
-        f'E<tspan baseline-shift="sub" font-size="16">g</tspan> (eV)</text>'
+        f'{top_axis_label}</text>'
     )
     parts.append(
         f'<text x="31" y="{(top2 + bottom2) / 2:.1f}" text-anchor="middle" '
@@ -428,6 +443,8 @@ def _render_multi_panel(rows: list[dict], title: str, subtitle: str,
     )
 
     # Top-panel legend (bottom-right)
+    top_series_legend = ("QSGW E<tspan baseline-shift=\"sub\" font-size=\"13\">F</tspan>"
+                         if metallic else "QSGW gap")
     lx1, ly1 = right - 235, bottom1 - 74
     parts.extend([
         f'<rect x="{lx1}" y="{ly1}" width="220" height="62" fill="white" stroke="black" stroke-width="1.6"/>',
@@ -436,7 +453,8 @@ def _render_multi_panel(rows: list[dict], title: str, subtitle: str,
         f'<text x="{lx1 + 66}" y="{ly1 + 27}" {FONT_ATTR} font-size="17">Iter 0 ({html.escape(ks_label)})</text>',
         f'<line x1="{lx1 + 12}" y1="{ly1 + 45}" x2="{lx1 + 56}" y2="{ly1 + 45}" stroke="{QSGW_COLOR}" stroke-width="2.4"/>',
         f'<circle cx="{lx1 + 34}" cy="{ly1 + 45}" r="5" fill="{QSGW_COLOR}" stroke="black" stroke-width="1.1"/>',
-        f'<text x="{lx1 + 66}" y="{ly1 + 51}" {FONT_ATTR} font-size="17">QSGW gap</text>',
+        f'<text x="{lx1 + 66}" y="{ly1 + 51}" {FONT_ATTR} font-size="17">'
+        f'{top_series_legend}</text>',
     ])
 
     # Bottom-panel legend (top-right)
