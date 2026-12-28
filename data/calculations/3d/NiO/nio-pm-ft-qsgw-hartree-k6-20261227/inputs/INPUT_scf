@@ -1,0 +1,32 @@
+INPUT_PARAMETERS
+suffix                     NiO
+ntype                      2
+latname                    user_defined_lattice
+basis_type                 lcao
+dft_functional             pbe
+nspin                      1
+lspinorb                   0
+noncolin                   0
+nbands                     40
+ecutwfc                    100
+ks_solver                  scalapack_gvx
+pseudo_dir                 ../assets/
+orbital_dir                ../assets/
+nelec_delta                0
+smearing_method            fd
+smearing_sigma             0.001900086938073327833
+scf_thr                    1e-10
+scf_nmax                   300
+mixing_type                broyden
+mixing_beta                0.1
+cal_force                  0
+cal_stress                 0
+gamma_only                 0
+kpar                       1
+out_ndigits                16
+calculation                scf
+symmetry                   1
+init_chg                   atomic
+out_chg                    1
+rpa                        0
+out_band                   1 16

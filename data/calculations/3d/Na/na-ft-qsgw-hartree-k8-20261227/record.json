@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "id": "na-ft-qsgw-hartree-k8-20261227",
+  "experimental_gap": null,
+  "dimension": "3d",
+  "material": "Na",
+  "formula": "Na",
+  "material_class": "metal",
+  "record_type": "band",
+  "workflow": {
+    "frontend": "abacus",
+    "task": "qsgw",
+    "qsgw_iterations_completed": 12,
+    "qsgw_max_iter_requested": 12,
+    "qsgw_converged": false,
+    "sampling": "8x8x8_ibz_29k_full_bz_512k_finite_t_300K_qsgw_with_101pt_dense_G-H-N-G-P-H_band_path"
+  },
+  "species": [
+    {
+      "element": "Na",
+      "set_id": "Na-DojoNCSR-9e-8s4p3d1f-42-noabf",
+      "missing_roles": [],
+      "asset_aliases": {
+        "pp": "Na.upf",
+        "nao": "Na_qztp.orb"
+      },
+      "binding_scope": "Exact production STRU and SHA-256 matched PseudoDojo NC-SR 9e pseudopotential + QZTP 8s4p3d1f NAO; auxiliary basis generated on the fly by ABACUS exx_abfs_mode otf_2c_lri (no standalone .abfs payload)."
+    }
+  ],
+  "software": {
+    "abacus": {
+      "source_url": "https://github.com/bhjia-phys/abacus-topology",
+      "commit": "f33f98b0119f915ffd75cb1344d7a981858c0d49",
+      "executable_sha256": "c8924b60846c29182a38c9187dd34cf3bcb80a535448057575ce6b12cd920cd7",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/scf_stdout.log",
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/software_identity.txt"
+      ],
+      "identity_note": "ABACUS LCAO OTF 2c-LRI build (bhjia-phys/abacus-topology master@f33f98b0) for SCF/mesh/band export, plus master@e5c45827 (ed3ad761...) for byte-verified matching Gamma Hartree LRI export; both identified by full commit and executable SHA-256."
+    },
+    "librpa": {
+      "source_url": "https://github.com/bhjia-phys/LibRPA",
+      "commit": "eab4dacf7197265cc3ac6aa9cbcd4ce587465525",
+      "executable_sha256": "a424a6f29af43c8b04a00b40513fdb607f965891d6698ff4ed54abb64b1e58a8",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/qsgw_stdout.log",
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/software_identity.txt"
+      ],
+      "identity_note": "LibRPA finite-temperature metallic QSGW DCU/HIP build with LibGDLA@32203320, DDLA, packed HIP Hartree inner self-consistency, sparse-ir (T = 300 K), and Pade AC (n_params_anacon = -1)."
+    }
+  },
+  "auxiliary_basis": {
+    "mode": "otf_2c_lri_generated",
+    "threshold": 1e-06,
+    "evidence": [
+      "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/INPUT"
+    ],
+    "note": "On-the-fly 2c-LRI ABF generator in ABACUS (exx_abfs_mode=otf_2c_lri, default exx_otf_eps_cut=1e-6, n_abf=208, shrink_abfs_pca_thr=1e-4, shrink_lu_inv_thr=1e-3)."
+  },
+  "structure_identity": {
+    "algorithm": "cell-sites-v1",
+    "sha256": "71fd347ba4955ffc0eb16911d2c5b2ee00e85a62a1fcc4920a64ee6b4af0064f",
+    "evidence": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/STRU"
+  },
+  "computational_scale": {
+    "atom_count": 1,
+    "ao_count": 42,
+    "aux_count": 208,
+    "state_count": 42,
+    "occupied_states": 5,
+    "unoccupied_states": 37,
+    "k_grid": [
+      8,
+      8,
+      8
+    ],
+    "ibz_k_points": 29,
+    "nfreq": 45
+  },
+  "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 7 OMP, LibGDLA/DDLA)",
+  "nodes": 1,
+  "cpus": 28,
+  "elapsed_seconds": 23363,
+  "performance": {
+    "wall_time_seconds": 23363,
+    "nodes": 1,
+    "mpi_ranks": 4,
+    "omp_threads_per_rank": 7,
+    "accelerators": 4,
+    "accelerator_label": "DCU",
+    "cluster_label": "DCU GPU node (4x DCU, 4 MPI x 7 OMP, LibGDLA/DDLA, 12 QSGW iters)",
+    "evidence": [
+      "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/qsgw_slurm_stdout.log",
+      "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/qsgw_stdout.log"
+    ]
+  },
+  "summary": {
+    "observable": "Metallic 3s band width (QSGW Iter 12)",
+    "value": 6.42834,
+    "unit": "eV",
+    "gap_definition": "Energy span along the sampled 101-point bcc Gamma-H-N-Gamma-P-H path of the 3s band crossing the Fermi level (band 5) from the Iter 12 self-consistent Hartree QSGW band table; the material is a metal and carries no band gap.",
+    "notes": "Finite-temperature (T = 300 K, sparse-ir) self-consistent Hartree QSGW (qsgw_update_hartree = true, qsgw_hartree_inner = true) for bcc Na on an 8x8x8 IBZ/full-BZ grid (29 IBZ / 512 full k-points) with the identical cell-sites-v1 structure and basis set as na-ft-g0w0-k8-20261216. Completed 12 QSGW iterations in 6:29:23 (32.4 min/iter, single-rank MaxRSS 11.86 GiB, node-step MaxRSS 43.73 GiB). At Iter 12 the 3s band is converged to 0.009 meV (occupied bandwidth W_occ = 2.8502 eV, N-point pseudogap 0.4340 eV, 48-operation star splitting 2.0e-13 eV); the formal converged flag remains 0 against 0.1 meV tolerance due to a 6.32 meV tail in unoccupied band 10. High unoccupied bands 15-42 in the archived one-shot Iter 1 G0W0 table exhibit Pade AC pole outliers that vanish under QSGW self-consistency."
+  },
+  "properties": [
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "PBE",
+      "value": 7.812,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled 101-point bcc Gamma-H-N-Gamma-P-H path of the 3s band crossing the Fermi level (band 5; metal, no gap) in the PBE band table; relative to E_F(PBE) = 1.72677 eV the span runs from -3.36444 to +4.44757 eV (occupied 3s bandwidth W_occ = 3.3644 eV)",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "G0W0",
+      "value": 6.91981,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled 101-point bcc Gamma-H-N-Gamma-P-H path of the 3s band crossing the Fermi level (band 5; metal, no gap) in the QSGW Iter 1 one-shot G0W0@PBE band table; relative to the one-shot G0W0 Fermi level E_F(G0W0) = 1.49932 eV the span runs from -3.01109 to +3.90872 eV (occupied 3s bandwidth W_occ = 3.0111 eV; high unoccupied bands 15-42 carry one-shot Pade AC pole outliers excluded from the 3s manifold)",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/GW_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "metal_band_width",
+      "category": "electronic",
+      "label": "Metallic band width",
+      "method": "QSGW",
+      "value": 6.42834,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Energy span along the sampled 101-point bcc Gamma-H-N-Gamma-P-H path of the 3s band crossing the Fermi level (band 5; metal, no gap) in the Iter 12 self-consistent Hartree QSGW band table; relative to E_F(QSGW) = 1.29655 eV the span runs from -2.85016 to +3.57819 eV (occupied 3s bandwidth W_occ = 2.8502 eV, N-point pseudogap 0.4340 eV)",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/QSGW_band_spin_1.dat",
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/qsgw_iterations.dat"
+      ]
+    },
+    {
+      "key": "occupied_band_width",
+      "category": "electronic",
+      "label": "Occupied 3s band width W_occ",
+      "method": "PBE",
+      "value": 3.36444,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Occupied 3s band width E_F - E_5(Gamma) along the sampled bcc path in the PBE band table",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/KS_band_spin_1.dat"
+      ]
+    },
+    {
+      "key": "occupied_band_width",
+      "category": "electronic",
+      "label": "Occupied 3s band width W_occ",
+      "method": "QSGW",
+      "value": 2.85016,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Occupied 3s band width E_F - E_5(Gamma) along the sampled bcc path in the Iter 12 SC-Hartree QSGW band table",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/QSGW_band_spin_1.dat",
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/qsgw_iterations.dat"
+      ]
+    },
+    {
+      "key": "n_point_pseudogap",
+      "category": "electronic",
+      "label": "N-point direct splitting (band 6 - band 5)",
+      "method": "QSGW",
+      "value": 0.43403,
+      "unit": "eV",
+      "status": "reported",
+      "definition": "Direct splitting between bands 6 and 5 at the zone-boundary N point (0, 0, 0.5) in the Iter 12 SC-Hartree QSGW band table",
+      "evidence": [
+        "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/QSGW_band_spin_1.dat"
+      ]
+    }
+  ],
+  "files": {
+    "inputs": [
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/INPUT",
+        "sha256": "1e1a3cb8d5050d7b913f7a90f7eb03bc8dc225462b770f778615cdf6dbbf7731",
+        "size_bytes": 1068,
+        "original_sha256": "1e1a3cb8d5050d7b913f7a90f7eb03bc8dc225462b770f778615cdf6dbbf7731",
+        "original_name": "mesh/INPUT",
+        "label": "INPUT (ABACUS 8x8x8 NSCF + OTF 2c-LRI export)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/INPUT_scf",
+        "sha256": "1e70e1ebcc0dcfacc051b0488bce16ef9ab7af776c2f97e7b02acb57a2de92dd",
+        "size_bytes": 1009,
+        "original_sha256": "1e70e1ebcc0dcfacc051b0488bce16ef9ab7af776c2f97e7b02acb57a2de92dd",
+        "original_name": "scf/INPUT",
+        "label": "INPUT_scf (ABACUS PBE SCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/INPUT_band",
+        "sha256": "45226e263d70b16ead0d38197e73d4416071f4699b9bfdde4e2e544bef6e723c",
+        "size_bytes": 643,
+        "original_sha256": "45226e263d70b16ead0d38197e73d4416071f4699b9bfdde4e2e544bef6e723c",
+        "original_name": "band/INPUT",
+        "label": "INPUT_band (101-kpt dense band-path NSCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT",
+        "sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+        "size_bytes": 29,
+        "original_sha256": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+        "original_name": "mesh/KPT",
+        "label": "KPT (8x8x8 Gamma-centered SCF/NSCF mesh)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+        "sha256": "bff61075a6b53ea107fc2ec538c4f77e1f1f46145c02a407fdcea77c1e6e3cc9",
+        "size_bytes": 166,
+        "original_sha256": "bff61075a6b53ea107fc2ec538c4f77e1f1f46145c02a407fdcea77c1e6e3cc9",
+        "original_name": "band/KPT",
+        "label": "KPT_band (101-kpt Gamma-H-N-Gamma-P-H Line path)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/STRU",
+        "sha256": "1fd14921890f38afb6c01e7514bee1a86330f9c7f526d51259c82e7dba1c9194",
+        "size_bytes": 223,
+        "original_sha256": "1fd14921890f38afb6c01e7514bee1a86330f9c7f526d51259c82e7dba1c9194",
+        "original_name": "mesh/STRU",
+        "label": "STRU (bcc Na primitive cell)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/librpa.in",
+        "sha256": "238af949e3a65e6a9bd222ba20213c6ffcc7a85d5f8836659c1c257c2019b130",
+        "size_bytes": 2536,
+        "original_sha256": "e03e791121a602b8564356b21cfff388f35b4ffe6ab94bc15be855241067dca3",
+        "original_name": "librpa.in.resolved",
+        "label": "librpa.in (finite-T SC-Hartree QSGW, LibGDLA/DDLA on 4x DCU)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/thermal_occupation_v1.dat",
+        "sha256": "e4b93a897615658d10d4334da8ea5c6e438dd9bc004bc31bad1e40ff971a5b76",
+        "size_bytes": 279,
+        "original_sha256": "e4b93a897615658d10d4334da8ea5c6e438dd9bc004bc31bad1e40ff971a5b76",
+        "original_name": "thermal_occupation_v1.dat",
+        "label": "thermal_occupation_v1.dat (T = 300 K Fermi-Dirac occupation contract)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/thermal_response_ir.dat",
+        "sha256": "7794a063dffb0c8f6265bf1b5af9bd2bdf0cbfb66cf87909f56463d1b0cd384c",
+        "size_bytes": 199044,
+        "original_sha256": "7794a063dffb0c8f6265bf1b5af9bd2bdf0cbfb66cf87909f56463d1b0cd384c",
+        "original_name": "thermal_response_ir.dat",
+        "label": "thermal_response_ir.dat (sparse-ir response time/frequency grid, 300 K)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/thermal_gw_ir.dat",
+        "sha256": "81fffafa32b612bd1a011d22a35faffd3863cf2de3cee70649a24d4ce72b0ba8",
+        "size_bytes": 890427,
+        "original_sha256": "81fffafa32b612bd1a011d22a35faffd3863cf2de3cee70649a24d4ce72b0ba8",
+        "original_name": "thermal_gw_ir.dat",
+        "label": "thermal_gw_ir.dat (sparse-ir GW operators, 300 K)",
+        "transformation": "none"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/producer_slurm_script.sh",
+        "sha256": "d0eff8fd3e01fdedaeef95be820ce3812634af688dece3ad4b2dfbae71a7b997",
+        "size_bytes": 3616,
+        "original_sha256": "1cee604a642e60e1fdf91ec130cc80627a71fd815592466f806647ee86db28c8",
+        "original_name": "launch.sbatch",
+        "label": "Slurm script (ABACUS SCF + mesh/band OTF 2c-LRI, CPU-only)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/hartree_export_slurm_script.sh",
+        "sha256": "f607e5afe1525787432ab18fd2204be0137b6ae780641a0678babfce5b220b2a",
+        "size_bytes": 4839,
+        "original_sha256": "25f2e1bf1c1eac7eb52c028ba1f7be205a052a5069b4e90cc5518c9e12b33640",
+        "original_name": "hartree_export.sbatch",
+        "label": "Slurm script (ABACUS Gamma Hartree LRI export, CPU-only)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "inputs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/qsgw_slurm_script.sh",
+        "sha256": "6631d34be8db049b9ec8ff278dde6943d16d7df58f05d079f7dff755bb95be7d",
+        "size_bytes": 6697,
+        "original_sha256": "ead5da01dfc7f962dc47f6d2f03a0c726a6e296d3bcd2fc4bc112a62b4180706",
+        "original_name": "launch.sbatch",
+        "label": "Slurm script (LibRPA SC-Hartree QSGW Iters 1-12 on 4x DCU)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      }
+    ],
+    "results": [
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/KS_band_spin_1.dat",
+        "sha256": "9dad497092ad637ac3172e4570f663e6c8432ba41f1b69dfc13962716cdc03dd",
+        "size_bytes": 132411,
+        "original_sha256": "9dad497092ad637ac3172e4570f663e6c8432ba41f1b69dfc13962716cdc03dd",
+        "original_name": "KS_band_spin_1_1.dat",
+        "label": "KS_band_spin_1.dat (101-pt PBE band eigenvalues)",
+        "transformation": "none",
+        "method": "PBE"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/GW_band_spin_1.dat",
+        "sha256": "031c01e5fa00e3620c08b4dca9ad527a47fc0ba9b9df39aa5b6c6d853523db50",
+        "size_bytes": 132411,
+        "original_sha256": "031c01e5fa00e3620c08b4dca9ad527a47fc0ba9b9df39aa5b6c6d853523db50",
+        "original_name": "GW_band_spin_1_1.dat",
+        "label": "GW_band_spin_1.dat (101-pt one-shot G0W0@PBE Iter 1 band eigenvalues)",
+        "transformation": "none",
+        "method": "G0W0"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/QSGW_band_spin_1.dat",
+        "sha256": "3b5a3b6ee17dbf5b20fe1e507ed941ff11d2e9a8bf60d29675506c1657b1e9f9",
+        "size_bytes": 132411,
+        "original_sha256": "3b5a3b6ee17dbf5b20fe1e507ed941ff11d2e9a8bf60d29675506c1657b1e9f9",
+        "original_name": "QSGW_band_spin_1_12.dat",
+        "label": "QSGW_band_spin_1.dat (101-pt SC-Hartree QSGW Iter 12 band eigenvalues)",
+        "transformation": "none",
+        "method": "QSGW"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info",
+        "sha256": "668e3ad2244b845cb249adb974edb8dd0bd14d564e1deca02627d5a245b2d371",
+        "size_bytes": 4610,
+        "original_sha256": "668e3ad2244b845cb249adb974edb8dd0bd14d564e1deca02627d5a245b2d371",
+        "original_name": "band_kpath_info",
+        "label": "band_kpath_info (101-pt native band k-path metadata)",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/qsgw_iterations.dat",
+        "sha256": "a5018da349c36f0aebd6e609138975d1181f54fb1250bd1cff3ac151d21aa08e",
+        "size_bytes": 2337,
+        "original_sha256": "a5018da349c36f0aebd6e609138975d1181f54fb1250bd1cff3ac151d21aa08e",
+        "original_name": "qsgw_iterations.dat",
+        "label": "qsgw_iterations.dat (QSGW Iter 0-12 convergence log)",
+        "transformation": "none"
+      },
+      {
+        "role": "results",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/qp_energies_grid.dat",
+        "sha256": "23dcdcfd380fe547febb492d521fbb499b7313682e1a2c19e763ae878c3b3f64",
+        "size_bytes": 1405592,
+        "original_sha256": "23dcdcfd380fe547febb492d521fbb499b7313682e1a2c19e763ae878c3b3f64",
+        "original_name": "energy_qp_12",
+        "label": "qp_energies_grid.dat (quasiparticle energies on 8x8x8 IBZ grid, Iter 12)",
+        "transformation": "none",
+        "method": "QSGW"
+      }
+    ],
+    "logs": [
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/scf_stdout.log",
+        "sha256": "4164631963f847e5a3f04cc24ec010af5acf51b482d7f75e70208c6ba16fcd21",
+        "size_bytes": 35700,
+        "original_sha256": "4164631963f847e5a3f04cc24ec010af5acf51b482d7f75e70208c6ba16fcd21",
+        "original_name": "running_scf.log",
+        "label": "scf_stdout.log (ABACUS bcc Na PBE SCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/nscf_grid_stdout.log",
+        "sha256": "907f1aeba3f989649c95362b0c55208637bd7a2fd5a5b7dae958eabd5baeb632",
+        "size_bytes": 27820,
+        "original_sha256": "907f1aeba3f989649c95362b0c55208637bd7a2fd5a5b7dae958eabd5baeb632",
+        "original_name": "running_nscf.log",
+        "label": "nscf_grid_stdout.log (ABACUS 8x8x8 NSCF + OTF 2c-LRI)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/nscf_band_stdout.log",
+        "sha256": "0a68824bc0356a3d7fb258439017594d2c088c3d17b3a74a1180e618c198fe54",
+        "size_bytes": 231081,
+        "original_sha256": "0a68824bc0356a3d7fb258439017594d2c088c3d17b3a74a1180e618c198fe54",
+        "original_name": "running_nscf.log",
+        "label": "nscf_band_stdout.log (ABACUS 101-kpt band NSCF)",
+        "transformation": "none"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/qsgw_stdout.log",
+        "sha256": "8785f0bea2158362569f5f29cbda30a5b3de7fe1a6b4f98ada277cd4969e742b",
+        "size_bytes": 8047166,
+        "original_sha256": "5930b698977e2ad91199f45f6b8fb17c891c79b65301f5032ded47df97eac437",
+        "original_name": "run.log",
+        "label": "qsgw_stdout.log (LibRPA SC-Hartree QSGW Iters 1-12, completion verified)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/qsgw_slurm_stdout.log",
+        "sha256": "6dd539e16767090082e2f447c0c1f173cd2dbfae199ce8d925eb010d5223a9ad",
+        "size_bytes": 2450,
+        "original_sha256": "5e3254536ceabb03cd661ef0d2b5274a9c2c721a773442f5ee241ea86e4790a5",
+        "original_name": "qsgw-hartree-24034850.log",
+        "label": "qsgw_slurm_stdout.log (Slurm output, Iters 1-12)",
+        "transformation": "private HPC paths, usernames, hostnames, and scheduler variables redacted; scientific content retained"
+      },
+      {
+        "role": "logs",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/logs/software_identity.txt",
+        "sha256": "e9ac94e757498d60a5099651be57e1625a5f87175e544097b1d215f3f6ee7152",
+        "size_bytes": 1097,
+        "original_sha256": "e9ac94e757498d60a5099651be57e1625a5f87175e544097b1d215f3f6ee7152",
+        "original_name": "software_identity.txt",
+        "label": "software_identity.txt (verified ABACUS and LibRPA commits and binary SHA-256)",
+        "transformation": "none"
+      }
+    ],
+    "figures": [
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/ks_frontier.svg",
+        "sha256": "c2555aef471f22f6e25b19325ee21db17f4c40151b848f288b9446225304aaed",
+        "size_bytes": 20024,
+        "original_sha256": "c2555aef471f22f6e25b19325ee21db17f4c40151b848f288b9446225304aaed",
+        "original_name": "ks_frontier.svg",
+        "label": "Na | KS metallic frontier bands",
+        "transformation": "derived database-standard metallic band figure over frozen valence/low-conduction manifold (bands 5-11); raw band tables unchanged",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/KS_band_spin_1.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/ks_frontier.json",
+        "sha256": "850a24966d92e9cd205bdaca7de9c26cfce98c33948fd1f8519fb6da6ff62ff4",
+        "size_bytes": 861,
+        "original_sha256": "850a24966d92e9cd205bdaca7de9c26cfce98c33948fd1f8519fb6da6ff62ff4",
+        "original_name": "ks_frontier.json",
+        "label": "ks_frontier.json (metallic band figure metadata)",
+        "transformation": "derived figure sidecar metadata",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/KS_band_spin_1.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/gw_frontier.svg",
+        "sha256": "c4695bf3967c20c5083b55318ca3c6e28faa99ecb2d205a9e6e9bda2c0bf358b",
+        "size_bytes": 20466,
+        "original_sha256": "c4695bf3967c20c5083b55318ca3c6e28faa99ecb2d205a9e6e9bda2c0bf358b",
+        "original_name": "gw_frontier.svg",
+        "label": "Na | GW metallic frontier bands",
+        "transformation": "derived database-standard metallic band figure over frozen valence/low-conduction manifold (bands 5-11); raw band tables unchanged",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/GW_band_spin_1.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/gw_frontier.json",
+        "sha256": "f1f2e5806bd7fd790375f5d141eb12bb998927730095262159ef4d2736a8e1b6",
+        "size_bytes": 861,
+        "original_sha256": "f1f2e5806bd7fd790375f5d141eb12bb998927730095262159ef4d2736a8e1b6",
+        "original_name": "gw_frontier.json",
+        "label": "gw_frontier.json (metallic band figure metadata)",
+        "transformation": "derived figure sidecar metadata",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/GW_band_spin_1.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/qsgw_frontier.svg",
+        "sha256": "45fbfb0e428e63cf5ef7166747e2a1dbd9f2958ba98f4cee997066d296ee08dd",
+        "size_bytes": 20228,
+        "original_sha256": "45fbfb0e428e63cf5ef7166747e2a1dbd9f2958ba98f4cee997066d296ee08dd",
+        "original_name": "qsgw_frontier.svg",
+        "label": "Na | QSGW metallic frontier bands",
+        "transformation": "derived database-standard metallic band figure over frozen valence/low-conduction manifold (bands 5-11); raw band tables unchanged",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/QSGW_band_spin_1.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/qsgw_frontier.json",
+        "sha256": "697362d945b5c35860fd041206f3a53907be7717e7b50ec52e890182d7b74f20",
+        "size_bytes": 863,
+        "original_sha256": "697362d945b5c35860fd041206f3a53907be7717e7b50ec52e890182d7b74f20",
+        "original_name": "qsgw_frontier.json",
+        "label": "qsgw_frontier.json (metallic band figure metadata)",
+        "transformation": "derived figure sidecar metadata",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/QSGW_band_spin_1.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/KPT_band",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/band_kpath_info"
+        ]
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/qsgw_gap_convergence.svg",
+        "sha256": "ac10cd8a3b2a3dfebb513be9fea983d88b62644ccd7ba9bff55134e8513caf97",
+        "size_bytes": 21399,
+        "original_sha256": "ac10cd8a3b2a3dfebb513be9fea983d88b62644ccd7ba9bff55134e8513caf97",
+        "original_name": "qsgw_gap_convergence.svg",
+        "label": "Na | QSGW convergence & residuals (Iter 0-12, 1e-4 eV tolerance)",
+        "transformation": "derived via scripts/plot_qsgw_convergence.py --tol-ev 0.0001 from Iter 0-12 qsgw_iterations.dat",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/qsgw_iterations.dat",
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/inputs/librpa.in"
+        ],
+        "display_priority": "primary"
+      },
+      {
+        "role": "figures",
+        "path": "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/figures/qsgw_gap_convergence.json",
+        "sha256": "14d21fed8feb57700c8a1cb8233b9460a655467609b66c16a9d7de8ab756dbf4",
+        "size_bytes": 4517,
+        "original_sha256": "14d21fed8feb57700c8a1cb8233b9460a655467609b66c16a9d7de8ab756dbf4",
+        "original_name": "qsgw_gap_convergence.json",
+        "label": "QSGW iteration convergence audit sidecar (Iter 0-12)",
+        "transformation": "generated via scripts/plot_qsgw_convergence.py --tol-ev 0.0001 from qsgw_iterations.dat",
+        "source_paths": [
+          "data/calculations/3d/Na/na-ft-qsgw-hartree-k8-20261227/results/qsgw_iterations.dat"
+        ]
+      }
+    ]
+  },
+  "missing": [
+    "OTF 2c-LRI auxiliary basis functions were generated by ABACUS at runtime (exx_abfs_mode=otf_2c_lri) rather than archived as static .abfs files in data/elements/."
+  ],
+  "source": {
+    "collection": "Finite-temperature self-consistent Hartree QSGW of 3D metals (ABACUS OTF 2c-LRI + LibRPA on DCU, 2026-12-27)"
+  }
+}
