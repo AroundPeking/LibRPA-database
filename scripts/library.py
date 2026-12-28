@@ -2001,6 +2001,53 @@ def _spin_polarized_enabled(root: Path, case: dict) -> bool:
                for text in _declared_input_texts(root, case))
 
 
+# Several independently uploaded calculations can share one material and even
+# one structure yet disagree because of their settings. Publish the settings
+# that the archived control files actually declare, so the frontend can diff
+# them instead of making the reader open several INPUT files.
+# Only whitelisted physical/numerical keys are kept: paths, filenames and
+# parallelization flags are not calculation differences and would bloat the
+# public catalog. When several control files declare one key differently, all
+# distinct values are kept rather than guessing which one took effect.
+SETUP_PARAMETERS = frozenset({
+    # Mean-field starting point and SCF
+    "dft_functional", "xc", "ecutwfc", "nbands", "nspin", "lspinorb",
+    "basis_type", "ks_solver", "scf_thr",
+    # Exact exchange / auxiliary basis
+    "exx_abfs_mode", "exx_otf_eps_cut", "exx_hybrid_step",
+    # LibRPA GW / QSGW controls
+    "task", "nfreq", "n_params_anacon", "option_dielect_func",
+    "use_soc", "use_2d_dielectric", "use_shrink_abfs", "use_fullcoul_eps",
+    "qsgw_update_hartree", "qsgw_max_iter", "qsgw_min_iter",
+    "qsgw_vxc_basis", "qsgw_mixing_beta", "qsgw_convergence_tolerance_ev",
+    "qsgw_output_qp",
+})
+SETUP_CONTROL_NAMES = re.compile(r"INPUT(?:_(?:scf|nscf|band|band_path|path|df))?")
+SETUP_KEY_VALUE = re.compile(r"(?m)^[ \t]*([A-Za-z_][A-Za-z0-9_.]*)[ \t]*(?:=[ \t]*|[ \t]+)([^\s#]+)")
+
+
+def _declared_setup(root: Path, case: dict) -> dict:
+    """Physical settings explicitly declared in archived control files."""
+    found: dict[str, list[str]] = {}
+    for entry in (case.get("files") or {}).get("inputs", []):
+        name = PurePosixPath(str(entry.get("path", ""))).name.split("__")[-1]
+        if not (SETUP_CONTROL_NAMES.fullmatch(name) or name.endswith(".in")):
+            continue
+        try:
+            text = _payload_bytes(root, entry).decode("utf-8", errors="replace")
+        except OSError:
+            continue
+        for match in SETUP_KEY_VALUE.finditer(text):
+            key, value = match.group(1), match.group(2)
+            if key not in SETUP_PARAMETERS or value.startswith("<"):
+                continue
+            values = found.setdefault(key, [])
+            if value not in values:
+                values.append(value)
+    return {key: values[0] if len(values) == 1 else values
+            for key, values in sorted(found.items())}
+
+
 def build_catalog(root: Path) -> dict:
     sets, cases = load_records(root)
     validate(root, sets, cases)
@@ -2012,6 +2059,7 @@ def build_catalog(root: Path) -> dict:
                               "spin_orbit": _spin_orbit_enabled(root, case),
                               "spin_polarized": _spin_polarized_enabled(root, case),
                               "functional": _mean_field_functional(root, case),
+                              "calculation_setup": _declared_setup(root, case),
                               "archive_completeness": {
             "status": "incomplete" if issues else "complete",
             "issues": issues,

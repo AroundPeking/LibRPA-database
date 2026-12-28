@@ -93,7 +93,10 @@ def document_links(path: Path):
         yield from re.findall(r"url\(\s*['\"]?([^'\"\s)]+)", text)
         yield from re.findall(r"@import\s+['\"]([^'\"]+)['\"]", text)
     if path.suffix.lower() in {".js", ".mjs", ".html"}:
-        yield from re.findall(r"(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\bfetch\s*\(\s*|\bnew\s+URL\s*\(\s*)['\"]([^'\"]+)['\"]", text)
+        # Only single-line import/fetch literals are dependencies. A word such
+        # as "from" at the end of a UI string must not swallow the following
+        # quoted source fragment and turn it into a bogus repository path.
+        yield from re.findall(r"(?:\bfrom[ \t]+|\bimport[ \t]*(?:\([ \t]*)?|\bfetch[ \t]*\([ \t]*|\bnew[ \t]+URL[ \t]*\([ \t]*)['\"]([^'\"\n]+)['\"]", text)
     if path.suffix.lower() == ".md":
         # 代码块是示例而非站点导航，不将其中的样例路径解释为依赖。
         text = re.sub(r"```.*?```", "", text, flags=re.S)

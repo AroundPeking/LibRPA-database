@@ -947,3 +947,24 @@ html[data-theme="dark"] .mlgw-badge{background:#3f1818;color:#fca5a5;border-colo
 /* ---------- NAO benchmark setup labels ---------- */
 .nao-sys-setup{margin:-10px 0 16px;max-width:860px;font-size:13px;color:var(--text-faint);line-height:1.6}
 .nao-basis-family{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;background:var(--raised);color:var(--text-soft);font-size:12px;font-weight:600;white-space:nowrap}
+
+/* ---------- Calculation setup differences (same-material comparison) ---------- */
+.setup-compare{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel)}
+.setup-verdict{margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--text-body)}
+.setup-verdict code{padding:1px 4px;border-radius:4px;background:var(--raised);font-family:var(--font-mono);font-size:12px}
+.setup-verdict strong{color:var(--text-strong)}
+.setup-badge{display:inline-block;margin-right:6px;padding:2px 8px;border:1px solid var(--line-accent);border-radius:999px;background:var(--tint);color:var(--accent-strong);font-size:12px;font-weight:700}
+.setup-badge-different{border-color:var(--warning);color:var(--warning)}
+.setup-diff-table{width:100%;min-width:480px;border-collapse:collapse;font-size:13px}
+.setup-diff-table th,.setup-diff-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.setup-diff-table thead th{color:var(--text-soft);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line-strong)}
+.setup-diff-table tbody th{color:var(--text-strong);font-weight:650;white-space:nowrap;box-shadow:inset 3px 0 var(--accent)}
+.setup-diff-table tbody td{color:var(--text-body);font-variant-numeric:tabular-nums}
+.setup-diff-table .setup-current{background:var(--tint)}
+.setup-this{display:block;margin-top:2px;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.setup-hint{display:block;margin-top:2px;max-width:220px;color:var(--text-faint);font-size:12px;font-weight:400;white-space:normal}
+.setup-unknown{color:var(--text-faint);font-style:italic}
+.setup-held,.setup-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--text-faint)}
+.setup-held strong{color:var(--text-soft)}
+.setup-other{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.setup-other>summary{cursor:pointer;color:var(--accent-strong);font-size:13px;font-weight:600}

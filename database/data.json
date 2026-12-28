@@ -27153,6 +27153,26 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "456",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -27713,6 +27733,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "375",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "exx_band",
+          "g0w0"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -28364,6 +28405,24 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "0",
+        "n_params_anacon": "-1",
+        "nbands": "82",
+        "nfreq": "45",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-10",
+        "task": "g0w0",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -28724,6 +28783,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "200",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -29268,6 +29345,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "164",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "exx_band",
+          "g0w0"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -29631,6 +29729,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "152",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -30130,6 +30246,23 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "212",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": "g0w0",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -30781,6 +30914,24 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "0",
+        "n_params_anacon": "-1",
+        "nbands": "44",
+        "nfreq": "45",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-10",
+        "task": "g0w0",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -31164,6 +31315,24 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "0",
+        "n_params_anacon": "-1",
+        "nbands": "82",
+        "nfreq": "45",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-10",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -31524,6 +31693,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "250",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -31902,6 +32089,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "250",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -32446,6 +32651,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "241",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "exx_band",
+          "g0w0"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -32809,6 +33035,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "200",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -33353,6 +33597,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "188",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "exx_band",
+          "g0w0"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -34314,6 +34579,23 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "88",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -34753,6 +35035,23 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "12",
+        "nbands": "77",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -35129,6 +35428,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "154",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -35599,6 +35916,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "53",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -36114,6 +36442,22 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "genelpa",
+        "n_params_anacon": "12",
+        "nbands": "180",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -36499,6 +36843,26 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "252",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -37036,6 +37400,16 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "88",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -37551,6 +37925,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "126",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "exx_band",
+          "g0w0"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -37903,6 +38298,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "104",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -38267,6 +38680,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "104",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -38732,6 +39163,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "88",
+        "nfreq": "32",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -39118,6 +39560,24 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "0",
+        "n_params_anacon": "-1",
+        "nbands": "82",
+        "nfreq": "45",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-10",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -39478,6 +39938,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "152",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -39993,6 +40471,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "164",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "g0w0",
+          "exx_band"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -40374,6 +40873,24 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "408",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -40902,6 +41419,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "lspinorb": "0",
+        "n_params_anacon": "12",
+        "nbands": "220",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": [
+          "exx_band",
+          "g0w0"
+        ],
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -41287,6 +41825,26 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "188",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -41813,6 +42371,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "88",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -42197,6 +42766,26 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "110",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "1",
+        "n_params_anacon": "12",
+        "nbands": "252",
+        "nfreq": "16",
+        "nspin": "4",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "1"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -42667,6 +43256,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "126",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -43046,6 +43646,22 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "12",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -44272,6 +44888,23 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "140",
+        "ks_solver": "lapack",
+        "nbands": [
+          "257",
+          "234",
+          "23"
+        ],
+        "nfreq": "12",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": "sternheimer_rpa",
+        "use_2d_dielectric": "true",
+        "use_shrink_abfs": "false"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -51010,6 +51643,22 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "n_params_anacon": "12",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": "g0w0",
+        "use_2d_dielectric": "t",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "use_soc": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -51268,6 +51917,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -51570,6 +52222,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -51872,6 +52530,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -52252,6 +52916,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "56",
+        "nfreq": "24",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -52742,6 +53420,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "56",
+        "nfreq": "24",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -53003,6 +53692,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -53299,6 +53991,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -53603,6 +54301,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -54093,6 +54797,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "44",
+          "56"
+        ],
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -54475,6 +55193,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "58",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -54946,6 +55678,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "58",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -55328,6 +56071,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -55818,6 +56575,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -56079,6 +56847,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -56392,6 +57163,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -56696,6 +57473,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -57076,6 +57859,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -57547,6 +58344,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -57808,6 +58616,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -58104,6 +58915,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -58408,6 +59225,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -58788,6 +59611,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -59278,6 +60115,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -59721,6 +60569,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "110",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -60351,6 +61210,27 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": [
+          "45",
+          "30"
+        ],
+        "ks_solver": "genelpa",
+        "nbands": [
+          "44",
+          "22"
+        ],
+        "nfreq": "12",
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "sternheimer_rpa"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -60604,6 +61484,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -60894,6 +61777,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -61192,6 +62081,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -61562,6 +62457,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -62022,6 +62931,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -62909,6 +63829,16 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "60",
+        "ks_solver": "scalapack_gvx",
+        "nbands": "13312",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -63176,6 +64106,18 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "genelpa",
+        "nbands": "13312",
+        "nfreq": "8",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -63653,6 +64595,16 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": null,
+      "calculation_setup": {
+        "nfreq": "6",
+        "option_dielect_func": "3",
+        "task": [
+          "g0w0_band",
+          "rpa"
+        ],
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -63957,6 +64909,16 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "60",
+        "ks_solver": "genelpa",
+        "nbands": "26624",
+        "nfreq": "6",
+        "option_dielect_func": "3",
+        "task": "rpa"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -64653,6 +65615,16 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "scalapack_gvx",
+        "nbands": "6656",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -64920,6 +65892,18 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "genelpa",
+        "nbands": "6656",
+        "nfreq": "8",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -65179,6 +66163,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -65481,6 +66468,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -65783,6 +66776,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -66254,6 +67253,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "130",
+        "ks_solver": "genelpa",
+        "nbands": "47",
+        "nfreq": "24",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -66514,6 +67524,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -66816,6 +67829,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -67118,6 +68137,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -67498,6 +68523,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "66",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -67969,6 +69008,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "66",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -68189,6 +69239,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -68709,6 +69762,16 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "n_params_anacon": "16",
+        "nfreq": "55",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -69092,6 +70155,24 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "0",
+        "n_params_anacon": "-1",
+        "nbands": "44",
+        "nfreq": "45",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-10",
+        "task": "g0w0_band",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -69559,6 +70640,19 @@
       "spin_orbit": true,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "lspinorb": "1",
+        "nbands": "160",
+        "nfreq": "32",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t",
+        "use_soc": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -69778,6 +70872,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -70037,6 +71134,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -70389,6 +71489,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -70739,6 +71845,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -71223,6 +72335,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "130",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "67",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -71738,6 +72864,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "130",
+        "ks_solver": "genelpa",
+        "nbands": "67",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -72000,6 +73137,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -72296,6 +73436,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -72648,6 +73794,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -73134,6 +74286,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "80",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -73605,6 +74771,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "80",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -73866,6 +75043,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -74162,6 +75342,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -74466,6 +75652,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -74950,6 +76142,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "130",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "67",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -75421,6 +76627,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "130",
+        "ks_solver": "genelpa",
+        "nbands": "67",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -75681,6 +76898,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -75983,6 +77203,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -76302,6 +77528,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -76836,6 +78068,21 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "26",
+          "13"
+        ],
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "scf_thr": "1e-10"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -77094,6 +78341,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -77396,6 +78646,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -77698,6 +78954,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -77956,6 +79218,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -78258,6 +79523,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -78560,6 +79831,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -78818,6 +80095,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -79120,6 +80400,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -79422,6 +80708,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -79929,6 +81221,21 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "54",
+          "27"
+        ],
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "scf_thr": "1e-10"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -80187,6 +81494,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -80489,6 +81799,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -80791,6 +82107,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -81051,6 +82373,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -81403,6 +82728,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -81753,6 +83084,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -82239,6 +83576,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "34",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -82710,6 +84061,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "34",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -83411,6 +84773,22 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "50",
+          "23",
+          "27"
+        ],
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "scf_thr": "1e-10"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -84100,6 +85478,25 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "30",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "21",
+          "12",
+          "9"
+        ],
+        "nfreq": "16",
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "sternheimer_rpa"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -84669,6 +86066,25 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "30",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "47",
+          "25",
+          "22"
+        ],
+        "nfreq": "16",
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "sternheimer_rpa"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -84928,6 +86344,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -85272,6 +86691,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -85624,6 +87049,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -86108,6 +87539,21 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "genelpa",
+        "nbands": "47",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -86579,6 +88025,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "nbands": "47",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -86839,6 +88296,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -87141,6 +88601,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -87443,6 +88909,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -87963,6 +89435,33 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "HSE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "hse",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_hybrid_step": "100",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "6",
+        "nbands": "176",
+        "nfreq": "16",
+        "nspin": "2",
+        "option_dielect_func": "2",
+        "qsgw_convergence_tolerance_ev": "1e-3",
+        "qsgw_max_iter": "8",
+        "qsgw_min_iter": "1",
+        "qsgw_mixing_beta": "0.7",
+        "qsgw_output_qp": "t",
+        "qsgw_update_hartree": "f",
+        "qsgw_vxc_basis": "state",
+        "scf_thr": "1e-8",
+        "task": "qsgw",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -88483,6 +89982,32 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "6",
+        "nbands": "176",
+        "nfreq": "16",
+        "nspin": "2",
+        "option_dielect_func": "2",
+        "qsgw_convergence_tolerance_ev": "1e-3",
+        "qsgw_max_iter": "10",
+        "qsgw_min_iter": "1",
+        "qsgw_mixing_beta": "0.7",
+        "qsgw_output_qp": "t",
+        "qsgw_update_hartree": "f",
+        "qsgw_vxc_basis": "state",
+        "scf_thr": "1e-8",
+        "task": "qsgw",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -89003,6 +90528,33 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": null,
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe0",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_hybrid_step": "100",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "6",
+        "nbands": "176",
+        "nfreq": "16",
+        "nspin": "2",
+        "option_dielect_func": "2",
+        "qsgw_convergence_tolerance_ev": "1e-3",
+        "qsgw_max_iter": "8",
+        "qsgw_min_iter": "1",
+        "qsgw_mixing_beta": "0.7",
+        "qsgw_output_qp": "t",
+        "qsgw_update_hartree": "f",
+        "qsgw_vxc_basis": "state",
+        "scf_thr": "1e-8",
+        "task": "qsgw",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -89517,6 +91069,33 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "HSE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "hse",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_hybrid_step": "100",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "6",
+        "nbands": "170",
+        "nfreq": "16",
+        "nspin": "2",
+        "option_dielect_func": "3",
+        "qsgw_convergence_tolerance_ev": "1e-3",
+        "qsgw_max_iter": "7",
+        "qsgw_min_iter": "1",
+        "qsgw_mixing_beta": "0.7",
+        "qsgw_output_qp": "t",
+        "qsgw_update_hartree": "f",
+        "qsgw_vxc_basis": "state",
+        "scf_thr": "1e-8",
+        "task": "qsgw",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -90037,6 +91616,32 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "6",
+        "nbands": "170",
+        "nfreq": "16",
+        "nspin": "2",
+        "option_dielect_func": "3",
+        "qsgw_convergence_tolerance_ev": "1e-3",
+        "qsgw_max_iter": "7",
+        "qsgw_min_iter": "1",
+        "qsgw_mixing_beta": "0.7",
+        "qsgw_output_qp": "t",
+        "qsgw_update_hartree": "f",
+        "qsgw_vxc_basis": "state",
+        "scf_thr": "1e-8",
+        "task": "qsgw",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -90551,6 +92156,33 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": null,
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe0",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "exx_hybrid_step": "100",
+        "exx_otf_eps_cut": "1e-5",
+        "ks_solver": "scalapack_gvx",
+        "n_params_anacon": "6",
+        "nbands": "170",
+        "nfreq": "16",
+        "nspin": "2",
+        "option_dielect_func": "3",
+        "qsgw_convergence_tolerance_ev": "1e-3",
+        "qsgw_max_iter": "7",
+        "qsgw_min_iter": "1",
+        "qsgw_mixing_beta": "0.7",
+        "qsgw_output_qp": "t",
+        "qsgw_update_hartree": "f",
+        "qsgw_vxc_basis": "state",
+        "scf_thr": "1e-8",
+        "task": "qsgw",
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "f",
+        "use_soc": "0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -91088,6 +92720,21 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "40",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "62",
+          "31"
+        ],
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "scf_thr": "1e-8"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -91557,6 +93204,27 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "scalapack_gvx",
+        "lspinorb": "0",
+        "n_params_anacon": "-1",
+        "nbands": "42",
+        "nfreq": "45",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-10",
+        "task": [
+          "g0w0",
+          "g0w0_band"
+        ],
+        "use_2d_dielectric": "f",
+        "use_fullcoul_eps": "t",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -91816,6 +93484,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -92112,6 +93783,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -92416,6 +94093,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -92796,6 +94479,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "47",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -93287,6 +94984,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "47",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -93549,6 +95257,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -93851,6 +95562,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -94153,6 +95870,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -94668,6 +96391,9 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -95256,6 +96982,28 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": [
+          "40",
+          "20",
+          "30"
+        ],
+        "ks_solver": "genelpa",
+        "nbands": [
+          "44",
+          "22"
+        ],
+        "nfreq": "12",
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "sternheimer_rpa"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -95509,6 +97257,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -95847,6 +97598,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -96193,6 +97950,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -96859,6 +98622,21 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-6",
+        "task": [
+          "g0w0_band",
+          "g0w0"
+        ],
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -97229,6 +99007,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -97689,6 +99481,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -98048,6 +99851,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "150",
+        "ks_solver": "genelpa",
+        "n_params_anacon": "-1",
+        "nbands": "832",
+        "nfreq": "16",
+        "option_dielect_func": "53",
+        "scf_thr": "1e-7",
+        "task": "g0w0",
+        "use_2d_dielectric": "f",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -98713,6 +100530,24 @@
       "spin_orbit": false,
       "spin_polarized": true,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "30",
+        "ks_solver": "genelpa",
+        "nbands": [
+          "44",
+          "22"
+        ],
+        "nfreq": "16",
+        "nspin": [
+          "1",
+          "2"
+        ],
+        "option_dielect_func": "3",
+        "scf_thr": "1e-8",
+        "task": "sternheimer_rpa"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -98972,6 +100807,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -99268,6 +101106,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -99572,6 +101416,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -99952,6 +101802,20 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "exx_abfs_mode": "otf_2c_lri",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-7",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "f"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -100423,6 +102287,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "120",
+        "ks_solver": "genelpa",
+        "nbands": "44",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -100914,6 +102789,17 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "genelpa",
+        "nbands": "66",
+        "nfreq": "16",
+        "option_dielect_func": "3",
+        "task": "g0w0_band",
+        "use_shrink_abfs": "t"
+      },
       "archive_completeness": {
         "status": "incomplete",
         "issues": [
@@ -101538,6 +103424,18 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "basis_type": "lcao",
+        "dft_functional": "pbe",
+        "ecutwfc": "100",
+        "ks_solver": "scalapack_gvx",
+        "nbands": "40",
+        "nfreq": "16",
+        "nspin": "1",
+        "option_dielect_func": "3",
+        "scf_thr": "1e-9",
+        "task": "g0w0"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -101796,6 +103694,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -102146,6 +104047,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -102513,6 +104420,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -102771,6 +104684,9 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -103073,6 +104989,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "16",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []
@@ -103375,6 +105297,12 @@
       "spin_orbit": false,
       "spin_polarized": false,
       "functional": "PBE",
+      "calculation_setup": {
+        "nfreq": "32",
+        "option_dielect_func": "0",
+        "task": "g0w0_band",
+        "xc": "pbe"
+      },
       "archive_completeness": {
         "status": "complete",
         "issues": []

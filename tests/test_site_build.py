@@ -157,6 +157,18 @@ class SiteBuildTests(unittest.TestCase):
             SITE.build_site(self.root, self.output)
         self.assertFalse(self.output.exists())
 
+    def test_js_import_literals_do_not_absorb_ui_strings(self):
+        self.write("database/app.js",
+                   'import { value } from "./search.mjs";\n'
+                   'const hint = "Mean-field functional the GW run starts from";\n'
+                   'fetch("data.json");\n')
+        links = list(SITE.document_links(self.root / "database/app.js"))
+        self.assertIn("./search.mjs", links)
+        self.assertIn("data.json", links)
+        self.assertTrue(all("\n" not in link for link in links))
+        SITE.build_site(self.root, self.output)
+        self.assertTrue((self.output / "database/app.js").is_file())
+
     def test_rejects_html_escape_and_excluded_dependency(self):
         for href in ("../../outside.html", "../docs/superpowers/design.html"):
             self.write("database/index.html", f'<a href="{href}">invalid</a>')

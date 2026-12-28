@@ -5,6 +5,7 @@ import { renderPropertyPanel, renderPropertyTabs, getPropertyCategories } from "
 import { recordJsonUrl, recordPageUrl } from "./explorer.mjs";
 import { citationBox, installCitationActions, paperEvidenceUrl } from "./citation.mjs";
 import { structurePreview, groupStructureFiles } from "./structure.mjs";
+import { renderSetupComparison } from "./setup-compare.mjs";
 
 const gapText = (value, precision = 3) => value === null ? "—" : `${value.toFixed(precision)} <small>eV</small>`;
 
@@ -135,13 +136,13 @@ function basisBindings(record, sets) {
 function sameStructureNotice(record, allRecords) {
   const peers = sameStructureRecords(record, allRecords);
   if (!peers.length) return "";
-  return `<div class="notice same-structure"><strong>Same-structure calculations</strong><p>This structure has ${peers.length === 1 ? "1 other" : `${peers.length} other`} independent calculation${peers.length > 1 ? "s" : ""} in the database. Compare gap values directly:</p>${compareTable(record, peers)}</div>`;
+  return `<div class="notice same-structure"><strong>Same-structure calculations</strong><p>This structure has ${peers.length === 1 ? "1 other" : `${peers.length} other`} independent calculation${peers.length > 1 ? "s" : ""} in the database. See what was changed between runs, then compare gap values directly:</p>${renderSetupComparison([record, ...peers])}${compareTable(record, peers)}</div>`;
 }
 
 function crossFrontendNotice(record, allRecords) {
   const peers = crossFrontendRecords(record, allRecords);
   if (!peers.length) return "";
-  return `<div class="notice cross-frontend"><strong>Same material across frontends</strong><p>This material is also covered by ${peers.length === 1 ? "1 other record from" : `${peers.length} other records from`} the ${esc(frontendLabel(peers[0]))} frontend. Those runs set their structures independently, so the values are cross-frontend reference points:</p>${compareTable(record, peers)}</div>`;
+  return `<div class="notice cross-frontend"><strong>Same material across frontends</strong><p>This material is also covered by ${peers.length === 1 ? "1 other record from" : `${peers.length} other records from`} the ${esc(frontendLabel(peers[0]))} frontend. Those runs set their structures independently, so the values are cross-frontend reference points:</p>${renderSetupComparison([record, ...peers])}${compareTable(record, peers)}</div>`;
 }
 
 // Upload provenance comes from the commit that first added the record. The

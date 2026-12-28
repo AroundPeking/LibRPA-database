@@ -25,6 +25,9 @@ PER_PAGE = 200  # records per calculation page; large enough for 122 now,
 LIGHTWEIGHT_CALC_KEYS = [
     "id", "material", "formula", "dimension", "material_class", "software", "workflow",
     "record_type", "functional", "spin_orbit", "spin_polarized",
+    # Declared physics/numerics diffed on the "what differs" panel of a record
+    # page; without it, peers from the lightweight catalog look identical.
+    "calculation_setup",
     "properties", "summary", "source", "species", "basis_candidates",
     "structure_identity", "paper_values", "performance",
     "archive_completeness", "scientific_scope", "schema_version",

@@ -179,6 +179,21 @@ cover the same material with the other frontend but a different structure
 reference points instead, and are never presented as identical-structure
 comparisons.
 
+To make repeated uploads of one material distinguishable, the catalog build
+also publishes `calculation_setup` per calculation (not part of the record
+schema): the physical and numerical settings explicitly declared in the
+archived ABACUS `INPUT` series, `librpa.in` and other `*.in` control files, or
+FHI-aims `control.in` — for example `dft_functional`, `qsgw_update_hartree`,
+`qsgw_max_iter`, `ecutwfc`, and `nspin`. Only whitelisted keys are published;
+paths and parallelization flags are excluded, and conflicting declarations keep
+every distinct value. Both the full and lightweight catalogs carry this field.
+The record page diffs it for same-structure and cross-frontend peers, showing
+only the settings that differ, the results of each run, and the important
+settings shared by all runs. These are declarations from archived inputs, not a
+causal claim about the numerical results; the structure digest decides whether
+the structures themselves differ. New intakes get this comparison
+automatically by archiving the real control files.
+
 ### Referenced storage tier
 
 Files that are too large for GitHub Pages can move to an external object
